@@ -1,21 +1,20 @@
-import { useMemo, type CSSProperties } from "react";
-import { IMAGES } from "@/data/story";
+import { Picto } from "@/components/ui/Picto";
+import { PIECE_SOUVENIR } from "@/data/collection";
 import { CHAPITRES } from "./content";
-import { EntreeTexte, PieceTexte, SallesTexte, VoyageTexte } from "./Chapters";
-import { FramedPhoto } from "./FramedPhoto";
-import { frameCssVars } from "./layout";
+import { EntreeTexte, QuestionTexte, SallesTexte, SouvenirTexte, VoyageTexte } from "./Chapters";
+import { MaquetteDrawing } from "./HomePoster";
 import styles from "./HomeClassic.module.css";
 
-const [ENTREE, , VOYAGE, PIECE, SALLES] = CHAPITRES;
+const [ENTREE, VOYAGE, SOUVENIR, QUESTION, SALLES] = CHAPITRES;
 
 /**
  * Accueil sans 3D ni zone épinglée : mêmes textes et mêmes boutons que la version immersive, dans le même ordre
- * (portrait → voyage → pièce n° 1 avec la photographie de la clé → trois salles).
+ * (ouverture → voyage → souvenir de 2046 → question → salles). Pas de photographie : la silhouette du musée à
+ * l'ouverture, le pictogramme de la pièce du souvenir à la place de la pièce exposée.
  */
 export function HomeClassic() {
-  const cssVars = useMemo(() => frameCssVars() as CSSProperties, []);
   return (
-    <div className={styles.root} style={cssVars}>
+    <div className={styles.root}>
       <a className={styles.skip} href={`#${SALLES.titreId}`}>
         Passer à l’essentiel
       </a>
@@ -25,10 +24,9 @@ export function HomeClassic() {
           <div className={styles.stack}>
             <EntreeTexte />
           </div>
-          <figure className={styles.heroArt}>
-            <FramedPhoto priority />
-            <figcaption className={styles.tag}>Nouakchott, 2046 · Récit imaginé</figcaption>
-          </figure>
+          <div className={styles.heroArt}>
+            <MaquetteDrawing className={styles.drawing} />
+          </div>
         </div>
       </section>
 
@@ -38,15 +36,20 @@ export function HomeClassic() {
         </div>
       </section>
 
-      <section className={styles.dark} aria-labelledby={PIECE.titreId}>
+      <section className={styles.dark} aria-labelledby={SOUVENIR.titreId}>
         <div className={`${styles.inner} ${styles.pieceGrid}`}>
           <div className={styles.stack}>
-            <PieceTexte />
+            <SouvenirTexte />
           </div>
-          <figure className={styles.keyFigure}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className={styles.keyPhoto} src={IMAGES.cle.src} alt={IMAGES.cle.alt} width={IMAGES.cle.width} height={IMAGES.cle.height} loading="lazy" decoding="async" />
-          </figure>
+          <div className={styles.pictoPanel} aria-hidden="true">
+            <Picto slug={PIECE_SOUVENIR} size={240} className={styles.picto} />
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.dark} aria-labelledby={QUESTION.titreId}>
+        <div className={`${styles.inner} ${styles.narrow} ${styles.stack}`}>
+          <QuestionTexte />
         </div>
       </section>
 

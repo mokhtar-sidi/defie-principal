@@ -1,6 +1,6 @@
-import { PIECE_CLE, lienPiece } from "@/data/collection";
+import { NB_IMAGINEES, NB_REELLES, PIECES, PIECE_SOUVENIR, SALLES, lienPiece } from "@/data/collection";
 
-/** Typographie française : apostrophe courbe, espaces insécables avant ; : ? ! » et après «. */
+/** Typographie française : apostrophe courbe, espace insécable avant ; : ? ! » et après «. */
 export const fr = (s: string) =>
   s
     .replace(/'/g, "’")
@@ -14,30 +14,34 @@ export interface Chapitre {
   nom: string;
 }
 
-/** Les cinq chapitres de l'accueil, dans l'ordre du défilement : extérieur, puis la galerie. */
+/** Les cinq chapitres de l'accueil, dans l'ordre du défilement : l'extérieur, puis la galerie. */
 export const CHAPITRES: readonly Chapitre[] = [
   { id: "entree", titreId: "home-titre-entree", nom: "Entrée du musée" },
-  { id: "portrait", titreId: "home-titre-portrait", nom: "Portrait de la gardienne" },
   { id: "voyage", titreId: "home-titre-voyage", nom: "Un voyage depuis 2046" },
-  { id: "piece", titreId: "home-titre-piece", nom: "Pièce n° 1" },
-  { id: "salles", titreId: "home-titre-salles", nom: "Trois salles" },
+  { id: "souvenir", titreId: "home-titre-souvenir", nom: "Le souvenir de 2046" },
+  { id: "question", titreId: "home-titre-question", nom: "La question de la visite" },
+  { id: "salles", titreId: "home-titre-salles", nom: "Les salles" },
 ];
 
 /** Dernier chapitre : cible de « Passer à l'essentiel ». */
 export const ID_ESSENTIEL = "salles";
 
-export const LIEN_CLE = lienPiece(PIECE_CLE, "accueil");
+/** Lien vers la fiche de la pièce du souvenir (le visiteur arrive de l'accueil). */
+export const LIEN_SOUVENIR = lienPiece(PIECE_SOUVENIR, "accueil");
 
-export const SOUS_TITRE = "Le musée numérique des réussites humaines";
+const bornes = (statut: "documente" | "imagine") => {
+  const annees = PIECES.filter((p) => p.statut === statut).map((p) => p.annee);
+  return `${Math.min(...annees)} – ${Math.max(...annees)}`;
+};
 
-export const TEXTE_PORTRAIT =
-  "Gardienne de la salle de lecture, elle conserve la clé que l’Équipe 404 a rapportée de 2046.";
+/** Note d'honnêteté du chapitre « voyage » : ce qui est réel, ce qui est imaginé (calculée depuis les données). */
+export const NOTE_VOYAGE = `Récit imaginé · ${NB_REELLES} réussites réelles (${bornes("documente")}), ${NB_IMAGINEES} scénarios imaginés (${bornes("imagine")})`;
 
-export const TEXTE_VOYAGE =
-  "Au retour, les souvenirs de l’Équipe 404 se brouillent un peu plus chaque jour. Elle les range donc ici, dans une galerie : des personnes, des lieux et des objets ordinaires, pour que ces réussites ne se perdent pas.";
+/** Titre du dernier chapitre. */
+export const TITRE_SALLES = "Quatre salles, cinquante réussites";
 
-export const TEXTE_VOYAGE_NOTE = "2006 – 2026 : histoire documentée · 2027 – 2046 : scénarios imaginés";
+export const INTRO_SALLES = "Choisissez par quelle porte entrer.";
 
-export const LEGENDE_CLE = "Clé de la salle de lecture · Nouakchott, 2046 · scénario imaginé";
-
-export const INTRO_SALLES = "Énergie, Santé, Communication : choisissez par quelle porte entrer.";
+/** « Plan · 4 salles » : nombre de salles lu dans les données. */
+export const KICKER_PLAN = `Plan · ${SALLES.length} salles`;
+export const KICKER_VISITE = "Parcours guidé";

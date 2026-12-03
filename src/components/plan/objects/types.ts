@@ -7,6 +7,6 @@ export type Seg = readonly [number, number, number];
 export interface ObjectSink {
   /** Éléments opaques (faces ombrées + arêtes d'encre). */
   solid: Drawing;
-  /** Traits fins en laiton (croisillons, cellules, anneaux de câble). */
+  /** Traits fins en laiton (écran, bobines, bagues, aiguille). */
   brass: Seg[];
 }

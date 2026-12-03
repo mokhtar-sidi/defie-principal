@@ -66,8 +66,15 @@
   background: rgba(243, 235, 216, 0.03);
   color: var(--text-dim);
 }
+.honneteTexte {
+  display: grid;
+  gap: 0.7rem;
+}
 .honnetete p {
   max-width: 62ch;
+}
+.cadranNote {
+  font-size: 0.94rem;
 }
 .honnetete strong {
   color: var(--ivory);

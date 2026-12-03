@@ -1,26 +1,49 @@
 /**
  * Repli léger sans 3D (mode léger, pas de WebGL, chargement) : le plan du musée vu de dessus, dessiné au trait,
- * avec le lieu de l'étape mis en valeur et les mêmes étiquettes que la maquette (Entrée, Hall, Salle Énergie).
- * Tout est calculé à partir de `museumLayout.ts` (DIM, ANGLE_AILE, LIEUX) : aucune cote en dur.
- * Les étiquettes sont un repère redondant (aria-hidden, hors tabulation) : la progression au clavier est dans la liste des étapes.
+ * avec la salle de la visite mise en valeur et les noms des salles, comme sur la maquette.
+ * Tout est calculé à partir de `museumLayout.ts` (DIM, ANGLE_AILE, LIEUX) : aucune cote en dur, quel que soit le nombre d'ailes.
+ * Les étiquettes sont un repère visuel redondant (aria-hidden) : la progression au clavier est dans la liste des étapes.
  */
 import type { CSSProperties } from "react";
 import { ANGLE_AILE, DIM, LIEUX, MAQUETTE, type LieuSlug } from "@/components/three/museumLayout";
+import type { SalleSlug } from "@/data/collection";
 import { type NumeroEtape } from "@/data/visite";
-import { ETAPE_DU_LIEU, LIEU_DE_L_ETAPE, LIEUX_RACONTES } from "./lieux";
+import { LIEU_DE_L_ETAPE } from "./lieux";
 import styles from "./PlanFallback.module.css";
 
 const { hallR, wingL, wingW, porchW, porchD } = DIM;
 
-/** Cadre de la vue (en mètres) : le plan complet avec une marge pour les étiquettes. */
-const X0 = -(hallR + wingL) * Math.cos(Math.PI / 6) - wingW * 0.5 * Math.sin(Math.PI / 6) - 1.6;
-const W = -2 * X0;
-const Z0 = -(hallR + wingL) - 1.8;
-const Z1 = (hallR + wingL) * Math.sin(Math.PI / 6) + (wingW / 2) * Math.cos(Math.PI / 6) + 2.2;
-const H = Z1 - Z0;
-
-const SALLES = ["energie", "sante", "communication"] as const;
+/** Les ailes du plan (autant que `ANGLE_AILE` en déclare). */
+const AILES = Object.keys(ANGLE_AILE) as SalleSlug[];
+/** L'aile s'enfonce un peu dans le hall pour que la jonction soit propre. */
+const DEBUT_AILE = hallR - 0.4;
 const deg = (rad: number) => (rad * 180) / Math.PI;
+
+/** Cadre de la vue (en mètres) : le plan complet — hall, porche, ailes tournées — avec une marge pour les étiquettes. */
+const CADRE = (() => {
+  let x0: number = -hallR;
+  let x1: number = hallR;
+  let z0: number = -hallR;
+  let z1: number = hallR + porchD;
+  for (const slug of AILES) {
+    const th = ANGLE_AILE[slug];
+    for (const u of [DEBUT_AILE, hallR + wingL]) {
+      for (const v of [-wingW / 2, wingW / 2]) {
+        const x = u * Math.cos(th) - v * Math.sin(th);
+        const z = u * Math.sin(th) + v * Math.cos(th);
+        x0 = Math.min(x0, x);
+        x1 = Math.max(x1, x);
+        z0 = Math.min(z0, z);
+        z1 = Math.max(z1, z);
+      }
+    }
+  }
+  const marge = 1.6;
+  const haut = 1.8;
+  const bas = 2.4;
+  return { X0: x0 - marge, Z0: z0 - haut, W: x1 - x0 + 2 * marge, H: z1 - z0 + haut + bas };
+})();
+const { X0, Z0, W, H } = CADRE;
 
 /** Position d'une étiquette (en %, dans le cadre du plan). */
 function pct(x: number, z: number): CSSProperties {
@@ -29,13 +52,10 @@ function pct(x: number, z: number): CSSProperties {
 
 interface Props {
   etape: NumeroEtape;
-  /** Étape suivante demandée par un clic sur une étiquette. */
-  onGo?: (n: number) => void;
 }
 
 function Forme({ lieu, actif }: { lieu: LieuSlug; actif: boolean }) {
   const traits = { stroke: MAQUETTE.arete, strokeWidth: 0.14, strokeLinejoin: "round" as const };
-  const fill = actif ? "url(#visite-hachures)" : MAQUETTE.face;
   const halo = actif ? { stroke: "var(--lime-404)", strokeWidth: 1.1, fill: "none", strokeLinejoin: "round" as const } : null;
 
   if (lieu === "hall") {
@@ -59,18 +79,17 @@ function Forme({ lieu, actif }: { lieu: LieuSlug; actif: boolean }) {
       </>
     );
   }
-  const slug = lieu as (typeof SALLES)[number];
-  const aile = { x: hallR - 0.4, y: -wingW / 2, width: wingL + 0.4, height: wingW };
+  const aile = { x: DEBUT_AILE, y: -wingW / 2, width: wingL + 0.4, height: wingW };
   return (
-    <g transform={`rotate(${deg(ANGLE_AILE[slug])})`}>
+    <g transform={`rotate(${deg(ANGLE_AILE[lieu])})`}>
       {halo && <rect {...aile} {...halo} />}
       <rect {...aile} fill={MAQUETTE.face} {...traits} />
-      {actif && <rect {...aile} fill={fill} />}
+      {actif && <rect {...aile} fill="url(#visite-hachures)" />}
     </g>
   );
 }
 
-export function PlanFallback({ etape, onGo }: Props) {
+export function PlanFallback({ etape }: Props) {
   const lieuActif = LIEU_DE_L_ETAPE[etape];
   return (
     <div className={styles.zone}>
@@ -82,31 +101,23 @@ export function PlanFallback({ etape, onGo }: Props) {
             </pattern>
           </defs>
           {/* ailes d'abord, puis hall et porche par-dessus pour que les jonctions restent propres */}
-          {SALLES.map((s) => (
+          {AILES.map((s) => (
             <Forme key={s} lieu={s} actif={lieuActif === s} />
           ))}
           <Forme lieu="hall" actif={lieuActif === "hall"} />
           <Forme lieu="entree" actif={lieuActif === "entree"} />
         </svg>
 
-        {LIEUX_RACONTES.map((slug) => {
-          const [x, , z] = LIEUX[slug].centre;
-          // l'étiquette de l'entrée se place sous le porche, celle du hall au centre, celle de l'aile au milieu de l'aile
+        {/* Le nom de chaque salle ; le hall et l'entrée ne sont nommés que s'ils sont le lieu de l'étape. */}
+        {[...AILES, ...(lieuActif === "hall" || lieuActif === "entree" ? [lieuActif] : [])].map((slug) => {
+          const lieu = LIEUX[slug];
+          if (!lieu) return null;
+          const [x, , z] = lieu.centre;
           const place = slug === "entree" ? pct(0, hallR + porchD + 1.5) : slug === "hall" ? pct(0, 0) : pct(x, z);
-          const n = ETAPE_DU_LIEU[slug];
           return (
-            <button
-              key={slug}
-              type="button"
-              className={styles.tag}
-              style={place}
-              data-active={lieuActif === slug ? "true" : undefined}
-              tabIndex={-1}
-              aria-hidden="true"
-              onClick={() => n && onGo?.(n)}
-            >
-              {LIEUX[slug].label}
-            </button>
+            <span key={slug} className={styles.tag} style={place} data-active={lieuActif === slug ? "true" : undefined} aria-hidden="true">
+              {lieu.label}
+            </span>
           );
         })}
       </div>

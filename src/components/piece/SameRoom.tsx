@@ -1,18 +1,22 @@
 import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
+import { PieceThumb } from "@/components/ui/PieceThumb";
 import { Reveal } from "@/components/ui/Reveal";
 import { StatusChip } from "@/components/ui/StatusChip";
-import { getSalle, lienPiece, piecesDeSalle, type Piece } from "@/data/collection";
+import { getSalle, lienPiece, type Piece } from "@/data/collection";
 import type { Origine } from "@/lib/navigation";
-import { SafeThumb } from "./SafeThumb";
 import { typo } from "./typo";
+import { voisinesDeSalle } from "./voisines";
 import styles from "./SameRoom.module.css";
 
-/** « Dans la même salle » : les trois autres pièces de la salle + lien vers la salle. */
+/**
+ * « Dans la même salle » : trois autres pièces de la salle (les plus proches dans le temps, hors Précédent / Suivant)
+ * et un lien vers la salle entière. Le dessin de la vignette porte déjà l'année : dans le texte, elle n'est lue qu'à voix haute.
+ */
 export function SameRoom({ piece, from }: { piece: Piece; from?: Origine }) {
   const salle = getSalle(piece.salle);
-  const autres = piecesDeSalle(piece.salle).filter((p) => p.slug !== piece.slug);
-  if (!salle || autres.length === 0) return null;
+  const { proches } = voisinesDeSalle(piece);
+  if (!salle || proches.length === 0) return null;
 
   return (
     <section className={styles.section} aria-labelledby="meme-salle-titre">
@@ -31,12 +35,12 @@ export function SameRoom({ piece, from }: { piece: Piece; from?: Origine }) {
         </Reveal>
 
         <ul className={styles.list}>
-          {autres.map((p, i) => (
+          {proches.map((p, i) => (
             <Reveal as="li" key={p.slug} delay={0.08 * i} className={styles.item}>
               <Link href={lienPiece(p.slug, from)} className={styles.card}>
-                <SafeThumb slug={p.slug} className={styles.thumb} />
+                <PieceThumb slug={p.slug} className={styles.thumb} />
                 <span className={styles.body}>
-                  <span className={styles.year}>{p.annee}</span>
+                  <span className="sr-only">{p.annee}. </span>
                   <span className={styles.name}>{typo(p.titreCourt)}</span>
                   <StatusChip statut={p.statut} className={styles.chip} />
                 </span>

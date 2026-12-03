@@ -10,9 +10,10 @@
  */
 import * as THREE from "three";
 import { DIM, LIEUX, POSES, fitPoseToAspect } from "@/components/three/museumLayout";
-import { framing, type ArtSlot, type SceneLayout } from "../layout";
-import { P_FLASH, pathParam } from "../timeline";
-import { FAR_X, HALL, PORTRAIT, VITRINE } from "./world";
+import { SALLES } from "@/data/collection";
+import type { ArtSlot, SceneLayout } from "../layout";
+import { P_FLASH, STOPS, pathParam } from "../timeline";
+import { EXPO, HALL, farLayout } from "./world";
 
 export interface CamSample {
   x: number;
@@ -34,7 +35,7 @@ export const newSample = (): CamSample => ({ x: 0, y: 0, z: 0, yaw: 0, pitch: 0,
 /** Repères de progression (cf. timeline.ts) : monde A puis monde B. */
 const ANCH_A = [0, 0.1, P_FLASH] as const;
 const HOLD_A = [0.05, 0, 0.012] as const;
-const ANCH_B = [P_FLASH, 0.3, 0.5, 0.72, 1] as const;
+const ANCH_B = [P_FLASH, STOPS[1], STOPS[2], STOPS[3], STOPS[4]] as const;
 const HOLD_B = [0.02, 0.02, 0.02, 0.02, 0] as const;
 
 const DEG = Math.PI / 180;
@@ -189,11 +190,8 @@ function fitToSlot(focus: THREE.Vector3, fwd: THREE.Vector3, pts: THREE.Vector3[
 /** Décalage du point principal qui place le centre de l'écran au centre de la fente. */
 const slotShift = (s: ArtSlot) => ({ sx: s.cx - 0.5, sy: 0.5 - s.cy });
 
-/**
- * Rayon du socle rond de la maquette (m). Valeur de plan/layout.ts (BASE_R = 15,6) + marge : le socle et les arbres
- * font partie de ce que la caméra doit cadrer. À remplacer par un export de museumLayout.ts si le kit en publie un.
- */
-const MODEL_R = 15.9;
+/** Rayon du socle rond de la maquette (kit : DIM.baseR) + une marge : le socle et les arbres sont cadrés en entier. */
+const MODEL_R = DIM.baseR + 0.3;
 
 /** Points qui bornent la maquette (invariants par rotation : socle, couronne des ailes et des arbres, lanterne). */
 function buildingPoints(): THREE.Vector3[] {
@@ -238,6 +236,20 @@ function worldA(aspect: number, L: SceneLayout): Key[] {
 }
 
 /* ── Monde B : la galerie ── */
+
+/** Points qui bornent le socle et la pièce exposée (invariants par rotation autour de l'axe du socle). */
+function expoPoints(): THREE.Vector3[] {
+  const yLow = EXPO.plinthH * 0.6;
+  const yHigh = EXPO.plinthH + EXPO.objH + 0.08;
+  const r = Math.max(EXPO.plinthR, EXPO.objR) + 0.05;
+  const pts: THREE.Vector3[] = [];
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2;
+    for (const y of [yLow, yHigh]) pts.push(new THREE.Vector3(EXPO.x + r * Math.cos(a), y, EXPO.z + r * Math.sin(a)));
+  }
+  return pts;
+}
+
 function worldB(aspect: number, L: SceneLayout): Key[] {
   const fov = galleryFov(aspect, L.mobile);
   _cam.fov = fov;
@@ -249,38 +261,30 @@ function worldB(aspect: number, L: SceneLayout): Key[] {
   // arrivée : dans l'axe, juste devant la porte, regard vers le fond
   const arrival: Key = { x: 0, y: 1.65, z: HALL.zDoor + 1.4, yaw: 0, pitch: 0, fov, sx: 0, sy: 0 };
 
-  // portrait : face au mur ouest, tirage cadré dans la fente
-  const fr = framing(L.mobile);
-  const pf = vec([PORTRAIT.x, PORTRAIT.y, PORTRAIT.z]);
-  const pFwd = new THREE.Vector3(-1, 0, 0);
-  const pPts = [-1, 1].flatMap((a) => [-1, 1].map((b) => new THREE.Vector3(PORTRAIT.x, PORTRAIT.y + (b * fr.frameH) / 2, PORTRAIT.z + (a * fr.frameW) / 2)));
-  const pFit = fitToSlot(pf, pFwd, pPts, full, 0.84, 5, 2.4, 2 * HALL.halfW - 1.0);
-  const pp = pf.clone().addScaledVector(pFwd, -pFit.d);
-  const portrait: Key = { x: pp.x, y: PORTRAIT.y + 0.05, z: pp.z, yaw: Math.PI / 2, pitch: 0, fov, sx: pFit.sx, sy: pFit.sy };
+  // voyage : la perspective de la galerie, la pièce au loin sur l'axe, point de fuite au centre de la fente
+  const voyage: Key = { x: EXPO.x, y: 1.75, z: EXPO.z + 11.5, yaw: 0, pitch: -0.02, fov, ...shift };
 
-  // voyage : la perspective de la galerie, point de fuite dans la fente
-  const voyage: Key = { x: 0, y: 1.75, z: -4.5, yaw: 0, pitch: -0.02, fov, ...shift };
+  // la pièce exposée, cadrée dans la fente : de face (souvenir), puis en orbite sur le côté (la question)
+  const focus = new THREE.Vector3(EXPO.x, EXPO.plinthH + EXPO.objH * 0.42, EXPO.z);
+  const around = (phi: number, pitch: number, fill: number, d0: number): Key => {
+    const fwd = forward(phi, pitch);
+    const f = fitToSlot(focus, fwd, expoPoints(), full, fill, d0, 1.8, 8);
+    const p = focus.clone().addScaledVector(fwd, -f.d);
+    return { x: p.x, y: p.y, z: p.z, yaw: phi, pitch, fov, sx: f.sx, sy: f.sy };
+  };
+  const souvenir = around(0, -0.05, 0.84, 3.4);
+  const question = around(0.85, -0.12, 0.78, 3.8);
 
-  // clé : la vitrine, cadrée dans la fente
-  const kc = new THREE.Vector3(VITRINE.x, VITRINE.plinthH + VITRINE.glassH * 0.4, VITRINE.z);
-  const kFwd = forward(0, -0.07);
-  const h = VITRINE.plinthH + VITRINE.glassH + 0.1;
-  const kPts = [-1, 1].flatMap((a) => [-1, 1].flatMap((b) => [VITRINE.plinthH * 0.62, h].map((y) => new THREE.Vector3(VITRINE.x + a * VITRINE.plinthHalf, y, VITRINE.z + b * VITRINE.plinthHalf))));
-  const kFit = fitToSlot(kc, kFwd, kPts, full, 0.82, 4, 2.2, 9);
-  const kp = kc.clone().addScaledVector(kFwd, -kFit.d);
-  const key: Key = { x: kp.x, y: kp.y, z: kp.z, yaw: 0, pitch: -0.07, fov, sx: kFit.sx, sy: kFit.sy };
-
-  // trois salles : le mur du fond et ses trois arches
-  const rc = new THREE.Vector3(0, 2.05, HALL.zFar);
-  const rFwd = forward(0, -0.09);
-  const halfOpen = HALL.farOpenW / 2 + 0.25;
-  const top = HALL.farSpring + HALL.farOpenW / 2 + 0.25;
-  const rPts = [FAR_X[0] - halfOpen, FAR_X[2] + halfOpen].flatMap((x) => [0, top].map((y) => new THREE.Vector3(x, y, HALL.zFar)));
-  const rFit = fitToSlot(rc, rFwd, rPts, full, 0.9, 16, 8, HALL.zDoor - HALL.zFar - 3);
+  // les salles : le mur du fond et ses arches (une par salle), de toute la largeur du hall
+  const far = farLayout(SALLES.length);
+  const rc = new THREE.Vector3(0, 2.1, HALL.zFar);
+  const rFwd = forward(0, -0.06);
+  const rPts = [-HALL.halfW, HALL.halfW].flatMap((x) => [0.2, far.top + 0.7].map((y) => new THREE.Vector3(x, y, HALL.zFar)));
+  const rFit = fitToSlot(rc, rFwd, rPts, full, 0.92, 16, 8, HALL.zDoor - HALL.zFar - 3);
   const rp = rc.clone().addScaledVector(rFwd, -rFit.d);
-  const rooms: Key = { x: rp.x, y: rp.y, z: rp.z, yaw: 0, pitch: -0.09, fov, sx: rFit.sx, sy: rFit.sy };
+  const rooms: Key = { x: rp.x, y: rp.y, z: rp.z, yaw: 0, pitch: -0.06, fov, sx: rFit.sx, sy: rFit.sy };
 
-  return [arrival, mix(arrival, portrait), portrait, mix(portrait, voyage), voyage, mix(voyage, key), key, mix(key, rooms), rooms];
+  return [arrival, mix(arrival, voyage), voyage, mix(voyage, souvenir), souvenir, mix(souvenir, question), question, mix(question, rooms), rooms];
 }
 
 export interface HomePath {

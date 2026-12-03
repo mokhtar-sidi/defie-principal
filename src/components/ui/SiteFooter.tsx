@@ -1,19 +1,27 @@
 import Link from "next/link";
+import { NB_IMAGINEES, NB_REELLES } from "@/data/collection";
+import { PERIODE_MUSEE, TITRE_MUSEE } from "@/data/story";
 import styles from "./SiteFooter.module.css";
 
+/** `id="pied-de-page"` : rendu inerte par l'en-tête pendant que le menu mobile est ouvert. */
 export function SiteFooter() {
   return (
-    <footer className={styles.footer}>
+    <footer id="pied-de-page" className={styles.footer}>
       <div className={styles.inner}>
         <p className={styles.brand}>
-          <span className={styles.mono}>
+          <span className={styles.mono} aria-hidden="true">
             M<i>/</i>46
           </span>
-          <span>Mémoires de 2046 · musée numérique des réussites humaines</span>
+          <span className={styles.names}>
+            <span>Mémoires de 2046</span>
+            <span className={styles.museum}>
+              {TITRE_MUSEE}, {PERIODE_MUSEE}
+            </span>
+          </span>
         </p>
         <p className={styles.legal}>
-          Équipe 404 · Nuit de l&rsquo;Info 2026. Les histoires de 2027 à 2046 sont <strong>imaginées</strong> ; chaque pièce
-          documentée renvoie à sa source.
+          Équipe 404 · Nuit de l&rsquo;Info 2026. {NB_REELLES} réussites réelles, chacune reliée à sa source&nbsp;;{" "}
+          {NB_IMAGINEES} réussites <strong>imaginées</strong> jusqu&rsquo;en 2046, toujours signalées comme telles.
         </p>
         <nav aria-label="Pied de page" className={styles.nav}>
           <Link href="/plan">Plan du musée</Link>

@@ -4,7 +4,7 @@
   background: var(--night-950);
   border-top: 1px solid var(--line);
   color: var(--text-dim);
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 .inner {
   width: min(1240px, 100% - 2 * var(--gutter));
@@ -25,11 +25,25 @@
   font-size: 1.1rem;
 }
 .mono {
+  flex: none;
   font-size: 1.4rem;
 }
 .mono i {
   font-style: normal;
   color: var(--brass-300);
+}
+/* Nom du site, puis nom du musée en dessous */
+.names {
+  display: grid;
+  gap: 0.1rem;
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--line-strong);
+  line-height: 1.25;
+}
+.museum {
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--text-dim);
 }
 .legal {
   max-width: 60ch;

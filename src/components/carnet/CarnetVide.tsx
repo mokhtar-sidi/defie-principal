@@ -1,11 +1,10 @@
 import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
-import { PIECE_CLE, lienPiece } from "@/data/collection";
-import { CroquisCle, TamponAnnee } from "./decor";
+import { CroquisBoussole, TamponAnnee } from "./decor";
 import pages from "./PageCarnet.module.css";
 import styles from "./CarnetVide.module.css";
 
-/** Page de gauche d'un carnet vierge : une feuille blanche, un titre à la plume, un croquis à la mine de plomb. */
+/** Page de gauche d'un carnet vierge : une feuille blanche, un titre à la plume, une boussole croquée à la mine de plomb. */
 export function PageBlanche() {
   return (
     <div className={`${pages.page} ${pages.gauche} ${styles.blanche} on-paper`} aria-hidden="true">
@@ -14,12 +13,12 @@ export function PageBlanche() {
       </header>
       <p className={styles.titreManuscrit}>Ma visite au musée</p>
       <div className={styles.lignes} />
-      <CroquisCle className={styles.croquis} />
+      <CroquisBoussole className={styles.croquis} />
     </div>
   );
 }
 
-/** Page de droite d'un carnet vierge : le message, l'action principale et le lien vers la clé. */
+/** Page de droite d'un carnet vierge : le message, l'action principale et le lien vers la chronologie. */
 export function PageVide() {
   return (
     <section className={`${pages.page} ${pages.droite} ${styles.vide} on-paper`} aria-labelledby="carnet-vide-titre" data-carnet="vide">
@@ -32,16 +31,16 @@ export function PageVide() {
           Votre carnet est vide.
         </h2>
         <p className={styles.texte}>
-          Gardez une pièce pendant votre visite : elle s’épingle ici, face à son futur imaginé ou à la réalisation qui l’a inspirée.
+          Gardez une pièce pendant votre visite : elle s’épingle ici, face à son futur imaginé ou à la réalisation réelle qui l’a inspirée.
         </p>
         <div className={styles.actions}>
           <Link href="/plan" className="btn btn--primary">
             Choisir ma première pièce
             <Icon name="arrow-right" size={18} />
           </Link>
-          <Link href={lienPiece(PIECE_CLE, "carnet")} className={styles.lien}>
-            Ou commencer par la clé
-            <Icon name="key" size={18} />
+          <Link href="/chronologie" className={styles.lien}>
+            Ou parcourir la chronologie
+            <Icon name="arrow-right" size={18} />
           </Link>
         </div>
       </div>

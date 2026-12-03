@@ -7,6 +7,7 @@
  */
 import { useEffect, useMemo } from "react";
 import * as THREE from "three";
+import { glyphFor } from "@/components/exhibits/relief/glyphs";
 import { COLORS } from "@/components/three/palette";
 import { BAYS, WALL_APOTHEM } from "./layout";
 import { makeBannerTexture, makeStoneTexture } from "./textures";
@@ -124,7 +125,7 @@ function GreenDoor() {
   );
 }
 
-export function RoomWall({ teinte, icone, numero }: { teinte: string; icone: "sun" | "heart-pulse" | "antenna"; numero: string }) {
+export function RoomWall({ teinte, icone, numero }: { teinte: string; icone: string; numero: string }) {
   const { stone, wallMat, backMat, bannerTex, bannerMat, bay } = useMemo(() => {
     const stone = makeStoneTexture();
     stone.repeat.set(1 / 1.4, 1 / 1.4);
@@ -133,7 +134,7 @@ export function RoomWall({ teinte, icone, numero }: { teinte: string; icone: "su
     backStone.repeat.set((2 * Math.PI * (WALL_APOTHEM + DEPTH)) / 1.4, WALL_H / 1.4);
     backStone.needsUpdate = true;
     const backMat = new THREE.MeshStandardMaterial({ map: backStone, color: "#bd9a76", roughness: 0.98, metalness: 0, side: THREE.BackSide });
-    const bannerTex = makeBannerTexture(teinte, icone, numero);
+    const bannerTex = makeBannerTexture(teinte, glyphFor(icone), numero);
     const bannerMat = new THREE.MeshStandardMaterial({ map: bannerTex, roughness: 0.92, metalness: 0, side: THREE.DoubleSide });
     return { stone, wallMat, backMat, bannerTex, bannerMat, bay: makeBayGeometry() };
   }, [teinte, icone, numero]);

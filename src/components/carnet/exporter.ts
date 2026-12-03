@@ -1,5 +1,6 @@
 import type { Piece } from "@/data/collection";
 import type { DoublePageCarnet } from "./doublesPages";
+import { apostrophes as a } from "./typo";
 
 export const NOM_FICHIER = "mon-carnet-de-visite.md";
 
@@ -18,15 +19,15 @@ function citer(texte: string): string {
 }
 
 function blocPiece(role: string, piece: Piece, libelle: string): string[] {
-  const lignes: string[] = [`### ${role} : ${libelle}`, ""];
-  lignes.push(`- **Pièce** : ${piece.titre}`);
-  lignes.push(`- **Lieu et année** : ${piece.lieu} · ${piece.annee}`);
+  const lignes: string[] = [`### ${role} : ${a(libelle)}`, ""];
+  lignes.push(`- **Pièce** : ${a(piece.titre)}`);
+  lignes.push(`- **Lieu et année** : ${a(piece.lieu)} · ${piece.annee}`);
   lignes.push(
     `- **Statut** : ${piece.statut === "documente" ? "Histoire documentée" : "Scénario imaginé (ce récit est inventé : rien de tout cela n’a eu lieu)"}`,
   );
-  lignes.push(`- **Événement** : ${piece.evenement}`);
-  if (piece.noteDate) lignes.push(`- **À propos de la date** : ${piece.noteDate}`);
-  if (piece.source) lignes.push(`- **Source** : ${piece.source.organisme}, « ${piece.source.titre} » — ${piece.source.url}`);
+  lignes.push(`- **Événement** : ${a(piece.evenement)}`);
+  if (piece.noteDate) lignes.push(`- **À propos de la date** : ${a(piece.noteDate)}`);
+  if (piece.source) lignes.push(`- **Source** : ${a(piece.source.organisme)}, « ${piece.source.titre} » — ${piece.source.url}`);
   lignes.push("");
   return lignes;
 }
@@ -35,12 +36,13 @@ function blocAbsent(role: string, piece: Piece): string[] {
   return [
     `### ${role} : à associer`,
     "",
-    `_Pas encore gardé dans le carnet. À associer : ${piece.libelleCarnet} (${piece.titreCourt})._`,
+    `_Pas encore gardé dans le carnet. À associer : ${a(piece.libelleCarnet)} (${a(piece.titreCourt)})._`,
     "",
   ];
 }
 
-/** Contenu Markdown du carnet : pièces, légendes, réflexions et mot de la fin. */
+/** Contenu Markdown du carnet : pièces, légendes, réflexions et mot de la fin.
+ *  `reflexion` reçoit la `cleReflexion` de chaque double page (la réflexion reste attachée à sa double page). */
 export function composerMarkdown({
   doubles,
   reflexion,
@@ -48,25 +50,31 @@ export function composerMarkdown({
   date = new Date(),
 }: {
   doubles: DoublePageCarnet[];
-  reflexion: (cle: string) => string;
+  reflexion: (cleReflexion: string) => string;
   motFinal: string;
   date?: Date;
 }): string {
-  const total = doubles.reduce((n, d) => n + Number(d.gardeHistorique) + Number(d.gardeImagine), 0);
+  // Pièces distinctes : un même futur peut figurer sur plusieurs doubles pages
+  const gardees = new Set<string>();
+  doubles.forEach((d) => {
+    if (d.gardeHistorique) gardees.add(d.historique.slug);
+    if (d.gardeImagine) gardees.add(d.imagine.slug);
+  });
+  const total = gardees.size;
   const l: string[] = [
     "# Mon carnet de visite",
     "",
-    "**Mémoires de 2046** — le musée numérique des réussites humaines de l’Équipe 404 (Nuit de l’Info 2026).",
+    "**Mémoires de 2046** — Le musée des réussites de l’Humanité, 2006 → 2046 · Équipe 404, Nuit de l’Info 2026.",
     "",
     `Carnet enregistré le ${dateFr(date)} · ${total} pièce${total > 1 ? "s" : ""} gardée${total > 1 ? "s" : ""} · ${doubles.length} double${doubles.length > 1 ? "s" : ""} page${doubles.length > 1 ? "s" : ""}.`,
     "",
   ];
 
   doubles.forEach((d, i) => {
-    l.push("---", "", `## Double page ${i + 1} sur ${doubles.length} — ${d.historique.libelleCarnet} ↔ ${d.imagine.libelleCarnet}`, "");
-    l.push(...(d.gardeHistorique ? blocPiece("Réalisation historique", d.historique, d.historique.libelleCarnet) : blocAbsent("Réalisation historique", d.historique)));
+    l.push("---", "", `## Double page ${i + 1} sur ${doubles.length} — ${a(d.historique.libelleCarnet)} ↔ ${a(d.imagine.libelleCarnet)}`, "");
+    l.push(...(d.gardeHistorique ? blocPiece("Réalisation réelle", d.historique, d.historique.libelleCarnet) : blocAbsent("Réalisation réelle", d.historique)));
     l.push(...(d.gardeImagine ? blocPiece("Futur imaginé", d.imagine, d.imagine.libelleCarnet) : blocAbsent("Futur imaginé", d.imagine)));
-    const texte = reflexion(d.cle).trim();
+    const texte = reflexion(d.cleReflexion).trim();
     l.push("### Mes réflexions", "");
     l.push(texte ? citer(texte) : "_Pas encore de réflexion pour cette double page._", "");
   });
@@ -76,7 +84,7 @@ export function composerMarkdown({
   l.push(
     "---",
     "",
-    "_Ce fichier a été créé sur votre appareil : rien n’a été envoyé. Les récits de 2027 à 2046 sont imaginés ; chaque réalisation documentée renvoie à sa source._",
+    "_Ce fichier a été créé sur votre appareil : rien n’a été envoyé. Les récits de 2028 à 2046 sont imaginés ; chaque réalisation réelle renvoie à sa source._",
     "",
   );
   return l.join("\n");

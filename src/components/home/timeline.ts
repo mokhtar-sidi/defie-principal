@@ -3,10 +3,11 @@
  *
  *   0 ──── entrée (maquette qui tourne) ──┐ plongée par la porte verte
  *                                         ▼ P_FLASH : fondu de lumière, on change de monde
- *   0,30 portrait · 0,50 voyage · 0,72 clé · 1 trois salles (dans la galerie)
+ *   0,30 voyage · 0,52 souvenir de 2046 (la pièce sur son socle) · 0,76 la question (orbite autour de la pièce)
+ *   1 les salles (les arches du fond de la galerie)
  */
 
-export const STOPS = [0, 0.3, 0.5, 0.72, 1] as const;
+export const STOPS = [0, 0.3, 0.52, 0.76, 1] as const;
 
 /** Progression du « seuil » : la caméra franchit la porte verte, la galerie prend le relais. */
 export const P_FLASH = 0.2175;

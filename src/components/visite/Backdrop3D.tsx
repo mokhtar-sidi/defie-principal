@@ -14,21 +14,18 @@ import { CameraRig } from "@/components/three/CameraRig";
 import { LabelsLayer, ModelLabel } from "@/components/three/ModelLabel";
 import { MuseumBuilding } from "@/components/three/MuseumBuilding";
 import SceneCanvas from "@/components/three/SceneCanvas";
-import { LIEUX, fitPoseToAspect, type LieuSlug } from "@/components/three/museumLayout";
+import { LIEUX, fitPoseToAspect } from "@/components/three/museumLayout";
 import type { NumeroEtape } from "@/data/visite";
-import { ETAPE_DU_LIEU, LIEU_DE_L_ETAPE, LIEUX_RACONTES, poseDeLEtape } from "./lieux";
+import { LIEU_DE_L_ETAPE, poseDeLEtape } from "./lieux";
 import styles from "./VisiteBackdrop.module.css";
 
 interface Props {
   etape: NumeroEtape;
   /** Zone libre de la page : la maquette y est centrée. */
   libreRef: RefObject<HTMLElement | null>;
-  /** La photographie de la cour recouvre tout : on suspend le rendu. */
-  couvert: boolean;
   /** Opacité des murs de la maquette, de 0 (invisibles) à 1 (pleins). */
   coque: number;
   onReady: () => void;
-  onGo: (n: number) => void;
 }
 
 /** Bornes plus larges que celles du plan : les poses de la visite (façade à hauteur d'yeux…) doivent rester intactes. */
@@ -99,37 +96,24 @@ export default function Backdrop3D(props: Props) {
   return aspect === null ? null : <Scene3D {...props} aspect={aspect} />;
 }
 
-function Scene3D({ etape, libreRef, couvert, coque, onReady, onGo, aspect }: Props & { aspect: number }) {
+function Scene3D({ etape, libreRef, coque, onReady, aspect }: Props & { aspect: number }) {
   const calque = useRef<HTMLDivElement>(null);
-  const [survol, setSurvol] = useState<LieuSlug | null>(null);
   const [enVol, setEnVol] = useState(false);
   const lieu = LIEU_DE_L_ETAPE[etape];
   const pose = useMemo(() => fitPoseToAspect(poseDeLEtape(etape), aspect), [etape, aspect]);
   const depart = useRef(pose).current;
-  // Une étiquette pour le lieu de l'étape (posée à l'arrivée de la caméra) et pour le lieu survolé : les autres sortiraient du cadre.
-  const etiquettes = enVol ? [] : LIEUX_RACONTES.filter((s) => s === lieu || s === survol);
-
-  const aller = (slug: LieuSlug) => {
-    const n = ETAPE_DU_LIEU[slug];
-    if (n) onGo(n);
-  };
+  // L'étiquette du lieu se pose à l'arrivée de la caméra (pendant le vol, elle glisserait avec la maquette).
+  const etiquette = enVol ? undefined : LIEUX[lieu];
 
   return (
     <div className={styles.scene3d}>
       <SceneCanvas
         className={styles.canvas}
         poster={null}
-        frameloop={couvert ? "never" : "always"}
         camera={{ position: depart.position, fov: depart.fov, near: 0.1, far: 400 }}
         onReady={onReady}
       >
-        <MuseumBuilding
-          shellOpacity={coque}
-          active={lieu}
-          hovered={survol}
-          onHover={(s) => setSurvol(s && ETAPE_DU_LIEU[s] ? s : null)}
-          onSelect={aller}
-        />
+        <MuseumBuilding shellOpacity={coque} active={lieu} />
         <CameraRig
           initial={depart}
           pose={pose}
@@ -141,21 +125,11 @@ function Scene3D({ etape, libreRef, couvert, coque, onReady, onGo, aspect }: Pro
           onArrive={() => setEnVol(false)}
         />
         <Recadrage libreRef={libreRef} />
-        {etiquettes.map((slug) => (
-          <ModelLabel
-            key={slug}
-            portal={calque}
-            position={LIEUX[slug].centre}
-            offset={LIEUX[slug].decalage}
-            active={lieu === slug}
-            hovered={survol === slug}
-            onHover={(sur) => setSurvol(sur ? slug : null)}
-            onSelect={() => aller(slug)}
-            fade={[34, 100]}
-          >
-            {LIEUX[slug].label}
+        {etiquette && (
+          <ModelLabel key={lieu} portal={calque} position={etiquette.centre} offset={etiquette.decalage} active fade={[34, 100]}>
+            {etiquette.label}
           </ModelLabel>
-        ))}
+        )}
       </SceneCanvas>
       <LabelsLayer ref={calque} className={styles.etiquettes} />
     </div>

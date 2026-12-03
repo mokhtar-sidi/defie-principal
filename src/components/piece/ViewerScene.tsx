@@ -37,6 +37,11 @@ interface ViewerSceneProps {
   meta: ExhibitMeta;
   apiRef: MutableRefObject<ViewerApi | null>;
   autoRotate: boolean;
+  /**
+   * Reliefs plats (pictogrammes) : la « rotation automatique » est un lent balancement, pour garder le dessin de face.
+   * Par défaut : vrai pour un relief générique (`meta.generic`), faux pour un modèle sur mesure (qui tourne).
+   */
+  sway?: boolean;
   reducedMotion: boolean;
   tier: "high" | "low";
   /** Appelé au premier geste de l'utilisateur (masque l'aide). */
@@ -50,6 +55,9 @@ const MAX_POLAR = Math.PI * 0.47;
 /** Les commandes occupent le bas du cadre : on remonte l'objet d'autant (px). */
 const LIFT_PX = 30;
 const BG = "#0b0b0f";
+/** Balancement des reliefs autour de la vue d'origine (≈ de −20 ° à +48 ° de la face) : amplitude (rad) et période (s). Vitesse de pointe ≈ 7 °/s. */
+const SWAY_AMP = THREE.MathUtils.degToRad(34);
+const SWAY_PERIOD = 26;
 
 /* ── Projecteur : position fixe, faisceau orienté vers le dessus du socle ── */
 const SPOT_POS: [number, number, number] = [0.7, PLINTH_H + 3.5, 1.5];
@@ -76,7 +84,7 @@ const plinthRadiusFor = (meta: ExhibitMeta) => Math.min(0.9, Math.max(0.17, meta
 
 /**
  * Cadrage d'origine : on cadre la plus grande des deux sphères (objet, dessus du socle),
- * contrainte par la plus petite des deux ouvertures de la caméra. Un tout petit objet (flacon, billet…) ne doit pas
+ * contrainte par la plus petite des deux ouvertures de la caméra. Un tout petit objet (flacon, puce…) ne doit pas
  * être noyé dans son socle : l'influence du socle est plafonnée à ~2 fois celle de l'objet.
  */
 function computeHome(meta: ExhibitMeta, aspect: number, heightPx: number): Home {
@@ -86,14 +94,15 @@ function computeHome(meta: ExhibitMeta, aspect: number, heightPx: number): Home 
   const vHalf = THREE.MathUtils.degToRad(VIEWER_FOV / 2);
   const hHalf = Math.atan(Math.tan(vHalf) * Math.max(0.35, aspect));
   const dist = Math.max(bound / Math.sin(vHalf), bound / Math.sin(hHalf)) * 1.4;
-  // Objet plat (clé, billet, livre) : on le regarde de plus haut ; objet haut : vue plus rasante.
+  // Objet plat (relief, tablette, écran) : on le regarde de plus haut ; objet haut : vue plus rasante.
   const flat = THREE.MathUtils.clamp(height / (2 * radius), 0, 1);
   const elevation = THREE.MathUtils.degToRad(THREE.MathUtils.lerp(38, 19, flat));
   const worldPerPx = (2 * dist * Math.tan(vHalf)) / Math.max(heightPx, 1);
   const lift = (LIFT_PX * worldPerPx) / Math.cos(elevation);
   return {
     target: new THREE.Vector3(0, PLINTH_H + height / 2 - lift, 0),
-    theta: THREE.MathUtils.degToRad(28),
+    // Un relief plat se lit de face (à peine de trois quarts) ; un objet en volume se découvre de trois quarts
+    theta: THREE.MathUtils.degToRad(meta.generic ? 14 : 28),
     phi: Math.PI / 2 - elevation,
     radius: dist,
     minDistance: dist * 0.55,
@@ -135,8 +144,9 @@ interface Goal {
   radius: number;
 }
 
-export default function ViewerScene({ meta, apiRef, autoRotate, reducedMotion, tier, onInteract }: ViewerSceneProps) {
+export default function ViewerScene({ meta, apiRef, autoRotate, sway: swayProp, reducedMotion, tier, onInteract }: ViewerSceneProps) {
   const { Component, height, radius } = meta;
+  const sway = swayProp ?? meta.generic === true;
   const camera = useThree((s) => s.camera);
   const gl = useThree((s) => s.gl);
   const size = useThree((s) => s.size);
@@ -149,6 +159,8 @@ export default function ViewerScene({ meta, apiRef, autoRotate, reducedMotion, t
   const prevHome = useRef<Home | null>(null);
   const ramp = useRef({ t: 0, done: false });
   const scrollT = useRef(0);
+  const swayRef = useRef({ on: false, t: 0, from: 0 });
+  const swaying = sway && autoRotate && !reducedMotion;
 
   // Objets réutilisés (jamais d'allocation dans useFrame)
   const tmp = useMemo(() => new THREE.Vector3(), []);
@@ -329,6 +341,24 @@ export default function ViewerScene({ meta, apiRef, autoRotate, reducedMotion, t
       }
     }
 
+    // Balancement lent des reliefs plats (la caméra part de l'angle courant, démarre en douceur)
+    const sw = swayRef.current;
+    if (swaying && c && !g) {
+      tmp.copy(camera.position).sub(c.target);
+      sph.setFromVector3(tmp);
+      if (!sw.on) {
+        sw.on = true;
+        sw.t = 0;
+        sw.from = sph.theta;
+      }
+      sw.t += d;
+      const k = Math.min(1, sw.t / 2.5);
+      const amp = SWAY_AMP * k * k * (3 - 2 * k);
+      place(sw.from + amp * Math.sin((sw.t / SWAY_PERIOD) * Math.PI * 2), sph.phi, sph.radius);
+    } else if (!swaying) {
+      sw.on = false;
+    }
+
     // Parallaxe douce du fond
     const dust = dustRef.current;
     if (dust) {
@@ -386,7 +416,7 @@ export default function ViewerScene({ meta, apiRef, autoRotate, reducedMotion, t
         maxDistance={home.maxDistance}
         minPolarAngle={MIN_POLAR}
         maxPolarAngle={MAX_POLAR}
-        autoRotate={autoRotate && !reducedMotion}
+        autoRotate={autoRotate && !sway && !reducedMotion}
         autoRotateSpeed={0.9}
         onStart={handleStart}
       />

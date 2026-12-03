@@ -2,14 +2,15 @@
 
 /**
  * Un poste de la salle : socle (rond, ou carré sous vitrine), pièce à sa taille de maquette,
- * plaque de laiton gravée, projecteur chaud + faisceau, ombre de contact, zone cliquable.
+ * plaque de laiton gravée, faisceau de projecteur (visuel), ombre de contact, zone cliquable.
+ * L'éclairage réel vient de `LightPool` (3 projecteurs mobiles qui suivent la sélection, le survol et le regard).
  *  - `selected` : anneau vert vif sur le socle (seule exception à la règle d'or du vert vif)
- *  - `hover`    : projecteur renforcé + liseré de laiton (jamais de vert vif)
- *  - `out`      : hors filtre → pièce et socle atténués (couleurs assombries, projecteur éteint)
+ *  - `hover`    : faisceau renforcé + liseré de laiton (jamais de vert vif)
+ *  - `out`      : hors filtre → pièce et socle atténués (couleurs assombries, faisceau éteint)
  */
 import { ContactShadows, useCursor } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
-import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type MutableRefObject, type RefObject } from "react";
 import * as THREE from "three";
 import { COLORS } from "@/components/three/palette";
 import { Plinth } from "@/components/three/Plinth";
@@ -188,19 +189,19 @@ interface SlotProps {
   state: SlotState;
   reducedMotion: boolean;
   tier: "high" | "low";
+  /** Poids d'éclairage de chaque pièce (1 = un projecteur du pool l'éclaire), écrit par `LightPool`. */
+  litRef: MutableRefObject<Float32Array>;
   onSelect: (index: number) => void;
   onHover: (index: number | null) => void;
 }
 
-const SPOT_BASE = 82;
-const SPOT_BY_STATE: Record<SlotState, number> = { selected: 1.35, hover: 1.2, idle: 0.78, out: 0.1 };
 const CONE_BASE = 0.3;
+const CONE_BY_STATE: Record<SlotState, number> = { selected: 1, hover: 0.9, idle: 0.62, out: 0 };
 const DIM_BY_STATE: Record<SlotState, number> = { selected: 1, hover: 1, idle: 0.93, out: 0.3 };
 
-function ExhibitSlotImpl({ slot, meta, piece, state, reducedMotion, tier, onSelect, onHover }: SlotProps) {
+function ExhibitSlotImpl({ slot, meta, piece, state, reducedMotion, tier, litRef, onSelect, onHover }: SlotProps) {
   const rootRef = useRef<THREE.Group>(null);
   const contentRef = useRef<THREE.Group>(null);
-  const spotRef = useRef<THREE.SpotLight>(null);
   const coneRef = useRef<THREE.Group>(null);
   const [over, setOver] = useState(false);
   useCursor(over && state !== "out", "pointer", "auto");
@@ -212,13 +213,11 @@ function ExhibitSlotImpl({ slot, meta, piece, state, reducedMotion, tier, onSele
   useFlatOrientation(contentRef, Boolean(vitrine), slot.slug);
   useDimming(rootRef, DIM_BY_STATE[state], reducedMotion);
 
-  /* projecteur : au-dessus et un peu en avant de la pièce, braqué sur elle */
-  const light = useMemo(() => {
+  /* faisceau : au-dessus et un peu en avant de la pièce, braqué sur elle (le projecteur réel est dans LightPool) */
+  const beam = useMemo(() => {
     const k = slot.display === "vitrine" ? 0.5 : 0.68;
     const pos = new THREE.Vector3(slot.x * k, slot.display === "vitrine" ? 3.7 : 4.7, slot.z * k);
     const aim = new THREE.Vector3(slot.x, Math.max(slot.topY - 0.2, 0.3), slot.z);
-    const target = new THREE.Object3D();
-    target.position.copy(aim);
     const dir = aim.clone().sub(pos);
     const len = dir.length();
     const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, -1, 0), dir.clone().normalize());
@@ -226,21 +225,18 @@ function ExhibitSlotImpl({ slot, meta, piece, state, reducedMotion, tier, onSele
     const half = slot.display === "vitrine" ? 0.17 : 0.2;
     return {
       pos: [pos.x, pos.y, pos.z] as [number, number, number],
-      target,
-      coneRot: [e.x, e.y, e.z] as [number, number, number],
+      rot: [e.x, e.y, e.z] as [number, number, number],
       len,
-      coneR: len * Math.tan(half),
+      radius: len * Math.tan(half),
     };
   }, [slot]);
 
   useFrame((_, dt) => {
-    const spot = spotRef.current;
-    const goal = SPOT_BASE * SPOT_BY_STATE[state];
-    if (spot) spot.intensity = reducedMotion ? goal : damp(spot.intensity, goal, 6, Math.min(dt, 0.25));
     const mesh = coneRef.current?.children[0] as THREE.Mesh | undefined;
     const mat = mesh?.material as THREE.ShaderMaterial | undefined;
     if (mat?.uniforms?.uOpacity) {
-      const g = (SPOT_BY_STATE[state] / 1.35) * CONE_BASE;
+      const lit = litRef.current[slot.index] ?? 0;
+      const g = CONE_BASE * CONE_BY_STATE[state] * (0.18 + 0.82 * lit);
       mat.uniforms.uOpacity.value = reducedMotion ? g : damp(mat.uniforms.uOpacity.value, g, 6, Math.min(dt, 0.25));
     }
   });
@@ -294,7 +290,9 @@ function ExhibitSlotImpl({ slot, meta, piece, state, reducedMotion, tier, onSele
             </group>
           )}
 
-          <ContactShadows position={[0, 0.004, 0]} opacity={0.6} scale={shadowScale} blur={2.2} far={shadowFar} resolution={256} frames={1} color="#000000" />
+          {tier !== "low" && (
+            <ContactShadows position={[0, 0.004, 0]} opacity={0.6} scale={shadowScale} blur={2.2} far={shadowFar} resolution={256} frames={1} color="#000000" />
+          )}
 
           {/* survol : fin liseré de laiton (le vert vif est réservé à la sélection) */}
           <mesh position={[0, 0.004, 0]} rotation={[-Math.PI / 2, 0, 0]} visible={state === "hover"}>
@@ -327,11 +325,9 @@ function ExhibitSlotImpl({ slot, meta, piece, state, reducedMotion, tier, onSele
         </mesh>
       </group>
 
-      {/* projecteur chaud + faisceau (coordonnées monde) */}
-      <primitive object={light.target} />
-      <spotLight ref={spotRef} position={light.pos} target={light.target} angle={0.34} penumbra={1} decay={2} color="#ffe2b0" intensity={0} />
+      {/* faisceau visuel du projecteur (coordonnées monde) */}
       <group ref={coneRef}>
-        <SpotCone position={light.pos} rotation={light.coneRot} height={light.len} radius={light.coneR} opacity={tier === "low" ? CONE_BASE * 0.8 : CONE_BASE} color="#ffe2b0" />
+        <SpotCone position={beam.pos} rotation={beam.rot} height={beam.len} radius={beam.radius} opacity={tier === "low" ? CONE_BASE * 0.8 : CONE_BASE} color="#ffe2b0" />
       </group>
     </>
   );

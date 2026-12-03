@@ -1,18 +1,23 @@
 "use client";
 
 /**
- * Visualiseur d'une pièce (les 11 pièces autres que la clé) : modèle 3D du registre sur un socle rond,
+ * Visualiseur d'une pièce (les 50 pièces du musée) : modèle 3D du registre sur un socle rond,
  * orbite bornée, commandes DOM (rotation, rotation automatique, réinitialisation, clavier).
- * Sans 3D (mode léger, WebGL absent, erreur) : l'image de la pièce suffit — mêmes informations, mêmes actions dans le cartel.
+ * Sans 3D (mode léger, WebGL absent, erreur) : le dessin de la pièce suffit — mêmes informations, mêmes actions dans le cartel.
+ *
+ * API (aussi utilisable par la visite guidée) : <GenericViewer slug={piece.slug} className? compact? />
+ *  - il remplit son parent (width/height 100 %) ;
+ *  - `compact` : version encastrée (panneau de la visite) — commandes réduites à des icônes, pas de texte d'aide.
+ * Import différé conseillé : dynamic(() => import("@/components/piece/GenericViewer"), { ssr: false }).
  */
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type WheelEvent } from "react";
 import SceneCanvas from "@/components/three/SceneCanvas";
 import { getExhibit } from "@/components/exhibits/registry";
 import { Icon } from "@/components/ui/Icon";
+import { PieceThumb } from "@/components/ui/PieceThumb";
 import { getPiece } from "@/data/collection";
 import { useQuality } from "@/lib/quality";
-import { descriptionPiece } from "./descriptions";
-import { SafeThumb } from "./SafeThumb";
+import { descriptionDessin, descriptionPiece } from "./descriptions";
 import ViewerScene, { VIEWER_FOV, type ViewerApi } from "./ViewerScene";
 import styles from "./GenericViewer.module.css";
 
@@ -29,10 +34,10 @@ function ResetIcon() {
   );
 }
 
-export default function GenericViewer({ slug, className }: { slug: string; className?: string }) {
+export default function GenericViewer({ slug, className, compact = false }: { slug: string; className?: string; compact?: boolean }) {
   const piece = getPiece(slug);
   const meta = getExhibit(slug);
-  const { ready, use3D, reducedMotion, tier } = useQuality();
+  const { ready, use3D, webgl, reducedMotion, tier } = useQuality();
   const apiRef = useRef<ViewerApi | null>(null);
   // Expérience de référence : rotation très lente tant que le visiteur n'y touche pas (désactivable, jamais sous « réduire les animations »)
   const [auto, setAuto] = useState(true);
@@ -117,11 +122,14 @@ export default function GenericViewer({ slug, className }: { slug: string; class
 
   if (!piece) return null;
   const description = descriptionPiece(slug, `${piece.titre}.`);
-  const poster = <SafeThumb slug={slug} className={styles.poster} alt={description} />;
+  const poster = <PieceThumb slug={slug} className={styles.poster} alt={`Dessin de la pièce. ${descriptionDessin(slug, `${piece.titre}.`)}`} />;
   const interactive = use3D && !!meta;
+  // Texte des commandes : visible en version normale, réservé aux lecteurs d'écran (et à l'infobulle) en version encastrée
+  const texte = compact ? "sr-only" : undefined;
+  const iconeSeule = compact ? styles.ctlIcon : "";
 
   return (
-    <div className={[styles.viewer, className].filter(Boolean).join(" ")}>
+    <div className={[styles.viewer, className].filter(Boolean).join(" ")} data-compact={compact || undefined}>
       <div
         className={styles.stage}
         tabIndex={interactive ? 0 : undefined}
@@ -139,7 +147,14 @@ export default function GenericViewer({ slug, className }: { slug: string; class
             shadows={tier === "high"}
             camera={CAMERA}
           >
-            <ViewerScene meta={meta} apiRef={apiRef} autoRotate={auto} reducedMotion={reducedMotion} tier={tier} onInteract={onInteract} />
+            <ViewerScene
+              meta={meta}
+              apiRef={apiRef}
+              autoRotate={auto}
+              reducedMotion={reducedMotion}
+              tier={tier}
+              onInteract={onInteract}
+            />
           </SceneCanvas>
         ) : (
           poster
@@ -154,9 +169,14 @@ export default function GenericViewer({ slug, className }: { slug: string; class
           </p>
           <div className={styles.ui}>
             <div className={styles.top}>
-              <button type="button" className={`btn btn--ghost btn--sm ${styles.ctl}`} onClick={reset}>
+              <button
+                type="button"
+                className={`btn btn--ghost btn--sm ${styles.ctl} ${iconeSeule}`}
+                title={compact ? "Réinitialiser la vue" : undefined}
+                onClick={reset}
+              >
                 <ResetIcon />
-                Réinitialiser la vue
+                <span className={texte}>Réinitialiser la vue</span>
               </button>
             </div>
             <div className={styles.bottom}>
@@ -175,9 +195,15 @@ export default function GenericViewer({ slug, className }: { slug: string; class
                   <Icon name="arrow-left" size={20} />
                 </button>
                 {!reducedMotion && (
-                  <button type="button" className={`btn btn--ghost btn--sm ${styles.ctl}`} aria-pressed={auto} onClick={toggleAuto}>
+                  <button
+                    type="button"
+                    className={`btn btn--ghost btn--sm ${styles.ctl} ${iconeSeule}`}
+                    aria-pressed={auto}
+                    title={compact ? "Rotation automatique" : undefined}
+                    onClick={toggleAuto}
+                  >
                     <Icon name="rotate" size={18} />
-                    Rotation automatique
+                    <span className={texte}>Rotation automatique</span>
                   </button>
                 )}
                 <button
@@ -198,7 +224,12 @@ export default function GenericViewer({ slug, className }: { slug: string; class
         </>
       )}
 
-      {ready && !use3D && <p className={styles.lightNote}>Image de la pièce · mode léger</p>}
+      {/* Simple légende : pas de pastille posée sur le dessin */}
+      {ready && !use3D && (
+        <p className={styles.lightNote}>
+          {webgl ? "Mode léger : le dessin de la pièce remplace le modèle 3D." : "Votre navigateur n’affiche pas la 3D : voici le dessin de la pièce."}
+        </p>
+      )}
     </div>
   );
 }

@@ -166,7 +166,7 @@ function construire(c: AudioContext): Graphe {
   return { fade, duck: duckNode, sources, noeuds, tintements: new Set() };
 }
 
-/** (c) Tintement métallique discret : deux sinus aigus non harmoniques, enveloppe courte (clin d'œil à la clé). */
+/** (c) Tintement métallique discret : deux sinus aigus non harmoniques, enveloppe courte (carillon lointain). */
 function tinter() {
   const g = graphe;
   const c = ctx;

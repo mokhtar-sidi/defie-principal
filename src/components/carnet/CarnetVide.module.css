@@ -36,10 +36,10 @@
   position: absolute;
   right: clamp(1.8rem, 4vw, 3rem);
   bottom: clamp(1.3rem, 2.4vw, 2rem);
-  width: clamp(9rem, 15vw, 12.5rem);
+  width: clamp(7.5rem, 12vw, 10.5rem);
   height: auto;
   color: rgba(52, 54, 70, 0.62);
-  transform: rotate(-9deg);
+  transform: rotate(-8deg);
   pointer-events: none;
 }
 

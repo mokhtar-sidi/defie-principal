@@ -1,23 +1,43 @@
-import { IMAGES } from "@/data/story";
+import { estSurMesure } from "@/components/exhibits/registry";
+import { getPiece } from "@/data/collection";
 
-/** Descriptions alternatives des 12 pièces (image de repli, canvas 3D). Sobres : on décrit l'objet, pas le rendu. */
-const DESCRIPTIONS: Record<string, string> = {
-  "centrale-nouakchott-2013":
-    "Maquette de la centrale solaire Cheikh Zayed : de longues rangées de panneaux photovoltaïques alignés face au soleil.",
-  "solar-impulse-2-2016": "Section d'aile de l'avion Solar Impulse 2, recouverte de cellules solaires.",
-  "aile-cartographe-2042": "Maquette imaginée d'un drone cartographe à aile solaire.",
-  "cle-salle-de-lecture-2046": IMAGES.cle.alt,
-  "drones-medicaux-ghana-2019": "Maquette d'un drone de livraison médicale, comme ceux qui desservent les centres de santé isolés du Ghana.",
-  "vaccin-rts-s-2021": "Flacon de vaccin antipaludique RTS,S, de la taille d'une main d'enfant refermée.",
-  "colis-oued-2035": "Maquette imaginée d'un colis médical porté par un petit chariot sur câble, au-dessus d'un oued.",
-  "alerte-glaciere-2038": "Maquette imaginée d'une glacière à vaccins équipée d'un capteur de température et d'une alerte.",
-  "convention-handicap-2006": "Livre en braille, pour dire que l'information doit pouvoir être lue par tous.",
-  "cable-ace-nouakchott-2012":
-    "Tronçon de câble sous-marin ACE présenté en coupe : des couches d'acier, de cuivre et de plastique autour des fibres optiques.",
-  "billet-tactile-2029": "Maquette imaginée d'un billet de musée à reliefs tactiles, posé sur son lecteur.",
-  "bibliotheque-hors-ligne-2032": "Maquette imaginée d'un boîtier de bibliothèque qui garde un récit enregistré, même hors connexion.",
+/**
+ * Descriptions alternatives des 50 pièces. Sobres : on décrit ce qui est affiché, pas le rendu.
+ *  - Scène 3D (`descriptionPiece`) : une phrase écrite à la main pour chaque pièce qui a un modèle sur mesure
+ *    (seulement si le registre le fournit vraiment, pour ne jamais décrire un objet absent de l'écran) ;
+ *    toutes les autres montrent le relief générique, décrit à partir des données (titre court, année, statut).
+ *  - Dessin de repli (`descriptionDessin`) : le pictogramme de la pièce, pour toutes.
+ * Les appelants ajoutent leur préfixe (« Modèle 3D. », « Dessin de la pièce. »).
+ */
+const SUR_MESURE: Record<string, string> = {
+  "curiosity-2012":
+    "Maquette du rover Curiosity : un châssis sur six roues, un mât qui porte les caméras et un bras articulé. Environ 3 m de long en réalité.",
+  "fusees-reutilisables-2015":
+    "Maquette d’une fusée Falcon 9 : un long fuselage blanc dont l’étage inférieur, muni de jambes d’atterrissage, peut se reposer. Environ 70 m de haut en réalité.",
+  "chandrayaan-3-2023":
+    "Maquette de l’atterrisseur Vikram de Chandrayaan-3 : un caisson posé sur quatre jambes, un panneau solaire sur le dessus. Environ 2 m en réalité.",
+  "base-lunaire-2046":
+    "Maquette imaginée d’une base lunaire : des modules habités reliés entre eux, sur un sol de poussière grise. Scénario imaginé, elle n’existe pas encore.",
 };
 
+const MENTION_IMAGINEE = "Objet imaginé : il n’existe pas encore.";
+const NBSP = " ";
+const entre = (titre: string) => `«${NBSP}${titre}${NBSP}»`;
+
+/** Ce que montre la scène 3D. `repli` n'est utilisé que si la pièce est inconnue. */
 export function descriptionPiece(slug: string, repli: string): string {
-  return DESCRIPTIONS[slug] ?? repli;
+  const piece = getPiece(slug);
+  if (!piece) return repli;
+  const ecrite = estSurMesure(slug) ? SUR_MESURE[slug] : undefined;
+  if (ecrite) return ecrite;
+  const base = `Pictogramme ${entre(piece.titreCourt)} en relief, debout sur une stèle qui porte l’année ${piece.annee}.`;
+  return piece.statut === "imagine" ? `${base} ${MENTION_IMAGINEE}` : base;
+}
+
+/** Ce que montre le dessin de repli (3D absente ou en mode léger) : le pictogramme de la pièce. */
+export function descriptionDessin(slug: string, repli: string): string {
+  const piece = getPiece(slug);
+  if (!piece) return repli;
+  const base = `Pictogramme ${entre(piece.titreCourt)}.`;
+  return piece.statut === "imagine" ? `${base} ${MENTION_IMAGINEE}` : base;
 }

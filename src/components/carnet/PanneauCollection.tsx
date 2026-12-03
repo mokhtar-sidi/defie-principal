@@ -6,12 +6,13 @@ import { PieceThumb } from "@/components/ui/PieceThumb";
 import { StatusChip } from "@/components/ui/StatusChip";
 import type { Piece } from "@/data/collection";
 import { ChampPapier } from "./ChampPapier";
+import { typo } from "./typo";
 import styles from "./PanneauCollection.module.css";
 
 export interface LigneCollection {
   slug: string;
   piece: Piece;
-  /** Double page où se trouve cette pièce. */
+  /** Double page où cette pièce est « chez elle » (clic = l'ouvrir). */
   cleDouble: string;
 }
 
@@ -22,7 +23,7 @@ export interface LigneCollection {
 export function PanneauCollection({
   pret,
   lignes,
-  cleCourante,
+  visibles,
   onAller,
   onRetirer,
   retire,
@@ -35,7 +36,8 @@ export function PanneauCollection({
 }: {
   pret: boolean;
   lignes: LigneCollection[];
-  cleCourante: string | null;
+  /** Slugs des pièces gardées visibles sur la double page affichée. */
+  visibles: readonly string[];
   onAller: (cleDouble: string) => void;
   onRetirer: (slug: string) => void;
   retire: { titre: string } | null;
@@ -78,7 +80,7 @@ export function PanneauCollection({
       >
         {retire && (
           <p className={styles.retire}>
-            <span>Pièce retirée : {retire.titre}.</span>
+            <span>Pièce retirée&nbsp;: {typo(retire.titre)}.</span>
             <button type="button" className={styles.annuler} onClick={onAnnuler} data-carnet="annuler">
               Annuler
             </button>
@@ -102,7 +104,7 @@ export function PanneauCollection({
       ) : (
         <ul className={styles.liste} data-carnet="collection">
           {lignes.map(({ slug, piece, cleDouble }) => {
-            const courante = cleDouble === cleCourante;
+            const courante = visibles.includes(slug);
             return (
               <li key={slug} className={styles.ligne} data-courante={courante}>
                 <button
@@ -114,7 +116,7 @@ export function PanneauCollection({
                 >
                   <PieceThumb slug={slug} className={styles.mini} />
                   <span className={styles.texte}>
-                    <span className={styles.nom}>{piece.titreCourt}</span>
+                    <span className={styles.nom}>{typo(piece.titreCourt)}</span>
                     <span className={styles.meta}>
                       <time dateTime={String(piece.annee)}>{piece.annee}</time>
                       <StatusChip statut={piece.statut} className={styles.puce} />
@@ -128,7 +130,7 @@ export function PanneauCollection({
                   type="button"
                   className={styles.retirer}
                   onClick={() => onRetirer(slug)}
-                  aria-label={`Retirer ${piece.titreCourt} du carnet`}
+                  aria-label={`Retirer ${typo(piece.titreCourt)} du carnet`}
                   title="Retirer du carnet"
                   data-retirer={slug}
                 >

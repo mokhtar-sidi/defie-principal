@@ -15,12 +15,14 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { slug } = await params;
   const piece = getPiece(slug);
   if (!piece) return { title: "Pièce introuvable" };
+  // Une réussite imaginée ne doit jamais apparaître comme un fait dans un résultat de recherche ou un aperçu partagé
+  const description = piece.statut === "imagine" ? `Scénario imaginé. ${piece.evenement}` : piece.evenement;
   return {
     title: piece.titre,
-    description: piece.evenement,
+    description,
     openGraph: {
       title: `${piece.titre} · Mémoires de 2046`,
-      description: piece.evenement,
+      description,
       type: "article",
       locale: "fr_FR",
     },

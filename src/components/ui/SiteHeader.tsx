@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useCarnet } from "@/lib/carnet";
 import { useQuality } from "@/lib/quality";
 import { Icon } from "./Icon";
@@ -16,12 +16,17 @@ const NAV = [
   { href: "/carnet", label: "Mon carnet", match: ["/carnet"] },
 ];
 
+/** Régions masquées (inertes) pendant que le menu mobile couvre la page. */
+const FOND_DU_MENU = "#contenu, #pied-de-page";
+
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { ready, mode, setMode, webgl } = useQuality();
   const carnet = useCarnet();
+  const navRef = useRef<HTMLElement>(null);
+  const burgerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -32,16 +37,32 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Menu mobile ouvert : page figée et inerte, focus sur le premier lien, Échap rend le focus au bouton.
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const html = document.documentElement;
+    const fond = Array.from(document.querySelectorAll<HTMLElement>(FOND_DU_MENU));
+    const bureau = window.matchMedia("(min-width: 961px)");
+    const fermer = () => setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      burgerRef.current?.focus();
+    };
+    html.style.overflow = "hidden";
+    fond.forEach((el) => (el.inert = true));
+    navRef.current?.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
     document.addEventListener("keydown", onKey);
-    document.documentElement.style.overflow = "hidden";
+    bureau.addEventListener("change", fermer); // passage en largeur bureau : le menu n'a plus lieu d'être
     return () => {
+      html.style.overflow = "";
+      fond.forEach((el) => (el.inert = false));
       document.removeEventListener("keydown", onKey);
-      document.documentElement.style.overflow = "";
+      bureau.removeEventListener("change", fermer);
     };
   }, [open]);
+
+  const nbGardees = ready ? carnet.count : 0;
 
   return (
     <header className={styles.header} data-scrolled={scrolled} data-open={open}>
@@ -56,18 +77,29 @@ export function SiteHeader() {
           <span className={styles.brandName}>Mémoires de 2046</span>
         </Link>
 
-        <nav id="nav-principale" className={styles.nav} aria-label="Navigation principale">
+        <nav ref={navRef} id="nav-principale" className={styles.nav} aria-label="Navigation principale">
           <ul>
             {NAV.map((item) => {
               const active = item.match.some((m) => pathname === m || pathname.startsWith(m + "/"));
               return (
                 <li key={item.href}>
-                  <Link href={item.href} aria-current={active ? "page" : undefined} className={styles.link} data-active={active}>
+                  <Link
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={styles.link}
+                    data-active={active}
+                    onClick={() => setOpen(false)}
+                  >
                     {item.label}
-                    {item.href === "/carnet" && ready && carnet.count > 0 && (
-                      <span className={styles.badge} aria-label={`${carnet.count} pièce${carnet.count > 1 ? "s" : ""} gardée${carnet.count > 1 ? "s" : ""}`}>
-                        {carnet.count}
-                      </span>
+                    {item.href === "/carnet" && nbGardees > 0 && (
+                      <>
+                        <span className={styles.badge} aria-hidden="true">
+                          {nbGardees}
+                        </span>
+                        <span className="sr-only">
+                          {` (${nbGardees} pièce${nbGardees > 1 ? "s" : ""} gardée${nbGardees > 1 ? "s" : ""})`}
+                        </span>
+                      </>
                     )}
                   </Link>
                 </li>
@@ -83,20 +115,24 @@ export function SiteHeader() {
           <span className={styles.team}>Équipe 404</span>
           {ready &&
             (webgl ? (
+              // Intitulé fixe, l'état est porté par aria-pressed (comme « Son d'ambiance »)
               <button
                 type="button"
                 className={styles.mode}
                 aria-pressed={mode === "light"}
                 onClick={() => setMode(mode === "3d" ? "light" : "3d")}
-                title={mode === "3d" ? "Passer en mode léger (images, sans 3D)" : "Revenir au mode 3D"}
+                title={mode === "3d" ? "Passer en mode léger (sans 3D)" : "Revenir au mode 3D"}
               >
-                {mode === "3d" ? "Mode léger" : "Mode 3D"}
+                Mode léger
               </button>
             ) : (
-              <span className={styles.modeInfo}>Mode léger</span>
+              <span className={styles.modeInfo} title="La 3D n’est pas disponible sur cet appareil">
+                Mode léger
+              </span>
             ))}
           <SoundToggle />
           <button
+            ref={burgerRef}
             type="button"
             className={styles.burger}
             aria-expanded={open}

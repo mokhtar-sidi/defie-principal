@@ -1,11 +1,11 @@
 "use client";
 
 import { useRef, useState, type CSSProperties, type RefObject } from "react";
-import { StatusChip } from "@/components/ui/StatusChip";
+import { Icon } from "@/components/ui/Icon";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { useQuality } from "@/lib/quality";
-import { IMAGES } from "@/data/story";
-import { ALT_TIRAGE, IMAGE_H, IMAGE_L, REPERES, TRAJET, type RepereNum } from "@/data/souvenir";
+import { MENTION_SCENARIO } from "@/data/story";
+import { ALT_TIRAGE, DESSINS, IMAGE_H, IMAGE_L, REPERES, TRAJET, type RepereNum } from "@/data/souvenir";
 import type { Phase, ReperId } from "./types";
 import styles from "./PhotoStage.module.css";
 
@@ -19,12 +19,19 @@ interface PhotoStageProps {
 
 const pct = (v: number, max: number) => `${((v / max) * 100).toFixed(3)}%`;
 
+/** Légende du tirage, toujours visible : le récit est imaginé (en texte, jamais en pastille sur l'image). */
+const LEGENDE: Record<Phase, string> = {
+  croquis: "croquis au crayon, inachevé",
+  retrouve: "dessin à l’encre et au lavis",
+  finale: "dessin à l’encre et au lavis",
+};
+
 /**
- * Le tirage : la cour dessinée au crayon et la cour éclairée sont EMPILÉES dans un cadre de même rapport
- * (1280 × 655), donc alignées au pixel sur la porte verte. La lumière se révèle par un fondu + un masque
- * radial qui s'élargit depuis les fenêtres et la porte.
- * Les trois repères sont des ÉTIQUETTES ENCRE (vraies <button>) reliées à un point de la scène par un trait
- * de rappel fin ; ×1,1 au survol et au focus.
+ * Le tirage : la base lunaire dessinée au crayon et la même base à l'encre et au lavis sont EMPILÉES dans un cadre
+ * de même rapport (1280 × 655), donc alignées au pixel. La lumière se révèle par un fondu + un masque radial qui
+ * s'élargit depuis les hublots des modules.
+ * Les trois repères sont des ÉTIQUETTES ENCRE (vraies <button>) reliées à un point de la scène par un trait de rappel
+ * fin ; ×1,1 au survol et au focus.
  */
 export function PhotoStage({ phase, selected, schemaOpen, onPick, frameRef }: PhotoStageProps) {
   const { reducedMotion } = useQuality();
@@ -33,7 +40,7 @@ export function PhotoStage({ phase, selected, schemaOpen, onPick, frameRef }: Ph
   const retrouve = phase !== "croquis";
   const zone = selected > 0 ? REPERES[selected - 1].zone : null;
 
-  // Léger zoom lent de la photo pendant le défilement (ordinateur, animations permises uniquement).
+  // Léger zoom lent du dessin pendant le défilement (ordinateur, animations permises uniquement).
   useGSAP(
     () => {
       const drift = driftRef.current;
@@ -63,25 +70,25 @@ export function PhotoStage({ phase, selected, schemaOpen, onPick, frameRef }: Ph
           <div className={styles.viewport}>
             <div className={styles.zoom}>
               <div className={styles.drift} ref={driftRef}>
-                {/* Version dessinée : toujours dessous. Elle porte la description tant que le souvenir est incomplet. */}
+                {/* Version au crayon : toujours dessous. Elle porte la description tant que le souvenir est incomplet. */}
                 <img
                   className={styles.photo}
-                  src={IMAGES.courCrayon.src}
+                  src={DESSINS.trait.src}
                   width={IMAGE_L}
                   height={IMAGE_H}
-                  alt={retrouve ? "" : IMAGES.courCrayon.alt}
+                  alt={retrouve ? "" : DESSINS.trait.alt}
                   aria-hidden={retrouve ? true : undefined}
                   decoding="async"
                   draggable={false}
                 />
-                {/* Version éclairée : mêmes dimensions, mêmes coordonnées. */}
+                {/* Version à l'encre et au lavis : mêmes dimensions, mêmes coordonnées. */}
                 <img
                   className={`${styles.photo} ${styles.lit}`}
                   data-souvenir-lit=""
-                  src={IMAGES.courEclairee.src}
+                  src={DESSINS.eclaire.src}
                   width={IMAGE_L}
                   height={IMAGE_H}
-                  alt={retrouve ? IMAGES.courEclairee.alt : ""}
+                  alt={retrouve ? DESSINS.eclaire.alt : ""}
                   aria-hidden={retrouve ? undefined : true}
                   decoding="async"
                   draggable={false}
@@ -103,7 +110,7 @@ export function PhotoStage({ phase, selected, schemaOpen, onPick, frameRef }: Ph
                   }
                 />
 
-                {/* Ligne d'énergie : mêmes coordonnées que la photo (viewBox 1280 × 655). */}
+                {/* Liaisons (câble d'énergie, conduite de l'eau) : mêmes coordonnées que le dessin (viewBox 1280 × 655). */}
                 <svg
                   className={styles.line}
                   viewBox={`0 0 ${IMAGE_L} ${IMAGE_H}`}
@@ -113,7 +120,7 @@ export function PhotoStage({ phase, selected, schemaOpen, onPick, frameRef }: Ph
                   data-on={phase === "retrouve"}
                 >
                   {TRAJET.map((seg, i) => {
-                    // le flux anime le tronçon qui mène au repère choisi
+                    // le flux anime les liaisons qui mènent au repère choisi
                     const actif = phase === "retrouve" && selected === seg.vers;
                     return (
                       <g key={seg.id} style={{ "--seg": i } as CSSProperties}>
@@ -162,7 +169,7 @@ export function PhotoStage({ phase, selected, schemaOpen, onPick, frameRef }: Ph
                 </div>
 
                 {/* Étiquettes encre : vraies <button>, ordre de tabulation 1 → 2 → 3. */}
-                <ol className={styles.etiquettes} role="list" aria-label="Repères du trajet de l’énergie" data-visible={phase === "retrouve"}>
+                <ol className={styles.etiquettes} role="list" aria-label="Repères de la base lunaire" data-visible={phase === "retrouve"}>
                   {REPERES.map((r, i) => {
                     const choisi = selected === r.id;
                     return (
@@ -205,13 +212,17 @@ export function PhotoStage({ phase, selected, schemaOpen, onPick, frameRef }: Ph
             </div>
             <div className={styles.shade} aria-hidden="true" />
           </div>
+
+          {/* La mention reste sous le dessin, quelle que soit la phase : le récit est imaginé. */}
+          <figcaption className={styles.legende}>
+            <span className={styles.mention}>
+              <Icon name="sparkle" size={13} />
+              {MENTION_SCENARIO}
+            </span>
+            <span className={styles.technique}>{LEGENDE[phase]}</span>
+          </figcaption>
         </div>
       </figure>
-
-      {/* La pastille reste sur le cadre, quelle que soit la phase : le récit est imaginé. */}
-      <div className={styles.chip}>
-        <StatusChip statut="imagine" />
-      </div>
     </div>
   );
 }

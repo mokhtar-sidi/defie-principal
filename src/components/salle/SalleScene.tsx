@@ -1,11 +1,11 @@
 "use client";
 
 /**
- * Contenu 3D de la salle : rotonde en arcs de pierre sable, sol poli, pièces en arc autour du visiteur
- * sur leurs socles, projecteurs chauds + faisceaux, poussière. Fond et brume de nuit.
+ * Contenu 3D de la salle : rotonde en arcs de pierre sable, sol poli, pièces en anneau autour du visiteur
+ * sur leurs socles, 3 projecteurs mobiles + faisceaux, poussière. Fond et brume de nuit.
  * Montée dans un <SceneCanvas> (jamais côté serveur).
  */
-import { useMemo, type MutableRefObject } from "react";
+import { useMemo, useRef, type MutableRefObject } from "react";
 import * as THREE from "three";
 import { Dust } from "@/components/three/Dust";
 import { GalleryEnvironment } from "@/components/three/GalleryEnvironment";
@@ -16,6 +16,7 @@ import type { Piece, Salle } from "@/data/collection";
 import { useQuality } from "@/lib/quality";
 import { ExhibitSlot, type SlotState } from "./ExhibitSlot";
 import type { SlotLayout } from "./layout";
+import { LightPool } from "./LightPool";
 import { LookRig, type Aim } from "./LookRig";
 import { RoomWall } from "./RoomWall";
 
@@ -45,7 +46,7 @@ interface Props {
 function FloorRings() {
   return (
     <group rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.004, 0]}>
-      {[4.35, 5.35].map((r) => (
+      {[4.75, 5.55].map((r) => (
         <mesh key={r}>
           <ringGeometry args={[r - 0.014, r + 0.014, 160]} />
           <meshStandardMaterial color={COLORS.brass400} metalness={1} roughness={0.38} />
@@ -72,6 +73,7 @@ export default function SalleScene({
   onDragStart,
 }: Props) {
   const { tier, reducedMotion } = useQuality();
+  const litRef = useRef(new Float32Array(items.length));
   // un projecteur doux sur la porte de sortie, derrière le visiteur (sinon elle se perd dans la nuit)
   const doorTarget = useMemo(() => {
     const t = new THREE.Object3D();
@@ -106,11 +108,14 @@ export default function SalleScene({
             state={state}
             reducedMotion={reducedMotion}
             tier={tier}
+            litRef={litRef}
             onSelect={onSelect}
             onHover={onHover}
           />
         );
       })}
+
+      <LightPool slots={slots} shown={shown} selected={selected} hovered={hovered} litRef={litRef} reducedMotion={reducedMotion} />
 
       <Dust count={tier === "low" ? 90 : 260} size={[11, 5, 11]} position={[0, 2.5, 0]} speed={reducedMotion ? 0 : 1} />
 

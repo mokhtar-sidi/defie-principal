@@ -3,6 +3,7 @@
  * À appeler uniquement côté client (dans la scène 3D, montée après l'hydratation).
  */
 import * as THREE from "three";
+import { strokeGlyph, type GlyphName } from "@/components/exhibits/relief/glyphs";
 
 /* ─────────── utilitaires ─────────── */
 
@@ -147,36 +148,13 @@ export function drawPlate(canvas: HTMLCanvasElement, titre: string, annee: strin
 
 /* ─────────── bannière de salle ─────────── */
 
-type Glyph = "sun" | "heart-pulse" | "antenna";
-
-/** Tracés (repère 24×24) des icônes de l'interface, repris pour l'emblème de la bannière. */
-const GLYPHS: Record<Glyph, { paths: string[]; circles?: [number, number, number][] }> = {
-  sun: {
-    circles: [[12, 12, 4]],
-    paths: ["M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"],
-  },
-  "heart-pulse": {
-    paths: [
-      "M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z",
-      "M3.2 12h6.3l.5-1 2 4.5 2-7 1.5 3.5h5.3",
-    ],
-  },
-  antenna: {
-    circles: [[12, 9, 2]],
-    paths: [
-      "M4.9 16.1C1 12.2 1 5.8 4.9 1.9M7.8 4.7a6.1 6.1 0 0 0-.8 7.5M16.2 4.7a6.1 6.1 0 0 1 .8 7.5M19.1 1.9a10.1 10.1 0 0 1 0 14.2",
-      "M12 11v11M8 22h8",
-    ],
-  },
-};
-
 function shade(hex: string, k: number, mix = "#0b0b0f") {
   const a = new THREE.Color(hex);
   const b = new THREE.Color(mix);
   return "#" + a.lerp(b, k).getHexString();
 }
 
-export function makeBannerTexture(teinte: string, glyph: Glyph, numero: string): THREE.CanvasTexture {
+export function makeBannerTexture(teinte: string, glyph: GlyphName, numero: string): THREE.CanvasTexture {
   const W = 256;
   const H = 1024;
   const canvas = document.createElement("canvas");
@@ -199,22 +177,8 @@ export function makeBannerTexture(teinte: string, glyph: Glyph, numero: string):
   ctx.lineWidth = 3;
   ctx.strokeRect(14, 14, W - 28, H - 28);
   // emblème
-  const def = GLYPHS[glyph];
-  ctx.save();
-  const scale = 7.2;
-  ctx.translate(W / 2 - 12 * scale, 150);
-  ctx.scale(scale, scale);
   ctx.strokeStyle = "#f3ebd8";
-  ctx.lineWidth = 1.5;
-  ctx.lineCap = "round";
-  ctx.lineJoin = "round";
-  for (const d of def.paths) ctx.stroke(new Path2D(d));
-  for (const [cx, cy, r] of def.circles ?? []) {
-    ctx.beginPath();
-    ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.stroke();
-  }
-  ctx.restore();
+  strokeGlyph(ctx, glyph, W / 2, 238, 172, 11);
   // numéro de salle
   ctx.fillStyle = "rgba(243,235,216,0.92)";
   ctx.textAlign = "center";

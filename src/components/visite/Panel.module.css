@@ -13,20 +13,6 @@
 }
 
 /* ── Visuel ── */
-/* Repli sans saut : la rangée de grille passe de 1fr à 0fr. */
-.repli {
-  display: grid;
-  grid-template-rows: 1fr;
-  flex: none;
-  transition: grid-template-rows 0.5s var(--ease-out);
-}
-.repli[data-ferme="true"] {
-  grid-template-rows: 0fr;
-}
-.repliInterieur {
-  min-height: 0;
-  overflow: hidden;
-}
 .cadre {
   position: relative;
   flex: none;
@@ -76,48 +62,19 @@
   animation: apparaitre 0.5s var(--ease-out) both;
 }
 
-/* Portrait et cour : recadrage centré sur le point d'intérêt (visage, main, serrure), jamais coupé. */
-.focusBox {
-  position: absolute;
-  inset: 0;
-  container-type: size;
-  overflow: hidden;
-}
-.focusImg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 90% 40%;
-}
-@supports (width: 1cqw) {
-  .focusImg {
-    object-position:
-      clamp(calc(100cqw - max(100cqw, calc(100cqh * var(--ratio, 1.78)))), calc(50cqw - var(--fx, 0.74) * max(100cqw, calc(100cqh * var(--ratio, 1.78)))), 0px)
-      50%;
-  }
-}
-
+/* La pièce 3D (ou, à défaut, son dessin) remplit le cadre. */
 .fill {
   position: absolute;
   inset: 0;
 }
-.keyViewer {
-  width: 100%;
-  height: 100%;
+.piece3d {
+  position: absolute;
+  inset: 0;
 }
-/* Tant que le visualiseur de clé est la photographie provisoire, on la contient proprement dans le cadre. */
-.fill > img {
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover;
-}
-.cover,
 .poster {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
 }
 .scene {
   position: absolute;
@@ -161,6 +118,13 @@
 .flip {
   display: inline-flex;
   transform: scaleX(-1);
+}
+/* Cadre court (écran bas, téléphone étroit) : cinq boutons de 44 px ne tiendraient pas en colonne, on les met sur deux colonnes. */
+@media (max-height: 800px) and (min-width: 1100px), (max-width: 480px) {
+  .vue {
+    display: grid;
+    grid-template-columns: repeat(2, 44px);
+  }
 }
 
 /* ── Cartel ── */
@@ -324,12 +288,6 @@
 }
 
 /* ── Téléphone et tablette : feuille sous la maquette ── */
-@media (prefers-reduced-motion: reduce) {
-  .repli {
-    transition: none;
-  }
-}
-
 @media (max-width: 1099px) {
   .panel {
     overflow: visible;

@@ -11,7 +11,7 @@ import { MesureurPages } from "./MesureurPages";
 import { PageCarnet, PageSquelette, type Cote } from "./PageCarnet";
 import { Pagination } from "./Pagination";
 import { PanneauCollection, type LigneCollection } from "./PanneauCollection";
-import { cleDeDoublePage, construireDoublesPages, ordreDesPieces, type DoublePageCarnet } from "./doublesPages";
+import { construireCarnet, indexDeDoublePage, ordreDesPieces, type DoublePageCarnet } from "./doublesPages";
 import { NOM_FICHIER, composerMarkdown, telecharger } from "./exporter";
 import { useMediaQuery } from "./useMediaQuery";
 import styles from "./CarnetPage.module.css";
@@ -35,11 +35,10 @@ interface Retrait {
   apres: string[];
 }
 
-/** Double page demandée dans l'adresse (?piece=<slug>), pour retrouver sa place après actualisation. */
+/** Double page demandée dans l'adresse (?piece=<clé ou slug>), pour retrouver sa place après actualisation. */
 function lireCleDemandee(): string | null {
   if (typeof window === "undefined") return null;
-  const slug = new URLSearchParams(window.location.search).get("piece");
-  return slug ? (cleDeDoublePage(slug) ?? null) : null;
+  return new URLSearchParams(window.location.search).get("piece") || null;
 }
 
 export default function CarnetPage() {
@@ -49,15 +48,16 @@ export default function CarnetPage() {
   const ouvert = useMediaQuery("(min-width: 820px)"); // livre ouvert (2 pages) ou feuilles empilées
   const animer = ouvert && !reducedMotion;
 
-  const doubles = useMemo(() => construireDoublesPages(carnet.entries), [carnet.entries]);
+  // Une double page par réalisation gardée (plusieurs peuvent montrer le même futur) ; chaque pièce gardée a sa ligne et sa double page
+  const { doubles, cleDePiece } = useMemo(() => construireCarnet(carnet.entries), [carnet.entries]);
   const lignes = useMemo<LigneCollection[]>(
     () =>
       ordreDesPieces(carnet.entries).flatMap((slug) => {
         const piece = getPiece(slug);
-        const cleDouble = cleDeDoublePage(slug);
+        const cleDouble = cleDePiece.get(slug);
         return piece && cleDouble ? [{ slug, piece, cleDouble }] : [];
       }),
-    [carnet.entries],
+    [carnet.entries, cleDePiece],
   );
 
   const [cle, setCle] = useState<string | null>(lireCleDemandee);
@@ -76,7 +76,7 @@ export default function CarnetPage() {
   const minuteurConfirmation = useRef<number | undefined>(undefined);
 
   // Double page courante : retrouvée par sa clé (stable quand on ajoute ou retire d'autres pièces)
-  const indexCle = cle ? doubles.findIndex((d) => d.cle === cle) : -1;
+  const indexCle = indexDeDoublePage(doubles, cle);
   const index = doubles.length === 0 ? 0 : indexCle >= 0 ? indexCle : Math.min(dernierIndex.current, doubles.length - 1);
   const courante = doubles[index] ?? null;
 
@@ -185,7 +185,7 @@ export default function CarnetPage() {
     aRepousser.forEach((s) => remove(s));
     add(retrait.slug);
     aRepousser.forEach((s) => add(s));
-    setCle(cleDeDoublePage(retrait.slug) ?? null);
+    setCle(retrait.slug); // une réalisation ou un futur : retrouvé par `indexDeDoublePage` au prochain rendu
     focusApres.current = `[data-ligne="${retrait.slug}"]`;
     window.clearTimeout(minuteurAnnulation.current);
     setRetrait(null);
@@ -207,13 +207,15 @@ export default function CarnetPage() {
 
   const pret = carnet.ready;
   const vide = pret && doubles.length === 0;
+  // Pièces gardées qu'on voit sur la double page affichée (surlignées dans le panneau, même si leur « chez-soi » est ailleurs)
+  const piecesVisibles = [affichee?.gardeHistorique ? affichee.historique.slug : "", affichee?.gardeImagine ? affichee.imagine.slug : ""].filter(Boolean);
 
   const page = (cote: Cote, double: DoublePageCarnet, figee = false, pourMesure = false) => (
     <PageCarnet
       cote={cote}
       double={double}
-      reflexion={pourMesure ? "" : carnet.reflexion(double.cle)}
-      onReflexion={(texte) => setReflexion(double.cle, texte)}
+      reflexion={pourMesure ? "" : carnet.reflexion(double.cleReflexion)}
+      onReflexion={(texte) => setReflexion(double.cleReflexion, texte)}
       onAjouter={ajouter}
       figee={figee}
     />
@@ -308,7 +310,7 @@ export default function CarnetPage() {
             <PanneauCollection
               pret={pret}
               lignes={lignes}
-              cleCourante={affichee?.cle ?? null}
+              visibles={piecesVisibles}
               onAller={aller}
               onRetirer={retirer}
               retire={retrait}

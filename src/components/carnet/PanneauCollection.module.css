@@ -152,14 +152,26 @@
   border-radius: 3px;
   background: var(--lime-404);
 }
+/* Vignette (PieceThumb) : pictogramme + année dans une petite case, sans jamais déborder */
 .mini {
-  display: block;
+  display: grid !important;
   width: 100%;
   aspect-ratio: 4 / 3;
-  object-fit: cover;
+  overflow: hidden;
   border-radius: 3px;
   border: 1px solid var(--line-strong);
-  background: var(--night-800);
+  background-color: var(--night-800) !important;
+  padding: 3% !important;
+  gap: 0.12rem !important;
+}
+.mini > svg {
+  width: auto !important;
+  height: auto !important;
+  max-height: 50% !important;
+  aspect-ratio: 1 / 1;
+}
+.mini > span {
+  font-size: 0.95rem !important;
 }
 .texte {
   display: flex;

@@ -1,15 +1,33 @@
+/* ── En-tête fixe ──
+   Le fond flouté est porté par ::before, pas par .header : un backdrop-filter posé sur un ancêtre
+   en fait le bloc conteneur de ses descendants en position: fixed, et le menu mobile (.nav)
+   serait alors écrasé dans la hauteur de l'en-tête au lieu de couvrir l'écran. */
 .header {
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 100;
-  transition: background 0.4s ease, border-color 0.4s ease, backdrop-filter 0.4s ease;
   border-bottom: 1px solid transparent;
+  transition: border-color 0.4s ease;
+}
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(11, 11, 15, 0.82);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
 }
 .header[data-scrolled="true"],
 .header[data-open="true"] {
-  background: rgba(11, 11, 15, 0.82);
-  backdrop-filter: blur(14px) saturate(1.2);
   border-bottom-color: var(--line);
+}
+.header[data-scrolled="true"]::before,
+.header[data-open="true"]::before {
+  opacity: 1;
 }
 
 .bar {
@@ -23,6 +41,7 @@
 }
 
 .brand {
+  flex: none;
   display: inline-flex;
   align-items: center;
   gap: 0.9rem;
@@ -35,6 +54,7 @@
   font-size: 1.45rem;
   letter-spacing: 0.02em;
   line-height: 1;
+  white-space: nowrap;
 }
 .mono i {
   font-style: normal;
@@ -64,6 +84,7 @@
   color: var(--text-dim);
   text-decoration: none;
   font-weight: 500;
+  white-space: nowrap;
   transition: color 0.2s ease;
 }
 .link:hover {
@@ -72,7 +93,7 @@
 .link[data-active="true"] {
   color: var(--ivory);
 }
-/* Sélection : soulignement vert vif Équipe 404 */
+/* Sélection (page courante) : soulignement vert vif Équipe 404 */
 .link[data-active="true"]::after {
   content: "";
   position: absolute;
@@ -92,11 +113,14 @@
   border-radius: 999px;
   background: var(--brass-300);
   color: var(--ink);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 700;
+  line-height: 1;
 }
 
 .right {
+  flex: none;
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -114,9 +138,13 @@
 .navFoot {
   display: none;
 }
+/* Cibles de 44 px, sur une seule ligne */
 .mode,
 .modeInfo {
-  min-height: 36px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 0 0.85rem;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
@@ -124,16 +152,17 @@
   color: var(--text-dim);
   font-size: 0.82rem;
   letter-spacing: 0.04em;
-  display: inline-flex;
-  align-items: center;
+  white-space: nowrap;
 }
 .mode {
   cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 .mode:hover {
   color: var(--ivory);
   border-color: var(--ivory);
 }
+/* Mode léger actif : même traitement que « Son d'ambiance » activé (le vert vif reste au focus) */
 .mode[aria-pressed="true"] {
   color: var(--ink);
   background: var(--sand-300);
@@ -151,6 +180,46 @@
   cursor: pointer;
 }
 
+/* ── Bureau étroit (961–1240 px) : tout resserrer pour rester sur une ligne ── */
+@media (min-width: 961px) and (max-width: 1240px) {
+  .bar {
+    gap: 1rem;
+  }
+  .brand {
+    gap: 0.7rem;
+  }
+  .mono {
+    font-size: 1.3rem;
+  }
+  .brandName {
+    font-size: 1.2rem;
+    padding-left: 0.7rem;
+  }
+  .nav ul {
+    gap: clamp(0.85rem, 1.5vw, 1.4rem);
+  }
+  .link {
+    font-size: 1rem;
+  }
+  .right {
+    gap: 0.6rem;
+  }
+  .team {
+    padding-left: 0.7rem;
+  }
+  .mode,
+  .modeInfo {
+    padding: 0 0.75rem;
+  }
+}
+/* En dessous de 1100 px, « Équipe 404 » quitte la barre (elle reste dans le pied de page). */
+@media (min-width: 961px) and (max-width: 1100px) {
+  .right .team {
+    display: none;
+  }
+}
+
+/* ── Mobile et tablette : menu plein écran ── */
 @media (max-width: 960px) {
   .team,
   .right .team {
@@ -162,15 +231,20 @@
   .brandName {
     font-size: 1.15rem;
   }
+  .right {
+    gap: 0.6rem;
+  }
   .nav {
     position: fixed;
-    inset: var(--header-h) 0 0 0;
-    background: rgba(11, 11, 15, 0.97);
-    padding: 2rem var(--gutter);
+    inset: calc(var(--header-h) + 1px) 0 0 0;
     display: none;
     flex-direction: column;
     justify-content: space-between;
+    gap: 2rem;
+    padding: 2rem var(--gutter) calc(2rem + env(safe-area-inset-bottom, 0px));
+    background: rgba(11, 11, 15, 0.97);
     overflow-y: auto;
+    overscroll-behavior: contain;
   }
   .header[data-open="true"] .nav {
     display: flex;
@@ -203,12 +277,26 @@
     padding: 0;
   }
 }
-/* Seuil relevé de 420 à 500 px : avec l'interrupteur « Son d'ambiance », la barre déborderait entre 421 et 470 px */
+/* Petit téléphone : monogramme seul (avec « Mode léger », « Son d'ambiance » et le menu,
+   le nom complet déborderait sous 500 px) */
 @media (max-width: 500px) {
   .brandName {
     display: none;
   }
   .mono {
     font-size: 1.7rem;
+  }
+}
+/* Très petit téléphone (320 px) : on resserre encore pour éviter tout défilement horizontal */
+@media (max-width: 359px) {
+  .bar {
+    gap: 0.6rem;
+  }
+  .right {
+    gap: 0.4rem;
+  }
+  .mode,
+  .modeInfo {
+    padding: 0 0.6rem;
   }
 }

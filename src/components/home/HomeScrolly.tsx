@@ -1,15 +1,14 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { useQuality } from "@/lib/quality";
 import { useSectionProgress } from "@/lib/scroll";
 import { CHAPITRES, ID_ESSENTIEL } from "./content";
-import { EntreeTexte, PieceTexte, PortraitTexte, SallesTexte, VoyageTexte } from "./Chapters";
-import { FramedPhoto } from "./FramedPhoto";
+import { EntreeTexte, QuestionTexte, SallesTexte, SouvenirTexte, VoyageTexte } from "./Chapters";
 import { HomePoster } from "./HomePoster";
 import { ProgressRail } from "./ProgressRail";
-import { DEFAULT_LAYOUT, MOBILE_MAX, frameCssVars, type ArtSlot, type SceneLayout } from "./layout";
+import { DEFAULT_LAYOUT, MOBILE_MAX, type ArtSlot, type SceneLayout } from "./layout";
 import { P_FLASH, STOPS, chapterWeight, flashAmount, nearestStop, smoothstep, type HomeDriver } from "./timeline";
 import styles from "./HomeScrolly.module.css";
 
@@ -20,9 +19,9 @@ const SMOOTH = 4.2; // λ de l'amortissement de la progression (s⁻¹)
 
 const SECTIONS = [
   { Texte: EntreeTexte, cls: "on-paper" },
-  { Texte: PortraitTexte, cls: "" },
   { Texte: VoyageTexte, cls: "" },
-  { Texte: PieceTexte, cls: "" },
+  { Texte: SouvenirTexte, cls: "" },
+  { Texte: QuestionTexte, cls: "" },
   { Texte: SallesTexte, cls: "" },
 ] as const;
 
@@ -37,7 +36,6 @@ export default function HomeScrolly({ onFail }: { onFail: () => void }) {
   const driver = useRef<HomeDriver>({ pd: 0 });
   const layout = useRef<SceneLayout>({ ...DEFAULT_LAYOUT });
   const [active, setActive] = useState(0);
-  const cssVars = useMemo(() => frameCssVars() as CSSProperties, []);
 
   /* ── Mesure des fentes d'art (DOM → scène) ── */
   useEffect(() => {
@@ -171,7 +169,7 @@ export default function HomeScrolly({ onFail }: { onFail: () => void }) {
   };
 
   return (
-    <div className={styles.root} style={cssVars}>
+    <div className={styles.root}>
       <a className={styles.skip} href={`#${CHAPITRES.find((c) => c.id === ID_ESSENTIEL)?.titreId}`} onClick={onSkip}>
         Passer à l’essentiel
       </a>
@@ -203,11 +201,6 @@ export default function HomeScrolly({ onFail }: { onFail: () => void }) {
                 </section>
               ))}
             </div>
-
-            <figure className={`${styles.cellPortrait} ${styles.reveal}`} data-chapter="0" data-active="true">
-              <FramedPhoto className={styles.portraitFrame} priority />
-              <figcaption className={styles.portraitTag}>Nouakchott, 2046 · Récit imaginé</figcaption>
-            </figure>
           </div>
 
           <div className={styles.flash} aria-hidden="true" />

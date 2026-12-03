@@ -1,14 +1,15 @@
 /* ═══════════════════════════════════════════════════════════════
    Mémoires de 2046 — système visuel
-   Palette tirée des photographies : sable du mur, ivoire du papier,
-   indigo de la melhafa, vert patiné de la porte, laiton de la clé.
+   « Le musée des réussites de l'Humanité, 2006 → 2046 »
+   Palette d'exposition : nuit de galerie, sable des murs, ivoire des cartels,
+   indigo, vert patiné des huisseries, laiton des plaques et des cadres.
    Le vert vif de l'Équipe 404 est RÉSERVÉ à la sélection et au focus clavier.
    ═══════════════════════════════════════════════════════════════ */
 
 :root {
   color-scheme: dark;
 
-  /* Nuit de galerie (toile de lin sombre de la photo de la clé) */
+  /* Nuit de galerie (fond des salles) */
   --night-950: #0b0b0f;
   --night-900: #101015;
   --night-850: #14141b;
@@ -16,7 +17,7 @@
   --night-700: #25252f;
   --night-600: #343440;
 
-  /* Sable (murs) */
+  /* Sable (murs du musée) */
   --sand-100: #f5ead6;
   --sand-200: #ecd6b8;
   --sand-300: #e3bf9e;
@@ -24,28 +25,28 @@
   --sand-500: #b88a5e;
   --sand-700: #6f5339;
 
-  /* Ivoire & papier (porte-clés, carnet, cartels) */
+  /* Ivoire & papier (cartels, carnet) */
   --ivory: #f3ebd8;
   --paper: #ebe1c9;
   --paper-2: #e0d3b3;
   --ink: #17161b;
   --ink-soft: #4a4739;
 
-  /* Indigo (melhafa) */
+  /* Indigo (nuit étoilée, réussites imaginées) */
   --indigo-900: #15152f;
   --indigo-800: #1d1e44;
   --indigo-700: #2a2b5c;
   --indigo-500: #4a4f9a;
   --indigo-300: #9aa0dc;
 
-  /* Vert patiné (porte) */
+  /* Vert patiné (huisseries, porte du musée) */
   --verdigris-200: #c4dfd0;
   --verdigris-300: #a3cbb6;
   --verdigris-500: #6f9f8a;
   --verdigris-700: #41725f;
   --verdigris-900: #1f3b31;
 
-  /* Laiton (clé) */
+  /* Laiton (plaques, cadres, action principale) */
   --brass-200: #efdba0;
   --brass-300: #dcbd70;
   --brass-400: #c79d48;
@@ -360,6 +361,7 @@ figure {
   border-radius: 3px;
   padding: clamp(1.15rem, 2.4vw, 1.75rem);
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) inset, 0 22px 44px -22px rgba(0, 0, 0, 0.7);
+  overflow-wrap: break-word; /* lieux longs (« Comète 67P/Tchourioumov-Guérassimenko ») à 390 px */
 }
 .cartel::before {
   content: "";

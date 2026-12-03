@@ -1,25 +1,22 @@
 "use client";
 
 /**
- * Monde B : la galerie. Un grand hall à colonnade d'arcs de pierre sable, cadres de laiton, portrait de la gardienne
- * sur le mur ouest, vitrine de la clé au milieu, et au fond trois arches qui ouvrent sur les salles
- * Énergie (porte verte entrouverte), Santé et Communication, chacune éclairée à sa teinte.
- * Géométrie : ./world.ts. Tout est procédural (aucune ressource réseau hors le tirage de /public).
+ * Monde B : la galerie. Un grand hall à colonnade d'arcs de pierre sable et cadres de laiton ; au milieu, sur l'axe,
+ * le socle du souvenir de 2046 (la pièce « base lunaire », exposée sous un projecteur) ; au fond, une arche par salle,
+ * chacune éclairée à la teinte de sa salle et marquée de son numéro.
+ * Géométrie : ./world.ts. Tout est procédural (aucune ressource réseau, aucune photographie).
  */
 import { MeshReflectorMaterial } from "@react-three/drei";
-import { useThree } from "@react-three/fiber";
-import { Suspense, useEffect, useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { Dust } from "@/components/three/Dust";
 import { COLORS } from "@/components/three/palette";
 import { SALLES } from "@/data/collection";
-import { MOBILE_MAX } from "../layout";
+import { Exposition } from "./Exposition";
 import { archFrameGeometry, wallGeometry, type Opening } from "./geometry";
-import { PortraitPrint } from "./PortraitPrint";
 import { Spot } from "./Spot";
-import { Vitrine } from "./Vitrine";
-import { alcoveTexture, glowTexture, patinaTexture, plasterTextures, roomGlowTexture, shadowTexture } from "./textures";
-import { COLORS_HALL, FAR_X, HALL } from "./world";
+import { alcoveTexture, glowTexture, patinaTexture, plaqueTexture, plasterTextures, roomGlowTexture, shadowTexture } from "./textures";
+import { COLORS_HALL, HALL, farLayout } from "./world";
 
 interface InteriorProps {
   tier: "high" | "low";
@@ -30,6 +27,8 @@ const LEN = HALL.zDoor - HALL.zFar;
 const X_OUT = HALL.halfW + HALL.thick;
 const BAND = 0.11;
 const FRAME_D = 0.05;
+/** Profondeur de la « salle » lumineuse visible derrière chaque arche. */
+const NICHE_D = 2.4;
 
 /** Lueur additive (halo de lampe, flaque de lumière), orientée caméra. */
 function Glow({ map, position, scale, color, opacity = 1 }: { map: THREE.Texture; position: [number, number, number]; scale: number | [number, number]; color: string; opacity?: number }) {
@@ -58,8 +57,8 @@ function DoorLeaf({ hinge, w, h, angle, dir, map }: { hinge: [number, number, nu
 }
 
 export function Interior({ tier, reducedMotion }: InteriorProps) {
-  const mobile = useThree((s) => s.size.width <= MOBILE_MAX);
   const high = tier === "high";
+  const far = useMemo(() => farLayout(SALLES.length), []);
 
   /* ── textures ── */
   const tex = useMemo(() => {
@@ -73,43 +72,38 @@ export function Interior({ tier, reducedMotion }: InteriorProps) {
       shadow: shadowTexture(),
       alcove: alcoveTexture(),
       rooms: SALLES.map((s) => roomGlowTexture(s.teinte)),
+      plaques: SALLES.map((s) => plaqueTexture(s.numero)),
     };
   }, []);
   useEffect(
     () => () => {
       tex.plaster.map.dispose();
       tex.plaster.bump.dispose();
-      [tex.patina, tex.glow, tex.shadow, tex.alcove, ...tex.rooms].forEach((t) => t.dispose());
+      [tex.patina, tex.glow, tex.shadow, tex.alcove, ...tex.rooms, ...tex.plaques].forEach((t) => t.dispose());
     },
     [tex],
   );
 
-  /* ── murs : colonnade ouest (1re travée pleine : le portrait), colonnade est, entrée, fond ── */
+  /* ── murs : deux colonnades (huit travées ouvertes), entrée, fond (une arche par salle) ── */
   const geo = useMemo(() => {
-    const bays = (skipFirst: boolean): Opening[] =>
-      Array.from({ length: HALL.bayCount }, (_, i) => ({ cx: (i + 0.5) * HALL.bay, w: HALL.openW, spring: HALL.spring })).filter((_, i) => !(skipFirst && i === 0));
-    const west = bays(true);
-    const east = bays(false);
+    const bays: Opening[] = Array.from({ length: HALL.bayCount }, (_, i) => ({ cx: (i + 0.5) * HALL.bay, w: HALL.openW, spring: HALL.spring }));
     const door: Opening = { cx: 0, w: HALL.doorW, spring: HALL.doorH - HALL.doorW / 2 };
-    const far: Opening[] = FAR_X.map((x) => ({ cx: x, w: HALL.farOpenW, spring: HALL.farSpring }));
+    const openings: Opening[] = far.xs.map((x) => ({ cx: x, w: far.openW, spring: far.spring }));
     return {
-      west,
-      east,
+      bays,
       door,
-      far,
-      wallW: wallGeometry(0, LEN, HALL.wallH, HALL.thick, west),
-      wallE: wallGeometry(0, LEN, HALL.wallH, HALL.thick, east),
+      openings,
+      wallSide: wallGeometry(0, LEN, HALL.wallH, HALL.thick, bays),
       wallS: wallGeometry(-X_OUT, X_OUT, HALL.wallH, HALL.thick, [door]),
-      wallF: wallGeometry(-X_OUT, X_OUT, HALL.wallH, HALL.thick, far),
-      ringW: west.map((o) => archFrameGeometry(o, BAND, FRAME_D)),
-      ringE: east.map((o) => archFrameGeometry(o, BAND, FRAME_D)),
+      wallF: wallGeometry(-X_OUT, X_OUT, HALL.wallH, HALL.thick, openings),
+      ringBay: bays.map((o) => archFrameGeometry(o, BAND, FRAME_D)),
       ringDoor: archFrameGeometry(door, BAND * 1.4, FRAME_D),
-      ringFar: far.map((o) => archFrameGeometry(o, BAND * 1.3, FRAME_D)),
+      ringFar: openings.map((o) => archFrameGeometry(o, BAND * 1.3, FRAME_D)),
     };
-  }, []);
+  }, [far]);
   useEffect(
     () => () => {
-      [geo.wallW, geo.wallE, geo.wallS, geo.wallF, geo.ringDoor, ...geo.ringW, ...geo.ringE, ...geo.ringFar].forEach((g) => g.dispose());
+      [geo.wallSide, geo.wallS, geo.wallF, geo.ringDoor, ...geo.ringBay, ...geo.ringFar].forEach((g) => g.dispose());
     },
     [geo],
   );
@@ -157,18 +151,18 @@ export function Interior({ tier, reducedMotion }: InteriorProps) {
 
       {/* ── mur ouest ── */}
       <group position={[-X_OUT, 0, HALL.zDoor]} rotation={[0, Math.PI / 2, 0]}>
-        <mesh geometry={geo.wallW}>{wall}</mesh>
-        {geo.west.map((_, i) => (
-          <mesh key={i} geometry={geo.ringW[i]} position={[0, 0, HALL.thick]}>
+        <mesh geometry={geo.wallSide}>{wall}</mesh>
+        {geo.bays.map((_, i) => (
+          <mesh key={i} geometry={geo.ringBay[i]} position={[0, 0, HALL.thick]}>
             {brass}
           </mesh>
         ))}
       </group>
       {/* ── mur est ── */}
       <group position={[HALL.halfW, 0, HALL.zDoor]} rotation={[0, Math.PI / 2, 0]}>
-        <mesh geometry={geo.wallE}>{wall}</mesh>
-        {geo.east.map((_, i) => (
-          <mesh key={i} geometry={geo.ringE[i]} position={[0, 0, -FRAME_D]}>
+        <mesh geometry={geo.wallSide}>{wall}</mesh>
+        {geo.bays.map((_, i) => (
+          <mesh key={i} geometry={geo.ringBay[i]} position={[0, 0, -FRAME_D]}>
             {brass}
           </mesh>
         ))}
@@ -188,35 +182,38 @@ export function Interior({ tier, reducedMotion }: InteriorProps) {
       <DoorLeaf hinge={[HALL.doorW / 2, 0, HALL.zDoor - 0.1]} w={HALL.doorW / 2 + 0.05} h={2.45} angle={-(Math.PI - 0.08)} dir={-1} map={tex.patina} />
       <Glow map={tex.glow} position={[0, 1.6, HALL.zDoor + 1.0]} scale={[5, 6]} color="#ffd9a0" opacity={0.28} />
 
-      {/* ── mur du fond : trois arches vers les salles ── */}
+      {/* ── mur du fond : une arche par salle, à la teinte de la salle, marquée de son numéro ── */}
       <mesh geometry={geo.wallF} position={[0, 0, HALL.zFar - HALL.thick]}>
         {wall}
       </mesh>
-      {geo.far.map((o, i) => (
-        <group key={SALLES[i].slug}>
-          <mesh geometry={geo.ringFar[i]} position={[0, 0, HALL.zFar]}>
-            {brass}
-          </mesh>
-          {/* la salle, derrière l'ouverture : lumière à sa teinte */}
-          <mesh position={[o.cx, 2.9, HALL.zFar - HALL.thick - 1.8]}>
-            <planeGeometry args={[HALL.farBay + 0.4, 6]} />
-            <meshBasicMaterial map={tex.rooms[i]} toneMapped={false} />
-          </mesh>
-          {/* flaque de lumière sur le sol du hall */}
-          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[o.cx, 0.02, HALL.zFar + 2.1]} renderOrder={2}>
-            <planeGeometry args={[4.6, 5.2]} />
-            <meshBasicMaterial map={tex.glow} color={SALLES[i].teinte} transparent opacity={0.5} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
-          </mesh>
-        </group>
-      ))}
-      {/* Énergie : porte verte entrouverte, vantail vers l'intérieur de la salle */}
-      <DoorLeaf hinge={[FAR_X[0] - HALL.farOpenW / 2, 0, HALL.zFar - 0.1]} w={HALL.farOpenW / 2 + 0.05} h={2.9} angle={1.05} dir={1} map={tex.patina} />
+      {geo.openings.map((o, i) => {
+        const nicheH = far.top + 0.35;
+        return (
+          <group key={SALLES[i].slug}>
+            <mesh geometry={geo.ringFar[i]} position={[0, 0, HALL.zFar]}>
+              {brass}
+            </mesh>
+            {/* la salle, derrière l'ouverture : une niche qui brille à sa teinte (sans brouillard : elle reste lisible de loin) */}
+            <mesh position={[o.cx, nicheH / 2, HALL.zFar - HALL.thick - NICHE_D / 2]}>
+              <boxGeometry args={[far.openW + 0.5, nicheH, NICHE_D]} />
+              <meshBasicMaterial map={tex.rooms[i]} side={THREE.BackSide} toneMapped={false} fog={false} />
+            </mesh>
+            {/* numéro de la salle, gravé sur une plaque de laiton à la clé de voûte */}
+            <mesh position={[o.cx, far.top + BAND * 1.3 + 0.34, HALL.zFar + FRAME_D + 0.012]}>
+              <planeGeometry args={[0.54, 0.37]} />
+              <meshStandardMaterial map={tex.plaques[i]} roughness={0.42} metalness={0.55} envMapIntensity={1.1} />
+            </mesh>
+            {/* flaque de lumière à la teinte de la salle sur le sol du hall */}
+            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[o.cx, 0.02, HALL.zFar + 2.0]} renderOrder={2}>
+              <planeGeometry args={[far.bay * 1.55, 4.8]} />
+              <meshBasicMaterial map={tex.glow} color={SALLES[i].teinte} transparent opacity={0.5} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+            </mesh>
+          </group>
+        );
+      })}
 
-      {/* ── pièces exposées ── */}
-      <Suspense fallback={null}>
-        <PortraitPrint mobile={mobile} />
-      </Suspense>
-      <Vitrine shadow={tex.shadow} />
+      {/* ── la pièce exposée : le souvenir de 2046 ── */}
+      <Exposition shadow={tex.shadow} glow={tex.glow} high={high} reducedMotion={reducedMotion} />
 
       {/* ── lumières ── */}
       <ambientLight intensity={high ? 0.55 : 0.7} color="#ffe6c4" />

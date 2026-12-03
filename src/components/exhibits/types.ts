@@ -7,6 +7,7 @@ import type { ComponentType } from "react";
  *  - 1 unité de scène = 1 mètre ; l'objet est exposé à sa taille de maquette, pas à l'échelle réelle ;
  *  - aucun asset réseau (pas de HDR/GLB distant) ; matériaux PBR, ombres via castShadow ;
  *  - doit rester léger (< ~15 k triangles) et fonctionner sans props.
+ * Les pièces sans modèle sur mesure utilisent le relief générique (Relief.tsx) : le registre répond donc pour les 50 pièces.
  */
 export interface ExhibitProps {
   /** Éclaté / coupe éventuelle, de 0 (fermé) à 1 (ouvert). Facultatif. */
@@ -24,4 +25,8 @@ export interface ExhibitMeta {
   radius: number;
   /** Mode de présentation conseillé. */
   display: "plinth" | "vitrine" | "hanging";
+  /** true : relief générique (pictogramme extrudé sur une stèle datée), pas un modèle sur mesure. */
+  generic?: boolean;
+  /** Rotation conseillée autour de l'axe Y sur le socle, en radians (vue de trois quarts). Défaut de la salle : −0,46 (−0,2 pour un relief). */
+  yaw?: number;
 }

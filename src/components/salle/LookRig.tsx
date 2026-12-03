@@ -6,7 +6,7 @@
  *    zoom et déplacement coupés, regard borné (on baisse les yeux vers les socles, on lève peu la tête), inertie.
  *  - « Tourner vers la pièce » (Précédent / Suivant, liste, étiquette, clic) = vol temporel de la caméra ;
  *    interrompu dès que le visiteur reprend la main. Avec « réduire les animations » : la caméra saute.
- *  - Quand on fixe un très petit objet (clé, flacon, billet), le champ se resserre doucement (on s'approche du regard).
+ *  - Quand on fixe un très petit objet (médaille, bague, composant), le champ se resserre doucement (on s'approche du regard).
  *  - Décalage du cadrage (`composeX`) pour laisser la place au panneau de gauche, sans tourner la caméra.
  *  - Les étiquettes DOM sont ancrées sur la 3D : positions projetées à chaque image, écrites directement
  *    dans le DOM (aucun rendu React par image).
@@ -99,6 +99,7 @@ export function LookRig({ slots, aim, reducedMotion, composeX, labelRefs, doorLa
   const anglesFor = useMemo(
     () => (i: number) => {
       const s = slots[Math.max(0, Math.min(slots.length - 1, i))];
+      if (!s) return { a: 0, p: Math.PI / 2 }; // salle sans pièce : on regarde droit devant
       const pitch = clamp(s.aimPitch, -LOOK_DOWN + 0.03, LOOK_UP - 0.03);
       return { a: -s.theta, p: Math.PI / 2 + pitch };
     },

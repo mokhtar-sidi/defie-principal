@@ -6,7 +6,7 @@
  * on la place dans le monde par une rotation d'axe Y de −θ (voir `toWorld`).
  */
 import { ANGLE_AILE, DIM } from "@/components/three/museumLayout";
-import type { SalleSlug } from "@/data/collection";
+import { SALLES, type SalleSlug } from "@/data/collection";
 
 export type Pt = readonly [number, number];
 
@@ -15,30 +15,39 @@ export const T = 0.4; // épaisseur des murs
 export const HALL_OUT = DIM.hallR; // rayon extérieur du hall
 export const HALL_IN = HALL_OUT - T; // rayon intérieur
 export const HALL_H = DIM.hallH;
-export const DOME_RISE = 1.5; // flèche de la coupole
+export const DOME_RISE = 2.3; // flèche de la coupole
 export const WING_H = DIM.wingH;
-export const WING_HALF = (DIM.wingW - 2 * T) / 2; // demi-largeur intérieure (3,2)
-export const WING_V_OUT = WING_HALF + T; // demi-largeur extérieure (3,6)
-export const WING_END = HALL_OUT + DIM.wingL; // fond de l'aile, face intérieure (11,4)
+export const WING_HALF = (DIM.wingW - 2 * T) / 2; // demi-largeur intérieure (2,8)
+export const WING_V_OUT = WING_HALF + T; // demi-largeur extérieure (3,2)
+export const WING_END = HALL_OUT + DIM.wingL; // fond de l'aile, face intérieure (14,2)
 export const WING_U_OUT = WING_END + T; // fond de l'aile, face extérieure
 export const LANDMARK_U = DIM.landmarkX;
 export const SLAB = 0.06; // hauteur du dallage au-dessus du socle
-export const BASE_R = 15.6; // rayon du socle de la maquette
+export const BASE_R = DIM.baseR; // rayon du socle de la maquette
 export const BASE_TOP = 0.02; // dessus du socle
 
 /** Passages du hall : demi-largeur libre, huisserie (cadre laiton) et naissance de l'arc. */
-export const DOOR_HALF = 1.45;
+export const DOOR_HALF = 1.6;
 export const ENTRY_HALF = 1.5;
-export const PORTAL_HALF = 1.85;
-export const PORTAL_SPRING = 1.9;
+export const PORTAL_HALF = 2.0;
+export const PORTAL_SPRING = 2.1;
 
 /** Porche d'entrée. */
 export const PORCH_HALF = DIM.porchW / 2 - T; // demi-largeur intérieure (2,1)
-export const PORCH_Z = HALL_OUT + DIM.porchD; // façade du porche (8,2)
+export const PORCH_Z = HALL_OUT + DIM.porchD; // façade du porche (10,8)
 export const PORCH_H = DIM.porchH;
+export const PORCH_WALL_X = PORCH_HALF + T; // demi-largeur extérieure du sas
+/** Début des murs du sas : enfoncés dans l'épaisseur du mur courbe du hall, sans déborder à l'intérieur. */
+export const PORCH_Z0 = Math.sqrt(HALL_IN * HALL_IN - PORCH_WALL_X * PORCH_WALL_X) + 0.17;
+/** Début du toit du sas, noyé dans le mur du hall. */
+export const PORCH_ROOF_Z0 = Math.sqrt(HALL_OUT * HALL_OUT - PORCH_WALL_X * PORCH_WALL_X) - 0.12;
 export const CANOPY = { half: 2.4, zBack: PORCH_Z + 0.85, zFront: PORCH_Z + 3.05, yBack: 3.05, yFront: 2.8 };
 
-export const ORDRE: SalleSlug[] = ["energie", "sante", "communication"];
+/** Les ailes du plan, dans l'ordre des salles (SALLES) ; une salle sans angle dans `ANGLE_AILE` n'a pas d'aile dessinée. */
+/** Le cadran 2006 → 2046 au centre du hall : socle, plateau annulaire (rayons extérieur et intérieur), rayon et longueur des encoches (m). */
+export const CADRAN = { plinthR: 2.8, plinthH: 0.5, outer: 2.5, inner: 1.5, plateH: 0.14, notchR: 2.0, notchLen: 0.7 } as const;
+
+export const ORDRE: SalleSlug[] = SALLES.map((s) => s.slug).filter((slug) => slug in ANGLE_AILE);
 export const ENTRY_ANGLE = Math.PI / 2;
 
 /** Passage local (u, v) → monde (x, z) pour une aile d'angle θ. */
@@ -163,7 +172,21 @@ export interface TreeSpec {
 const deg = (d: number) => (d * Math.PI) / 180;
 const polar = (r: number, a: number): Pt => [r * Math.cos(a), r * Math.sin(a)];
 
-/** Arbres de la maquette : couronne de lisière + deux arbres dans les creux entre les ailes. */
+/** Angles (rad, croissants dans [0, 2π[) des axes des creux entre deux ailes voisines. */
+export const CREUX: number[] = (() => {
+  const TAU = Math.PI * 2;
+  const a = ORDRE.map((slug) => ((ANGLE_AILE[slug] % TAU) + TAU) % TAU).sort((p, q) => p - q);
+  if (a.length < 2) return [];
+  return a.map((v, i) => {
+    const w = i + 1 < a.length ? a[i + 1] : a[0] + TAU;
+    return (((v + w) / 2) % TAU + TAU) % TAU;
+  });
+})();
+
+/** Distance angulaire signée minimale entre deux angles (rad, dans [0, π]). */
+const dAng = (a: number, b: number) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
+
+/** Arbres de la maquette : lignes d'arbres dans les creux entre les ailes, deux de part et d'autre de l'allée, couronne de lisière. */
 export const TREES: TreeSpec[] = (() => {
   const rand = rng(2046);
   const out: TreeSpec[] = [];
@@ -171,28 +194,31 @@ export const TREES: TreeSpec[] = (() => {
     const [x, z] = polar(r, a);
     out.push({ x, z, r: size, h: 0.8 + size * 0.6 });
   };
-  // creux entre les ailes (hors porche)
-  add(9.0, deg(-30), 0.85);
-  add(9.0, deg(210), 0.8);
-  add(12.2, deg(-30), 0.7);
-  add(12.2, deg(210), 0.72);
-  // lisière
-  const N = 15;
+  // creux entre les ailes (le creux de l'entrée reste libre : porche, jardinières, allée)
+  for (const g of CREUX) {
+    if (dAng(g, ENTRY_ANGLE) < deg(20)) continue;
+    add(10.9, g, 0.86);
+    add(13.4, g, 0.76);
+  }
+  // de part et d'autre de l'allée d'accès
+  for (const sx of [-1, 1]) out.push({ x: sx * 5.7, z: PORCH_Z + 2.1, r: 0.8, h: 1.28 });
+  // lisière : pas d'arbre dans l'axe d'une aile ni sur l'allée d'accès
+  const N = 22;
   for (let i = 0; i < N; i++) {
-    const a = deg(-90 + (360 * i) / N + (rand() - 0.5) * 8);
-    const wob = (rand() - 0.5) * 0.9;
-    // pas d'arbre sur l'allée d'accès (vers +z)
-    const dA = Math.abs(Math.atan2(Math.sin(a - deg(90)), Math.cos(a - deg(90))));
-    if (dA < deg(17)) continue;
-    add(14.0 + wob, a, 0.62 + rand() * 0.34);
+    const a = deg(-90 + (360 * i) / N + (rand() - 0.5) * 7);
+    const wob = (rand() - 0.5) * 0.7;
+    const r = 0.62 + rand() * 0.34;
+    if (dAng(a, ENTRY_ANGLE) < deg(17)) continue;
+    if (ORDRE.some((slug) => dAng(a, ANGLE_AILE[slug]) < deg(15))) continue;
+    add(16.0 + wob, a, r);
   }
   return out;
 })();
 
 /** Jardinières verdigris de part et d'autre de la porte, avec leur acacia, comme dans la cour de la photographie. */
 export const PLANTERS = [
-  { x: -3.55, z: PORCH_Z + 0.35, w: 1.5, d: 0.7 },
-  { x: 3.55, z: PORCH_Z + 0.35, w: 1.5, d: 0.7 },
+  { x: -3.7, z: PORCH_Z + 0.35, w: 1.5, d: 0.7 },
+  { x: 3.7, z: PORCH_Z + 0.35, w: 1.5, d: 0.7 },
 ] as const;
 
 /** Silhouettes de visiteurs (échelle humaine) : monde (x, z) et taille relative. */
@@ -201,34 +227,44 @@ export interface FigureSpec {
   z: number;
   s: number;
 }
+/** Visiteurs d'une aile : (u le long de l'axe, v latéral, taille). Repli pour une salle sans liste. */
+const WING_FIGS: Partial<Record<SalleSlug, [number, number, number][]>> = {
+  numerique: [
+    [9.3, -2.0, 1],
+    [13.1, 1.8, 0.95],
+  ],
+  espace: [
+    [9.4, 2.0, 1.05],
+    [13.0, -1.9, 0.9],
+  ],
+  sante: [
+    [13.2, 1.9, 1],
+    [9.3, -1.8, 1.08],
+  ],
+  energie: [
+    [9.2, 1.9, 0.95],
+    [13.1, -1.8, 1],
+  ],
+};
+const WING_FIGS_DEFAULT: [number, number, number][] = [
+  [9.3, -1.9, 1],
+  [13.1, 1.8, 1],
+];
 export const FIGURES: FigureSpec[] = (() => {
   const f: FigureSpec[] = [
-    // hall
-    { x: -2.7, z: 1.9, s: 1 },
-    { x: 2.6, z: -1.2, s: 0.95 },
-    { x: 3.2, z: 2.4, s: 1.05 },
+    // hall, autour du cadran
+    { x: -4.3, z: 3.1, s: 1 },
+    { x: 4.4, z: -2.6, s: 0.95 },
+    { x: 3.4, z: 4.9, s: 1.05 },
+    { x: -3.0, z: -4.6, s: 1 },
     // porche et parvis
     { x: -0.8, z: PORCH_Z + 0.6, s: 1 },
     { x: 0.7, z: PORCH_Z + 1.9, s: 1.08 },
-    { x: -1.2, z: PORCH_Z + 4.8, s: 0.95 },
-    { x: 1.6, z: PORCH_Z + 6.2, s: 1 },
+    { x: -1.3, z: PORCH_Z + 5.0, s: 0.95 },
+    { x: 1.6, z: PORCH_Z + 6.4, s: 1 },
   ];
-  const wingFigs: Record<SalleSlug, [number, number, number][]> = {
-    energie: [
-      [7.0, -1.9, 1],
-      [9.8, 1.7, 0.7],
-    ],
-    sante: [
-      [10.0, 1.9, 1.05],
-      [6.9, -2.1, 0.95],
-    ],
-    communication: [
-      [10.2, -1.8, 1],
-      [7.0, 2.0, 1.1],
-    ],
-  };
   for (const slug of ORDRE) {
-    for (const [u, v, s] of wingFigs[slug]) {
+    for (const [u, v, s] of WING_FIGS[slug] ?? WING_FIGS_DEFAULT) {
       const [x, z] = toWorld(ANGLE_AILE[slug], u, v);
       f.push({ x, z, s });
     }
@@ -237,6 +273,6 @@ export const FIGURES: FigureSpec[] = (() => {
 })();
 
 /** Fenêtres à croisillons des murs latéraux : positions u le long de l'aile. */
-export const WINDOW_U = [6.9, 8.4, 9.9];
+export const WINDOW_U = [9.8, 11.4, 13.0];
 /** Fenêtre du fond de l'aile : positions v. */
-export const END_WINDOW_V = [-1.15, 1.15];
+export const END_WINDOW_V = [-1.4, 1.4];

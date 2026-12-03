@@ -28,6 +28,9 @@ interface Props {
   rootRef?: Ref<HTMLDivElement>;
 }
 
+/** Où mène la fin de la visite (le souvenir de 2046). */
+export const HREF_FIN = "/souvenir";
+
 function Arreter() {
   return (
     <svg width={18} height={18} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
@@ -113,7 +116,7 @@ export function Bar({ etape, narration: n, recitOuvert, onToggleRecit, onGo, cla
           <span className={styles.titre}>{suivante.nom}</span>
         </a>
       ) : (
-        <Link className={`${styles.nav} ${styles.next}`} href="/souvenir">
+        <Link className={`${styles.nav} ${styles.next}`} href={HREF_FIN}>
           <span className={styles.kicker}>
             Pour finir
             <Icon name="arrow-right" size={14} />

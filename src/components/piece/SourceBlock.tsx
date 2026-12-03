@@ -2,9 +2,20 @@ import { Icon } from "@/components/ui/Icon";
 import type { Piece, Source } from "@/data/collection";
 import styles from "./Cartel.module.css";
 
-/** Quelques sources sont en anglais : on le dit au lecteur d'écran (prononciation correcte). */
+/**
+ * La plupart des sources sont des pages en anglais (NASA, CERN, Nobel…) : on le dit au lecteur d'écran
+ * (prononciation correcte). Est français : un titre accentué, ou une page d'un site en .fr / fr.wikipedia.org.
+ */
 function langueDuTitre(s: Source): "en" | undefined {
-  return /masdar\.ae|fai\.org|gavi\.org|www\.who\.int/.test(s.url) ? "en" : undefined;
+  if (/[àâçéèêëîïôùûüœ]/i.test(s.titre)) return undefined;
+  try {
+    const hote = new URL(s.url).hostname;
+    if (hote.startsWith("fr.") || hote.endsWith(".fr")) return undefined;
+  } catch {
+    /* URL illisible : on ne déclare aucune langue */
+    return undefined;
+  }
+  return "en";
 }
 
 /**

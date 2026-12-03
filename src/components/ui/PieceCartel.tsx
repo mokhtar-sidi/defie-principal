@@ -3,7 +3,8 @@ import type { Piece } from "@/data/collection";
 import { StatusChip } from "./StatusChip";
 
 /**
- * Cartel de musée (fond papier, texte encre) : lieu · année, titre, statut, événement.
+ * Cartel de musée (fond papier, texte encre) : lieu · année, titre, statut, événement,
+ * puis la note de date (pour une réussite imaginée : « Date indicative… »).
  * Les actions (boutons, liens) se passent en children.
  */
 export function PieceCartel({

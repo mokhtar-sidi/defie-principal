@@ -14,7 +14,7 @@ import { OpacitySlider } from "@/components/ui/OpacitySlider";
 import SceneCanvas from "@/components/three/SceneCanvas";
 import { LabelsLayer } from "@/components/three/ModelLabel";
 import { POSES, type CameraPose, type LieuSlug } from "@/components/three/museumLayout";
-import { PIECE_CLE, getSalle, lienPiece, piecesDeSalle, type SalleSlug } from "@/data/collection";
+import { SALLES, getSalle, piecesDeSalle, type SalleSlug } from "@/data/collection";
 import { useQuality } from "@/lib/quality";
 import { ExplorePanel, type EnterTarget } from "./ExplorePanel";
 import { PlanGuide } from "./PlanGuide";
@@ -22,13 +22,13 @@ import { PLAN_DESCRIPTION, PlanPoster } from "./PlanPoster";
 import { PlanScene, type PlanSceneHandle } from "./PlanScene";
 import styles from "./PlanExperience.module.css";
 
-/** Destination et pose d'arrivée de chaque lieu cliquable. */
+/** Destination et pose d'arrivée de chaque lieu cliquable : une route par salle, la chronologie (hall) et la visite guidée (entrée). */
 const DEST: Record<EnterTarget, { href: string; pose: CameraPose; nom: string }> = {
-  energie: { href: "/salle/energie", pose: POSES.energie, nom: "la salle Énergie" },
-  sante: { href: "/salle/sante", pose: POSES.sante, nom: "la salle Santé" },
-  communication: { href: "/salle/communication", pose: POSES.communication, nom: "la salle Communication" },
-  hall: { href: lienPiece(PIECE_CLE, "plan"), pose: POSES.hall, nom: "la pièce n° 1, la clé" },
-  entree: { href: "/visite", pose: POSES.entree, nom: "l’entrée du musée" },
+  ...(Object.fromEntries(
+    SALLES.map((s) => [s.slug, { href: `/salle/${s.slug}`, pose: POSES[s.slug], nom: `la ${s.titre.charAt(0).toLowerCase()}${s.titre.slice(1)}` }]),
+  ) as Record<SalleSlug, { href: string; pose: CameraPose; nom: string }>),
+  hall: { href: "/chronologie", pose: POSES.hall, nom: "la chronologie, le cadran 2006 → 2046" },
+  entree: { href: "/visite", pose: POSES.entree, nom: "l’entrée du musée, début de la visite guidée" },
 };
 
 const COQUE_INITIALE = 0.4;
@@ -172,7 +172,7 @@ export function PlanExperience() {
               <HelpHint id="plan" onClose={fermerAide} />
             </>
           )}
-          <p className={styles.caption}>Maquette imaginée · les récits de 2027 à 2046 sont des scénarios imaginés.</p>
+          <p className={styles.caption}>Maquette imaginée · les récits de 2028 à 2046 sont des scénarios imaginés.</p>
         </div>
       </div>
 

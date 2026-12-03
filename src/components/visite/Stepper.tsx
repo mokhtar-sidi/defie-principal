@@ -7,6 +7,7 @@
 import type { MouseEvent } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { ETAPES, NB_ETAPES, TITRE_VISITE, etapeHref, type NumeroEtape } from "@/data/visite";
+import { titreEnDeuxLignes } from "./titre";
 import styles from "./Stepper.module.css";
 
 interface Props {
@@ -22,6 +23,8 @@ export function clicInterne(e: MouseEvent<HTMLAnchorElement>, aller: () => void)
   aller();
 }
 
+const titre = titreEnDeuxLignes(TITRE_VISITE);
+
 export function Stepper({ etape, onGo }: Props) {
   const courante = ETAPES[etape - 1];
   return (
@@ -29,7 +32,7 @@ export function Stepper({ etape, onGo }: Props) {
       <header className={styles.intro}>
         <p className={styles.kicker}>Visite guidée · environ 3 min</p>
         <h1 className={styles.h1}>
-          <span>Sur les traces</span> <span>de la clé</span>
+          <span>{titre[0]}</span> {titre[1] && <span>{titre[1]}</span>}
         </h1>
       </header>
 

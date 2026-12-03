@@ -35,6 +35,13 @@ const PATHS: Record<string, ReactNode> = {
       <path d="M12 11v11M8 22h8" />
     </>
   ),
+  orbit: (
+    <>
+      <circle cx="12" cy="12" r="4.6" />
+      <ellipse cx="12" cy="12" rx="10.2" ry="3.4" transform="rotate(-24 12 12)" />
+      <path d="M19.6 3.6v2.2M18.5 4.7h2.2" />
+    </>
+  ),
   landmark: <path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6" />,
   sparkle: <path d="M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z" />,
   play: <path d="M7 4.500v15l12-7.500z" fill="currentColor" />,

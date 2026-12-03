@@ -1,4 +1,5 @@
-import { PIECE_CLE, PIECE_ORIGINE, type Piece } from "@/data/collection";
+import type { Piece } from "@/data/collection";
+import { ETAPES, etapeHref } from "@/data/visite";
 import { lienRetour, type Origine } from "@/lib/navigation";
 
 const ORIGINES: readonly Origine[] = ["salle", "chronologie", "visite", "plan", "carnet", "souvenir", "accueil"];
@@ -9,16 +10,16 @@ export function origineValide(valeur: string | string[] | undefined): Origine | 
   return ORIGINES.find((o) => o === v);
 }
 
-/** Étape de la visite guidée correspondant à une fiche (/visite?etape=1..4). */
-const ETAPES_VISITE: Record<string, number> = { [PIECE_CLE]: 2, [PIECE_ORIGINE]: 3 };
-
 /**
  * Lien de retour de la fiche. Repose sur `lienRetour` ; seule précision ajoutée : depuis la visite guidée,
- * on revient à l'étape de cette pièce (et non au début du parcours).
+ * on revient à l'étape qui montre cette pièce (si c'en est une), et non au début du parcours.
+ * Aucune pièce n'est citée en dur : la correspondance vient des données de la visite.
  */
 export function retourFiche(from: Origine | undefined, piece: Piece): { href: string; label: string } {
   const retour = lienRetour(from, piece);
-  const etape = ETAPES_VISITE[piece.slug];
-  if (from === "visite" && etape) return { ...retour, href: `/visite?etape=${etape}` };
+  if (from === "visite") {
+    const etape = ETAPES.find((e) => e.piece === piece.slug);
+    if (etape) return { ...retour, href: etapeHref(etape.numero) };
+  }
   return retour;
 }

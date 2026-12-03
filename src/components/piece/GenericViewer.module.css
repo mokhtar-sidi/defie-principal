@@ -111,16 +111,36 @@
 
 .lightNote {
   position: absolute;
-  left: 14px;
-  bottom: 14px;
+  left: 50%;
+  bottom: 16px;
   z-index: 3;
+  width: min(100% - 28px, 34rem);
   margin: 0;
-  padding: 0.3rem 0.8rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: rgba(11, 11, 15, 0.7);
-  font-size: 0.875rem;
+  transform: translateX(-50%);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  text-align: center;
   color: var(--text-dim);
+  text-shadow: 0 1px 10px #000, 0 0 3px rgba(0, 0, 0, 0.9);
+}
+
+/* ── Version encastrée (panneau de la visite guidée) : commandes réduites à des icônes, pas de texte d'aide ── */
+.viewer[data-compact] {
+  min-height: 0;
+}
+.viewer[data-compact] .ui {
+  padding: 10px;
+}
+.viewer[data-compact] .hint {
+  display: none;
+}
+.viewer[data-compact] .lightNote {
+  bottom: 10px;
+  font-size: 0.8125rem;
+}
+.viewer[data-compact] .ui .ctlIcon {
+  width: 44px;
+  padding: 0;
 }
 
 @media (max-width: 960px) {

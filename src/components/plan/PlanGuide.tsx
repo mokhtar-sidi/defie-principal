@@ -8,6 +8,7 @@ import { useRef } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { StatusChip } from "@/components/ui/StatusChip";
+import { ANNEE_CHARNIERE, NB_IMAGINEES, NB_REELLES } from "@/data/collection";
 import { gsap, useGSAP } from "@/lib/gsap";
 import styles from "./PlanGuide.module.css";
 
@@ -61,9 +62,14 @@ export function PlanGuide() {
           ))}
         </ol>
         <Reveal delay={0.1} className={styles.honnetete}>
-          <p>
-            <strong>Le musée lui-même est imaginé.</strong> Les pièces de 2006 à 2021 racontent des faits documentés, sources à l’appui ; celles de 2029 à 2046 sont des scénarios imaginés.
-          </p>
+          <div className={styles.honneteTexte}>
+            <p>
+              <strong>Le musée lui-même est imaginé.</strong> Les {NB_REELLES}&nbsp;pièces de 2006 à 2024 racontent des faits documentés, sources à l’appui&nbsp;; les {NB_IMAGINEES}&nbsp;pièces de 2028 à 2046 sont des scénarios imaginés.
+            </p>
+            <p className={styles.cadranNote}>
+              Au centre du hall, le cadran 2006&nbsp;→&nbsp;2046 porte une encoche par pièce&nbsp;: {NB_REELLES}&nbsp;pleines, en laiton, pour les faits documentés&nbsp;; {NB_IMAGINEES}&nbsp;en pointillé pour les scénarios imaginés. L’aiguille marque {ANNEE_CHARNIERE}, la charnière.
+            </p>
+          </div>
           <div className={styles.chips}>
             <StatusChip statut="documente" />
             <StatusChip statut="imagine" />

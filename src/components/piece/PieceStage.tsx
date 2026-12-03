@@ -1,22 +1,15 @@
-import { PIECE_CLE, type Piece } from "@/data/collection";
+import type { Piece } from "@/data/collection";
 import GenericViewer from "./GenericViewer";
-import KeyViewer from "./KeyViewer";
 import styles from "./PieceView.module.css";
 
 /**
- * L'objet, à gauche : la clé a son visualiseur autonome (KeyViewer, agent « clé ») ;
- * les 11 autres pièces passent par GenericViewer (modèle du registre sur un socle rond).
+ * L'objet, à gauche : les 50 pièces passent par le même visualiseur (modèle du registre sur un socle rond).
+ * Pas de cas particulier : le registre fournit toujours un modèle (relief du pictogramme ou modèle sur mesure).
  */
 export function PieceStage({ piece }: { piece: Piece }) {
   return (
     <section className={styles.stage} aria-label={`Observer la pièce : ${piece.titreCourt}`}>
-      {piece.slug === PIECE_CLE ? (
-        <div className={styles.keyFrame}>
-          <KeyViewer />
-        </div>
-      ) : (
-        <GenericViewer slug={piece.slug} />
-      )}
+      <GenericViewer slug={piece.slug} />
     </section>
   );
 }

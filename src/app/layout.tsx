@@ -8,17 +8,21 @@ import "@fontsource/spectral/400-italic.css";
 import "@fontsource/spectral/500-italic.css";
 import "@fontsource-variable/source-sans-3/index.css";
 import "@/styles/globals.css";
+import { NB_IMAGINEES, NB_REELLES } from "@/data/collection";
+import { PERIODE_MUSEE, TITRE_MUSEE } from "@/data/story";
 import { QualityProvider } from "@/lib/quality";
 import { SiteHeader } from "@/components/ui/SiteHeader";
 import { SiteFooter } from "@/components/ui/SiteFooter";
 
+/** « Le musée des réussites de l'Humanité, 2006 → 2046 » */
+const MUSEE = `${TITRE_MUSEE}, ${PERIODE_MUSEE}`;
+
 export const metadata: Metadata = {
   title: {
-    default: "Mémoires de 2046 — le musée numérique des réussites humaines",
+    default: `Mémoires de 2046 — ${MUSEE}`,
     template: "%s · Mémoires de 2046",
   },
-  description:
-    "En 2026, l'Équipe 404 revient d'un voyage en 2046. Ses souvenirs s'effacent : elle ouvre un musée pour raconter les réussites humaines de 2006 à 2046. Suivez l'histoire d'une clé, de Nouakchott aux élèves d'une salle de lecture.",
+  description: `${MUSEE} : ${NB_REELLES} réussites réelles et ${NB_IMAGINEES} imaginées`,
   applicationName: "Mémoires de 2046",
   authors: [{ name: "Équipe 404" }],
 };

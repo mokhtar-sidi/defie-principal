@@ -306,7 +306,7 @@
   width: 100%;
   min-height: 52px;
 }
-.keyLink {
+.visitLink {
   display: flex;
   align-items: center;
   gap: 0.65rem;
@@ -316,10 +316,10 @@
   font-size: 0.96rem;
   text-decoration: none;
 }
-.keyLink:hover {
+.visitLink:hover {
   color: var(--ivory);
 }
-.keyLink:hover span {
+.visitLink:hover span {
   text-decoration: underline;
   text-underline-offset: 4px;
 }

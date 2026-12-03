@@ -121,14 +121,54 @@
   stroke: #a97f35;
   stroke-width: 1px;
 }
-.vitrine {
-  fill: #fbf8ef;
+/* le cadran 2006 → 2046 */
+.cadran circle:first-child {
+  stroke: var(--ink);
+  stroke-opacity: 0.5;
+  stroke-width: 0.9px;
+}
+.cadran path {
   stroke: var(--ink);
   stroke-width: 1px;
 }
-.key {
-  fill: none;
+.tickReal {
+  stroke: #c79d48;
+  stroke-width: 2.4px;
+}
+.dotImag {
+  fill: #4a4f9a;
+  stroke: none;
+}
+.hand {
   stroke: #a97f35;
+  stroke-width: 2px;
+}
+.flag {
+  fill: #c79d48;
+  stroke: var(--ink);
+  stroke-width: 0.7px;
+}
+.hub {
+  fill: #c79d48;
+  stroke: var(--ink);
+  stroke-width: 0.8px;
+}
+/* objets-repères */
+.strandA {
+  fill: none;
+  stroke: #5f9a84;
+  stroke-width: 3px;
+}
+.strandB {
+  fill: none;
+  stroke: #c79d48;
+  stroke-width: 3px;
+}
+.rung {
+  stroke-width: 1.4px;
+}
+.coil {
+  stroke: #c79d48;
   stroke-width: 1.6px;
 }
 .door {
@@ -144,6 +184,15 @@
 .landmark rect {
   stroke: var(--ink);
   stroke-width: 0.9px;
+}
+.landmark path {
+  stroke: var(--ink);
+  stroke-opacity: 0.6;
+  stroke-width: 0.8px;
+}
+.landmark .cell {
+  stroke: #efdba0;
+  stroke-width: 1px;
 }
 
 /* anneau de sélection / focus clavier : vert vif sur liseré sombre */

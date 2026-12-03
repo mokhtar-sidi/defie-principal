@@ -1,6 +1,6 @@
 import type { CSSProperties, PointerEvent, RefObject } from "react";
 import { Icon } from "@/components/ui/Icon";
-import { CHARNIERE, DEBUT, ENTREES, GRADUATIONS, fraction } from "./donnees";
+import { CHARNIERE, DEBUT, ENTREES, type Disposition } from "./donnees";
 import styles from "./Chronologie.module.css";
 
 export interface HudRefs {
@@ -17,19 +17,21 @@ export interface HudRefs {
 
 /**
  * Bandeau noir du bas (ordinateur seulement) : grande année repère, règle 2006 → 2046 (cliquer ou glisser à la souris),
- * boutons « Précédent / Suivant ». Les valeurs qui bougent au défilement sont écrites par `useFrise` (pas de re-rendu).
+ * boutons « Précédent / Suivant » titrés. Les valeurs qui bougent au défilement sont écrites par `useFrise` (pas de re-rendu).
  */
 export function Hud({
   refs,
-  visibles,
+  dispo,
   onAller,
   onRail,
 }: {
   refs: HudRefs;
-  visibles: ReadonlySet<string>;
+  dispo: Disposition;
   onAller: (sens: 1 | -1) => void;
   onRail: (e: PointerEvent<HTMLElement>) => void;
 }) {
+  const total = Math.max(dispo.total, 0.0001);
+  const f = (u: number) => Math.min(1, Math.max(0, u / total));
   return (
     <div ref={refs.racine} className={styles.hud} data-periode="documente">
       <div className={styles.hudAnnee} aria-hidden="true">
@@ -41,22 +43,27 @@ export function Hud({
         </span>
       </div>
 
-      <div ref={refs.rail} className={styles.rail} aria-hidden="true" onPointerDown={onRail} style={{ "--p": 0 } as CSSProperties}>
+      <div
+        ref={refs.rail}
+        className={styles.rail}
+        aria-hidden="true"
+        onPointerDown={onRail}
+        style={{ "--p": 0, "--fh": f(dispo.charniere) } as CSSProperties}
+      >
         <span className={styles.railLigne} />
         <span className={styles.railFait} />
-        {GRADUATIONS.map((a) => (
-          <span key={a} className={styles.railGrad} data-charniere={a === CHARNIERE} style={{ "--f": fraction(a) } as CSSProperties}>
+        {dispo.graduations.map((g) => (
+          <span key={g.annee} className={styles.railGrad} data-charniere={g.annee === CHARNIERE} style={{ "--f": f(g.u) } as CSSProperties}>
             <i />
-            <b>{a}</b>
+            <b>{g.annee}</b>
           </span>
         ))}
-        {ENTREES.map((p) => (
+        {ENTREES.filter((p) => dispo.placements[p.slug]).map((p) => (
           <span
             key={p.slug}
             className={styles.railPoint}
             data-statut={p.statut}
-            data-visible={visibles.has(p.slug)}
-            style={{ "--f": fraction(p.annee) } as CSSProperties}
+            style={{ "--f": f(dispo.placements[p.slug].u) } as CSSProperties}
           />
         ))}
         <span className={styles.railCurseur} />

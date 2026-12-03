@@ -1,19 +1,29 @@
 /**
- * Mise en espace de la salle « Pièce 360° » : le visiteur se tient au centre d'une rotonde,
- * les pièces sont posées sur leurs socles EN ARC autour de lui, face à lui.
+ * Mise en espace de la salle « Pièce 360° » : le visiteur se tient au centre d'une rotonde, les pièces sont posées
+ * sur leurs socles EN ANNEAU autour de lui, face à lui, dans l'ordre chronologique.
  *
- * Repère : le visiteur est en (0, EYE_Y, 0) ; l'avant est −Z. Un angle `theta` se compte depuis l'avant,
- * positif vers la droite (+X). Unités = mètres de scène ; les pièces sont à leur taille de MAQUETTE
- * (docs/CONTRACT.md) : hauteur de socle et distance s'adaptent à chaque objet pour une échelle crédible.
+ * Repère : le visiteur est en (0, EYE_Y, 0) ; l'avant est −Z ; la porte de sortie est derrière lui (+Z).
+ * Un angle `theta` se compte depuis l'avant, positif vers la droite (+X). Unités = mètres de scène.
+ *
+ * L'anneau commence juste après la porte (la première pièce est à la gauche de la porte) et se referme juste avant
+ * elle : on entre, on tourne la tête vers 2006, puis on suit le temps jusqu'à 2046 en faisant le tour de la salle.
+ *  - pas angulaire = min(40°, 340° / n) : 8 pièces à 40°, 16 pièces à ≈ 21° ;
+ *  - quand le pas est serré (voisins à moins de 1,7 m), les pièces alternent entre deux rayons (échiquier) ;
+ *  - les rayons, hauteurs de socle et cadrages s'adaptent à chaque pièce (échelle crédible).
  */
 import type { ExhibitMeta } from "@/components/exhibits/types";
 
 /** Hauteur d'yeux du visiteur. */
 export const EYE_Y = 1.55;
-/** Écart angulaire entre deux pièces voisines (une pièce toutes les deux travées de la rotonde). */
+/** Pas angulaire maximal entre deux pièces voisines. */
 export const ARC_STEP = (40 * Math.PI) / 180;
-/** Rayon d'implantation des socles ordinaires. */
+/** Secteur que l'anneau peut occuper au plus (le reste, autour de la porte, reste libre). */
+export const RING_SPAN = (340 * Math.PI) / 180;
+/** Rayon d'implantation des socles ordinaires, et décalage du second rayon quand les pièces alternent. */
 export const ARC_R = 3.15;
+export const STAGGER_R = 0.75;
+/** En dessous de cette distance entre deux voisines (m), les pièces alternent entre deux rayons. */
+const STAGGER_BELOW = 1.72;
 /** Rayon des vitrines : les très petits objets sont avancés vers le visiteur. */
 export const VITRINE_R = 1.72;
 /** Rotonde : nombre de travées et distance du visiteur au nu intérieur du mur. */
@@ -30,7 +40,7 @@ export interface SlotLayout {
   index: number;
   slug: string;
   display: ExhibitMeta["display"];
-  /** Angle depuis l'avant (−Z), positif vers +X. */
+  /** Angle depuis l'avant (−Z), positif vers +X, dans ]−π, π]. */
   theta: number;
   /** Distance au visiteur. */
   r: number;
@@ -62,6 +72,14 @@ export interface SlotLayout {
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
+/** Ramène un angle dans ]−π, π]. */
+export const wrapPi = (a: number) => {
+  let v = a % (2 * Math.PI);
+  if (v > Math.PI) v -= 2 * Math.PI;
+  if (v <= -Math.PI) v += 2 * Math.PI;
+  return v;
+};
+
 /** Hauteur de socle selon la taille réelle de l'objet : plus c'est petit, plus on le monte vers les yeux. */
 function plinthHeightFor(meta: ExhibitMeta): number {
   if (meta.display === "vitrine") return 1.06;
@@ -70,14 +88,22 @@ function plinthHeightFor(meta: ExhibitMeta): number {
   return lerp(0.98, 0.76, t);
 }
 
+/** Pas angulaire de l'anneau pour `n` pièces. */
+export const ringStep = (n: number) => (n <= 1 ? 0 : Math.min(ARC_STEP, RING_SPAN / n));
+
 export function computeSlots(metas: ExhibitMeta[]): SlotLayout[] {
   const n = metas.length;
+  const step = ringStep(n);
+  const gap = 2 * Math.PI - Math.max(0, n - 1) * step; // secteur libre, centré sur la porte (θ = π)
+  const stagger = n > 1 && 2 * ARC_R * Math.sin(step / 2) < STAGGER_BELOW;
+
   return metas.map((meta, index) => {
-    const theta = (index - (n - 1) / 2) * ARC_STEP;
+    const theta = wrapPi(Math.PI + gap / 2 + index * step);
     const display = meta.display;
     const vitrine = display === "vitrine";
     const hanging = display === "hanging";
-    const r = vitrine ? VITRINE_R : hanging ? ARC_R + 0.12 : ARC_R;
+    const outer = stagger && index % 2 === 1;
+    const r = vitrine ? VITRINE_R : (hanging ? ARC_R + 0.12 : ARC_R) + (outer ? STAGGER_R : 0);
     const x = r * Math.sin(theta);
     const z = -r * Math.cos(theta);
 
@@ -110,12 +136,15 @@ export function computeSlots(metas: ExhibitMeta[]): SlotLayout[] {
     // ancrage de l'étiquette : juste au-dessus de l'objet (dans la vitrine pour les petites pièces)
     const labelY = vitrine && glass ? plinthH + objH + 0.07 : top + 0.07;
 
-    // plus l'objet est petit, plus le regard « s'approche » (champ resserré) quand on le fixe
-    const zoomK = vitrine
+    // plus l'objet est petit, plus le regard « s'approche » (champ resserré) quand on le fixe ;
+    // les pièces du second rayon, plus lointaines, demandent un champ plus ouvert pour le même cadrage
+    let zoomK = vitrine
       ? clamp(0.27 + (meta.realSizeCm / 12) * 0.07, 0.27, 0.4)
       : hanging
         ? clamp(0.66 + objR * 0.5, 0.82, 0.97)
         : clamp(0.35 + 0.81 * Math.max(plinthR, objR * 1.05), 0.56, 1);
+    if (meta.generic) zoomK *= 0.92; // un relief plat se lit mieux de plus près
+    zoomK = clamp(zoomK * (r / ARC_R), 0.26, 1);
 
     return {
       index,
@@ -126,7 +155,7 @@ export function computeSlots(metas: ExhibitMeta[]): SlotLayout[] {
       x,
       z,
       rotY: -theta,
-      yaw: vitrine ? 0 : -0.46,
+      yaw: meta.yaw ?? (vitrine ? 0 : -0.46),
       plinthH,
       plinthR,
       round: !vitrine,
@@ -142,11 +171,3 @@ export function computeSlots(metas: ExhibitMeta[]): SlotLayout[] {
     };
   });
 }
-
-/** Ramène un angle dans ]−π, π]. */
-export const wrapPi = (a: number) => {
-  let v = a % (2 * Math.PI);
-  if (v > Math.PI) v -= 2 * Math.PI;
-  if (v <= -Math.PI) v += 2 * Math.PI;
-  return v;
-};

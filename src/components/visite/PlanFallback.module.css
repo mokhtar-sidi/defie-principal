@@ -24,6 +24,7 @@
   overflow: visible;
 }
 
+/* Nom d'une salle : repère visuel (aria-hidden), pas un bouton. La salle de l'étape = sélection : contour vert vif. */
 .tag {
   position: absolute;
   transform: translate(-50%, -50%);
@@ -39,24 +40,9 @@
   letter-spacing: 0.05em;
   text-transform: uppercase;
   white-space: nowrap;
-  cursor: pointer;
-  pointer-events: auto;
-  -webkit-tap-highlight-color: transparent;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  pointer-events: none;
 }
-.tag:hover {
-  background: var(--night-700);
-  border-color: rgba(243, 235, 216, 0.6);
-}
-/* Étape courante = sélection : contour vert vif (la sélection est aussi dite par le texte « Étape n sur 4 »). */
 .tag[data-active="true"] {
   background: var(--night-700);
   border-color: var(--lime-404);
-}
-
-@media (pointer: coarse) {
-  .tag {
-    min-height: 44px;
-    padding-inline: 0.9rem;
-  }
 }

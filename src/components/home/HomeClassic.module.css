@@ -1,6 +1,6 @@
 /* ═══ Accueil « classique » : défilement ordinaire, sans zone épinglée ni 3D ═══
    (mode léger, WebGL absent, échec de la scène). Mêmes textes, mêmes boutons, même ordre :
-   portrait → voyage → pièce n° 1 (photo de la clé) → trois salles. */
+   ouverture → voyage → souvenir de 2046 → question → salles. Aucune photographie : dessins au trait seulement. */
 
 .root {
   position: relative;
@@ -61,23 +61,18 @@
   margin: 0 auto;
 }
 .heroArt {
-  --fw: 100%;
   display: grid;
-  justify-items: start;
+  place-items: center;
   min-width: 0;
   margin: 0;
 }
-.tag {
-  margin-top: 0;
-  padding: 0.38rem 0.85rem 0.4rem;
-  background: var(--ink);
-  color: var(--ivory);
-  font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: 0.78rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  line-height: 1.3;
+/* silhouette du musée, au trait (couleur du trait = couleur du texte) */
+.drawing {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  color: rgba(20, 20, 27, 0.55);
 }
 
 /* ── Sections sombres ── */
@@ -99,23 +94,22 @@
   align-items: center;
   gap: clamp(1.6rem, 4vw, 4rem);
 }
-.keyFigure {
-  margin: 0;
-  min-width: 0;
-}
-.keyPhoto {
-  display: block;
+/* le souvenir : pictogramme de la pièce, dessiné à l'encre sur papier (pas de photographie) */
+.pictoPanel {
+  display: grid;
+  place-items: center;
+  justify-self: center;
   width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+  max-width: 30rem;
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(160deg, #f4efe2 0%, #ece5d4 100%);
+  color: var(--ink);
   border: 1px solid var(--line-strong);
   box-shadow: 0 30px 50px -28px rgba(0, 0, 0, 0.7);
 }
-.keyCaption {
-  margin-top: 0.6rem;
-  font-size: 0.92rem;
-  color: var(--text-dim);
+.picto {
+  width: min(52%, 220px);
+  height: auto;
 }
 
 @media (max-width: 760px) {
@@ -123,9 +117,12 @@
   .pieceGrid {
     grid-template-columns: minmax(0, 1fr);
   }
-  /* le portrait d'abord, le texte dessous */
+  /* l'illustration d'abord (modeste), le texte dessous */
   .heroArt {
     order: -1;
+  }
+  .drawing {
+    max-height: 30svh;
   }
   .hero {
     padding-top: calc(var(--header-h) + 14px);

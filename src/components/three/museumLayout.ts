@@ -2,16 +2,17 @@
  * Disposition de la maquette du musée — SOURCE UNIQUE pour toutes les scènes (accueil, plan, salle, visite).
  * Unités : mètres, repère Three.js (Y vers le haut).
  *
- * Plan en trèfle (version riche de MuseumBuilding, agent « plan ») : hall circulaire au centre, trois ailes à 120°,
- * porche d'entrée vers +Z (face au visiteur, porte verte). Aile Énergie dans l'axe de l'entrée (fond, −Z),
- * aile Santé à l'avant gauche (−X, +Z), aile Communication à l'avant droite (+X, +Z).
+ * Plan en croix à 45° (version riche de MuseumBuilding, agent « plan ») : hall circulaire à coupole au centre, quatre ailes
+ * sur les diagonales, porche d'entrée vers +Z (face au visiteur, porte verte) dans le creux entre les deux ailes avant.
+ * Sens de visite (horaire vu du dessus, en partant de l'avant gauche) : Numérique et IA (avant gauche, 135°), Espace et univers
+ * (arrière gauche, 225°), Santé et vivant (arrière droite, 315°), Énergie et planète (avant droite, 45°).
  *
  * Les scènes lisent ces valeurs au lieu de coder des coordonnées en dur : si la géométrie change,
  * on met à jour CE fichier, jamais les noms exportés.
  */
 import type { SalleSlug } from "@/data/collection";
 
-/** Un lieu de la maquette : les trois ailes, le hall et l'entrée (porte verte). */
+/** Un lieu de la maquette : les ailes, le hall et l'entrée (porte verte). */
 export type LieuSlug = SalleSlug | "hall" | "entree";
 
 export type Vec3 = [number, number, number];
@@ -26,18 +27,20 @@ export interface CameraPose {
 /** Dimensions de la maquette (m). */
 export const DIM = {
   /** Rayon extérieur du hall circulaire. */
-  hallR: 5.4,
-  hallH: 3.6,
+  hallR: 8,
+  hallH: 4,
   /** Longueur d'une aile au-delà du mur du hall. */
-  wingL: 6,
-  /** Largeur extérieure d'une aile. */
-  wingW: 7.2,
-  wingH: 3,
+  wingL: 6.2,
+  /** Largeur extérieure d'une aile (le porche de 5 m tient dans le creux entre les deux ailes avant). */
+  wingW: 6.4,
+  wingH: 3.2,
   porchW: 5,
   porchD: 2.8,
   porchH: 3.2,
   /** Distance du centre du hall à l'objet-repère de chaque aile. */
-  landmarkX: 8.4,
+  landmarkX: 11.1,
+  /** Rayon du socle rond de la maquette (porte ailes, porche, arbres) : à cadrer en entier. */
+  baseR: 18.6,
 } as const;
 
 /** Couleurs de la maquette au trait (sol clair, arêtes encre, porte verte patinée, laiton). */
@@ -63,11 +66,12 @@ export interface Lieu {
   decalage: [number, number];
 }
 
-/** Angle de l'axe de chaque aile dans le plan (x, z) : direction (cos θ, sin θ). */
+/** Angle de l'axe de chaque aile dans le plan (x, z) : direction (cos θ, sin θ). Croix à 45°, l'entrée (+Z, 90°) dans un creux. */
 export const ANGLE_AILE: Record<SalleSlug, number> = {
-  energie: -Math.PI / 2,
-  sante: (5 * Math.PI) / 6,
-  communication: Math.PI / 6,
+  numerique: (3 * Math.PI) / 4,
+  espace: (5 * Math.PI) / 4,
+  sante: (7 * Math.PI) / 4,
+  energie: Math.PI / 4,
 };
 
 /** Point (x, y, z) à la distance u du centre le long de l'axe d'une aile, décalé latéralement de v. */
@@ -79,38 +83,40 @@ export function surAile(slug: SalleSlug, u: number, y = 0, v = 0): Vec3 {
 const { landmarkX: LM, hallR, porchD } = DIM;
 
 export const LIEUX: Record<LieuSlug, Lieu> = {
-  energie: { slug: "energie", label: "Salle Énergie", centre: surAile("energie", LM, 1.7), ancre: surAile("energie", LM, 5.5), decalage: [64, -58] },
-  sante: { slug: "sante", label: "Salle Santé", centre: surAile("sante", LM, 1.7), ancre: surAile("sante", LM, 5.9), decalage: [-64, -58] },
-  communication: { slug: "communication", label: "Salle Communication", centre: surAile("communication", LM, 1.7), ancre: surAile("communication", LM, 5.9), decalage: [104, -26] },
-  hall: { slug: "hall", label: "Hall", centre: [0, 2.2, 0], ancre: [0, 6.6, 0], decalage: [-92, -58] },
-  entree: { slug: "entree", label: "Entrée", centre: [0, 1.6, hallR + porchD - 0.6], ancre: [0, 3.9, hallR + porchD + 1.0], decalage: [-120, 26] },
+  numerique: { slug: "numerique", label: "Numérique et IA", centre: surAile("numerique", LM, 1.7), ancre: surAile("numerique", LM, 5.9), decalage: [-96, -24] },
+  espace: { slug: "espace", label: "Espace et univers", centre: surAile("espace", LM, 1.7), ancre: surAile("espace", LM, 6.9), decalage: [-96, -34] },
+  sante: { slug: "sante", label: "Santé et vivant", centre: surAile("sante", LM, 1.7), ancre: surAile("sante", LM, 6.1), decalage: [96, -34] },
+  energie: { slug: "energie", label: "Énergie et planète", centre: surAile("energie", LM, 1.7), ancre: surAile("energie", LM, 5.8), decalage: [96, -24] },
+  hall: { slug: "hall", label: "Hall", centre: [0, 2.2, 0], ancre: [0, 7.6, 0], decalage: [-70, -62] },
+  entree: { slug: "entree", label: "Entrée", centre: [0, 1.6, hallR + porchD - 0.6], ancre: [0, 4.3, hallR + porchD + 1.0], decalage: [-110, 28] },
 };
 
 /** Ordre de lecture des lieux (listes, labels). */
-export const ORDRE_LIEUX: LieuSlug[] = ["entree", "hall", "energie", "sante", "communication"];
+export const ORDRE_LIEUX: LieuSlug[] = ["entree", "hall", "numerique", "espace", "sante", "energie"];
 
 /** Pose qui regarde une aile en biais depuis le côté du hall, en surplomb. */
 function poseAile(slug: SalleSlug): CameraPose {
-  const [px, , pz] = surAile(slug, 3.2, 0, -8.4);
-  return { position: [px, 8.2, pz], cible: surAile(slug, LM + 0.4, 1.3), fov: 40 };
+  const [px, , pz] = surAile(slug, 6, 0, -9.6);
+  return { position: [px, 9.4, pz], cible: surAile(slug, LM + 0.3, 1.3), fov: 40 };
 }
 
 /**
  * Poses de caméra nommées. `hero` : vue d'ensemble de l'accueil ; `ensemble` : plan du musée ;
- * `entree` : face à la porte verte ; `hall` : le hall (la clé) ; une pose par aile.
+ * `entree` : face à la porte verte ; `hall` : le hall (le cadran 2006 → 2046) ; une pose par aile.
  */
 export const POSES: Record<"hero" | "ensemble" | "entree" | "hall" | SalleSlug, CameraPose> = {
-  hero: { position: [12.5, 10.2, 22.5], cible: [0, 1.2, 0], fov: 36 },
-  ensemble: { position: [15.5, 26, 28], cible: [0, 0.6, 1.0], fov: 38 },
-  entree: { position: [3.6, 2.5, 17.8], cible: [0, 1.7, 8.2], fov: 40 },
-  hall: { position: [4.4, 5.6, 12.8], cible: [0, 1.5, 0], fov: 40 },
-  energie: poseAile("energie"),
+  hero: { position: [15, 12.2, 27], cible: [0, 1.2, 0], fov: 36 },
+  ensemble: { position: [18.5, 35, 33], cible: [0, 0.6, 1.0], fov: 38 },
+  entree: { position: [4.2, 2.8, 21.8], cible: [0, 1.8, 10.8], fov: 40 },
+  hall: { position: [6, 8.8, 17.5], cible: [0, 1.0, 0], fov: 40 },
+  numerique: poseAile("numerique"),
+  espace: poseAile("espace"),
   sante: poseAile("sante"),
-  communication: poseAile("communication"),
+  energie: poseAile("energie"),
 };
 
 /** Bornes des OrbitControls en vue d'ensemble (angle polaire en radians, distance en mètres). */
-export const LIMITES_ORBITE = { minPolar: 0.62, maxPolar: 1.2, minDistance: 12, maxDistance: 54 } as const;
+export const LIMITES_ORBITE = { minPolar: 0.62, maxPolar: 1.2, minDistance: 14, maxDistance: 70 } as const;
 
 /**
  * Éloigne la caméra quand l'écran est étroit (portrait) pour garder la maquette entière dans le cadre.

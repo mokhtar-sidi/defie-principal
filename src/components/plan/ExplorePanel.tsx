@@ -13,7 +13,7 @@ import { useId, useState, type CSSProperties, type KeyboardEvent, type MouseEven
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { StatusChip } from "@/components/ui/StatusChip";
-import { PIECES, PIECE_CLE, SALLES, getSalle, lienPiece, piecesDeSalle, type Piece, type SalleSlug, type Statut } from "@/data/collection";
+import { PIECES, SALLES, getSalle, lienPiece, piecesDeSalle, type Piece, type SalleSlug, type Statut } from "@/data/collection";
 import type { LieuSlug } from "@/components/three/museumLayout";
 import styles from "./ExplorePanel.module.css";
 
@@ -108,7 +108,7 @@ export function ExplorePanel({ hover, onHover, selected, onSelect, onEnter }: Ex
   const [open, setOpen] = useState(true); // feuille mobile
   const [epoques, setEpoques] = useState<Statut[]>([]);
 
-  const cible = getSalle(selected ?? "energie")!;
+  const cible = getSalle(selected ?? SALLES[0].slug)!;
   const onTabKey = (e: KeyboardEvent<HTMLButtonElement>) => {
     const i = TABS.findIndex((t) => t.id === tab);
     let n = i;
@@ -273,15 +273,15 @@ export function ExplorePanel({ hover, onHover, selected, onSelect, onEnter }: Ex
               <Icon name="arrow-right" size={18} />
             </Link>
           ) : (
-            <Link href="/chronologie" className={`btn btn--primary ${styles.primary}`}>
+            <Link href="/chronologie" className={`btn btn--primary ${styles.primary}`} onClick={(e) => onEnter("hall", e)}>
               Ouvrir la chronologie
               <Icon name="arrow-right" size={18} />
             </Link>
           )}
         </div>
-        <Link href={lienPiece(PIECE_CLE, "plan")} className={styles.keyLink} onClick={(e) => onEnter("hall", e)}>
-          <Icon name="key" size={18} />
-          <span>Commencer par la pièce n°&nbsp;1&nbsp;: la clé</span>
+        <Link href="/visite" className={styles.visitLink} onClick={(e) => onEnter("entree", e)}>
+          <Icon name="play" size={16} />
+          <span>Commencer la visite guidée</span>
         </Link>
       </div>
     </section>

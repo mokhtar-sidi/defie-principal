@@ -3,8 +3,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { SaveToNotebook } from "@/components/ui/SaveToNotebook";
 import { StatusChip } from "@/components/ui/StatusChip";
-import { PIECE_CLE, PIECE_ORIGINE, getPiece, getSalle, lienPiece, type Piece } from "@/data/collection";
-import { MENTION_RECIT } from "@/data/story";
+import { PIECE_SOUVENIR, getPiece, getSalle, lienPiece, type Piece } from "@/data/collection";
 import type { Origine } from "@/lib/navigation";
 import { SourceBlock } from "./SourceBlock";
 import { TitreSansCoupure, typo } from "./typo";
@@ -15,16 +14,15 @@ const delai = (n: number) => Math.min(n * 0.07, 0.6);
 
 /**
  * Le cartel : papier, encre. Salle, date et statut en blocs-étiquettes encre, titre (h1), lieu, événement,
- * récit en phrases courtes, taille réelle, source (pièces documentées) ou bandeau « Scénario imaginé », actions.
- * L'action principale est « arrimée » en bas de l'écran (ordinateur) tant que le cartel n'est pas lu en entier.
+ * récit en phrases courtes, taille, source (pièces réelles) ou bandeau « Scénario imaginé » (pièces imaginées), actions.
+ * L'action principale est unique : elle mène à la pièce associée (réalisation réelle ↔ futur imaginé) ;
+ * elle est « arrimée » en bas de l'écran (ordinateur) tant que le cartel n'est pas lu en entier.
  */
 export function Cartel({ piece, from }: { piece: Piece; from?: Origine }) {
   const salle = getSalle(piece.salle);
   const associee = getPiece(piece.associeA);
-  const estCle = piece.slug === PIECE_CLE;
-  const documente = piece.statut === "documente";
+  const imagine = piece.statut === "imagine";
   const lienAssociee = associee ? lienPiece(associee.slug, from) : undefined;
-  const lienOrigine = lienPiece(PIECE_ORIGINE, from);
 
   return (
     <article className={`cartel on-paper ${styles.paper}`} aria-labelledby="piece-titre">
@@ -43,7 +41,7 @@ export function Cartel({ piece, from }: { piece: Piece; from?: Origine }) {
       </Reveal>
 
       <Reveal delay={delai(2)}>
-        <h1 id="piece-titre" className={styles.title}>
+        <h1 id="piece-titre" className={styles.title} data-long={piece.titre.length > 32 ? "true" : undefined}>
           <TitreSansCoupure texte={piece.titre} />
         </h1>
       </Reveal>
@@ -51,21 +49,13 @@ export function Cartel({ piece, from }: { piece: Piece; from?: Origine }) {
         {typo(piece.lieu)}
       </Reveal>
 
-      {!documente && (
+      {imagine && (
         <Reveal delay={delai(3)}>
           <div className={styles.banner}>
             <Icon name="sparkle" size={22} />
             <div>
               <p className={styles.bannerTitle}>Scénario imaginé&nbsp;— ceci n’existe pas encore</p>
-              <p className={styles.bannerText}>
-                {estCle ? (
-                  <>
-                    <strong>{MENTION_RECIT}</strong>&nbsp;: la gardienne, son école et sa clé sont inventées.
-                  </>
-                ) : (
-                  "Un futur possible, inspiré d’une réalisation documentée."
-                )}
-              </p>
+              <p className={styles.bannerText}>Un futur possible, inspiré d’une réalisation réelle.</p>
             </div>
           </div>
         </Reveal>
@@ -91,11 +81,12 @@ export function Cartel({ piece, from }: { piece: Piece; from?: Origine }) {
       <Reveal as="p" className={styles.size} delay={delai(6)}>
         <Icon name="hand" size={20} />
         <span>
-          <strong>Taille réelle&nbsp;:</strong> {typo(piece.tailleReelle)}
+          {/* Un objet imaginé n'a pas de taille « réelle » : on parle d'une taille envisagée */}
+          <strong>{imagine ? "Taille envisagée" : "Taille réelle"}&nbsp;:</strong> {typo(piece.tailleReelle)}
         </span>
       </Reveal>
 
-      {documente && (
+      {!imagine && (
         <Reveal delay={delai(6)}>
           <SourceBlock piece={piece} />
         </Reveal>
@@ -103,30 +94,29 @@ export function Cartel({ piece, from }: { piece: Piece; from?: Origine }) {
 
       {/* L'action principale : unique, arrimée en bas de l'écran sur ordinateur */}
       <div className={styles.dock}>
-        {estCle ? (
-          <Link href="/souvenir" className={`btn btn--ink ${styles.main}`}>
-            Retrouver le souvenir
+        {lienAssociee && associee && (
+          <Link href={lienAssociee} className={`btn btn--ink ${styles.main}`}>
+            <span className={styles.mainText}>
+              <span className={styles.mainLabel}>{imagine ? "Comprendre l’origine" : "Voir le futur imaginé"}</span>
+              <span className={styles.mainSub}>
+                <span className="sr-only">&nbsp;: </span>
+                {typo(associee.titreCourt)}
+                <span aria-hidden="true"> · </span>
+                <span className="sr-only">, </span>
+                {associee.annee}
+              </span>
+            </span>
             <Icon name="arrow-right" size={20} />
           </Link>
-        ) : (
-          lienAssociee &&
-          associee && (
-            <Link href={lienAssociee} className={`btn btn--ink ${styles.main}`}>
-              {documente ? "Imaginer la suite" : "Comprendre l’origine de cette histoire"}
-              <Icon name="arrow-right" size={20} />
-              <span className="sr-only"> : {typo(associee.titre)}</span>
-            </Link>
-          )
         )}
       </div>
 
       <Reveal className={styles.actions} delay={delai(6)}>
         <SaveToNotebook slug={piece.slug} onPaper className={`btn btn--ghost ${styles.full}`} />
-        {estCle && (
-          <Link href={lienOrigine} className={styles.textLink}>
-            Comprendre l’origine de cette histoire
+        {piece.slug === PIECE_SOUVENIR && (
+          <Link href="/souvenir" className={styles.textLink}>
+            Retrouver le souvenir de 2046
             <Icon name="arrow-right" size={18} />
-            <span className="sr-only"> : la centrale solaire de Nouakchott, 2013</span>
           </Link>
         )}
       </Reveal>

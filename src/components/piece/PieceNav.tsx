@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
-import { getSalle, lienPiece, piecesDeSalle, type Piece } from "@/data/collection";
+import { getSalle, lienPiece, type Piece } from "@/data/collection";
 import type { Origine } from "@/lib/navigation";
 import { typo } from "./typo";
+import { voisinesDeSalle } from "./voisines";
 import styles from "./PieceNav.module.css";
 
 /**
@@ -30,11 +31,8 @@ export function Sortir({ href, label }: { href: string; label: string }) {
  */
 export function Pager({ piece, from }: { piece: Piece; from?: Origine }) {
   const salle = getSalle(piece.salle);
-  const liste = piecesDeSalle(piece.salle);
-  const i = liste.findIndex((p) => p.slug === piece.slug);
-  if (liste.length < 2 || i < 0) return null;
-  const precedente = liste[(i - 1 + liste.length) % liste.length];
-  const suivante = liste[(i + 1) % liste.length];
+  const { precedente, suivante } = voisinesDeSalle(piece);
+  if (!precedente || !suivante) return null;
 
   return (
     <nav className={styles.pager} aria-label={`Autres pièces de la salle ${salle?.nom ?? ""}`.trim()}>

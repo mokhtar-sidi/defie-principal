@@ -3,7 +3,7 @@
 /**
  * Qualité d'affichage : 3D / mode léger, WebGL, réduction des animations, palier de performance.
  *  - mode "3d"    : scènes Three.js si WebGL est disponible
- *  - mode "light" : images légères (mêmes informations, mêmes actions)
+ *  - mode "light" : version légère sans 3D, en dessins (mêmes informations, mêmes actions)
  * Forçage pour les tests : ?mode=light  ou  ?mode=3d  (mémorisé).
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";

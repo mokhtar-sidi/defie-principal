@@ -1,10 +1,13 @@
 /**
- * Écrans terminal de RÉFÉRENCE (80 colonnes) du défi « curl-moi ça ».
- * Fabriqués à partir des VRAIES données du musée (src/data/*.ts) : slugs, titres, années, sources, étapes.
+ * Écrans terminal de RÉFÉRENCE (80 colonnes) du défi « curl-moi ça » :
+ * « Le musée des réussites de l'Humanité, 2006 → 2046 » (50 pièces, 4 salles, la visite « La route de la Lune »,
+ * le souvenir de 2046 : la base lunaire).
+ * Fabriqués à partir des VRAIES données du musée (src/data/*.ts) : slugs, titres, années, sources, étapes, repères.
  * Servent (1) d'exemples à la spécification OpenAPI, (2) de maquette cible pour l'équipe qui code les routes.
  *
- * Fonctions pures : (données) → { nom: { plain, ansi } }. Chaque ligne est vérifiée ≤ 78 colonnes
- * (marge de 2 colonnes : certaines consoles Windows ajoutent une ligne vide à 80 colonnes pile).
+ * Fonctions pures : (données) → { nom: { plain, ansi } }. Chaque ligne est vérifiée : ≤ 78 colonnes (marge de 2 :
+ * certaines consoles Windows ajoutent une ligne vide à 80 pile), NFC, aucune balise HTML, aucun émoji, aucune
+ * espace insécable ; chaque fiche « imaginée » le dit, chaque fiche « documentée » montre sa source.
  */
 export const LARGEUR = 78;
 export const HOTE = "https://votre-site";
@@ -12,16 +15,25 @@ export const HOTE = "https://votre-site";
 /* ───────────── couleurs (SGR 256 couleurs, jamais de déplacement de curseur sur les écrans fixes) ───────────── */
 export const JETONS = {
   titre: { sgr: "1;38;5;178", usage: "titres, nom du musée (laiton, gras)" },
-  accent: { sgr: "38;5;178", usage: "filets, puces, accents (laiton)" },
-  laiton: { sgr: "38;5;178", usage: "aile Énergie, objets en laiton (idem accent)" },
+  accent: { sgr: "38;5;178", usage: "filets, puces, années, citations (laiton)" },
   commande: { sgr: "1;38;5;116", usage: "commandes à copier (cyan clair, gras)" },
   documente: { sgr: "38;5;72", usage: "« histoire documentée » (vert patiné)" },
-  imagine: { sgr: "38;5;141", usage: "« scénario imaginé » (indigo clair)" },
+  imagine: { sgr: "38;5;141", usage: "« scénario imaginé », « récit imaginé » (lavande)" },
   selection: { sgr: "1;38;5;154", usage: "SÉLECTION seulement : étape courante, pièce gardée (vert vif Équipe 404)" },
-  discret: { sgr: "38;5;245", usage: "texte secondaire, slugs, légendes (gris)" },
+  discret: { sgr: "38;5;245", usage: "texte secondaire, slugs, légendes, croquis au crayon (gris)" },
   erreur: { sgr: "1;38;5;203", usage: "erreurs (rouge doux)" },
-  indigo: { sgr: "38;5;105", usage: "aile Communication, panneaux (indigo clair)" },
-  porte: { sgr: "1;38;5;72", usage: "porte verte patinée" },
+  numerique: { sgr: "38;5;105", usage: "aile 01 · Numérique et IA (indigo clair)" },
+  espace: { sgr: "38;5;173", usage: "aile 02 · Espace et univers (terre cuite)" },
+  sante: { sgr: "38;5;108", usage: "aile 03 · Santé et vivant (vert sauge)" },
+  energie: { sgr: "38;5;179", usage: "aile 04 · Énergie et planète (laiton clair)" },
+  porte: { sgr: "1;38;5;72", usage: "porte verte patinée (entrée du plan)" },
+  sol: { sgr: "38;5;250", usage: "sol lunaire, modules de la base (gris clair)" },
+  panneau: { sgr: "38;5;62", usage: "panneaux solaires des crêtes (indigo)" },
+  terre: { sgr: "38;5;33", usage: "la Terre : océans (bleu)" },
+  continent: { sgr: "38;5;71", usage: "la Terre : continents (vert moyen, jamais le vert vif)" },
+  nuage: { sgr: "38;5;255", usage: "la Terre : nuages ; étoiles (blanc)" },
+  glace: { sgr: "38;5;153", usage: "glace du cratère (bleu glacier)" },
+  hublot: { sgr: "1;38;5;221", usage: "hublots éclairés, plasma (jaune chaud)" },
 };
 const ESC = "\x1b[";
 const peindre = (couleur) =>
@@ -47,6 +59,7 @@ const centre = (s, n) => {
   return " ".repeat(a) + s + " ".repeat(t - a);
 };
 const rep = (c, n) => c.repeat(Math.max(0, n));
+const premierMot = (s) => s.split(" ")[0];
 
 function couper(texte, largeur) {
   const mots = typo(texte).split(" ").filter(Boolean);
@@ -71,7 +84,7 @@ function couperEn(texte, n, max) {
   }
   return couper(texte, max);
 }
-/** Coupe une URL (ou un slug) sans espace : après / - _ . ? & = quand c'est possible, jamais au milieu d'un mot court. */
+/** Coupe une URL (ou un slug) sans espace : après / - _ . ? & = quand c'est possible. */
 function couperDur(s, largeur) {
   const out = [];
   let reste = s;
@@ -101,6 +114,10 @@ class Toile {
       if (this.rows[r] && c + i >= 0 && c + i < this.w) this.rows[r][c + i] = { ch, t };
     });
   }
+  /** Dessin multicolore : `jeton(ch)` choisit la couleur de chaque caractère ; les espaces sont transparents. */
+  sprite(r, c, lignes, jeton) {
+    lignes.forEach((l, i) => [...l].forEach((ch, j) => ch !== " " && this.put(r + i, c + j, ch, jeton(ch))));
+  }
   rendu(k) {
     return this.rows.map((row) => {
       let dernier = row.length - 1;
@@ -125,9 +142,197 @@ class Toile {
   }
 }
 
+/** Petit dessin (liste de lignes) : couleur par défaut + couleurs par caractère ; les espaces restent sans couleur. */
+const dessin =
+  (lignes, defaut, carte = {}) =>
+  (k) =>
+    lignes.map((l) => {
+      let out = "";
+      let cur = null;
+      let buf = "";
+      const flush = () => {
+        if (buf) out += cur ? k[cur](buf) : buf;
+        buf = "";
+      };
+      for (const ch of l.replace(/\s+$/, "")) {
+        const t = ch === " " ? null : (carte[ch] ?? defaut);
+        if (t !== cur) {
+          flush();
+          cur = t;
+        }
+        buf += ch;
+      }
+      flush();
+      return out;
+    });
+
+/* ───────────── dessins ───────────── */
+/** Disque de la Terre (w colonnes × h lignes) en demi-blocs ; océans █ ▀ ▄, continents ▓, nuages ░ (jamais sur le bord). */
+function disqueTerre(w, h) {
+  const a = w / 2;
+  const b = h / 2;
+  const dedans = (x, y) => ((x - a) / a) ** 2 + ((y - b) / b) ** 2 <= 1;
+  const tache = (u, v, liste) => liste.some(([cu, cv, ru, rv]) => ((u - cu) / ru) ** 2 + ((v - cv) / rv) ** 2 <= 1);
+  const CONTINENTS = [
+    [-0.45, -0.35, 0.28, 0.3],
+    [0.15, 0.05, 0.2, 0.5],
+    [0.5, -0.45, 0.25, 0.2],
+  ];
+  const NUAGES = [
+    [-0.05, -0.62, 0.3, 0.1],
+    [0.45, 0.3, 0.2, 0.1],
+  ];
+  return Array.from({ length: h }, (_, y) =>
+    Array.from({ length: w }, (_, x) => {
+      const haut = dedans(x + 0.5, y + 0.25);
+      const bas = dedans(x + 0.5, y + 0.75);
+      if (haut && bas) {
+        const u = (x + 0.5 - a) / a;
+        const v = (y + 0.5 - b) / b;
+        if (u * u + v * v > 0.6) return "█";
+        return tache(u, v, NUAGES) ? "░" : tache(u, v, CONTINENTS) ? "▓" : "█";
+      }
+      return haut ? "▀" : bas ? "▄" : " ";
+    }).join(""),
+  );
+}
+const couleurTerre = (ch) => (ch === "▓" ? "continent" : ch === "░" ? "nuage" : "terre");
+
+/** Emblème de chaque salle (son objet du plan) : dessiné à droite du cartel des pièces. */
+const EMBLEMES = {
+  numerique: dessin(["  ╭───────╮", "  │ ───── │", "  │ ▒▒▒▒▒ │", "  │ ▒▒▒▒▒ │", "  │ ▒▒▒▒▒ │", "  │   ○   │", "  ╰───────╯"], "numerique", { "▒": "discret" }),
+  espace: dessin(["", "      ▄▄▄▄▄", "  ╭─▄███████▄─╮", "  ╰─▀███████▀─╯", "      ▀▀▀▀▀"], "espace"),
+  sante: dessin(["  ╲━━━━━╱", "   ╲━━━╱", "    ╲━╱", "     ╳", "    ╱━╲", "   ╱━━━╲", "  ╱━━━━━╲"], "sante"),
+  energie: dessin(["     ▄▄▄▄▄▄", "   ▄█▀▀  ▀▀█▄", "  █   ░▒▒░   █", "   ▀█▄▄  ▄▄█▀", "     ▀▀▀▀▀▀"], "energie", { "░": "hublot", "▒": "hublot" }),
+};
+/** Les quatre étapes de « La route de la Lune » ont leur propre dessin. */
+const ARTS_PIECES = {
+  "curiosity-2012": dessin(["        ▄█▄", "         ┃", "  ┌──────┸──┐", "  │▒▒▒▒▒▒▒▒▒├──╮", "  └┬───┬───┬┘  ╹", "   ●   ●   ●"], "espace", { "●": "discret" }),
+  "fusees-reutilisables-2015": dessin(["      ╓╖", "      ║║", "      ║║", "      ║║", "     ╱║║╲", "    ╱ ▀▀ ╲", "  ▔▔▔▔▔▔▔▔▔▔"], "sol", { "▀": "hublot", "▔": "discret" }),
+  "chandrayaan-3-2023": dessin(["       ╻", "    ┌──┸──┐", "    │▓▓▓▓▓│", "    └┬───┬┘", "    ╱│   │╲", "  ▔▔▔▔▔▔▔▔▔▔▔"], "sol", { "▓": "energie", "▔": "discret" }),
+  "base-lunaire-2046": dessin(["   ▄▄▄   ▄▄▄", "    │     │", " ╭──┴─╮ ╭─┴──╮", " │●  ●├═┤●  ●│", " ╰────╯ ╰────╯", "▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔"], "sol", { "▄": "panneau", "●": "hublot", "▔": "discret" }),
+};
+const artDe = (p) => ARTS_PIECES[p.slug] ?? EMBLEMES[p.salle] ?? null;
+
+/** La Terre se lève au-dessus de l'horizon lunaire (bannière d'accueil, 17 × 8). */
+function artAccueil(k) {
+  const t = new Toile(17, 8);
+  for (const [r, c] of [[0, 0], [0, 15], [2, 15], [3, 0]]) t.put(r, c, "·", "nuage");
+  t.sprite(1, 2, disqueTerre(12, 6), couleurTerre);
+  for (const r of [5, 6, 7]) t.put(r, 0, rep(" ", 17));
+  t.put(5, 0, rep("▔", 16), "sol");
+  t.put(5, 4, "╭───╮ ╭───╮", "sol");
+  t.put(6, 4, "│ ● ├═┤ ● │", "sol");
+  t.put(7, 4, "╰───╯ ╰───╯", "sol");
+  t.put(6, 6, "●", "hublot");
+  t.put(6, 12, "●", "hublot");
+  return t.rendu(k);
+}
+
+/**
+ * La scène du souvenir de 2046 (74 × 12) : crêtes et panneaux à gauche, la Terre qui se lève au centre,
+ * modules habités à droite, cratère et glace au premier plan.
+ * etat : { montee 0..5 (lignes de Terre au-dessus de l'horizon), couleur (false = croquis au crayon),
+ *          hublots 0..5 allumés, etoiles 0..8, etiquettes, legende }
+ */
+const ETOILES = [[0, 25], [1, 49], [0, 60], [2, 72], [3, 23], [1, 67], [3, 48], [0, 47]];
+const HUBLOTS = [[5, 53], [5, 55], [5, 61], [5, 63], [5, 69]];
+function scene(k, R, etat) {
+  const W = 74;
+  const HORIZON = 5;
+  const t = new Toile(W, 12);
+  const c = (j) => (etat.couleur ? j : "discret");
+  ETOILES.slice(0, etat.etoiles ?? ETOILES.length).forEach(([r, col]) => t.put(r, col, "·", c("nuage")));
+  // la Terre (disque 20 × 8), centrée sur la colonne 37 ; le sol cache ce qui est sous l'horizon
+  t.sprite(HORIZON - etat.montee, 27, disqueTerre(20, 8), (ch) => c(couleurTerre(ch)));
+  for (let r = HORIZON; r < 12; r++) t.put(r, 0, rep(" ", W));
+  // horizon (ligne au sommet de la rangée 5)
+  t.put(HORIZON, 0, rep("▔", W), c("sol"));
+  // crête 1 (deux rangées) et crête 2 (une rangée), panneaux sur mâts
+  t.put(4, 3, "╱", c("sol"));
+  t.put(3, 4, "╱▔▔▔╲", c("sol"));
+  t.put(4, 9, "╲", c("sol"));
+  t.put(HORIZON, 3, rep(" ", 7));
+  t.put(4, 12, "╱▔▔▔▔▔╲", c("sol"));
+  t.put(HORIZON, 12, rep(" ", 7));
+  t.put(2, 6, "│", c("sol"));
+  t.put(1, 5, "▄▄▄", c("panneau"));
+  t.put(3, 15, "│", c("sol"));
+  t.put(2, 14, "▄▄▄", c("panneau"));
+  // modules habités, reliés par des sas
+  t.put(4, 51, "╭─────╮ ╭─────╮ ╭───╮", c("sol"));
+  t.put(5, 51, "│     ├═┤     ├═┤   │", c("sol"));
+  t.put(6, 51, "╰─────╯ ╰─────╯ ╰───╯", c("sol"));
+  t.put(3, 60, "╻", c("sol"));
+  HUBLOTS.forEach(([r, col], i) => t.put(r, col, i < (etat.hublots ?? 0) ? "●" : "○", i < (etat.hublots ?? 0) ? c("hublot") : "discret"));
+  // cratère au premier plan, glace au fond
+  t.put(7, 7, rep("▁", 17), c("sol"));
+  t.put(8, 6, "╱", c("sol"));
+  t.put(8, 8, "░▒░░▒▒░░░▒░░▒▒░", c("glace"));
+  t.put(8, 24, "╲", c("sol"));
+  t.put(9, 6, "╲" + rep("▁", 17) + "╱", c("sol"));
+  for (const [r, col] of [[6, 30], [7, 44], [9, 38], [10, 58], [7, 69], [10, 16]]) t.put(r, col, "·", "discret");
+  // repères (étiquettes avec trait de rappel)
+  if (etat.etiquettes) {
+    const [r1, r2, r3] = R.map((x) => net(x.court).toLowerCase());
+    t.put(0, 2, "① " + r1, "accent");
+    t.put(8, 28, "◂ ② " + r2, "accent");
+    t.put(2, 53, "③ " + r3, "accent");
+    t.put(3, 55, "╵", "discret");
+  }
+  if (etat.legende) t.put(11, 0, centre(etat.legende, W), etat.couleur ? "accent" : "discret");
+  return t.rendu(k).map((l) => (l ? "  " + l : ""));
+}
+
+function planAscii(k, SALLES, piecesDeSalle) {
+  const W = 75;
+  const X = 37; // axe de l'entrée
+  const t = new Toile(W, 14);
+  const [a, b, c, d] = SALLES; // 01 et 02 au fond, 03 et 04 de part et d'autre de l'entrée
+  const jeton = (s) => (JETONS[s.slug] ? s.slug : "accent");
+  const IW = 26; // largeur intérieure d'une aile
+  const objet = (s) => net(s.objetDuPlan).replace(/^./, (x) => x.toLowerCase());
+  const aile = (r, col, s, raccord, bas) => {
+    const j = jeton(s);
+    const coin = raccord - col - 1;
+    const bord = (g, m, dr) => g + rep("─", coin) + m + rep("─", IW - coin - 1) + dr;
+    t.put(r, col, bas ? bord("┌", "┴", "┐") : "┌" + rep("─", IW) + "┐", j);
+    t.put(r + 1, col, "│" + centre(`${s.numero} · ${net(s.nom).toUpperCase()}`, IW) + "│", j);
+    t.put(r + 2, col, "│" + centre(objet(s), IW) + "│", j);
+    t.put(r + 3, col, bas ? "└" + rep("─", IW) + "┘" : bord("└", "┬", "┘"), j);
+  };
+  const G = 14; // raccord des ailes de gauche ; celles de droite en 2X − G (symétrie)
+  const D = 2 * X - G;
+  if (a) aile(0, 1, a, G, false);
+  if (b) aile(0, W - 2 - IW - 1, b, D, false);
+  // hall
+  t.put(4, G, "│", "discret");
+  t.put(4, D, "│", "discret");
+  t.put(4, X - 8, "╭" + rep("─", 15) + "╮", "accent");
+  t.put(5, G, "╰" + rep("─", X - 8 - G - 1), "discret");
+  t.put(5, X - 8, "┤" + rep(" ", 15) + "├", "accent");
+  t.put(5, X + 9, rep("─", D - X - 9) + "╯", "discret");
+  t.put(6, X - 8, "│" + centre("HALL", 15) + "│", "accent");
+  t.put(7, G, "╭" + rep("─", X - 8 - G - 1), "discret");
+  t.put(7, X - 8, "┤" + centre("départ", 15) + "├", "accent");
+  t.put(7, X + 9, rep("─", D - X - 9) + "╮", "discret");
+  t.put(8, G, "│", "discret");
+  t.put(8, D, "│", "discret");
+  t.put(8, X - 8, "╰" + rep("─", 7) + "┬" + rep("─", 7) + "╯", "accent");
+  if (c) aile(9, 1, c, G, true);
+  if (d) aile(9, W - 2 - IW - 1, d, D, true);
+  t.put(9, X, "│", "discret");
+  t.put(10, X, "│", "discret");
+  t.put(11, X - 1, "▐█▌", "porte");
+  t.put(12, X - 6, rep("▔", 13), "discret");
+  t.put(13, X - 10, "entrée · porte verte", "porte");
+  return t.rendu(k).map((l) => (l ? "  " + l : ""));
+}
+
 /* ───────────── briques de mise en page ───────────── */
 const statutMot = (st) => (st === "documente" ? "documentée" : "imaginée");
 const puce = (k, st) => (st === "documente" ? k.documente("[histoire documentée]") : k.imagine("[scénario imaginé]"));
+const jetonSalle = (slug) => (JETONS[slug] ? slug : "accent");
 
 function bandeau(k, section, detail = "") {
   const inner = LARGEUR - 2;
@@ -137,21 +342,31 @@ function bandeau(k, section, detail = "") {
   return [k.accent("┌" + rep("─", inner) + "┐"), k.accent("│") + g + " ".repeat(trou) + d + k.accent("│"), k.accent("└" + rep("─", inner) + "┘")];
 }
 const section = (k, titre, note = "") => ["", "  " + k.titre(titre) + (note ? "  " + k.discret(note) : ""), "  " + k.discret(rep("─", LARGEUR - 4))];
+
+/**
+ * Une commande à copier, en retrait `marge`. Trop longue pour 78 colonnes : coupée AVANT l'adresse par
+ * « \ » (continuation du shell), jamais au milieu de l'URL.
+ */
+function cmdLignes(k, cmd, marge) {
+  if (marge + larg(cmd) <= LARGEUR) return [" ".repeat(marge) + k.commande(cmd)];
+  const mots = cmd.split(" ");
+  let i = mots.length - 1;
+  while (i > 1 && marge + larg(mots.slice(0, i).join(" ")) + 2 > LARGEUR) i--;
+  return [" ".repeat(marge) + k.commande(mots.slice(0, i).join(" ") + " \\"), " ".repeat(marge + 2) + k.commande(mots.slice(i).join(" "))];
+}
 const pied = (k, ...suites) => [
   "",
   "  " + k.discret(rep("─", LARGEUR - 4)),
   ...suites.flatMap(([lib, cmd, marque = "▸"]) => {
     const une = "  " + k.accent(marque + " ") + lib + " : " + k.commande(cmd);
-    return larg(une) <= LARGEUR ? [une] : ["  " + k.accent(marque + " ") + lib + " :", "    " + k.commande(cmd)];
+    return larg(une) <= LARGEUR ? [une] : ["  " + k.accent(marque + " ") + lib + " :", ...cmdLignes(k, cmd, 4)];
   }),
 ];
 function tableCommandes(k, rows, marge = 2) {
   const cw = Math.max(...rows.map(([c]) => larg(c)));
-  const tient = rows.every(([c, d]) => marge + cw + 2 + larg(d) <= LARGEUR);
+  const tient = rows.every(([, d]) => marge + cw + 2 + larg(d) <= LARGEUR);
   return rows.flatMap(([c, d]) =>
-    tient
-      ? [" ".repeat(marge) + k.commande(droite(c, cw)) + "  " + k.discret(d)]
-      : [" ".repeat(marge) + k.discret("# " + d), " ".repeat(marge) + k.commande(c)],
+    tient ? [" ".repeat(marge) + k.commande(droite(c, cw)) + "  " + k.discret(d)] : [" ".repeat(marge) + k.discret("# " + d), ...cmdLignes(k, c, marge)],
   );
 }
 function cadre(k, lignes, jeton = "accent") {
@@ -162,111 +377,69 @@ function cadre(k, lignes, jeton = "accent") {
     k[jeton]("└" + rep("─", inner) + "┘"),
   ];
 }
-
-/* ───────────── dessins ───────────── */
-const CLE = ["╭───╮", "│ ○ │", "╰─┬─╯", "  │  ", "  ├──╴", "  │  ", "  ├─╴", "  ╰──╴"];
-
-function planAscii(k) {
-  const t = new Toile(LARGEUR - 4, 14);
-  const X = 37;
-  const boite = (r, c, w, titre, sous, jeton, lien) => {
-    const inner = w - 2;
-    t.put(r, c, "┌" + rep("─", inner) + "┐", jeton);
-    t.put(r + 1, c, "│" + centre(titre, inner) + (lien === "droite" ? "├" : "│"), jeton);
-    t.put(r + 2, c, "│" + centre(sous, inner) + "│", jeton);
-    t.put(r + 3, c, "└" + rep("─", inner) + "┘", jeton);
-  };
-  // Énergie, au fond (axe de l'entrée)
-  t.put(0, X - 12, "┌" + rep("─", 23) + "┐", "laiton");
-  t.put(1, X - 12, "│" + centre("01 · ÉNERGIE", 23) + "│", "laiton");
-  t.put(2, X - 12, "│" + centre("panneau solaire", 23) + "│", "laiton");
-  t.put(3, X - 12, "└" + rep("─", 11) + "┬" + rep("─", 11) + "┘", "laiton");
-  t.put(4, X, "│", "discret");
-  // Hall
-  t.put(5, X - 8, "╭" + rep("─", 7) + "┴" + rep("─", 7) + "╮", "accent");
-  t.put(6, X - 8, "│" + rep(" ", 15) + "│", "accent");
-  t.put(7, X - 8, "┤" + centre("HALL", 15) + "├", "accent");
-  t.put(8, X - 8, "│" + centre("départ", 15) + "│", "accent");
-  t.put(9, X - 8, "│" + rep(" ", 15) + "│", "accent");
-  t.put(10, X - 8, "╰" + rep("─", 7) + "┬" + rep("─", 7) + "╯", "accent");
-  // ailes
-  const g = { c: 1, w: 25 };
-  t.put(6, g.c, "┌" + rep("─", 23) + "┐", "porte");
-  t.put(7, g.c, "│" + centre("02 · SANTÉ", 23) + "├", "porte");
-  t.put(8, g.c, "│" + centre("colis médical", 23) + "│", "porte");
-  t.put(9, g.c, "└" + rep("─", 23) + "┘", "porte");
-  t.put(7, g.c + g.w, rep("─", 3), "discret");
-  t.put(6, X + 12, "┌" + rep("─", 23) + "┐", "indigo");
-  t.put(7, X + 12, "┤" + centre("03 · COMMUNICATION", 23) + "│", "indigo");
-  t.put(8, X + 12, "│" + centre("câble sous-marin", 23) + "│", "indigo");
-  t.put(9, X + 12, "└" + rep("─", 23) + "┘", "indigo");
-  t.put(7, X + 9, rep("─", 3), "discret");
-  // entrée
-  t.put(11, X, "│", "discret");
-  t.put(12, X - 1, "▐█▌", "porte");
-  t.put(12, X + 3, "entrée · porte verte", "porte");
-  t.put(13, X - 6, rep("▔", 13), "discret");
-  void boite;
-  return t.rendu(k).map((l) => "  " + l);
-}
-
-function scene(k, etat) {
-  // etat : "croquis" (crayon) · "lumiere" (la cour éclairée)
-  const crayon = etat === "croquis";
-  const T = (j) => (crayon ? "discret" : j);
-  const t = new Toile(72, 11);
-  t.put(0, 14, "① panneaux de l'auvent", crayon ? "discret" : "accent");
-  t.put(1, 12, "▗" + rep("▄", 40) + "▖", T("indigo"));
-  t.put(2, 12, "▐" + rep(crayon ? "░" : "▓", 40) + "▌", T("indigo"));
-  for (const r of [3, 4, 5, 6, 7, 8]) {
-    t.put(r, 14, "┃", "discret");
-    t.put(r, 49, "┃", "discret");
-  }
-  // local technique (batterie)
-  t.put(4, 0, "┌" + rep("─", 11) + "┐", T("laiton"));
-  t.put(5, 0, "│" + centre("② local", 11) + "│", T("laiton"));
-  t.put(6, 0, "│" + centre("technique", 11) + "│", T("laiton"));
-  t.put(7, 0, "│" + centre(crayon ? "(batterie)" : "▐▓▓▓▓▌ pile", 11) + "│", T("laiton"));
-  t.put(8, 0, "└" + rep("─", 11) + "┘", T("laiton"));
-  // porte verte
-  t.put(5, 27, "╭────╮", "discret");
-  for (const r of [6, 7, 8]) t.put(r, 27, "│" + (crayon ? "    " : "████") + "│", crayon ? "discret" : "porte");
-  // salle de lecture éclairée
-  t.put(3, 56, "③ lampes", crayon ? "discret" : "accent");
-  t.put(4, 60, crayon ? "╷  ╷" : "╷  ╷", "discret");
-  t.put(5, 54, "┌" + rep("─", 16) + "┐", T("laiton"));
-  t.put(6, 54, "│" + (crayon ? "  ·    ·    ·   " : " ░◉░  ░◉░  ░◉░  ") + "│", crayon ? "discret" : "laiton");
-  t.put(7, 54, "│" + (crayon ? "                " : " ░░░  ░░░  ░░░  ") + "│", crayon ? "discret" : "laiton");
-  t.put(8, 54, "└" + rep("─", 16) + "┘", T("laiton"));
-  t.put(9, 0, rep(crayon ? "·" : "▔", 72), "discret");
-  t.put(10, 24, crayon ? "le crayon s'arrête" : "la lumière est restée", crayon ? "discret" : "accent");
-  return t.rendu(k).map((l) => "  " + l);
-}
+/** Deux colonnes : texte à gauche (largeur `lg`), dessin à droite ; aucune espace en fin de ligne. */
+const cote = (gauche, art, lg, ecart = 2) =>
+  Array.from({ length: Math.max(gauche.length, art.length) }, (_, i) => (art[i] ? droite(gauche[i] ?? "", lg) + " ".repeat(ecart) + art[i] : (gauche[i] ?? "")));
 
 /* ───────────── les écrans ───────────── */
 export function construireEcrans(d) {
-  const { SALLES, PIECES, getPiece, getSalle, piecesDeSalle, piecesChronologiques, ANNEE_CHARNIERE, PIECE_CLE, PHRASE_VOYAGE, QUESTION_FIL_ROUGE, CITATION, ETAPES, TITRE_VISITE, SOUV } = d;
+  const {
+    SALLES,
+    PIECES,
+    getPiece,
+    getSalle,
+    piecesDeSalle,
+    piecesChronologiques,
+    doublePage,
+    ANNEE_CHARNIERE,
+    ANNEE_DEBUT,
+    ANNEE_FIN,
+    PIECE_SOUVENIR,
+    PIECE_ORIGINE,
+    TITRE_MUSEE,
+    PERIODE_MUSEE,
+    PHRASE_VOYAGE,
+    QUESTION_FIL_ROUGE,
+    CITATION,
+    MENTION_SCENARIO,
+    ETAPES,
+    TITRE_VISITE,
+    INTRO_VISITE,
+    SOUV,
+  } = d;
   const H = HOTE;
-  const nbDoc = (s) => piecesDeSalle(s).filter((p) => p.statut === "documente").length;
-  const nbImag = (s) => piecesDeSalle(s).filter((p) => p.statut === "imagine").length;
+  const NOM = "ada";
+  const nbStatut = (liste, st) => liste.filter((p) => p.statut === st).length;
+  const bornes = (st) => {
+    const a = PIECES.filter((p) => p.statut === st).map((p) => p.annee);
+    return `${Math.min(...a)} → ${Math.max(...a)}`;
+  };
+  const souvenir = getPiece(PIECE_SOUVENIR);
+  const origine = getPiece(PIECE_ORIGINE);
+  /** « Ajouter aussi la pièce associée » : les deux formeront une double page du carnet. */
+  const suggestion = (p) => {
+    const q = getPiece(p.associeA);
+    return [`Ajouter aussi ${p.statut === "imagine" ? "l'origine" : "le futur imaginé"} (${net(q.libelleCarnet)})`, `curl -d carnet=${NOM} ${H}/piece/${q.slug}`];
+  };
+  const SALLE_EX = souvenir.salle;
   const defs = {};
 
   /* — Accueil — */
   defs.accueil = (k) => {
-    const art = CLE.map((l) => k.laiton(l));
+    const art = artAccueil(k);
     const gauche = [
       "",
       k.titre("M É M O I R E S   D E   2 0 4 6"),
       k.discret(rep("─", 33)),
-      "le musée numérique des réussites humaines",
-      k.discret("2006 → 2046 · Équipe 404 · Nuit de l'Info 2026"),
-      "",
+      net(TITRE_MUSEE) + k.discret(" · ") + net(PERIODE_MUSEE),
+      k.discret(`${PIECES.length} réussites : ${nbStatut(PIECES, "documente")} réelles, ${nbStatut(PIECES, "imagine")} imaginées`),
+      k.discret("Équipe 404 · Nuit de l'Info 2026"),
       "",
       "",
     ];
     const inner = LARGEUR - 2;
     const ban = [k.accent("╔" + rep("═", inner) + "╗")];
-    gauche.forEach((g, i) => ban.push(k.accent("║") + "   " + droite(g, 56) + " ".repeat(2) + droite(art[i] ?? "", 13) + k.accent("║")));
+    gauche.forEach((g, i) => ban.push(k.accent("║") + "   " + droite(g, 54) + "  " + droite(art[i] ?? "", 17) + k.accent("║")));
     ban.push(k.accent("╚" + rep("═", inner) + "╝"));
     const L = [...ban, ""];
     couperEn(PHRASE_VOYAGE, 3, 74).forEach((l) => L.push("  " + l));
@@ -275,18 +448,23 @@ export function construireEcrans(d) {
     L.push(
       ...tableCommandes(k, [
         [`curl -sL ${H}/plan`, "le plan du musée"],
-        [`curl -sL ${H}/chronologie`, "la frise 2006 → 2046"],
-        [`curl -sL ${H}/salle/energie`, "une salle du musée"],
-        [`curl -sL ${H}/cle`, "la clé de 2046"],
-        [`curl -sL ${H}/visite`, "visite guidée en 4 étapes"],
+        [`curl -sL ${H}/chronologie`, `la frise ${ANNEE_DEBUT} → ${ANNEE_FIN}`],
+        [`curl -sL ${H}/salle/${SALLE_EX}`, `une des ${SALLES.length} salles`],
+        [`curl -sL ${H}/piece/${PIECE_ORIGINE}`, `une des ${PIECES.length} pièces`],
+        [`curl -sL ${H}/visite`, "la visite guidée"],
         [`curl -sL ${H}/souvenir`, "le souvenir de 2046"],
-        [`curl -d carnet=ada ${H}/cle`, "garder la clé (carnet ada)"],
-        [`curl -sL ${H}/carnet/ada`, "relire le carnet « ada »"],
         [`curl -sL ${H}/aide`, "toutes les commandes"],
       ]),
     );
-    L.push("", "  " + k.discret("salles : ") + "energie · sante · communication");
-    L.push("  " + k.documente("■") + " histoire documentée   " + k.imagine("■") + " scénario imaginé (2027 → 2046)");
+    L.push(...section(k, "GARDER UNE PIÈCE", `(le carnet « ${NOM} » naît à la première pièce)`));
+    L.push(
+      ...tableCommandes(k, [
+        [`curl -d carnet=${NOM} ${H}/piece/${PIECE_SOUVENIR}`, "garder"],
+        [`curl -sL ${H}/carnet/${NOM}`, "relire"],
+      ]),
+    );
+    L.push("", "  " + k.discret("salles : ") + SALLES.map((s) => s.slug).join(" · "));
+    L.push("  " + k.documente("■") + ` histoire documentée (${bornes("documente")})   ` + k.imagine("■") + ` scénario imaginé (${bornes("imagine")})`);
     L.push("", "  " + k.discret("Même contenu que le site web : ouvrez " + H + " dans un navigateur."));
     return L;
   };
@@ -299,23 +477,25 @@ export function construireEcrans(d) {
       ...tableCommandes(k, [
         [`curl -sL ${H}/`, "accueil"],
         [`curl -sL ${H}/plan`, "plan du musée"],
-        [`curl -sL ${H}/chronologie`, "frise 2006 → 2046"],
-        [`curl -sL ${H}/chronologie?salle=sante`, "filtrer par salle"],
-        [`curl -sL ${H}/salle/{salle}`, "energie · sante · communication"],
-        [`curl -sL ${H}/piece/{slug}`, "fiche d'une pièce (12 pièces)"],
-        [`curl -sL ${H}/cle`, "raccourci : la clé de 2046"],
-        [`curl -sL ${H}/visite/{1..4}`, "visite guidée, étape par étape"],
+        [`curl -sL ${H}/chronologie`, `frise ${ANNEE_DEBUT} → ${ANNEE_FIN}`],
+        [`curl -sL ${H}/chronologie?salle=${SALLE_EX}`, "filtrer par salle"],
+        [`curl -sL ${H}/salle/{salle}`, `une des ${SALLES.length} salles`],
+        [`curl -sL ${H}/piece/{slug}`, `une des ${PIECES.length} pièces`],
+        [`curl -sL ${H}/visite`, "visite guidée"],
+        [`curl -sL ${H}/visite/{1..${ETAPES.length}}`, "une étape"],
         [`curl -sL ${H}/souvenir`, "le souvenir de 2046"],
         [`curl -sNL ${H}/souvenir/animation`, "animation (8 s)"],
         [`curl -sL ${H}/carnet/{nom}`, "relire un carnet"],
       ]),
     );
-    L.push(...section(k, "AGIR"));
+    L.push("", "  " + k.discret("{salle} : ") + SALLES.map((s) => s.slug).join(" · "));
+    L.push("  " + k.discret("{slug}  : la liste complète est dans ") + k.commande(`curl -sL ${H}/chronologie`));
+    L.push(...section(k, "AGIR", "(garder une pièce dans un carnet nommé)"));
     L.push(
       ...tableCommandes(k, [
-        [`curl -d carnet=ada ${H}/cle`, "garder dans le carnet « ada »"],
-        [`curl -d "carnet=ada&action=retirer" ${H}/cle`, "retirer du carnet"],
-        [`curl -d "carnet=ada&reflexion=…" ${H}/cle`, "ajouter une réflexion (≤ 280)"],
+        [`curl -d carnet=${NOM} ${H}/piece/{slug}`, `garder dans le carnet « ${NOM} »`],
+        [`curl -d "carnet=${NOM}&action=retirer" ${H}/piece/{slug}`, "retirer du carnet"],
+        [`curl -d "carnet=${NOM}&reflexion=…" ${H}/piece/{slug}`, "ajouter une réflexion (≤ 280)"],
       ]),
     );
     L.push(...section(k, "OPTIONS", "(à ajouter à n'importe quelle adresse)"));
@@ -330,10 +510,11 @@ export function construireEcrans(d) {
   /* — Plan — */
   defs.plan = (k) => {
     const L = [...bandeau(k, "PLAN DU MUSÉE", "vue de dessus, schématique"), ""];
-    L.push(...planAscii(k));
-    L.push(...section(k, "TROIS SALLES AUTOUR DU HALL"));
+    L.push(...planAscii(k, SALLES, piecesDeSalle));
+    L.push(...section(k, `${SALLES.length === 4 ? "QUATRE" : SALLES.length} AILES AUTOUR DU HALL`));
     for (const s of SALLES) {
-      L.push("  " + k.accent(s.numero) + "  " + k.titre(s.nom) + k.discret(`  ${piecesDeSalle(s.slug).length} pièces · ${nbDoc(s.slug)} documentées · ${nbImag(s.slug)} imaginées`));
+      const ps = piecesDeSalle(s.slug);
+      L.push("  " + k[jetonSalle(s.slug)](s.numero) + "  " + k.titre(net(s.nom)) + k.discret(`  ${ps.length} pièces · ${nbStatut(ps, "documente")} documentées · ${nbStatut(ps, "imagine")} imaginées`));
       L.push("      " + k.discret("« " + net(s.accroche) + " »"));
       L.push("      " + k.commande(`curl -sL ${H}/salle/${s.slug}`));
     }
@@ -343,54 +524,77 @@ export function construireEcrans(d) {
 
   /* — Chronologie — */
   defs.chronologie = (k) => {
-    const L = [...bandeau(k, "CHRONOLOGIE", "2006 → 2046"), ""];
+    const L = [...bandeau(k, "CHRONOLOGIE", `${ANNEE_DEBUT} → ${ANNEE_FIN}`), ""];
     const toutes = piecesChronologiques();
-    L.push("  " + net(`${toutes.length} pièces, de 2006 à 2046. Charnière : ${ANNEE_CHARNIERE}, l'année d'aujourd'hui.`));
-    // frise horizontale
-    const t = new Toile(72, 2);
-    const x = (a) => Math.round(((a - 2006) / 40) * 66) + 2;
-    t.put(0, 2, rep("─", 66), "discret");
-    for (const p of toutes) t.put(0, x(p.annee), "●", p.statut === "documente" ? "documente" : "imagine");
-    t.put(0, x(ANNEE_CHARNIERE), "┃", "accent");
-    t.put(1, 0, "2006", "discret");
-    t.put(1, x(ANNEE_CHARNIERE) - 2, "2026", "accent");
-    t.put(1, 66, "2046", "discret");
-    L.push("", ...t.rendu(k).map((l) => "  " + l));
-    L.push(...section(k, "ANNÉE  SALLE           PIÈCE"));
-    let charniere = false;
-    for (const p of toutes) {
-      if (!charniere && p.annee > ANNEE_CHARNIERE) {
-        charniere = true;
-        L.push("  " + k.accent("━━━ 2026 ━ aujourd'hui ━ avant : documenté · après : imaginé " + "━".repeat(8)));
-      }
-      const salle = getSalle(p.salle).nom;
-      L.push("  " + k.accent(String(p.annee)) + "   " + droite(salle, 15) + droite(net(p.titreCourt), 32) + (p.statut === "documente" ? k.documente("documentée") : k.imagine("imaginée")));
-      L.push(" ".repeat(24) + k.discret(p.slug));
+    const nd = nbStatut(toutes, "documente");
+    const ni = nbStatut(toutes, "imagine");
+    couper(`${toutes.length} réussites, de ${ANNEE_DEBUT} à ${ANNEE_FIN} : ${nd} réelles et ${ni} imaginées. Charnière : ${ANNEE_CHARNIERE}, l'année d'aujourd'hui.`, 74).forEach((l) => L.push("  " + l));
+    // frise : une colonne par année, les pièces s'empilent
+    const x = (a) => 2 + Math.round(((a - ANNEE_DEBUT) * 70) / (ANNEE_FIN - ANNEE_DEBUT));
+    const parAnnee = {};
+    for (const p of toutes) (parAnnee[p.annee] ??= []).push(p);
+    const haut = Math.max(...Object.values(parAnnee).map((l) => l.length));
+    const t = new Toile(74, haut + 2);
+    for (const [a, ps] of Object.entries(parAnnee)) ps.forEach((p, i) => t.put(haut - 1 - i, x(+a), "●", p.statut === "documente" ? "documente" : "imagine"));
+    for (let r = 0; r < haut; r++) t.put(r, x(ANNEE_CHARNIERE), "┃", "accent");
+    t.put(haut, 2, rep("─", 71), "discret");
+    const pas = 10;
+    for (let a = ANNEE_DEBUT; a <= ANNEE_FIN; a += pas) {
+      t.put(haut, x(a), a === ANNEE_CHARNIERE ? "╂" : "┴", a === ANNEE_CHARNIERE ? "accent" : "discret");
+      t.put(haut + 1, x(a) - 2, String(a), a === ANNEE_CHARNIERE ? "accent" : "discret");
     }
-    L.push(...pied(k, ["Ouvrir une pièce", `curl -sL ${H}/piece/{slug}`], ["Filtrer par salle", `curl -sL ${H}/chronologie?salle=sante`]));
+    if ((ANNEE_CHARNIERE - ANNEE_DEBUT) % pas) {
+      t.put(haut, x(ANNEE_CHARNIERE), "╂", "accent");
+      t.put(haut + 1, x(ANNEE_CHARNIERE) - 2, String(ANNEE_CHARNIERE), "accent");
+    }
+    L.push("", ...t.rendu(k).map((l) => (l ? "  " + l : "")));
+    L.push("  " + k.documente("●") + " histoire documentée   " + k.imagine("●") + " scénario imaginé   " + k.accent("┃") + ` ${ANNEE_CHARNIERE}, aujourd'hui`);
+    const ligne = (p) => {
+      const salle = premierMot(net(getSalle(p.salle).nom));
+      return "  " + k.accent(String(p.annee)) + "  " + k[jetonSalle(p.salle)](droite(salle, 9)) + "  " + droite(net(p.titreCourt), 27) + "  " + k.discret(p.slug);
+    };
+    const doc = toutes.filter((p) => p.statut === "documente");
+    const ima = toutes.filter((p) => p.statut === "imagine");
+    L.push(...section(k, "HISTOIRE DOCUMENTÉE", `${doc.length} réussites réelles, ${bornes("documente")}, avec leur source`));
+    doc.forEach((p) => L.push(ligne(p)));
+    L.push("", "  " + k.accent(`━━━ ${ANNEE_CHARNIERE} ━ aujourd'hui ━ avant : documenté · après : imaginé ` + rep("━", 10)));
+    L.push(...section(k, "SCÉNARIO IMAGINÉ", `${ima.length} réussites imaginées, ${bornes("imagine")} : des futurs possibles`));
+    ima.forEach((p) => L.push(ligne(p)));
+    L.push(...pied(k, ["Ouvrir une pièce", `curl -sL ${H}/piece/{slug}`], ["Filtrer par salle", `curl -sL ${H}/chronologie?salle=${SALLE_EX}`]));
     return L;
   };
 
   /* — Salle — */
   const ecranSalle = (slug) => (k) => {
     const s = getSalle(slug);
-    const ordre = SALLES.map((x) => x.slug);
-    const i = ordre.indexOf(slug);
+    const i = SALLES.findIndex((x) => x.slug === slug);
     const pieces = piecesDeSalle(slug);
-    const L = [...bandeau(k, s.titre.toUpperCase(), `salle ${s.numero} sur 03`), ""];
-    L.push("  " + k.accent("« " + net(s.accroche) + " »"), "  " + k.discret("Objet du plan : " + s.objetDuPlan));
+    const L = [...bandeau(k, net(s.titre).toUpperCase(), `salle ${s.numero} sur ${String(SALLES.length).padStart(2, "0")}`), ""];
+    const art = EMBLEMES[slug]?.(k) ?? [];
+    const tete = [
+      k.accent("« " + net(s.accroche) + " »"),
+      k.discret("Objet du plan : " + net(s.objetDuPlan).replace(/^./, (x) => x.toLowerCase())),
+      "",
+      `${pieces.length} pièces : ` + k.documente(`${nbStatut(pieces, "documente")} documentées`) + ", " + k.imagine(`${nbStatut(pieces, "imagine")} imaginées`),
+    ];
+    L.push(...cote(tete, art, 56).map((l) => (l ? "  " + l : "")));
     L.push(...section(k, `${pieces.length} PIÈCES`, "(ordre chronologique)"));
+    let charniere = false;
     for (const p of pieces) {
+      if (!charniere && p.annee > ANNEE_CHARNIERE) {
+        charniere = true;
+        L.push("  " + k.accent(`━━━ ${ANNEE_CHARNIERE} ━ aujourd'hui ` + rep("━", 20)));
+      }
       L.push("  " + k.accent(String(p.annee)) + "  " + droite(net(p.titreCourt), 34) + " " + puce(k, p.statut));
-      L.push("        " + k.commande(`curl -sL ${H}/piece/${p.slug}`));
+      L.push(...cmdLignes(k, `curl -sL ${H}/piece/${p.slug}`, 8));
     }
     const pre = SALLES[i - 1];
     const suiv = SALLES[i + 1];
     L.push(
       ...pied(
         k,
-        ...(pre ? [[`Salle précédente (${pre.nom})`, `curl -sL ${H}/salle/${pre.slug}`]] : []),
-        ...(suiv ? [[`Salle suivante (${suiv.nom})`, `curl -sL ${H}/salle/${suiv.slug}`]] : []),
+        ...(pre ? [[`salle précédente · ${net(pre.nom)}`, `curl -sL ${H}/salle/${pre.slug}`, "◂"]] : []),
+        ...(suiv ? [[`salle suivante · ${net(suiv.nom)}`, `curl -sL ${H}/salle/${suiv.slug}`, "▸"]] : []),
         ["Retour au plan", `curl -sL ${H}/plan`],
       ),
     );
@@ -398,41 +602,35 @@ export function construireEcrans(d) {
   };
 
   /* — Pièce — */
-  const ecranPiece = (slug, { alias = false } = {}) => (k) => {
+  const ecranPiece = (slug) => (k) => {
     const p = getPiece(slug);
     const s = getSalle(p.salle);
     const voisins = piecesDeSalle(p.salle);
     const i = voisins.findIndex((x) => x.slug === slug);
     const assoc = getPiece(p.associeA);
-    const L = [...bandeau(k, s.titre.toUpperCase(), `pièce ${i + 1} sur ${voisins.length}`)];
-    const art = slug === PIECE_CLE ? CLE.map((l) => k.laiton(l)) : [];
-    const largTexte = art.length ? 58 : 72;
+    const L = [...bandeau(k, net(s.titre).toUpperCase(), `pièce ${i + 1} sur ${voisins.length}`)];
+    const art = artDe(p)?.(k) ?? [];
+    const wArt = Math.max(0, ...art.map(larg));
+    const largTexte = art.length ? 74 - 2 - wArt : 74;
     const texte = p.resume.flatMap((par, j) => [...(j ? [""] : []), ...couper(par, largTexte)]);
-    const n = Math.max(texte.length, art.length);
-    const corps = Array.from({ length: n }, (_, j) => (art.length ? droite(texte[j] ?? "", largTexte) + "  " + (art[j] ?? "") : (texte[j] ?? "")));
-    L.push(
-      ...cadre(k, [
-        droite(k.accent(`${p.annee}`) + k.discret(" · " + net(p.lieu)), 72 - larg(puce(k, p.statut))) + puce(k, p.statut),
-        k.titre(net(p.titre)),
-        "--",
-        ...corps,
-      ]),
-    );
+    const debut = k.accent(String(p.annee)) + k.discret(" · " + net(p.lieu));
+    const pu = puce(k, p.statut);
+    const tete = larg(debut) + 2 + larg(pu) <= 74 ? [droite(debut, 74 - larg(pu)) + pu] : [debut, pu];
+    L.push(...cadre(k, [...tete, k.titre(net(p.titre)), "--", ...cote(texte, art, largTexte)], jetonSalle(p.salle)));
     L.push("");
-    const champ = (nom, texte) => couper(texte, 60).forEach((l, j) => L.push("  " + k.discret(droite(j ? "" : nom, 15)) + l));
+    const champ = (nom, texte, jeton) => couper(texte, 60).forEach((l, j) => L.push("  " + k.discret(droite(j ? "" : nom, 15)) + (jeton ? k[jeton](l) : l)));
     champ("Événement", p.evenement);
     champ("Taille réelle", p.tailleReelle);
-    if (p.noteDate) champ("Note", p.noteDate);
-    if (p.source) {
-      L.push("  " + k.discret(droite("Source", 15)) + net(p.source.organisme));
-      couper(p.source.titre, 60).forEach((l) => L.push("  " + " ".repeat(15) + k.discret(l)));
-      couperDur(p.source.url, 60).forEach((l) => L.push("  " + " ".repeat(15) + k.commande(l)));
+    if (p.noteDate) champ("Date", p.noteDate, p.statut === "imagine" ? "imagine" : null);
+    for (const [n, src] of [p.source, ...(p.sourcesComplementaires ?? [])].filter(Boolean).entries()) {
+      L.push("  " + k.discret(droite(n ? "Voir aussi" : "Source", 15)) + net(src.organisme));
+      couper(src.titre, 60).forEach((l) => L.push(" ".repeat(17) + k.discret(l)));
+      couperDur(src.url, 60).forEach((l) => L.push(" ".repeat(17) + k.commande(l)));
     }
-    L.push("  " + k.discret(droite("Associée à", 15)) + net(assoc.titreCourt) + k.discret(` (${assoc.annee})`));
-    L.push("    " + k.commande(`curl -sL ${H}/piece/${assoc.slug}`));
-    L.push("");
-    L.push("  " + k.selection("★ Garder dans mon carnet"));
-    L.push("    " + k.commande(`curl -d carnet=ada ${H}${alias ? "/cle" : "/piece/" + slug}`));
+    L.push("  " + k.discret(droite("Associée à", 15)) + net(assoc.titreCourt) + k.discret(` (${assoc.annee}, ${statutMot(assoc.statut)})`));
+    L.push(...cmdLignes(k, `curl -sL ${H}/piece/${assoc.slug}`, 4));
+    L.push("", "  " + k.accent("★ ") + k.titre("Garder dans mon carnet"));
+    L.push(...cmdLignes(k, `curl -d carnet=${NOM} ${H}/piece/${slug}`, 4));
     L.push("    " + k.discret("(exemple : gardée dans 7 carnets)"));
     const prec = voisins[i - 1];
     const suiv = voisins[i + 1];
@@ -441,163 +639,234 @@ export function construireEcrans(d) {
         k,
         ...(prec ? [[`précédente · ${net(prec.titreCourt)} (${prec.annee})`, `curl -sL ${H}/piece/${prec.slug}`, "◂"]] : []),
         ...(suiv ? [[`suivante · ${net(suiv.titreCourt)} (${suiv.annee})`, `curl -sL ${H}/piece/${suiv.slug}`, "▸"]] : []),
-        [`Retour à la salle ${s.nom}`, `curl -sL ${H}/salle/${s.slug}`],
+        [`Retour à la salle ${net(s.nom)}`, `curl -sL ${H}/salle/${s.slug}`],
       ),
     );
     return L;
   };
 
-  /* — Souvenir — */
-  const ecranSouvenir = (etat) => (k) => {
-    const L = [...bandeau(k, "SOUVENIR DE 2046", "Nouakchott"), ""];
-    L.push("  " + k.titre("LA LUMIÈRE EST RESTÉE") + "  " + k.imagine("[scénario imaginé]"), "");
-    L.push(...scene(k, etat), "");
-    if (etat === "croquis") {
-      L.push("  " + k.discret(net(SOUV.LEGENDE_CROQUIS) + " " + net(SOUV.PHRASE_CROQUIS)));
-      return L;
-    }
-    L.push("  " + k.accent("« " + net(CITATION.texte) + " »"));
-    L.push("  " + k.discret("— " + CITATION.signature + " · " + CITATION.mention));
-    L.push(...section(k, net(SOUV.LISTE_TITRE).toUpperCase(), "trois repères"));
-    const nums = ["①", "②", "③"];
+  /* — Souvenir de 2046 — */
+  const FINAL = { montee: 5, couleur: true, hublots: HUBLOTS.length, etiquettes: true, legende: "la Terre se lève" };
+  const enTeteSouvenir = (k) => [
+    ...bandeau(k, "SOUVENIR DE 2046", "pôle Sud de la Lune"),
+    "",
+    "  " + k.titre(net(SOUV.TITRE).toUpperCase()) + "  " + k.imagine("[scénario imaginé]"),
+    "  " + k.discret(net(SOUV.LIEU_CARTEL)),
+    "",
+  ];
+  const ecranSouvenir = (k) => {
+    const L = [...enTeteSouvenir(k), ...scene(k, SOUV.REPERES, FINAL), ""];
+    couper("« " + CITATION.texte + " »", 74).forEach((l) => L.push("  " + k.accent(l)));
+    L.push("  " + k.discret("— " + net(CITATION.signature) + " · ") + k.imagine(net(CITATION.mention)));
+    L.push(...section(k, net(SOUV.LISTE_TITRE).toUpperCase(), net(SOUV.LISTE_META)));
+    const nums = ["①", "②", "③", "④", "⑤"];
     SOUV.REPERES.forEach((r, i) => {
       L.push("  " + k.accent(nums[i]) + " " + k.titre(net(r.court)));
-      couper(r.detail, 68).forEach((l) => L.push("    " + l));
+      couper(r.detail, 72).forEach((l) => L.push("    " + l));
       if (i < SOUV.REPERES.length - 1) L.push("    " + k.discret("│"));
     });
-    L.push("", "  " + k.discret(net(SOUV.LISTE_FIN)));
-    L.push(...pied(k, ["Garder ce souvenir dans mon carnet", `curl -d carnet=ada ${H}/cle`], ["Revoir l'animation", `curl -sNL ${H}/souvenir/animation`]));
+    const S = SOUV.SCHEMA;
+    L.push(...section(k, "SCHÉMA · " + net(S.titre).toUpperCase()));
+    L.push("  " + k.imagine(net(S.mention)));
+    couper(S.chapeau, 74).forEach((l) => L.push("  " + k.discret(l)));
+    const titres = S.etapes.map((e) => net(e.titre).toUpperCase());
+    const fleche = k.discret("──▸");
+    L.push("  " + titres.map((x) => k.glace("┌" + rep("─", larg(x) + 2) + "┐")).join("   "));
+    L.push("  " + titres.map((x) => k.glace("│ ") + k.titre(x) + k.glace(" │")).join(fleche));
+    L.push("  " + titres.map((x) => k.glace("└" + rep("─", larg(x) + 2) + "┘")).join("   "));
+    S.etapes.forEach((e, i) => couper(e.lignes.join(" "), 70).forEach((l, j) => L.push("  " + k.accent(j ? "  " : `${i + 1} `) + l)));
+    const F = SOUV.FINALE;
+    L.push(...section(k, net(F.titre).toUpperCase(), net(F.meta)));
+    L.push("  " + k.accent("« " + net(F.question) + " »"));
+    couper(F.reponse, 74).forEach((l) => L.push("  " + l));
+    L.push(
+      ...pied(
+        k,
+        ["Garder ce souvenir dans mon carnet", `curl -d carnet=${NOM} ${H}/piece/${PIECE_SOUVENIR}`],
+        suggestion(souvenir),
+        ["Revoir l'animation", `curl -sNL ${H}/souvenir/animation`],
+      ),
+    );
     return L;
   };
+  defs.souvenir = ecranSouvenir;
+
+  /* — Animation : trois trames d'exemple (le flux en compte ~65, une toutes les 120 ms) — */
+  const trame = (n, t, quoi, etat) => (k) => [k.discret(`┄┄ TRAME ${n} · t = ${t} · ${quoi} ┄┄`), ...enTeteSouvenir(k), ...scene(k, SOUV.REPERES, etat)];
+  defs["animation-1"] = trame(1, "0 s", "le croquis au crayon, la Terre sous l'horizon", {
+    montee: 0,
+    couleur: false,
+    hublots: 0,
+    etoiles: 3,
+    etiquettes: false,
+    legende: net(SOUV.LEGENDE_CROQUIS) + " " + net(SOUV.PHRASE_CROQUIS),
+  });
+  defs["animation-2"] = trame(32, "3,8 s", "la Terre se lève, les couleurs reviennent", { montee: 2, couleur: true, hublots: 1, etoiles: 6, etiquettes: false, legende: "" });
+  defs["animation-3"] = (k) => [
+    k.discret("┄┄ TRAME 66 · t = 7,9 s · dernière trame = l'écran fixe /souvenir ┄┄"),
+    ...enTeteSouvenir(k),
+    ...scene(k, SOUV.REPERES, FINAL),
+    "",
+    k.discret("   … la suite est identique à GET /souvenir (citation, repères, schéma)."),
+  ];
 
   /* — Visite — */
+  const versTerminal = (href) => {
+    const u = new URL(href, "http://musee.invalid");
+    return u.pathname === "/visite" && u.searchParams.has("etape") ? `/visite/${u.searchParams.get("etape")}` : u.pathname;
+  };
   const ecranVisite = (n) => (k) => {
     const e = ETAPES[n - 1];
+    const p = getPiece(e.piece);
     const L = [...bandeau(k, "VISITE GUIDÉE", `étape ${n} sur ${ETAPES.length}`), ""];
-    L.push("  " + k.discret(net(TITRE_VISITE)));
-    const prog = ETAPES.map((_, i) => (i + 1 < n ? k.accent("●") : i + 1 === n ? k.selection("●") : k.discret("○"))).join(k.discret("──"));
-    L.push("  " + prog + "  " + k.discret(`${n}/${ETAPES.length}`), "");
-    L.push("  " + k.titre(net(e.nom).toUpperCase()));
-    L.push("  " + net(e.lieu) + "  " + puce(k, e.statut));
-    couper(e.legende, 72).forEach((l) => L.push("  " + k.discret(l)));
-    L.push("");
-    for (const phrase of e.recit) couper(phrase, 70).forEach((l, j) => L.push("  " + k.accent(j ? "  " : "▍ ") + l));
-    L.push("", ...couper(e.note, 72).map((l) => "  " + k.discret(l)));
+    const pas = 14;
+    let route = "";
+    let annees = "";
+    ETAPES.forEach((x, i) => {
+      const num = i + 1;
+      route += num < n ? k.accent("●") : num === n ? k.selection("●") : k.discret("○");
+      if (num < ETAPES.length) route += num < n ? k.accent(rep("━", pas - 1)) : k.discret(rep("─", pas - 1));
+      const an = String(getPiece(x.piece)?.annee ?? "");
+      annees += num === n ? k.selection(an) : k.discret(an);
+      if (num < ETAPES.length) annees += " ".repeat(pas - an.length);
+    });
+    const statut = e.statut === "documente" ? k.documente(`[${net(e.mention).toLowerCase()}]`) : k.imagine(`[${net(e.mention).toLowerCase()}]`);
+    L.push("  " + k.titre(net(TITRE_VISITE).toUpperCase()) + k.discret(" · " + net(INTRO_VISITE)), "");
+    const gauche = [
+      route + "  " + k.discret(`${n}/${ETAPES.length}`),
+      annees,
+      "",
+      k.titre(net(e.nom).toUpperCase()),
+      net(e.lieu) + "  " + statut,
+      ...couper(e.legende, 56).map((l) => k.discret(l)),
+    ];
+    const art = artDe(p)?.(k) ?? [];
+    L.push(...cote(gauche, art, 56).map((l) => (l ? "  " + l : "")), "");
+    for (const phrase of e.recit) couper(phrase, 72).forEach((l, j) => L.push("  " + k.accent(j ? "  " : "▍ ") + l));
+    L.push("", ...couper(e.note, 74).map((l) => "  " + (e.statut === "documente" ? k.documente(l) : k.imagine(l))));
+    for (const lien of e.liens.filter((x) => x.externe)) {
+      const titre = lien.href === p?.source?.url ? " · " + p.source.titre : "";
+      couper(lien.label + titre, 74).forEach((l) => L.push("  " + k.discret(l)));
+      couperDur(lien.href, 72).forEach((l) => L.push("    " + k.commande(l)));
+    }
     const prec = ETAPES[n - 2];
     const suiv = ETAPES[n];
+    const internes = e.liens.filter((x) => !x.externe && versTerminal(x.href) !== `/visite/${n + 1}`);
     L.push(
       ...pied(
         k,
         ...(prec ? [[`étape ${n - 1} · ${net(prec.nom)}`, `curl -sL ${H}/visite/${n - 1}`, "◂"]] : []),
-        ...(suiv ? [[`étape ${n + 1} · ${net(suiv.nom)}`, `curl -sL ${H}/visite/${n + 1}`, "▸"]] : [["Garder le souvenir", `curl -d carnet=ada ${H}/cle`]]),
-        ...(n === 2 ? [["Observer la clé en détail", `curl -sL ${H}/cle`]] : []),
+        ...(suiv ? [[`étape ${n + 1} · ${net(suiv.nom)}`, `curl -sL ${H}/visite/${n + 1}`, "▸"]] : []),
+        ...internes.map((x) => [net(x.label), `curl -sL ${H}${versTerminal(x.href)}`]),
       ),
     );
     return L;
   };
+  ETAPES.forEach((_, i) => (defs[`visite-${i + 1}`] = ecranVisite(i + 1)));
 
-  /* — Carnet — */
-  const gardes = ["cle-salle-de-lecture-2046", "centrale-nouakchott-2013"];
+  /* — Carnet et interaction (exemple : la base lunaire puis son origine, Chandrayaan-3) — */
+  const REFLEXION = "Sans la glace du pôle Sud, pas de base.";
+  const dp = doublePage(PIECE_SOUVENIR);
+  defs.garder = (k) => {
+    const p = souvenir;
+    const L = ["", "  " + k.selection(`✓ Gardé dans le carnet « ${NOM} »`)];
+    L.push("    " + k.titre(net(p.titre)) + k.discret(` · ${p.annee} · ${net(getSalle(p.salle).titre)}`));
+    L.push("", "  " + k.discret(rep("─", LARGEUR - 4)));
+    L.push("  " + droite("Votre carnet", 14) + "1 pièce gardée");
+    L.push("  " + droite("Cette pièce", 14) + "gardée dans 7 carnets");
+    L.push("", "  " + k.discret(droite("Relire", 9)) + k.commande(`curl -sL ${H}/carnet/${NOM}`));
+    L.push("  " + k.discret(droite("Le web", 9)) + k.commande(`${H}/carnet/${NOM}`));
+    L.push("  " + k.discret("Retirer"), ...cmdLignes(k, `curl -d "carnet=${NOM}&action=retirer" ${H}/piece/${p.slug}`, 4));
+    const [lib, cmd] = suggestion(p);
+    L.push(...pied(k, [lib, cmd]), "    " + k.discret(net(SOUV.FINALE.suggestionNote)));
+    return L;
+  };
   defs.carnet = (k) => {
-    const pieces = gardes.map((s) => getPiece(s));
-    const L = [...bandeau(k, "CARNET « ada »", `${pieces.length} pièces gardées`), ""];
-    pieces.forEach((p, i) => {
+    const gardes = [souvenir, origine];
+    const L = [...bandeau(k, `CARNET « ${NOM} »`, `${gardes.length} pièces gardées`), ""];
+    gardes.forEach((p, i) => {
       L.push("  " + k.selection("◆") + " " + k.titre(net(p.libelleCarnet)) + "  " + puce(k, p.statut));
-      L.push("    " + k.discret(getSalle(p.salle).titre + " · " + net(p.lieu)));
-      if (i === 0) L.push("    " + k.accent("« ") + "Elle ouvre la salle même quand le courant s'arrête." + k.accent(" »") + k.discret("  — votre réflexion"));
+      L.push("    " + k.discret(net(getSalle(p.salle).titre) + " · " + net(p.lieu)));
+      if (i === 0) L.push("    " + k.accent("« ") + REFLEXION + k.accent(" »") + k.discret("  — votre réflexion"));
       L.push("    " + k.commande(`curl -sL ${H}/piece/${p.slug}`));
     });
     L.push(...section(k, "DOUBLE PAGE COMPLÈTE"));
-    L.push("  " + k.documente("2013 Nouakchott") + k.discret("  ←→  ") + k.imagine("2046 La salle de lecture"));
+    L.push("  " + k.documente(`${dp.historique.annee} ${net(dp.historique.titreCourt)}`) + k.discret("  ←→  ") + k.imagine(`${dp.imagine.annee} ${net(dp.imagine.titreCourt)}`));
     L.push("  " + k.discret("une réalisation documentée et le futur qu'elle rend possible"));
-    L.push(...pied(k, ["Voir ce carnet sur le web", `${H}/carnet/ada`], ["Garder une autre pièce", `curl -d carnet=ada ${H}/piece/{slug}`]));
+    L.push(...pied(k, ["Voir ce carnet sur le web", `${H}/carnet/${NOM}`], ["Garder une autre pièce", `curl -d carnet=${NOM} ${H}/piece/{slug}`]));
     return L;
   };
-  defs.garder = (k) => {
-    const p = getPiece(PIECE_CLE);
-    const L = ["", "  " + k.selection("✓ Gardé dans le carnet « ada »")];
-    L.push("    " + k.titre(net(p.titre)) + k.discret(` · ${p.annee} · ${getSalle(p.salle).titre}`));
-    L.push("", "  " + k.discret(rep("─", LARGEUR - 4)));
-    L.push("  " + droite("Votre carnet", 14) + "2 pièces gardées");
-    L.push("  " + droite("Cette pièce", 14) + "gardée dans 7 carnets");
-    L.push("", "  " + k.discret(droite("Relire", 9)) + k.commande(`curl -sL ${H}/carnet/ada`));
-    L.push("  " + k.discret(droite("Le web", 9)) + k.commande(`${H}/carnet/ada`));
-    L.push("  " + k.discret(droite("Retirer", 9)) + k.commande(`curl -d "carnet=ada&action=retirer" ${H}/cle`));
-    return L;
-  };
-
   defs["garder-deja"] = (k) => [
     "",
-    "  " + k.selection("✓ Déjà dans le carnet « ada »") + k.discret("  (rien n'a changé)"),
-    "    " + k.titre(net(getPiece(PIECE_CLE).titre)) + k.discret(` · ${getPiece(PIECE_CLE).annee}`),
+    "  " + k.selection(`✓ Déjà dans le carnet « ${NOM} »`) + k.discret("  (rien n'a changé)"),
+    "    " + k.titre(net(souvenir.titre)) + k.discret(` · ${souvenir.annee}`),
     "",
-    "  " + k.discret("Relire") + "   " + k.commande(`curl -sL ${H}/carnet/ada`),
+    "  " + k.discret("Relire") + "   " + k.commande(`curl -sL ${H}/carnet/${NOM}`),
   ];
   defs.retirer = (k) => [
     "",
-    "  " + k.selection("✓ Retiré du carnet « ada »"),
-    "    " + k.titre(net(getPiece(PIECE_CLE).titre)) + k.discret(` · ${getPiece(PIECE_CLE).annee}`),
+    "  " + k.selection(`✓ Retiré du carnet « ${NOM} »`),
+    "    " + k.titre(net(souvenir.titre)) + k.discret(` · ${souvenir.annee}`),
     "",
-    "  " + k.discret("Votre carnet : 1 pièce gardée."),
-    "  " + k.discret("Relire") + "   " + k.commande(`curl -sL ${H}/carnet/ada`),
+    "  " + k.discret(`Votre carnet : 1 pièce gardée (${net(origine.libelleCarnet)}).`),
+    "  " + k.discret("Relire") + "   " + k.commande(`curl -sL ${H}/carnet/${NOM}`),
   ];
   defs["carnet-introuvable"] = (k) => [
     "",
     "  " + k.erreur("✗ 404 · aucun carnet « zoe »") + k.discret("  (il naît à la première pièce gardée)"),
     "",
-    "  " + k.discret("Le créer :") + " " + k.commande(`curl -d carnet=zoe ${H}/cle`),
+    "  " + k.discret("Le créer :") + " " + k.commande(`curl -d carnet=zoe ${H}/piece/${PIECE_SOUVENIR}`),
   ];
 
   /* — Erreurs — */
+  const SLUG_FAUX = PIECE_SOUVENIR.replace(/-\d{4}$/, "");
   defs.erreur404 = (k) => [
     "",
-    "  " + k.erreur("✗ 404 · pièce introuvable") + " : « cle-2046 »",
+    "  " + k.erreur("✗ 404 · pièce introuvable") + ` : « ${SLUG_FAUX} »`,
     "",
     "  " + k.discret("Vouliez-vous dire :"),
-    "    " + k.commande(`curl -sL ${H}/piece/cle-salle-de-lecture-2046`),
+    ...cmdLignes(k, `curl -sL ${H}/piece/${PIECE_SOUVENIR}`, 4),
     "",
-    "  " + k.discret("La liste des 12 pièces :") + " " + k.commande(`curl -sL ${H}/chronologie`),
+    "  " + k.discret(`La liste des ${PIECES.length} pièces :`) + " " + k.commande(`curl -sL ${H}/chronologie`),
   ];
   defs.erreur400 = (k) => [
     "",
     "  " + k.erreur("✗ 400 · nom de carnet invalide") + " : « Ada Lovelace! »",
     "",
     "  2 à 24 caractères : minuscules, chiffres et tirets (a-z, 0-9, -).",
-    "  " + k.discret("Exemple :") + " " + k.commande(`curl -d carnet=ada-l ${H}/cle`),
+    "  " + k.discret("Exemple :") + " " + k.commande(`curl -d carnet=ada-l ${H}/piece/${PIECE_SOUVENIR}`),
   ];
-  defs.erreur429 = (k) => [
-    "",
-    "  " + k.erreur("✗ 429 · trop de requêtes"),
-    "  Patientez 12 secondes (en-tête Retry-After) puis relancez la commande.",
-  ];
+  defs.erreur429 = (k) => ["", "  " + k.erreur("✗ 429 · trop de requêtes"), "  Patientez 12 secondes (en-tête Retry-After) puis relancez la commande."];
 
-  /* — Souvenir : trame par trame (animation) — */
-  defs["animation-1"] = (k) => ["  " + k.discret("TRAME 1 · t = 0 s · le croquis"), ...scene(k, "croquis")];
-  defs["animation-2"] = (k) => ["  " + k.discret("TRAME 2 · t = 4 s · la lumière monte"), ...scene(k, "lumiere").map((l, i) => (i < 6 ? l : l))];
-  defs["animation-3"] = (k) => ["  " + k.discret("TRAME 3 · t = 8 s · fin (= écran fixe /souvenir)"), ...scene(k, "lumiere")];
+  /* — Salles et pièces — */
+  for (const s of SALLES) defs[`salle-${s.slug}`] = ecranSalle(s.slug);
+  for (const p of piecesChronologiques()) defs[`piece-${p.slug}`] = ecranPiece(p.slug);
 
-  defs.souvenir = ecranSouvenir("lumiere");
-  defs["souvenir-croquis"] = ecranSouvenir("croquis");
-  defs["salle-energie"] = ecranSalle("energie");
-  defs["salle-sante"] = ecranSalle("sante");
-  defs["salle-communication"] = ecranSalle("communication");
-  defs["piece-cle"] = ecranPiece(PIECE_CLE, { alias: true });
-  defs["piece-centrale"] = ecranPiece("centrale-nouakchott-2013");
-  ETAPES.forEach((_, i) => (defs[`visite-${i + 1}`] = ecranVisite(i + 1)));
-  for (const p of PIECES) if (p.slug !== PIECE_CLE && p.slug !== "centrale-nouakchott-2013") defs[`piece-${p.slug}`] = ecranPiece(p.slug);
-
+  /* — rendu + contrôles (largeur, typographie, honnêteté) — */
   const out = {};
-  const depassements = [];
+  const problemes = [];
   for (const [nom, f] of Object.entries(defs)) {
     const plain = f(peindre(false));
     const ansi = f(peindre(true));
+    if (plain.length !== ansi.length || plain.some((l, i) => l !== sansAnsi(ansi[i]))) problemes.push(`${nom} : la version couleur diffère du texte`);
     plain.forEach((l, i) => {
-      if (larg(l) > LARGEUR) depassements.push(`${nom}:${i + 1} (${larg(l)} col.) ${l}`);
-      if (/[<>]/.test(l.replace(/[◂▸]/g, "")) && /<\/?[a-z][^>]*>/i.test(l)) depassements.push(`${nom}:${i + 1} balise HTML ?`);
+      const ou = `${nom}:${i + 1}`;
+      if (larg(l) > LARGEUR) problemes.push(`${ou} (${larg(l)} col.) ${l}`);
+      if (/<\/?[a-z][^>]*>/i.test(l)) problemes.push(`${ou} balise HTML ?`);
+      if (l !== l.normalize("NFC")) problemes.push(`${ou} texte non NFC`);
+      if (/\p{Emoji_Presentation}|️/u.test(l)) problemes.push(`${ou} émoji`);
+      if (/[    ’\u0001\t]/.test(l)) problemes.push(`${ou} espace insécable, apostrophe courbe ou tabulation`);
+      if (/\s$/.test(l)) problemes.push(`${ou} espace en fin de ligne`);
     });
     out[nom] = { plain: plain.join("\n"), ansi: ansi.join("\n") };
   }
-  if (depassements.length) throw new Error("Lignes > " + LARGEUR + " colonnes :\n" + depassements.join("\n"));
+  for (const p of PIECES) {
+    const txt = out[`piece-${p.slug}`]?.plain ?? "";
+    if (p.statut === "imagine" && !/scénario imaginé/.test(txt)) problemes.push(`piece-${p.slug} : la mention « scénario imaginé » manque`);
+    if (p.statut === "documente" && !(p.source && txt.includes(couperDur(p.source.url, 60)[0]))) problemes.push(`piece-${p.slug} : la source manque`);
+  }
+  for (const nom of ["souvenir", "visite-4"]) if (!/imaginé/.test(out[nom].plain)) problemes.push(`${nom} : la mention « imaginé » manque`);
+  if (problemes.length) throw new Error("Écrans non conformes :\n" + problemes.join("\n"));
   return out;
 }
 

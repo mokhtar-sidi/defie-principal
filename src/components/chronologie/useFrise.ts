@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { ScrollTrigger, gsap, useGSAP } from "@/lib/gsap";
-import { CHARNIERE, DEBUT, DUREE, LIBELLES_REPERES, fraction } from "./donnees";
+import { CHARNIERE, anneeAu, type Disposition } from "./donnees";
 
 /**
  * Frise épinglée : ordinateur, fenêtre assez haute ET sans réduction des animations.
@@ -10,16 +10,20 @@ import { CHARNIERE, DEBUT, DUREE, LIBELLES_REPERES, fraction } from "./donnees";
  */
 export const QUERY_FRISE = "(min-width: 961px) and (min-height: 680px) and (prefers-reduced-motion: no-preference)";
 
-/** Pixels de défilement vertical pour un pixel de panoramique horizontal (< 1 : la frise avance un peu plus vite). */
-const RATIO = 0.82;
-/** Tolérance (en années) pour décider qu'on est « sur » un repère. */
-const EPS = 0.2;
+/** Pixels de défilement vertical pour un pixel de panoramique horizontal (< 1 : la frise avance plus vite que la molette). */
+const RATIO = 0.6;
+/** Tolérance (en largeurs de carte) pour décider qu'on est « sur » un repère. */
+const EPS = 0.08;
+/** Une entrée est « courante » quand son repère est à moins de cet écart (en largeurs de carte) du centre. */
+const ECART_COURANT = 0.34;
+/** Demi-largeur (en largeurs de carte) du fondu sable → indigo autour de la charnière. */
+const FONDU = 2.4;
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
 const LIBELLE_PERIODE = {
   documente: "Histoire documentée",
-  charniere: `${CHARNIERE} · aujourd’hui`,
+  charniere: `${CHARNIERE} · aujourd’hui`,
   imagine: "Futurs imaginés",
 } as const;
 
@@ -27,8 +31,9 @@ const LIBELLE_PERIODE = {
  * Orchestre la frise horizontale : détection du mode, épinglage GSAP (ScrollTrigger, `gsap.matchMedia`),
  * parallaxe, bandeau d'année, entrée « courante », navigation Précédent/Suivant, glisser sur la règle,
  * et accessibilité (un focus clavier hors de la fenêtre fait défiler la page jusqu'à l'entrée).
+ * Les positions viennent de `disposition` (en largeurs de carte) : progression p ↔ position p × total.
  */
-export function useFrise(annees: number[]) {
+export function useFrise(disposition: Disposition) {
   const [frise, setFrise] = useState(false);
   const [pret, setPret] = useState(false);
 
@@ -48,7 +53,8 @@ export function useFrise(annees: number[]) {
   const titreSuiv = useRef<HTMLSpanElement>(null);
 
   const declencheur = useRef<ScrollTrigger | null>(null);
-  const arrets = useRef<number[]>([]);
+  const dispo = useRef<Disposition>(disposition);
+  const geometrie = useRef({ total: -1, charniere: -1 });
   const majHud = useRef<() => void>(() => {});
 
   /** Marque « déjà vues » les entrées présentes à l'écran au moment de la bascule (pas de clignotement). */
@@ -79,13 +85,20 @@ export function useFrise(annees: number[]) {
     return () => mq.removeEventListener("change", sync);
   }, [marquerVus]);
 
-  /* 2 ─ Repères d'arrêt (entrées visibles + charnière) pour Précédent / Suivant. */
-  const cle = annees.join(",");
+  /* 2 ─ Mise en page : à chaque changement de filtre, on resynchronise les repères et, si la longueur de la frise
+         a changé, on recalcule l'épinglage et on revient au début de la frise. */
   useEffect(() => {
-    arrets.current = [...annees, CHARNIERE].sort((a, b) => a - b);
+    dispo.current = disposition;
+    const g = geometrie.current;
+    const st = declencheur.current;
+    if (st && (g.total !== disposition.total || g.charniere !== disposition.charniere)) {
+      g.total = disposition.total;
+      g.charniere = disposition.charniere;
+      ScrollTrigger.refresh();
+      window.scrollTo({ top: st.start, behavior: "instant" });
+    }
     majHud.current();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cle]);
+  }, [disposition]);
 
   /** Fait défiler la page jusqu'à la progression `p` (0..1) de la frise épinglée. */
   const allerA = useCallback((p: number, comportement: ScrollBehavior) => {
@@ -93,6 +106,9 @@ export function useFrise(annees: number[]) {
     if (!st) return;
     window.scrollTo({ top: st.start + clamp(p, 0, 1) * (st.end - st.start), behavior: comportement });
   }, []);
+
+  /** Position `u` (largeurs de carte) → progression 0..1. */
+  const progressionDe = useCallback((u: number) => u / Math.max(dispo.current.total, 0.0001), []);
 
   /* 3 ─ Épinglage + panoramique + parallaxe (GSAP ScrollTrigger, via gsap.matchMedia). */
   useGSAP(
@@ -109,12 +125,10 @@ export function useFrise(annees: number[]) {
         const cibles = [pisteEl, tete.current].filter((e): e is HTMLDivElement => !!e);
         const distance = () => Math.max(1, pisteEl.offsetWidth - sceneEl.clientWidth);
 
-        const entrees = Array.from(pisteEl.querySelectorAll<HTMLElement>("[data-entree]")).map((el) => ({
-          el,
-          annee: Number(el.dataset.annee),
-        }));
+        const entrees = Array.from(pisteEl.querySelectorAll<HTMLElement>("[data-entree]"));
         let derniereAnnee = -1;
         let dernierePeriode = "";
+        let dernierFond = -1;
         let courant: HTMLElement | null = null;
 
         const tl = gsap.timeline({
@@ -132,43 +146,40 @@ export function useFrise(annees: number[]) {
         // La frise (et l'introduction) défilent à pleine vitesse ; l'arcade, plus loin, à ~50 %.
         tl.fromTo(cibles, { x: 0 }, { x: () => -distance() }, 0);
         if (arcade.current) tl.fromTo(arcade.current, { x: 0 }, { x: () => -distance() * 0.5 }, 0);
-        // Lumière : sable → indigo en franchissant 2026 (milieu exact de la frise).
-        if (murFroid.current) {
-          tl.fromTo(murFroid.current, { opacity: 0 }, { opacity: 1, duration: 0.26, ease: "power1.inOut" }, 0.37);
-        }
 
-        /** Précédent / Suivant : actifs seulement s'il reste un repère de ce côté, et titrés (« 2013 · Centrale… »). */
+        /** Précédent / Suivant : actifs seulement s'il reste un repère de ce côté, et titrés (« 2012 · Le boson de Higgs »). */
         const voisins = { prec: "\u0000", suiv: "\u0000" };
         const ecrireVoisin = (
-          cle: "prec" | "suiv",
-          annee: number | undefined,
+          cote: "prec" | "suiv",
+          libelle: string | undefined,
           bouton: HTMLButtonElement | null,
           titre: HTMLSpanElement | null,
         ) => {
-          const libelle = annee === undefined ? "" : (LIBELLES_REPERES[annee] ?? String(annee));
-          if (libelle === voisins[cle]) return;
-          voisins[cle] = libelle;
-          bouton?.setAttribute("aria-disabled", String(annee === undefined));
-          bouton?.setAttribute(
-            "aria-label",
-            libelle ? `Repère ${cle === "prec" ? "précédent" : "suivant"} : ${libelle}` : `Repère ${cle === "prec" ? "précédent" : "suivant"}`,
-          );
-          if (titre) titre.textContent = libelle;
+          const texte = libelle ?? "";
+          if (texte === voisins[cote]) return;
+          voisins[cote] = texte;
+          const sens = cote === "prec" ? "précédent" : "suivant";
+          bouton?.setAttribute("aria-disabled", String(libelle === undefined));
+          bouton?.setAttribute("aria-label", texte ? `Repère ${sens} : ${texte}` : `Repère ${sens}`);
+          if (titre) titre.textContent = texte;
         };
-        const boutons = () => {
-          const st = declencheur.current;
-          const a = DEBUT + (st ? st.progress : tl.progress()) * DUREE;
-          const liste = arrets.current;
-          let avant: number | undefined;
-          for (const x of liste) if (x < a - EPS) avant = x;
-          const apres = liste.find((x) => x > a + EPS);
+        const boutons = (uc: number) => {
+          const liste = dispo.current.arrets;
+          let avant: string | undefined;
+          let apres: string | undefined;
+          for (const r of liste) {
+            if (r.u < uc - EPS) avant = r.libelle;
+            else if (apres === undefined && r.u > uc + EPS) apres = r.libelle;
+          }
           ecrireVoisin("prec", avant, btnPrec.current, titrePrec.current);
           ecrireVoisin("suiv", apres, btnSuiv.current, titreSuiv.current);
         };
 
         const maj = () => {
+          const d = dispo.current;
           const p = tl.progress();
-          const annee = DEBUT + p * DUREE;
+          const uc = p * Math.max(d.total, 0.0001);
+          const annee = anneeAu(d.courbe, uc);
           const entier = Math.round(annee);
           if (hudAnnee.current && entier !== derniereAnnee) {
             hudAnnee.current.textContent = String(entier);
@@ -182,15 +193,27 @@ export function useFrise(annees: number[]) {
           }
           hudRail.current?.style.setProperty("--p", p.toFixed(4));
 
-          // Entrée « courante » : la plus proche du repère central, à moins de ~1,6 an.
+          // Lumière : sable → indigo en franchissant la charnière (fondu centré sur elle, courbe douce).
+          if (murFroid.current) {
+            const t = clamp((uc - (d.charniere - FONDU)) / (2 * FONDU), 0, 1);
+            const fond = Math.round(t * t * (3 - 2 * t) * 1000) / 1000;
+            if (fond !== dernierFond) {
+              dernierFond = fond;
+              murFroid.current.style.opacity = String(fond);
+            }
+          }
+
+          // Entrée « courante » : la plus proche du repère central, si son repère en est assez près.
           let meilleur: HTMLElement | null = null;
-          let ecart = 1.6;
-          for (const e of entrees) {
-            if (e.el.dataset.visible !== "true") continue;
-            const d = Math.abs(e.annee - annee);
-            if (d < ecart) {
-              ecart = d;
-              meilleur = e.el;
+          let ecart = ECART_COURANT;
+          for (const el of entrees) {
+            if (el.dataset.visible !== "true") continue;
+            const pl = d.placements[el.dataset.slug ?? ""];
+            if (!pl) continue;
+            const e = Math.abs(pl.u - uc);
+            if (e < ecart) {
+              ecart = e;
+              meilleur = el;
             }
           }
           if (meilleur !== courant) {
@@ -198,12 +221,13 @@ export function useFrise(annees: number[]) {
             meilleur?.setAttribute("data-courant", "true");
             courant = meilleur;
           }
-          boutons();
+          boutons(uc);
         };
 
         tl.eventCallback("onUpdate", maj);
         declencheur.current = tl.scrollTrigger ?? null;
         majHud.current = maj;
+        geometrie.current = { total: dispo.current.total, charniere: dispo.current.charniere };
         maj();
 
         // Les polices peuvent décaler la mise en page : on recalcule une fois qu'elles sont prêtes.
@@ -216,6 +240,7 @@ export function useFrise(annees: number[]) {
 
         return () => {
           courant?.removeAttribute("data-courant");
+          if (murFroid.current) murFroid.current.style.opacity = "";
           declencheur.current = null;
           majHud.current = () => {};
         };
@@ -254,18 +279,18 @@ export function useFrise(annees: number[]) {
     (sens: 1 | -1) => {
       const st = declencheur.current;
       if (!st) return;
-      const annee = DEBUT + st.progress * DUREE;
-      const liste = arrets.current;
+      const d = dispo.current;
+      const uc = st.progress * Math.max(d.total, 0.0001);
       const cible =
-        sens > 0 ? liste.find((a) => a > annee + EPS) : [...liste].reverse().find((a) => a < annee - EPS);
-      if (cible !== undefined) allerA(fraction(cible), "smooth");
+        sens > 0 ? d.arrets.find((r) => r.u > uc + EPS) : [...d.arrets].reverse().find((r) => r.u < uc - EPS);
+      if (cible) allerA(progressionDe(cible.u), "smooth");
     },
-    [allerA],
+    [allerA, progressionDe],
   );
 
   /** Focus clavier sur une entrée hors de la fenêtre visible : on amène la frise jusqu'à elle (jamais inatteignable). */
   const surFocus = useCallback(
-    (el: HTMLElement, annee: number) => {
+    (el: HTMLElement, u: number) => {
       const sceneEl = scene.current;
       if (!declencheur.current || !sceneEl) return;
       const etiquette = el.querySelector<HTMLElement>("[data-carte]") ?? el;
@@ -273,10 +298,15 @@ export function useFrise(annees: number[]) {
       const c = sceneEl.getBoundingClientRect();
       const marge = 56;
       if (r.left >= c.left + marge && r.right <= c.right - marge) return;
-      allerA(fraction(annee), "instant");
+      allerA(progressionDe(u), "instant");
     },
-    [allerA],
+    [allerA, progressionDe],
   );
+
+  /** Focus sur le lien final (après la dernière pièce) : la frise va jusqu'au bout. */
+  const surFocusFin = useCallback(() => {
+    if (declencheur.current) allerA(1, "instant");
+  }, [allerA]);
 
   /** Règle du bandeau : cliquer ou glisser (souris, doigt) pour se déplacer dans le temps. */
   const surRail = useCallback(
@@ -320,6 +350,7 @@ export function useFrise(annees: number[]) {
     },
     aller,
     surFocus,
+    surFocusFin,
     surRail,
   };
 }

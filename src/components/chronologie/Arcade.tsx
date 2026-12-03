@@ -34,7 +34,7 @@ export function Arcade({ ref }: { ref?: Ref<HTMLDivElement> }) {
             {/* archivoltes */}
             <path className={styles.arcTrait} d="M40 700V250A140 140 0 0 1 320 250V700" />
             <path className={styles.arcTraitDoux} d="M52 700V250A128 128 0 0 1 308 250V700" />
-            {/* clé de voûte et impostes */}
+            {/* claveau central et impostes */}
             <path className={styles.arcTrait} d="M172 110H188L193 138H167Z" />
             <path className={styles.arcTraitDoux} d="M28 250H52M308 250H332" />
             {/* socles des piles et ligne de sol */}

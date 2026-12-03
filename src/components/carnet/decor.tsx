@@ -163,21 +163,28 @@ export function SignetRuban({ className }: { className?: string }) {
   );
 }
 
-/** Contour de croquis à la mine de plomb : une clé (page vide du carnet). */
-export function CroquisCle({ className }: { className?: string }) {
+/** Croquis à la mine de plomb : une boussole de poche (page blanche du carnet vide). */
+export function CroquisBoussole({ className }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 220 120" width="220" height="120" aria-hidden="true" focusable="false">
+    <svg className={className} viewBox="0 0 160 160" width="160" height="160" aria-hidden="true" focusable="false">
       <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-        {/* anneau, tête, tige, dents : traits légèrement tremblés, comme dessinés à la main */}
-        <path d="M168 24c19-3 34 9 35 26 1 17-12 30-29 31-17 1-31-10-33-26-2-15 8-28 27-31z" strokeWidth="1.6" />
-        <path d="M170 36c9-1 16 5 16 13 0 8-6 14-14 14-8 0-15-5-15-13s5-13 13-14z" strokeWidth="1.2" />
-        <path d="M144 62C118 70 92 79 60 92c-14 6-30 12-44 20" strokeWidth="1.6" />
-        <path d="M150 74c-27 11-52 22-83 36-14 6-27 11-40 14" strokeWidth="1.6" opacity="0.8" />
-        <path d="M16 112l8 6M27 108l6 7M40 103l5 7M53 99l4 6M66 93l3 6M79 88l3 6" strokeWidth="1.4" />
-        <path d="M18 110c-3 2-4 5-2 9" strokeWidth="1.3" />
-        <path d="M122 64c-4 1-6 4-6 8M102 74c-3 1-5 4-5 8" strokeWidth="1.2" opacity="0.7" />
-        {/* quelques hachures d'ombre */}
-        <path d="M156 78l-8 14M162 82l-7 12M168 84l-6 11" strokeWidth="0.9" opacity="0.5" />
+        {/* boîtier : deux traits concentriques, légèrement décalés comme à la main */}
+        <path d="M142 90c0 34.200-27.800 62-62 62S18 124.200 18 90 45.800 28 80 28s62 27.800 62 62z" strokeWidth="1.7" />
+        <path d="M136.600 90.400c0 30.900-25 56-56 56s-56-25.100-56-56 25-56 56-56 56 25.100 56 56z" strokeWidth="1.1" opacity="0.8" />
+        {/* couronne et anneau */}
+        <path d="M88 15c0 4.400-3.600 8-8 8s-8-3.600-8-8 3.600-8 8-8 8 3.600 8 8z" strokeWidth="1.5" />
+        <path d="M83.500 15c0 1.900-1.600 3.500-3.500 3.500s-3.500-1.600-3.500-3.500 1.600-3.500 3.500-3.500 3.500 1.600 3.500 3.500z" strokeWidth="1" opacity="0.8" />
+        <path d="M75.500 22.500l1.500 6M84.500 22.500l-1.500 6M73 29h14" strokeWidth="1.4" />
+        {/* graduations */}
+        <path d="M80.0 50.2L80.0 39.3M88.0 44.6L88.8 40.1M95.7 46.7L97.4 42.2M101.5 52.7L105.5 45.8M109.3 55.1L112.7 51.0M114.9 60.7L118.8 57.4M117.6 68.3L124.4 64.4M122.9 74.4L127.7 72.6M125.4 82.0L130.6 81.1M120.1 90.0L130.9 90.0M125.8 98.1L129.9 98.8M123.6 105.9L127.8 107.4M117.4 111.6L123.9 115.3M115.1 119.4L119.3 122.9M109.4 125.0L112.8 129.1M101.8 127.8L105.4 134.1M95.7 133.3L97.3 137.6M87.9 134.9L88.8 140.0M80.0 130.2L80.0 140.9M72.0 135.1L71.1 140.3M64.3 133.2L62.6 137.8M58.1 127.9L54.4 134.3M50.6 125.0L47.2 129.1M44.7 119.6L40.7 123.0M42.1 111.9L36.0 115.4M36.3 105.9L32.4 107.3M34.8 98.0L29.6 98.9M40.3 90.0L29.0 90.0M35.2 82.1L29.6 81.1M36.5 74.2L32.0 72.5M42.0 68.1L36.0 64.6M44.6 60.3L40.9 57.2M50.4 54.7L47.2 51.0M58.1 52.0L54.3 45.5M64.3 46.8L62.5 42.0M72.1 45.1L71.1 39.6" strokeWidth="1" opacity="0.85" />
+        {/* le nord */}
+        <path d="M68 70V60l7 10V60" strokeWidth="1.3" />
+        {/* aiguille : moitié nord hachurée */}
+        <path d="M93 43L85.800 91.500L67 137L74.200 88.500z" strokeWidth="1.5" />
+        <path d="M77.6 80.3L87.1 82.8M80.6 73.0L88.2 75.0M83.6 65.8L89.4 67.2M86.6 58.5L90.6 59.5M89.6 51.2L91.7 51.7" strokeWidth="0.9" opacity="0.7" />
+        <path d="M80 90.500m-2.200 0a2.200 2.200 0 1 0 4.400 0a2.200 2.200 0 1 0-4.400 0" strokeWidth="1.2" />
+        {/* hachures d'ombre sous le boîtier */}
+        <path d="M128 118c-6 10-14 17-24 22M133 112c-7 12-16 20-28 26M138 105c-4 9-9 16-15 22" strokeWidth="0.9" opacity="0.5" />
       </g>
     </svg>
   );

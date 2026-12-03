@@ -1,12 +1,13 @@
 /**
- * Géométries de la maquette au trait, lieu par lieu (hall, trois ailes, porche, site).
+ * Géométries de la maquette au trait, lieu par lieu (hall, ailes, porche, site).
  * Toutes les formes sont construites en coordonnées locales d'aile (u le long de l'axe, v latéral) puis posées par rotation.
  * Retour : faces (coque translucide), arêtes encre, dalle opaque, détails en lignes (laiton / indigo), éléments opaques colorés.
  */
 import * as THREE from "three";
 import { MAQUETTE } from "@/components/three/museumLayout";
 import type { SalleSlug } from "@/data/collection";
-import { LANDMARKS, keyVitrineGlass, keyVitrineSolid, type Seg } from "../objects";
+import { cadran, landmarkOf, type Seg } from "../objects";
+import { circleSegs } from "../objects/util";
 import {
   BASE_R,
   BASE_TOP,
@@ -18,10 +19,14 @@ import {
   HALL_H,
   HALL_IN,
   HALL_OUT,
+  LANDMARK_U,
   PLANTERS,
   PORCH_H,
   PORCH_HALF,
+  PORCH_ROOF_Z0,
+  PORCH_WALL_X,
   PORCH_Z,
+  PORCH_Z0,
   PORTAL_HALF,
   PORTAL_SPRING,
   PORTALS,
@@ -29,6 +34,7 @@ import {
   T,
   TREES,
   WINDOW_U,
+  WING_END,
   WING_H,
   WING_HALF,
   WING_U_OUT,
@@ -119,7 +125,7 @@ function windowSegments(out: Seg[], c: number, face: "side" | "end", fixed: numb
 const U0 = HALL_OUT + 0.1;
 
 function sawtooth(d: Drawing, brass: Seg[], indigo: Seg[]) {
-  const n = 4;
+  const n = 5;
   const rise = 1.1;
   const V = WING_V_OUT;
   const H = WING_H;
@@ -163,7 +169,7 @@ function vault(d: Drawing, brass: Seg[], segs: number) {
   d.solid(tris(t), { threshold: 25, twoSided: true });
   d.solid(prism(wingLink(U0, V), H - 0.06, H + 0.06), { threshold: 30 });
   // nervures de la verrière + pannes
-  const ribs = 6;
+  const ribs = 7;
   for (let j = 0; j <= ribs; j++) {
     const u = U0 + ((u1 - U0) * j) / ribs;
     for (let k = 0; k < segs; k++) {
@@ -202,6 +208,108 @@ function gable(d: Drawing, brass: Seg[]) {
   }
 }
 
+/** Dalle de toit plate qui recouvre tout l'aile (murs et vide), pour les toits-terrasses. */
+function flatSlab(d: Drawing, low: boolean) {
+  d.solid(prism(wingLoop(T, low ? 6 : 14), WING_H - 0.1, WING_H + 0.1), { threshold: 30 });
+}
+
+/** Salle Numérique et IA : toit-terrasse de data center — circuits imprimés gravés, baies de refroidissement, mât et parabole. */
+function terrasse(d: Drawing, brass: Seg[], indigo: Seg[], low: boolean) {
+  flatSlab(d, low);
+  const y = WING_H + 0.1;
+  const V = WING_HALF - 0.35;
+  const u0 = U0 + 0.6;
+  const u1 = WING_END - 0.6;
+  // pistes du circuit : bus parallèles avec un coude à 45°, pastilles aux extrémités
+  const lanes = 9;
+  for (let k = 0; k < lanes; k++) {
+    const v = -V + (2 * V * k) / (lanes - 1);
+    const s = k % 2 ? 1 : -1;
+    const m = u0 + (u1 - u0) * (0.3 + 0.4 * ((k * 5) % 7) / 6);
+    const jog = Math.min(0.55, V - Math.abs(v));
+    const dv = s * Math.max(0.18, jog);
+    const P = (u: number, vv: number) => V3(u, y + 0.006, vv);
+    indigo.push(P(u0, v), P(m - 0.3, v), P(m - 0.3, v), P(m + 0.1, v + dv), P(m + 0.1, v + dv), P(u1, v + dv));
+    for (const [u, vv] of [
+      [u0, v],
+      [u1, v + dv],
+    ] as const) {
+      indigo.push(P(u - 0.07, vv - 0.07), P(u + 0.07, vv - 0.07), P(u + 0.07, vv - 0.07), P(u + 0.07, vv + 0.07), P(u + 0.07, vv + 0.07), P(u - 0.07, vv + 0.07), P(u - 0.07, vv + 0.07), P(u - 0.07, vv - 0.07));
+    }
+  }
+  // baies de refroidissement, ventilateurs en laiton
+  for (const [u, v] of [
+    [9.5, -1.55],
+    [9.5, 1.55],
+    [12.7, -1.55],
+    [12.7, 1.55],
+  ] as const) {
+    d.solid(box(1.15, 0.5, 0.95, [u, y + 0.25, v]), { color: "#e7e1ce", strength: 0.22, threshold: 30 });
+    circleSegs(brass, u, y + 0.504, v, 0.3, low ? 12 : 22);
+  }
+  // mât d'antennes à traverses et parabole inclinée vers le ciel
+  const mu = WING_END - 0.9;
+  d.solid(cyl(0.045, 0.07, 2.3, 8, [mu, y + 1.15, 0]), { color: "#cfc9b5", strength: 0.24, threshold: false });
+  for (const [h, w] of [
+    [2.05, 0.9],
+    [1.65, 0.7],
+    [1.3, 0.5],
+  ] as const)
+    d.solid(box(0.05, 0.05, w, [mu, y + h, 0]), { color: "#cfc9b5", strength: 0.2, threshold: false });
+  const dish = new THREE.SphereGeometry(0.55, low ? 12 : 22, low ? 4 : 8, 0, Math.PI * 2, Math.PI - 0.95, 0.95);
+  dish.rotateZ(-0.7);
+  dish.translate(U0 + 1.9, y + 0.95, -1.9);
+  d.solid(cyl(0.05, 0.07, 0.7, 8, [U0 + 1.9, y + 0.35, -1.9]), { color: "#cfc9b5", strength: 0.24, threshold: false });
+  d.solid(dish, { color: "#f1ecdc", strength: 0.3, threshold: false, smooth: true, twoSided: true });
+}
+
+/** Salle Espace et univers : toit-terrasse surmonté d'une coupole d'observatoire à fente, au-dessus du télescope. */
+function observatoire(d: Drawing, brass: Seg[], indigo: Seg[], low: boolean) {
+  flatSlab(d, low);
+  const y = WING_H + 0.1;
+  const u = LANDMARK_U;
+  const Rd = 2.1;
+  const base = y + 0.35;
+  d.solid(cyl(2.25, 2.32, 0.35, low ? 28 : 48, [u, y + 0.175, 0]), { threshold: 30 });
+  const dome = new THREE.SphereGeometry(Rd, low ? 24 : 44, low ? 6 : 12, 0, Math.PI * 2, 0, Math.PI / 2);
+  dome.translate(u, base, 0);
+  d.solid(dome, { threshold: 30, smooth: true, twoSided: true });
+  // nervures de la coupole
+  const mer = low ? 8 : 16;
+  for (let j = 0; j < mer; j++) {
+    const psi = (j / mer) * Math.PI * 2;
+    const m = 7;
+    for (let i = 0; i < m; i++) {
+      const f0 = ((Math.PI / 2) * i) / m;
+      const f1 = ((Math.PI / 2) * (i + 1)) / m;
+      const R = Rd * 1.004;
+      brass.push(V3(u + R * Math.sin(f0) * Math.cos(psi), base + R * Math.cos(f0), R * Math.sin(f0) * Math.sin(psi)), V3(u + R * Math.sin(f1) * Math.cos(psi), base + R * Math.cos(f1), R * Math.sin(f1) * Math.sin(psi)));
+    }
+  }
+  // fente d'observation : deux traits indigo qui passent au zénith, dans le plan de l'axe de l'aile
+  for (const z0 of [-0.3, 0.3]) {
+    const rho = Math.sqrt(Rd * Rd - z0 * z0) * 1.006;
+    const n = low ? 12 : 24;
+    for (let i = 0; i < n; i++) {
+      const a0 = -Math.PI / 2 + (Math.PI * i) / n;
+      const a1 = -Math.PI / 2 + (Math.PI * (i + 1)) / n;
+      indigo.push(V3(u + rho * Math.sin(a0), base + rho * Math.cos(a0), z0), V3(u + rho * Math.sin(a1), base + rho * Math.cos(a1), z0));
+    }
+  }
+}
+
+type Roof = (d: Drawing, brass: Seg[], indigo: Seg[], low: boolean) => void;
+
+/** Toit propre à chaque salle ; une salle sans toit dédié reçoit un toit à deux pans avec lanterneau. */
+const ROOFS: Partial<Record<SalleSlug, Roof>> = {
+  numerique: terrasse,
+  espace: observatoire,
+  sante: (d, brass, _indigo, low) => vault(d, brass, low ? 12 : 22),
+  energie: sawtooth,
+};
+
+const ROOF_DEFAULT: Roof = (d, b) => gable(d, b);
+
 /* ───────────── aile ───────────── */
 export function buildWing(slug: SalleSlug, low: boolean): PlaceGeo {
   const shell = new Drawing();
@@ -212,9 +320,7 @@ export function buildWing(slug: SalleSlug, low: boolean): PlaceGeo {
   const solidBrass: Seg[] = [];
 
   shell.solid(prism(wingWallU(), SLAB, WING_H), { threshold: 30 });
-  if (slug === "energie") sawtooth(shell, brass, indigo);
-  if (slug === "sante") vault(shell, brass, low ? 12 : 22);
-  if (slug === "communication") gable(shell, brass);
+  (ROOFS[slug] ?? ROOF_DEFAULT)(shell, brass, indigo, low);
 
   // fenêtres à croisillons : faces extérieures et intérieures des murs latéraux, deux fenêtres au fond
   for (const sgn of [-1, 1]) {
@@ -228,7 +334,7 @@ export function buildWing(slug: SalleSlug, low: boolean): PlaceGeo {
     windowSegments(brass, v, "end", WING_END_IN - 0.012, 1.5, 1.05, 1.45);
   }
 
-  LANDMARKS[slug]({ solid, brass: solidBrass });
+  landmarkOf(slug)({ solid, brass: solidBrass });
 
   const loop = wingLoop(T, low ? 6 : 14);
   floorD.solid(prism(loop, BASE_TOP, SLAB), { threshold: false, color: IVORY_FLOOR, strength: 0.06 });
@@ -281,11 +387,11 @@ export function buildHall(low: boolean): PlaceGeo {
   const a = HALL_OUT;
   const Rs = (a * a + DOME_RISE * DOME_RISE) / (2 * DOME_RISE);
   const phiMax = Math.asin(a / Rs);
-  const dome = new THREE.SphereGeometry(Rs, low ? 28 : 56, low ? 8 : 14, 0, Math.PI * 2, 0, phiMax);
+  const dome = new THREE.SphereGeometry(Rs, low ? 36 : 72, low ? 8 : 16, 0, Math.PI * 2, 0, phiMax);
   dome.translate(0, HALL_H + DOME_RISE - Rs, 0);
   shell.solid(dome, { threshold: 30, smooth: true, twoSided: true });
   const yOff = HALL_H + DOME_RISE - Rs;
-  const meridians = low ? 8 : 16;
+  const meridians = low ? 10 : 20;
   for (let j = 0; j < meridians; j++) {
     const psi = (j / meridians) * Math.PI * 2;
     const m = 8;
@@ -296,31 +402,45 @@ export function buildHall(low: boolean): PlaceGeo {
     }
   }
   for (const k of [0.4, 0.75]) {
-    const pts = circlePoints(Rs * 1.002 * Math.sin(phiMax * k), Rs * 1.002 * Math.cos(phiMax * k) + yOff, low ? 32 : 64);
+    const pts = circlePoints(Rs * 1.002 * Math.sin(phiMax * k), Rs * 1.002 * Math.cos(phiMax * k) + yOff, low ? 40 : 80);
     for (let i = 0; i < pts.length; i++) brass.push(pts[i], pts[(i + 1) % pts.length]);
   }
 
-  // vitrine « Pièce n° 1 » : cloche de verre avec la coque, piédestal et clé opaques
-  shell.solid(keyVitrineGlass(), { threshold: 30, strength: 0.1 });
-  keyVitrineSolid(solid, solidBrass);
+  // lanterne au sommet de la coupole
+  const topY = HALL_H + DOME_RISE;
+  shell.solid(cyl(0.95, 1.05, 0.55, 28, [0, topY + 0.18, 0]), { threshold: 30 });
+  shell.solid(cyl(0.05, 1.12, 0.5, 28, [0, topY + 0.7, 0]), { threshold: 30 });
+
+  // le cadran 2006 → 2046 : un anneau sur socle, cinquante encoches (33 réelles en laiton, 17 imaginées en pointillé)
+  cadran({ solid, brass: solidBrass });
 
   // dallage + incrustations
-  floorD.solid(cyl(HALL_OUT, HALL_OUT, SLAB - BASE_TOP, low ? 40 : 72, [0, (SLAB + BASE_TOP) / 2, 0]), { threshold: false, color: IVORY_FLOOR, strength: 0.06 });
+  floorD.solid(cyl(HALL_OUT, HALL_OUT, SLAB - BASE_TOP, low ? 48 : 96, [0, (SLAB + BASE_TOP) / 2, 0]), { threshold: false, color: IVORY_FLOOR, strength: 0.06 });
   const ring = (r: number) => {
-    const pts = circlePoints(r, SLAB + 0.004, 72);
+    const pts = circlePoints(r, SLAB + 0.004, 96);
     for (let i = 0; i < pts.length; i++) brass.push(pts[i], pts[(i + 1) % pts.length]);
   };
-  ring(HALL_IN - 0.35);
-  ring(3.5);
-  ring(1.9);
-  floorD.polyline(circlePoints(HALL_OUT - 0.02, SLAB + 0.004, 72), true);
+  ring(HALL_IN - 0.45);
+  ring(5.5);
+  ring(3.4);
+  // allées de laiton qui mènent du cadran à chaque passage (ailes et entrée)
+  const yl = SLAB + 0.004;
+  for (const p of PORTALS) {
+    const c = Math.cos(p.angle);
+    const sn = Math.sin(p.angle);
+    for (const sgn of [-1, 1]) {
+      const v = sgn * (p.inner - 0.55);
+      brass.push(V3(3.4 * c - v * sn, yl, 3.4 * sn + v * c), V3(7.0 * c - v * sn, yl, 7.0 * sn + v * c));
+    }
+  }
+  floorD.polyline(circlePoints(HALL_OUT - 0.02, SLAB + 0.004, 96), true);
 
   const s = finish(shell);
   const f = finish(floorD);
   const so = finish(solid);
   // traits laiton = lignes de détail + contour des huisseries
   const brassGeo = mergeLines([linesOf(brass), portalLines.lineGeometry()]);
-  const ringPts = circlePoints(HALL_OUT + 0.26, 0, low ? 48 : 96).map(([x, , z]) => [x, z] as Pt);
+  const ringPts = circlePoints(HALL_OUT + 0.26, 0, low ? 64 : 120).map(([x, , z]) => [x, z] as Pt);
   return { faces: s.faces, edges: s.lines, floor: f.faces, floorLines: f.lines, brass: brassGeo, indigo: null, solid: so.faces, solidEdges: so.lines, solidBrass: linesOf(solidBrass), ring: selectionRing([{ pts: ringPts, closed: true }]) };
 }
 
@@ -344,10 +464,11 @@ export function buildPorch(low: boolean): PlaceGeo {
   const solid = new Drawing();
   const brass: Seg[] = [];
   const solidBrass: Seg[] = [];
-  const z0 = 4.6;
+  const wallX = PORCH_WALL_X;
+  const z0 = PORCH_Z0;
+  const roofZ0 = PORCH_ROOF_Z0;
   const zFace = PORCH_Z + 0.25; // face avant de la façade
   const zIn = PORCH_Z - 0.25; // face arrière de la façade
-  const wallX = PORCH_HALF + T;
   const SPRING = 1.85;
   const FRONT_H = PORCH_H + 0.7;
 
@@ -373,8 +494,8 @@ export function buildPorch(low: boolean): PlaceGeo {
   shell.solid(
     prism(
       [
-        [-wallX, 5.2],
-        [wallX, 5.2],
+        [-wallX, roofZ0],
+        [wallX, roofZ0],
         [wallX, zIn + 0.02],
         [-wallX, zIn + 0.02],
       ],
@@ -476,10 +597,10 @@ export function buildPorch(low: boolean): PlaceGeo {
     ring: selectionRing([
       {
         pts: [
-          [-(wallX + 0.26), 4.9],
+          [-(wallX + 0.26), Math.sqrt(HALL_OUT * HALL_OUT - (wallX + 0.26) ** 2) + 0.1],
           [-(wallX + 0.26), zFace + 0.26],
           [wallX + 0.26, zFace + 0.26],
-          [wallX + 0.26, 4.9],
+          [wallX + 0.26, Math.sqrt(HALL_OUT * HALL_OUT - (wallX + 0.26) ** 2) + 0.1],
         ],
         closed: false,
       },
@@ -493,18 +614,20 @@ export function buildSite(low: boolean): PlaceGeo {
   const lines: Seg[] = [];
 
   // socle : plateau rond, bord à l'encre
-  solid.solid(cyl(BASE_R, BASE_R + 0.06, 0.34, low ? 64 : 112, [0, BASE_TOP - 0.17, 0]), { color: "#e7e0cd", strength: 0.1, threshold: 30 });
+  solid.solid(cyl(BASE_R, BASE_R + 0.06, 0.34, low ? 72 : 128, [0, BASE_TOP - 0.17, 0]), { color: "#e7e0cd", strength: 0.1, threshold: 30 });
   const yl = BASE_TOP + 0.006;
-  const ring = circlePoints(BASE_R - 0.7, yl, 96);
+  const ring = circlePoints(BASE_R - 0.7, yl, 128);
   for (let i = 0; i < ring.length; i++) lines.push(ring[i], ring[(i + 1) % ring.length]);
 
   // allée d'accès : deux bordures qui s'évasent + joints de dallage
   const z1 = PORCH_Z + 3.7;
+  const w0 = 2.5;
+  const w1 = 3.5;
   const edgeZ = (x: number) => Math.sqrt(Math.max(BASE_R * BASE_R - x * x, 0)) - 0.5;
-  for (const sx of [-1, 1]) lines.push(V3(sx * 2.3, yl, z1), V3(sx * 3.1, yl, edgeZ(sx * 3.1)));
-  lines.push(V3(-2.3, yl, z1), V3(2.3, yl, z1));
-  for (let z = z1 + 0.9; z < edgeZ(3.1) - 0.2; z += 0.9) {
-    const w = 2.3 + ((z - z1) / (edgeZ(3.1) - z1)) * 0.8;
+  for (const sx of [-1, 1]) lines.push(V3(sx * w0, yl, z1), V3(sx * w1, yl, edgeZ(sx * w1)));
+  lines.push(V3(-w0, yl, z1), V3(w0, yl, z1));
+  for (let z = z1 + 0.9; z < edgeZ(w1) - 0.2; z += 0.9) {
+    const w = w0 + ((z - z1) / (edgeZ(w1) - z1)) * (w1 - w0);
     lines.push(V3(-w, yl, z), V3(w, yl, z));
   }
 

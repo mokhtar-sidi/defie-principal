@@ -1,22 +1,21 @@
 /**
- * Visite guidée « Sur les traces de la clé » — quatre étapes et leurs récits.
+ * Visite guidée « La route de la Lune » — quatre étapes et leurs récits, toutes tirées des 50 pièces du musée.
  *
- * Honnêteté : les étapes 1, 2 et 4 sont du RÉCIT IMAGINÉ (toute parole de la gardienne est entre guillemets
- * et porte la mention « Récit imaginé ») ; l'étape 3 est de l'HISTOIRE DOCUMENTÉE (centrale solaire
- * Cheikh Zayed, 15 MW, inaugurée à Nouakchott en 2013), avec lien vers sa source.
+ * Honnêteté : les étapes 1 à 3 sont de l'HISTOIRE DOCUMENTÉE (Curiosity 2012, fusées réutilisables 2015,
+ * Chandrayaan-3 2023), avec lien vers leur source ; l'étape 4 (base lunaire, 2046) est un RÉCIT IMAGINÉ :
+ * toute parole y est entre guillemets et porte la mention « Récit imaginé ».
  *
  * `recit` : une phrase par entrée. Chaque phrase est surlignée pendant la narration vocale
  * (synthèse du navigateur) et lue séparément, ce qui rend la pause et la reprise fiables.
- * Typographie française : espaces insécables ( ) avant « : ; ? ! » et dans les guillemets « ».
+ * Typographie française : espaces insécables avant « : ; ? ! » et dans les guillemets « ».
  */
-import { PIECE_CLE, PIECE_ORIGINE, getPiece, lienPiece, type Statut } from "./collection";
-import { MENTION_RECIT } from "./story";
+import { getPiece, lienPiece, type Statut } from "./collection";
+import { CITATION, MENTION_RECIT } from "./story";
 
 export type NumeroEtape = 1 | 2 | 3 | 4;
-export type VisuelEtape = "gardienne" | "cle" | "centrale" | "salle";
 
 export const NB_ETAPES = 4;
-export const TITRE_VISITE = "Sur les traces de la clé";
+export const TITRE_VISITE = "La route de la Lune";
 export const INTRO_VISITE = "Quatre étapes, environ trois minutes.";
 export const MENTION_DOCUMENTE = "Histoire documentée";
 
@@ -31,7 +30,8 @@ export interface LienEtape {
 
 export interface EtapeVisite {
   numero: NumeroEtape;
-  visuel: VisuelEtape;
+  /** Slug de la pièce montrée à cette étape (visuel : son modèle 3D / son dessin). */
+  piece: string;
   /** Intitulé de l'étape : liste, pastilles et titre. */
   nom: string;
   /** Lieu · année, affiché sous le titre. */
@@ -51,94 +51,85 @@ export interface EtapeVisite {
 
 export const etapeHref = (n: number): string => `/visite?etape=${n}`;
 
-const centrale = getPiece(PIECE_ORIGINE);
-const source = centrale?.source;
+function lienSource(slug: string): LienEtape[] {
+  const s = getPiece(slug)?.source;
+  return s ? [{ href: s.url, label: `Source : ${s.organisme}`, externe: true, precision: `${s.titre}, nouvel onglet` }] : [];
+}
 
 export const ETAPES: EtapeVisite[] = [
   {
     numero: 1,
-    visuel: "gardienne",
-    nom: "Rencontrer la gardienne",
-    lieu: "Nouakchott, 2046",
-    statut: "imagine",
-    mention: MENTION_RECIT,
-    legende: "La gardienne, la main sur la serrure de la salle de lecture.",
+    piece: "curiosity-2012",
+    nom: "Des robots en éclaireurs",
+    lieu: "Cratère Gale, Mars · 2012",
+    statut: "documente",
+    mention: MENTION_DOCUMENTE,
+    legende: "Le rover Curiosity · ≈ 3 m de long, 899 kg.",
     recit: [
-      "Nouakchott, 2046. Au fond de la cour d’une école, une porte verte, patinée par les années.",
-      "Voici la gardienne, dans sa melhafa indigo.",
-      "Dans sa main, une clé : celle de la salle de lecture.",
-      "« Quand le courant s’arrête dans le quartier, la salle reste allumée », nous dit-elle.",
-      "Cette clé, elle ne la quitte jamais : c’est une promesse faite aux élèves.",
+      "Notre route commence sur Mars, en 2012.",
+      "Un robot de la taille d’une voiture se pose dans le cratère Gale : il s’appelle Curiosity.",
+      "Il étudie les roches et trouve des preuves que de l’eau y a coulé autrefois.",
+      "Avant les humains, ce sont des robots qui partent en éclaireurs.",
     ],
-    note: `${MENTION_RECIT} : la gardienne et ses paroles appartiennent à la fiction.`,
-    liens: [],
+    note: "Histoire documentée : Curiosity s’est posé sur Mars le 6 août 2012.",
+    liens: [{ href: lienPiece("curiosity-2012", "visite"), label: "Voir la fiche de Curiosity" }, ...lienSource("curiosity-2012")],
   },
   {
     numero: 2,
-    visuel: "cle",
-    nom: "Examiner la clé",
-    lieu: "Nouakchott, 2046",
-    statut: "imagine",
-    mention: MENTION_RECIT,
-    legende: "Clé de la salle de lecture · taille réelle ≈ 7 cm, porte-clés ≈ 4,5 cm.",
+    piece: "fusees-reutilisables-2015",
+    nom: "La fusée qui revient",
+    lieu: "Cap Canaveral, États-Unis · 2015",
+    statut: "documente",
+    mention: MENTION_DOCUMENTE,
+    legende: "Le premier étage de la Falcon 9 · ≈ 70 m de haut.",
     recit: [
-      "Approchez-vous : du laiton usé, un anneau d’acier, un porte-clés d’ivoire fendillé.",
-      "Elle ne mesure qu’environ sept centimètres.",
-      "Chaque éraflure raconte un geste répété, soir après soir.",
-      "Faites-la tourner sous la lumière : le laiton y garde la trace des mains.",
-      "Pourquoi avons-nous rapporté cette clé de 2046 ? C’est la question qui guide cette visite.",
+      "En 2015, une fusée fait quelque chose de nouveau : elle revient.",
+      "Le premier étage de la Falcon 9 redescend et se pose debout.",
+      "Une fusée que l’on réutilise rend chaque voyage beaucoup moins cher.",
+      "L’espace devient une destination que l’on peut viser souvent.",
     ],
-    note: `${MENTION_RECIT} : cette clé appartient à la fiction de 2046.`,
-    liens: [{ href: lienPiece(PIECE_CLE, "visite"), label: "Observer la clé en détail" }],
+    note: "Histoire documentée : premier atterrissage réussi le 21 décembre 2015.",
+    liens: [
+      { href: lienPiece("fusees-reutilisables-2015", "visite"), label: "Voir la fiche des fusées réutilisables" },
+      ...lienSource("fusees-reutilisables-2015"),
+    ],
   },
   {
     numero: 3,
-    visuel: "centrale",
-    nom: "Découvrir la centrale de 2013",
-    lieu: "Nouakchott, 2013",
+    piece: "chandrayaan-3-2023",
+    nom: "De la glace au pôle Sud",
+    lieu: "Pôle Sud de la Lune · 2023",
     statut: "documente",
     mention: MENTION_DOCUMENTE,
-    legende: "Maquette de la centrale solaire Cheikh Zayed · ≈ 90 cm de large.",
+    legende: "L’atterrisseur Vikram · ≈ 2 m, 1 752 kg.",
     recit: [
-      "Remontons à 2013, toujours à Nouakchott.",
-      "Cette année-là, la centrale solaire Cheikh Zayed est inaugurée.",
-      "Elle aligne 15 MW de panneaux face au soleil.",
-      "Sa maquette montre le geste le plus simple : transformer la lumière du jour en électricité.",
-      "Ici, rien n’est imaginé : c’est l’origine bien réelle de l’histoire que raconte la clé.",
+      "En 2023, l’Inde pose un atterrisseur près du pôle Sud de la Lune : une première.",
+      "Là-bas, le fond de certains cratères n’est jamais éclairé.",
+      "De la glace d’eau pourrait s’y cacher depuis des milliards d’années.",
+      "De l’eau sur place, c’est de quoi boire, fabriquer de l’air et du carburant.",
     ],
-    note: centrale?.noteDate ?? "La date désigne l’inauguration de cette centrale.",
-    liens: [
-      { href: lienPiece(PIECE_ORIGINE, "visite"), label: "Voir la fiche de la centrale" },
-      ...(source
-        ? [
-            {
-              href: source.url,
-              label: `Lire la source : ${source.organisme}`,
-              externe: true,
-              precision: `${source.titre}, s’ouvre dans un nouvel onglet`,
-            },
-          ]
-        : []),
-    ],
+    note: "Histoire documentée : Chandrayaan-3 s’est posé le 23 août 2023.",
+    liens: [{ href: lienPiece("chandrayaan-3-2023", "visite"), label: "Voir la fiche de Chandrayaan-3" }, ...lienSource("chandrayaan-3-2023")],
   },
   {
     numero: 4,
-    visuel: "salle",
-    nom: "Retrouver la salle éclairée en 2046",
-    lieu: "Nouakchott, 2046",
+    piece: "base-lunaire-2046",
+    nom: "Une base pour rester",
+    lieu: "Pôle Sud de la Lune · 2046",
     statut: "imagine",
     mention: MENTION_RECIT,
-    legende: "La cour de l’école à la tombée du jour, fenêtres éclairées.",
+    legende: "La base lunaire · modules habités ≈ 6 m.",
     recit: [
-      "Retour en 2046, un soir de coupure.",
-      "Dans la cour, les panneaux de l’auvent ont capté la lumière du jour ; une batterie l’a gardée.",
-      "Derrière les fenêtres, la salle de lecture est allumée : des élèves préparent leur examen.",
-      "« Ce soir-là, j’ai rouvert la salle. Demain, ils avaient un examen. »",
-      "Nous avons rapporté cette clé pour ne pas oublier cette lumière.",
+      "Retour en 2046.",
+      "Au bord d’un cratère, des modules blancs sont reliés entre eux.",
+      "Sur les crêtes, des panneaux solaires reçoivent la lumière presque sans interruption.",
+      `« ${CITATION.texte.replace(/'/g, "’")} »`,
+      "Des robots éclaireurs, des fusées qui reviennent, de la glace au pôle Sud : voilà pourquoi une base sur la Lune.",
     ],
-    note: "Scénario imaginé : cette soirée n’a pas eu lieu, c’est un futur possible.",
+    note: "Scénario imaginé : cette base n’existe pas encore, c’est un futur possible.",
     liens: [
-      { href: "/plan", label: "Quitter la visite" },
+      { href: "/souvenir", label: "Retrouver le souvenir de 2046" },
+      { href: lienPiece("base-lunaire-2046", "visite"), label: "Voir la fiche de la base lunaire" },
       { href: etapeHref(1), label: "Recommencer la visite" },
     ],
   },
@@ -151,4 +142,3 @@ export function etapeDepuisParam(valeur: string | null | undefined): NumeroEtape
   const n = Number(valeur);
   return (Number.isInteger(n) && n >= 1 && n <= NB_ETAPES ? n : 1) as NumeroEtape;
 }
-

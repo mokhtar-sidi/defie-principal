@@ -181,3 +181,25 @@ export function alcoveTexture(hex = "#e3bf9e") {
   g.fillRect(0, 0, W, H);
   return texture(c);
 }
+
+/** Plaque de laiton gravée d'un numéro (clé de voûte d'une arche : « 01 », « 02 »…). */
+export function plaqueTexture(text: string) {
+  const W = 128;
+  const H = 88;
+  const [c, g] = make(W, H);
+  const gr = g.createLinearGradient(0, 0, 0, H);
+  gr.addColorStop(0, "#dcb86a");
+  gr.addColorStop(0.5, "#c79d48");
+  gr.addColorStop(1, "#a9812f");
+  g.fillStyle = gr;
+  g.fillRect(0, 0, W, H);
+  g.strokeStyle = "rgba(20,20,27,0.55)";
+  g.lineWidth = 4;
+  g.strokeRect(5, 5, W - 10, H - 10);
+  g.fillStyle = "#14141b";
+  g.font = "600 50px Georgia, 'Times New Roman', serif";
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.fillText(text, W / 2, H / 2 + 3);
+  return texture(c);
+}

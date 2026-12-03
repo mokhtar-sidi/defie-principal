@@ -19,11 +19,11 @@
   --sol-froid: color-mix(in srgb, var(--indigo-300) 30%, var(--ivory));
   --texte-doux: var(--ink-soft);
 
-  /* géométrie de la frise (cqw = largeur de la scène épinglée) */
-  --carte-w: clamp(268px, 22.5cqw, 336px);
-  --ppy: calc(var(--carte-w) * 0.3);
-  --tige: clamp(24px, 4.2svh, 38px);
-  --fs-carte: clamp(0.9rem, 0.35rem + 0.62svh + 0.2cqw, 1.0625rem);
+  /* Géométrie de la frise (cqw = largeur de la scène épinglée). Les positions sont en largeurs de carte :
+     --u (par entrée), --total (dernière entrée) et --uh (charnière) sont posés en ligne par le composant. */
+  --carte-w: clamp(236px, 17.5cqw, 290px);
+  --tige: clamp(22px, 4svh, 36px);
+  --fs-carte: clamp(0.8rem, 0.4rem + 0.4svh + 0.22cqw, 1rem);
   --barre-h: 100px;
 
   position: relative;
@@ -71,10 +71,10 @@
     radial-gradient(52% 44% at 20% 78%, color-mix(in srgb, var(--indigo-300) 38%, transparent), transparent 74%),
     linear-gradient(180deg, var(--sol-froid), color-mix(in srgb, var(--indigo-300) 40%, var(--ivory)));
 }
-/* Liste : sable en haut, indigo en bas (la charnière est au milieu de la liste). */
+/* Liste : sable en haut, indigo en bas (la charnière est aux deux tiers de la liste). */
 .racine[data-mode="liste"] .murFroid {
-  -webkit-mask-image: linear-gradient(180deg, transparent 36%, #000 62%);
-  mask-image: linear-gradient(180deg, transparent 36%, #000 62%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 50%, #000 74%);
+  mask-image: linear-gradient(180deg, transparent 50%, #000 74%);
 }
 .grain {
   position: absolute;
@@ -270,18 +270,52 @@
   color: var(--ivory);
   box-shadow: inset 0 0 0 2px var(--lime-404);
 }
+/* Nombre de pièces de la salle, dans l'onglet */
+.nb {
+  padding: 0.18rem 0.36rem;
+  background: color-mix(in srgb, var(--encre) 11%, transparent);
+  font: 600 0.72rem/1 var(--font-sans);
+  letter-spacing: 0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.onglet[aria-pressed="true"] .nb {
+  background: color-mix(in srgb, var(--ivory) 20%, transparent);
+}
 .compteur {
   margin: 0;
   font-size: 1rem;
   color: var(--texte-doux);
 }
+/* Lien d'évitement « Passer la frise » (beaucoup de liens à parcourir) : visible seulement au focus clavier. */
+.passer {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.passer:focus-visible {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  padding: 0.7rem 1rem;
+  background: var(--encre);
+  color: var(--ivory);
+  font: 600 0.85rem/1 var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
 .compteur strong {
   color: var(--encre);
   font-weight: 700;
 }
-/* Sans JavaScript, le filtre ne peut rien faire : on le retire. */
+/* Sans JavaScript, le filtre ne peut rien faire : on le retire (le lien d'évitement reste). */
 @media (scripting: none) {
-  .filtres {
+  .filtres > :not(.passer) {
     display: none;
   }
 }
@@ -424,6 +458,23 @@
 .entree[data-statut="imagine"] .anneeFil {
   color: var(--indigo-700);
 }
+/* Plusieurs pièces la même année : l'année n'est écrite que sur la première, les autres se serrent dessous. */
+.entree[data-repete="true"] {
+  margin-top: -1.05rem;
+}
+.entree[data-repete="true"] .anneeFil {
+  display: none;
+}
+/* Sans année à côté, le nœud se cale sur l'en-tête du bloc (pictogramme). */
+.racine[data-mode="liste"] .entree[data-repete="true"] .repere {
+  top: calc(var(--m) + 1.9rem);
+}
+@media (max-width: 639.98px) {
+  .entree[data-repete="true"] .lien {
+    grid-template-areas: "fil carte";
+    row-gap: 0;
+  }
+}
 .repere {
   position: absolute;
   left: calc(var(--m) + var(--col-annee) + var(--fil));
@@ -458,9 +509,9 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.55em;
+  gap: 0.5em;
   max-width: 40rem;
-  padding: 0.95em 1.05em 1em;
+  padding: 0.85em 1em 0.9em;
   border-radius: 0;
   background: var(--encre);
   color: var(--ivory);
@@ -485,10 +536,28 @@
   outline-offset: 3px;
   box-shadow: 0 0 0 6px var(--lime-404), 0 14px 24px -18px color-mix(in srgb, var(--encre) 80%, transparent);
 }
+/* En-tête du bloc : pictogramme de la pièce, puis (année ·) lieu */
+.cap {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  padding-right: 1.5em; /* place de la flèche */
+}
+.picto {
+  flex: none;
+  width: 2.75em;
+  height: 2.75em;
+  color: var(--brass-200);
+}
+.entree[data-statut="imagine"] .picto {
+  color: var(--indigo-300);
+}
 .meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.75em;
+  gap: 0.2em 0.7em;
+  min-width: 0;
 }
 .annee {
   font-family: var(--font-serif);
@@ -571,7 +640,6 @@
 .racine[data-mode="liste"] .lieu {
   padding-left: 0;
   border-left: 0;
-  padding-right: 1.6em;
   font-size: 0.82em;
 }
 .racine[data-mode="liste"] .source {
@@ -713,7 +781,7 @@
   top: var(--zone-haut);
   bottom: var(--barre-h);
   left: 0;
-  width: calc(100cqw + 0.5 * (var(--fin) - var(--debut)) * var(--ppy));
+  width: calc(100cqw + 0.5 * var(--total) * var(--carte-w));
   will-change: transform;
 }
 .racine[data-mode="frise"] .murFroid {
@@ -801,12 +869,12 @@
   left: 0;
   top: var(--zone-haut);
   bottom: var(--barre-h);
-  width: calc(100cqw + (var(--fin) - var(--debut)) * var(--ppy));
+  width: calc(100cqw + var(--total) * var(--carte-w));
   z-index: 2;
   will-change: transform;
 }
 
-/* Axe : une ligne fine de 2006 à 2046 (pleine = documenté, tirets = imaginé), graduations par année */
+/* Axe : une ligne fine (pleine = documenté, tirets = imaginé) ; graduations décennales en petits blocs encre */
 .racine[data-mode="frise"] .axe {
   display: block;
   position: absolute;
@@ -814,33 +882,24 @@
   pointer-events: none;
 }
 .racine[data-mode="frise"] .axeDoc,
-.racine[data-mode="frise"] .axeImag,
-.racine[data-mode="frise"] .axeAnnees {
+.racine[data-mode="frise"] .axeImag {
   position: absolute;
   top: 50%;
+  height: 1px;
 }
 .racine[data-mode="frise"] .axeDoc {
   left: calc(50cqw - 22px);
-  width: calc((var(--charniere) - var(--debut)) * var(--ppy) + 22px);
-  height: 1px;
+  width: calc(var(--uh) * var(--carte-w) + 22px);
   background: var(--encre);
 }
 .racine[data-mode="frise"] .axeImag {
-  left: calc(50cqw + (var(--charniere) - var(--debut)) * var(--ppy));
-  width: calc((var(--fin) - var(--charniere)) * var(--ppy) + 22px);
-  height: 1px;
+  left: calc(50cqw + var(--uh) * var(--carte-w));
+  width: max(0px, calc((var(--total) - var(--uh)) * var(--carte-w) + 22px));
   background: repeating-linear-gradient(90deg, var(--encre) 0 7px, transparent 7px 12px);
-}
-.racine[data-mode="frise"] .axeAnnees {
-  left: 50cqw;
-  width: calc((var(--fin) - var(--debut)) * var(--ppy) + 1px);
-  height: 7px;
-  translate: 0 -3px;
-  background: repeating-linear-gradient(90deg, var(--trait-doux) 0 1px, transparent 1px var(--ppy));
 }
 .racine[data-mode="frise"] .grad {
   position: absolute;
-  left: calc(50cqw + (var(--annee) - var(--debut)) * var(--ppy));
+  left: calc(50cqw + var(--u) * var(--carte-w));
   top: 50%;
 }
 .racine[data-mode="frise"] .grad i {
@@ -853,15 +912,17 @@
 }
 .racine[data-mode="frise"] .grad b {
   position: absolute;
-  right: 12px;
-  top: 13px;
-  font: 600 0.78rem/1 var(--font-sans);
+  right: 11px;
+  top: -10px;
+  padding: 0.3rem 0.5rem 0.28rem;
+  background: var(--encre);
+  color: var(--ivory);
+  font: 600 0.74rem/1 var(--font-sans);
   letter-spacing: 0.06em;
   font-variant-numeric: lining-nums;
-  color: var(--encre);
 }
 
-/* Deux groupes : titres de période, au pied de la charnière */
+/* Deux groupes : titres de période, sous la ligne, de part et d'autre du bloc de la charnière */
 .racine[data-mode="frise"] .periode {
   position: static;
 }
@@ -874,41 +935,42 @@
 }
 .racine[data-mode="frise"] .periodeTitre {
   position: absolute;
-  top: calc(50% - 5.4rem);
+  top: calc(50% + 2.2rem);
   margin: 0;
-  width: 15rem;
+  width: 12.5rem;
   display: grid;
-  gap: 0.3rem;
-  font-size: clamp(1.25rem, 1.6vw, 1.6rem);
+  gap: 0.35rem;
+  font-size: clamp(1.15rem, 1.35vw, 1.4rem);
   line-height: 1.05;
 }
 .racine[data-mode="frise"] .periodeTitre::before {
   display: none;
 }
 .racine[data-mode="frise"] .periode[data-periode="documente"] .periodeTitre {
-  left: calc(50cqw + (var(--charniere) - var(--debut)) * var(--ppy) - 15rem - 1.4rem);
+  left: calc(50cqw + var(--uh) * var(--carte-w) - 12.5rem - 7.7rem);
   text-align: right;
   justify-items: end;
 }
 .racine[data-mode="frise"] .periode[data-periode="imagine"] .periodeTitre {
-  left: calc(50cqw + (var(--charniere) - var(--debut)) * var(--ppy) + 1.4rem);
+  left: calc(50cqw + var(--uh) * var(--carte-w) + 7.7rem);
 }
 
 /* Entrées accrochées à la frise, en alternance au-dessus / au-dessous */
 .racine[data-mode="frise"] .entree {
   position: absolute;
-  left: calc(50cqw + (var(--annee) - var(--debut)) * var(--ppy));
+  left: calc(50cqw + var(--u) * var(--carte-w));
   top: 50%;
   display: block;
   width: 0;
   height: 0;
-  transition: opacity 0.4s ease, visibility 0s linear 0s;
+  margin: 0;
+  transition: left 0.7s var(--ease-out), opacity 0.4s ease, visibility 0s linear 0s;
 }
 .racine[data-mode="frise"] .entree[data-visible="false"] {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+  transition: left 0.7s var(--ease-out), opacity 0.3s ease, visibility 0s linear 0.3s;
 }
 .racine[data-mode="frise"] .lien {
   position: absolute;
@@ -967,7 +1029,10 @@
   top: 0;
   width: var(--carte-w);
   max-width: none;
+  gap: 0.4em;
+  padding: 0.7em 0.8em 0.75em;
   font-size: var(--fs-carte);
+  line-height: 1.38;
   transform: translateY(calc(-100% - var(--tige))) scale(var(--zoom));
   transform-origin: left bottom;
 }
@@ -991,8 +1056,16 @@
 .racine[data-mode="frise"] .entree[data-statut] .lien:focus-visible .etiquette {
   box-shadow: 0 0 0 6px var(--lime-404), 0 22px 34px -18px color-mix(in srgb, var(--encre) 85%, transparent);
 }
+.racine[data-mode="frise"] .cap {
+  gap: 0.6em;
+  padding-right: 1.4em;
+}
+.racine[data-mode="frise"] .picto {
+  width: 2.7em;
+  height: 2.7em;
+}
 .racine[data-mode="frise"] .meta {
-  gap: 0.7em;
+  gap: 0.1em 0.5em;
 }
 .racine[data-mode="frise"] .annee {
   position: static;
@@ -1000,11 +1073,36 @@
   height: auto;
   overflow: visible;
   clip-path: none;
+  font-size: 1.6em;
 }
 .racine[data-mode="frise"] .lieu {
-  padding-left: 0.7em;
+  font-size: 0.74em;
+  padding-left: 0.55em;
   border-left: 1px solid color-mix(in srgb, var(--ivory) 30%, transparent);
-  padding-right: 1.4em;
+}
+.racine[data-mode="frise"] .titreEtiquette {
+  font-size: 0.98em;
+  line-height: 1.25;
+}
+.racine[data-mode="frise"] .evenement {
+  line-height: 1.4;
+}
+.racine[data-mode="frise"] .pied {
+  gap: 0.3em 0.6em;
+  margin-top: 0.05em;
+  padding-top: 0.5em;
+}
+.racine[data-mode="frise"] .etiquette .statut {
+  padding: 0.18rem 0.42rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.05em;
+}
+.racine[data-mode="frise"] .source {
+  font-size: 0.72em;
+}
+.racine[data-mode="frise"] .fleche {
+  right: 0.6em;
+  top: 0.65em;
 }
 /* Apparition : l'entrée arrive par le côté, depuis le décor */
 .racine[data-mode="frise"][data-pret="true"] .entree:not([data-vu="true"]) .lien {
@@ -1018,7 +1116,7 @@
 /* Charnière : trait vertical fin, losange laiton/ivoire, bloc laiton « 2026 · aujourd'hui » */
 .racine[data-mode="frise"] .charniere {
   position: absolute;
-  left: calc(50cqw + (var(--charniere) - var(--debut)) * var(--ppy));
+  left: calc(50cqw + var(--uh) * var(--carte-w));
   top: 0;
   bottom: 0;
   display: block;
@@ -1072,7 +1170,7 @@
 /* Fin : au bout de la frise, après 2046 */
 .racine[data-mode="frise"] .fin {
   position: absolute;
-  left: calc(50cqw + (var(--fin) - var(--debut)) * var(--ppy) + var(--carte-w) + 3.4rem);
+  left: calc(50cqw + (var(--total) + 1) * var(--carte-w) + 3.4rem);
   top: 50%;
   translate: 0 -50%;
   width: min(17rem, calc(50cqw - var(--carte-w) - 4.4rem));
@@ -1145,7 +1243,7 @@
   right: 0;
   top: 21px;
   height: 3px;
-  background: linear-gradient(90deg, var(--brass-300) 0 50%, var(--indigo-300) 50% 100%);
+  background: linear-gradient(90deg, var(--brass-300) 0 calc(var(--fh) * 100%), var(--indigo-300) calc(var(--fh) * 100%) 100%);
   clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0);
 }
 .railGrad {
@@ -1193,9 +1291,6 @@
 .railPoint[data-statut="imagine"] {
   background: var(--encre-nuit);
   border: 1px solid var(--indigo-300);
-}
-.railPoint[data-visible="false"] {
-  opacity: 0.18;
 }
 .railCurseur {
   position: absolute;
@@ -1336,6 +1431,8 @@
     --barre-h: 84px;
     --tige: 22px;
     --fs-carte: 0.84rem;
+    /* Fenêtre basse : cartes plus larges, donc moins hautes (le texte passe sur moins de lignes). */
+    --carte-w: clamp(270px, 21cqw, 330px);
   }
   .racine[data-mode="frise"] .etiquette {
     gap: 0.34em;

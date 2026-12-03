@@ -1,7 +1,14 @@
 # Brief complet — « Mémoires de 2046 » (source de vérité)
 
 > Texte du brief fourni par l'utilisateur, **verbatim**, suivi de ses demandes complémentaires.
-> Les 12 images jointes sont dans `inspiring desing/` ; copies nommées : `public/images/*.jpg` (4 photos) et `docs/maquettes/*.jpg` (8 maquettes).
+> Les 12 images jointes (`inspiring desing/` : 4 photos, 8 maquettes) ont été **retirées du projet** à la demande de l'utilisateur.
+
+> ⚠️ **Décisions de l'utilisateur du 3 décembre 2026 — elles priment sur le brief verbatim ci-dessous :**
+> 1. Les pièces du musée sont **exactement les 50 réussites** du document `Musee des reussites 2006-2046 (FR).pdf` (33 réelles 2006 → 2024, 17 imaginées 2028 → 2046), et **seulement elles**.
+> 2. Le projet n'a **aucune relation avec la Mauritanie** : tout ce que le brief ci-dessous situe à Nouakchott (gardienne, clé de la salle de lecture, cour, centrale Cheikh Zayed, câble ACE) est abandonné.
+> 3. **Aucune photographie** : dessins (pictogrammes, SVG au trait) et 3D uniquement.
+> 4. Pas de pastille « Scénario imaginé » posée sur une image ; la mention d'honnêteté reste, en texte.
+> Le fil rouge devient « La route de la Lune » : *Pourquoi une base sur la Lune en 2046 ?* (Curiosity 2012 → fusées réutilisables 2015 → Chandrayaan-3 2023 → base lunaire 2046, souvenir de 2046).
 
 ## Demandes complémentaires de l'utilisateur
 - **Next.js + Three.js** (React Three Fiber) pour la 3D.

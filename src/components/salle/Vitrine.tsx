@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Vitrine de verre pour les très petits objets (clé, flacon, billet) : cloche rectangulaire,
+ * Vitrine de verre pour les très petits objets (médaille, bague, composant) : cloche rectangulaire,
  * arêtes de laiton, embase. Origine = dessus du socle, centre. Les enfants se posent à l'intérieur.
  */
 import type { ReactNode } from "react";

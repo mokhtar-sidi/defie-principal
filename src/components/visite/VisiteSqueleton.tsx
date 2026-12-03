@@ -4,7 +4,10 @@
  */
 import Link from "next/link";
 import { ETAPES, INTRO_VISITE, TITRE_VISITE } from "@/data/visite";
+import { titreEnDeuxLignes } from "./titre";
 import styles from "./VisiteSqueleton.module.css";
+
+const titre = titreEnDeuxLignes(TITRE_VISITE);
 
 export function VisiteSqueleton() {
   return (
@@ -13,7 +16,7 @@ export function VisiteSqueleton() {
       <div className={styles.contenu}>
         <p className={styles.kicker}>Visite guidée</p>
         <h1 className={styles.titre}>
-          <span>Sur les traces</span> <span>de la clé</span>
+          <span>{titre[0]}</span> {titre[1] && <span>{titre[1]}</span>}
         </h1>
         <p className={styles.intro}>{INTRO_VISITE}</p>
         <ol className={styles.liste} aria-label="Les quatre étapes de la visite">

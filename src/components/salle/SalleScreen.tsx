@@ -60,13 +60,14 @@ export default function SalleScreen({ slug }: { slug: SalleSlug }) {
   const [announce, setAnnounce] = useState("");
   const [composeX, setComposeX] = useState(0);
 
+  const listRef = useRef<HTMLElement | null>(null);
   const labelRefs = useRef<(HTMLElement | null)[]>([]);
   const doorLabelRef = useRef<HTMLElement | null>(null);
 
   const shown = useMemo(() => items.map((it) => filter === "toutes" || it.piece.statut === filter), [items, filter]);
   const visibleIdx = useMemo(() => shown.flatMap((s, i) => (s ? [i] : [])), [shown]);
   const total = items.length;
-  const current = items[selected]?.piece ?? items[0].piece;
+  const current = items[selected]?.piece ?? items[0]?.piece ?? null;
   const pos = visibleIdx.indexOf(selected);
   const prevIdx = pos > 0 ? visibleIdx[pos - 1] : null;
   const nextIdx = pos >= 0 && pos < visibleIdx.length - 1 ? visibleIdx[pos + 1] : null;
@@ -100,6 +101,19 @@ export default function SalleScreen({ slug }: { slug: SalleSlug }) {
     const p = items[selected]?.piece;
     if (p) setAnnounce(`Pièce sélectionnée : ${p.titreCourt}, ${p.annee}. ${STATUT_LABEL[p.statut]}.`);
   }, [selected, items]);
+
+  // la liste défile d'elle-même pour garder la pièce sélectionnée visible (jamais la page entière)
+  useEffect(() => {
+    const wrap = listRef.current;
+    const el = wrap?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!wrap || !el || wrap.scrollHeight <= wrap.clientHeight + 1) return;
+    const r = el.getBoundingClientRect();
+    const w = wrap.getBoundingClientRect();
+    let dy = 0;
+    if (r.top < w.top + 6) dy = r.top - w.top - 6;
+    else if (r.bottom > w.bottom - 6) dy = r.bottom - w.bottom + 6;
+    if (dy) wrap.scrollBy({ top: dy, behavior: reducedMotion ? "auto" : "smooth" });
+  }, [selected, filter, reducedMotion]);
 
   // sur grand écran, le sujet est décalé vers la droite pour laisser la place au panneau de gauche
   useEffect(() => {
@@ -170,9 +184,19 @@ export default function SalleScreen({ slug }: { slug: SalleSlug }) {
             <p className={styles.count} role="status" aria-live="polite">
               {countText}
             </p>
+            <ul className={styles.legend} aria-label="Matières des reliefs">
+              <li>
+                <span className={styles.swatchBrass} aria-hidden="true" />
+                Laiton : histoire documentée
+              </li>
+              <li>
+                <span className={styles.swatchIvory} aria-hidden="true" />
+                Porcelaine : scénario imaginé
+              </li>
+            </ul>
           </div>
 
-          <nav className={styles.listWrap} aria-label={`Pièces de la ${salle.titre.replace("Salle", "salle")}`}>
+          <nav ref={listRef} className={styles.listWrap} aria-label={`Pièces de la ${salle.titre.replace("Salle", "salle")}`}>
             <ol className={styles.list}>
               {visibleIdx.map((i) => {
                 const p = items[i].piece;
@@ -315,6 +339,7 @@ export default function SalleScreen({ slug }: { slug: SalleSlug }) {
           </nav>
           )}
 
+          {current ? (
           <section className={styles.cartelZone} aria-label="Pièce sélectionnée">
             <PieceCartel key={current.slug} piece={current} as="h2" compact className={styles.cartel}>
               <p className="cartel__text">{current.evenement}</p>
@@ -330,6 +355,9 @@ export default function SalleScreen({ slug }: { slug: SalleSlug }) {
               </div>
             </PieceCartel>
           </section>
+          ) : (
+            <p className={styles.empty}>Cette salle n&apos;expose pas encore de pièce.</p>
+          )}
         </div>
 
         <p className="sr-only" role="status" aria-live="polite">

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Écran 7 — « Sur les traces de la clé » : un témoignage guidé en quatre étapes, la maquette du musée volant en fond.
+ * Écran 7 — la visite guidée : quatre étapes, chacune montre une pièce du musée en 3D ; la maquette du musée vole en fond.
  *  - l'étape est dans l'URL (`?etape=1..4`), changée sans rechargement ; le bouton Précédent du navigateur revient à l'étape d'avant ;
  *  - au changement d'étape, le focus passe au titre de la nouvelle étape (annonce aux lecteurs d'écran) et la voix s'arrête ;
  *  - ← / → changent d'étape quand le focus n'est pas dans un champ ;
@@ -10,9 +10,7 @@
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { OpacitySlider } from "@/components/ui/OpacitySlider";
-import { StatusChip } from "@/components/ui/StatusChip";
 import { NB_ETAPES, etapeDepuisParam, getEtape, type NumeroEtape } from "@/data/visite";
-import { IMAGES } from "@/data/story";
 import { duck } from "@/lib/ambient";
 import { useQuality } from "@/lib/quality";
 import { Bar } from "./Bar";
@@ -69,9 +67,17 @@ export default function VisiteClient() {
     };
   }, []);
 
-  // Le titre de l'onglet et de l'historique suit l'étape (un lecteur d'écran l'annonce au changement de page).
+  // Le titre de l'onglet et de l'historique suit l'étape. Next réécrit `document.title` avec celui de la page (métadonnées) une fois
+  // l'hydratation terminée : on surveille l'en-tête tant que la visite est affichée (jamais une fois la visite quittée).
   useEffect(() => {
-    document.title = `Étape ${etape} sur ${NB_ETAPES}\u00a0: ${data.nom} — Visite guidée · Mémoires de 2046`;
+    const titre = `Étape ${etape} sur ${NB_ETAPES}\u00a0: ${data.nom} — Visite guidée · Mémoires de 2046`;
+    const poser = () => {
+      if (window.location.pathname.startsWith("/visite") && document.title !== titre) document.title = titre;
+    };
+    poser();
+    const veille = new MutationObserver(poser);
+    veille.observe(document.head, { childList: true, subtree: true, characterData: true });
+    return () => veille.disconnect();
   }, [etape, data.nom]);
 
   // Une adresse invalide (?etape=9, ?etape=abc) est ramenée à l'étape affichée, sans ajouter d'entrée à l'historique.
@@ -116,34 +122,22 @@ export default function VisiteClient() {
     return () => window.removeEventListener("keydown", surTouche);
   }, [aller]);
 
-  // L'image de l'étape suivante est prête avant qu'on y arrive.
-  useEffect(() => {
-    if (etape === 1) {
-      const img = new Image();
-      img.src = IMAGES.cle.src;
-    }
-  }, [etape]);
-
   const narration = useNarration(data.recit, etape, { onSpeakingChange: duck });
   const phraseActive = narration.status === "idle" ? -1 : narration.index;
-  const masquerPlan = etape === 4 || (use3D && pret3D);
+  const masquerPlan = use3D && pret3D;
 
   return (
     <div className={styles.root} data-etape={etape}>
       <div className={styles.haut}>
-        <VisiteBackdrop etape={etape} libreRef={libreRef} coque={coque} onReady3D={() => setPret3D(true)} onGo={aller} />
+        <VisiteBackdrop etape={etape} libreRef={libreRef} coque={coque} onReady3D={() => setPret3D(true)} />
         <div className={styles.rail}>
           <Stepper etape={etape} onGo={aller} />
         </div>
         <div className={styles.free} ref={libreRef}>
           <div className={styles.plan} data-masque={masquerPlan}>
-            <PlanFallback etape={etape} onGo={aller} />
+            <PlanFallback etape={etape} />
           </div>
-          {use3D && etape !== 4 && <OpacitySlider value={coque} onChange={setCoque} className={styles.curseur} />}
-          <div className={styles.legende} data-visible={etape === 4} aria-hidden={etape === 4 ? undefined : true}>
-            <StatusChip statut="imagine" />
-            <p>{getEtape(4).legende}</p>
-          </div>
+          {use3D && <OpacitySlider value={coque} onChange={setCoque} className={styles.curseur} />}
         </div>
       </div>
 

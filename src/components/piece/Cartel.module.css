@@ -82,6 +82,11 @@
   font-weight: 500;
   line-height: 1.04;
 }
+/* Les titres longs (≈ 33 signes et plus) passent un cran en dessous pour tenir en deux ou trois lignes */
+.title[data-long] {
+  font-size: clamp(1.75rem, 1rem + 1.45vw, 2.2rem);
+  line-height: 1.08;
+}
 .lieu {
   margin: 0 0 0.95rem;
   color: var(--ink-soft);
@@ -295,14 +300,37 @@
 .insecable {
   white-space: nowrap;
 }
+/* Action principale : le libellé dit ce qu'on fait, la ligne du dessous dit où l'on va (pièce associée) */
 .paper .main {
   width: 100%;
-  min-height: 54px;
+  min-height: 60px;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 1.25rem;
   color: var(--ivory);
-  font-size: 1.0625rem;
+  text-align: left;
 }
 .paper .main:hover {
   color: var(--ivory);
+}
+.mainText {
+  display: grid;
+  gap: 0.12rem;
+  min-width: 0;
+}
+.mainLabel {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.mainSub {
+  overflow: hidden;
+  color: rgba(243, 235, 216, 0.76);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .full {
   width: 100%;

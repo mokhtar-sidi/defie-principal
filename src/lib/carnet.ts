@@ -109,7 +109,7 @@ export function useCarnet() {
     [add, remove],
   );
 
-  /** Clé de réflexion d'une paire = slug de la pièce historique. */
+  /** Une réflexion par paire, rangée sous le slug de la pièce historique. */
   const cleReflexion = (slug: string) => doublePage(slug)?.historique.slug ?? slug;
 
   const reflexion = useCallback((slug: string) => s.reflexions[cleReflexion(slug)] ?? "", [s]);

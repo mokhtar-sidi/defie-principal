@@ -1,59 +1,64 @@
-# Mémoires de 2046
+# Mémoires de 2046 — Le musée des réussites de l'Humanité, 2006 → 2046
 
-**Le musée numérique des réussites humaines de l'Équipe 404** — prototype pour la Nuit de l'Info 2026.
+Prototype web de l'**Équipe 404** pour la Nuit de l'Info 2026.
 
-> En 2026, l'Équipe 404 revient d'un voyage en 2046. Ses souvenirs s'effacent : elle ouvre un musée pour raconter les réussites humaines de 2006 à 2046. Le premier parcours commence à Nouakchott, avec la clé d'une salle de lecture.
-> *Question fil rouge : « Pourquoi avons-nous rapporté cette clé de 2046 ? »*
+> En 2026, l'Équipe 404 revient d'un voyage en 2046 ; ses souvenirs s'effacent, alors elle ouvre ce musée pour raconter cinquante réussites humaines, de 2006 à 2046.
 
-## Lancer
+## Contenu
+
+- **50 pièces**, exactement celles du document `Musee des reussites 2006-2046 (FR).pdf` :
+  - **33 réussites réelles** (2006 → 2024), chacune avec une source vérifiée ;
+  - **17 réussites imaginées** (2028 → 2046), toujours marquées « Scénario imaginé ».
+- **4 salles** : Numérique et IA (16) · Espace et univers (14) · Santé et vivant (12) · Énergie et planète (8).
+- **Aucune photographie** : chaque pièce a un pictogramme dessiné (`src/data/pictos/`), exposé en relief 3D sur une stèle ; quatre pièces ont un modèle 3D sur mesure (Curiosity, Falcon 9, Vikram, base lunaire).
+- Fil rouge de la visite guidée, « La route de la Lune » : *Pourquoi une base sur la Lune en 2046 ?* — Curiosity (2012) → fusées réutilisables (2015) → Chandrayaan-3 (2023) → base lunaire (2046, imaginée), puis le souvenir de 2046.
+
+## Les huit écrans
+
+| Écran | Route |
+|---|---|
+| Accueil 3D (scrollytelling) | `/` |
+| Plan du musée (maquette 3D au trait, 4 ailes) | `/plan` |
+| Chronologie 2006 → 2046 (charnière 2026) | `/chronologie` |
+| Salle thématique | `/salle/numerique` · `/salle/espace` · `/salle/sante` · `/salle/energie` |
+| Fiche d'une pièce | `/piece/<slug>` (ex. `/piece/curiosity-2012`) |
+| Souvenir de 2046 (base lunaire) | `/souvenir` |
+| Visite guidée (4 étapes, ≈ 3 min) | `/visite?etape=1…4` |
+| Carnet de visite (sauvegardé sur l'appareil) | `/carnet` |
+
+Expérience de référence : saydnaya.amnesty.org (maquette 3D dessinée au trait, étiquettes ancrées, vols de caméra, curseur de transparence, son à la demande) — voir `docs/EXPERIENCE-SAYDNAYA.md`.
+
+## Démarrer
 
 ```bash
 npm install
 npm run dev          # http://localhost:3000
-npm run build && npm start
+npm run typecheck
 ```
 
-Aucune ressource réseau à l'exécution : polices auto-hébergées, environnement 3D procédural, aucune API.
+Stack : Next.js 16 (App Router) · React 19 · TypeScript · CSS Modules · three / React Three Fiber / drei · GSAP · zustand. Aucune ressource réseau à l'exécution (polices auto-hébergées, environnements 3D procéduraux).
 
-## Parcours en trois minutes
+## Outils de l'équipe
 
-1. **Accueil** (`/`) — galerie 3D à défilement : le portrait de la gardienne, puis la clé, puis les trois salles.
-2. **Visite guidée** (`/visite`) — 4 étapes : la gardienne → la clé → la centrale de 2013 → la salle éclairée.
-3. **La clé** (`/piece/cle-salle-de-lecture-2046`) — modèle 3D reconstitué d'après la photographie (deux faces, échelle de main), loupe sur la photo, détails cliquables.
-4. **Souvenir** (`/souvenir`) — la cour dessinée au crayon, puis la lumière revient ; trajet de l'énergie en trois repères.
-5. **Carnet** (`/carnet`) — « Garder ce souvenir dans mon carnet », puis le retrouver (persistant sur l'appareil).
+| Commande | Rôle |
+|---|---|
+| `node scripts/shot.mjs --url http://localhost:3000/plan --out .shots/plan.png` | capture headless (WebGL logiciel) + diagnostic |
+| `node scripts/e2e-parcours.mjs` | parcours principal de bout en bout (bureau + mobile) |
+| `node scripts/qa-all.mjs` | audit de toutes les routes (console, accessibilité, contenu interdit…) |
+| `node scripts/openapi-build.mjs` | régénère la documentation Swagger du défi « curl-moi ça » |
+| `node scripts/recette-curl.mjs https://votre-site` | recette du défi terminal avec le vrai `curl` |
+| `/dev/pictos` | galerie de contrôle des 50 pictogrammes |
 
-Parcours libre : **Plan du musée** (`/plan`, coupe 3D) → **Salles** (`/salle/energie|sante|communication`) → **Fiches** (`/piece/<slug>`) → **Chronologie** (`/chronologie`).
+## Documentation
 
-## Pile
+- `docs/BRIEF.md` — brief d'origine et **décisions de l'utilisateur** (en tête, prioritaires).
+- `docs/CONTRACT.md` — contrat d'architecture et API partagée.
+- `docs/EXPERIENCE-SAYDNAYA.md` — l'expérience 3D de référence.
+- `docs/inspirations-3d.md` — inspirations 3D et scrollytelling.
+- `docs/api/` et `/api-docs` — contrat OpenAPI (Swagger) de la version terminal du musée (routes à implémenter).
 
-Next.js 16 (App Router) · React 19 · TypeScript · three.js + React Three Fiber + drei · GSAP ScrollTrigger · CSS Modules · Spectral + Source Sans 3.
+## Règles
 
-- **Mode léger** : bouton « Mode léger » dans l'en-tête, ou `?mode=light` (ou WebGL absent) → images légères, mêmes informations, mêmes actions.
-- **Réduction des animations** : respectée partout (changements instantanés).
-- **Palette** tirée des photographies ; le vert vif de l'Équipe 404 n'est utilisé que pour la sélection et le focus clavier.
-
-## Organisation du code
-
-```
-src/app/                 routes (une par écran)
-src/components/ui/       en-tête, pied de page, cartel, pastille de statut, icônes
-src/components/three/    socle 3D partagé (canvas robuste, environnement, sol, socle, faisceaux, poussière, clé)
-src/components/exhibits/ les 12 pièces exposées en 3D (+ registre)
-src/components/<écran>/  composants propres à chaque écran
-src/data/                collection (12 pièces, sources) et textes de récit
-src/lib/                 carnet (localStorage), qualité 3D/léger, navigation, GSAP
-scripts/                 capture d'écran WebGL, vignettes, reconstitution de la clé
-docs/                    brief, contrat d'architecture, maquettes, inspirations 3D
-```
-
-## Honnêteté du contenu
-
-Les pièces **documentées** (2006, 2012, 2013, 2016, 2019, 2021) renvoient à leur source officielle. Tout ce qui date de 2027 à 2046 est **imaginé** et le dit (« Scénario imaginé », « Récit imaginé »). Toute parole attribuée à la gardienne appartient au récit fictif.
-Le modèle 3D de la clé est **reconstitué d'après la photographie** fournie (silhouette et usure), ce n'est pas un scan.
-
-## Outils de développement
-
-- `node scripts/shot.mjs --url http://localhost:3000/plan --out .shots/plan.png` — capture WebGL headless + diagnostic (erreurs console, débordement horizontal).
-- `/dev/exhibit/<slug>` — prévisualisation d'une pièce 3D (désactivée en production).
-- `node scripts/capture-thumbs.mjs` — régénère `public/pieces/*.webp` depuis les modèles 3D.
+- Le vert vif `--lime-404` ne sert qu'à la **sélection** et au **focus clavier**.
+- Tout récit de 2027 à 2046 est **imaginé** et le dit, en texte (« Scénario imaginé » / « Récit imaginé »).
+- Le projet n'a aucun lien avec un pays en particulier ; aucune photographie.

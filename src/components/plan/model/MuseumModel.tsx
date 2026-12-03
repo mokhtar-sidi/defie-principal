@@ -3,8 +3,8 @@
 /**
  * Maquette 3D du musée « Mémoires de 2046 », dessinée au trait (inspiration d'expérience : saydnaya.amnesty.org —
  * ni code ni modèle repris) : arêtes d'architecte à l'encre, murs d'ivoire translucides, pièces et objets-repères
- * visibles à l'intérieur. Hall circulaire à coupole, trois ailes à 120° (toits propres à chaque salle), porche à porte
- * verte patinée sous un auvent de panneaux, vitrine « Pièce n° 1 » avec la clé, socle de maquette, arbres et visiteurs.
+ * visibles à l'intérieur. Hall circulaire à coupole avec le cadran 2006 → 2046, quatre ailes à 45° (toit et objet-repère propres à chaque
+ * salle), porche à porte verte patinée sous un auvent de panneaux dans le creux de l'entrée, socle de maquette, arbres et visiteurs.
  *
  * Aucun éclairage : matériaux sans lumière (ombrage cuit dans les sommets) → rendu identique dans toutes les scènes.
  * Géométries construites une fois (parts.ts) ; survol, sélection et transparence ne touchent que des couleurs et opacités.
@@ -44,7 +44,7 @@ const TINT: Record<LieuSlug, string> = {
   entree: MAQUETTE.porte,
 };
 /** Lavis permanent du dallage (la salle se reconnaît même sans survol). */
-const WASH: Record<LieuSlug, number> = { energie: 0.2, sante: 0.2, communication: 0.14, hall: 0.05, entree: 0 };
+const WASH: Record<LieuSlug, number> = { numerique: 0.16, espace: 0.18, sante: 0.2, energie: 0.2, hall: 0.05, entree: 0 };
 
 const WHITE = new THREE.Color(1, 1, 1);
 const INK_C = new THREE.Color(INK);
@@ -54,14 +54,14 @@ const noRaycast = () => null;
 
 /* ───────────── géométries (construites une fois par palier de qualité) ───────────── */
 interface ModelGeo {
-  wings: Record<SalleSlug, PlaceGeo>;
+  wings: Partial<Record<SalleSlug, PlaceGeo>>;
   hall: PlaceGeo;
   porch: PlaceGeo;
   site: PlaceGeo;
 }
 function buildModel(low: boolean): ModelGeo {
   return {
-    wings: { energie: buildWing("energie", low), sante: buildWing("sante", low), communication: buildWing("communication", low) },
+    wings: Object.fromEntries(ORDRE.map((slug) => [slug, buildWing(slug, low)])) as Partial<Record<SalleSlug, PlaceGeo>>,
     hall: buildHall(low),
     porch: buildPorch(low),
     site: buildSite(low),
@@ -118,7 +118,7 @@ function Place({ slug, geo, level, shell, bind, rotY = 0 }: PlaceProps) {
       edgeM.current.color.copy(INK_C).lerp(tintDark, 0.75 * h);
       edgeM.current.opacity = Math.min(1, lineOp + 0.55 * h);
     }
-    if (floorM.current) floorM.current.color.copy(WHITE).lerp(tint, WASH[slug] + 0.5 * h);
+    if (floorM.current) floorM.current.color.copy(WHITE).lerp(tint, (WASH[slug] ?? 0.16) + 0.5 * h);
     const detail = Math.min(1, 0.55 + 0.25 * s + 0.35 * h);
     if (brassM.current) brassM.current.opacity = detail;
     if (indigoM.current) indigoM.current.opacity = detail;
@@ -219,7 +219,7 @@ export function MuseumAtmosphere() {
   return (
     <>
       <color attach="background" args={[MAQUETTE.sol]} />
-      <fog attach="fog" args={[MAQUETTE.sol, 58, 125]} />
+      <fog attach="fog" args={[MAQUETTE.sol, 72, 150]} />
     </>
   );
 }
@@ -292,9 +292,10 @@ export function MuseumBuilding({ shellOpacity = 0.4, hovered, active = null, aut
       {ground && <MuseumGround />}
       <group ref={root}>
         <Place slug="entree" geo={model.site} level={0} shell={shell} bind={() => ({})} />
-        {ORDRE.map((slug) => (
-          <Place key={slug} slug={slug} geo={model.wings[slug]} level={level(slug)} shell={shell} bind={bind} rotY={-ANGLE_AILE[slug]} />
-        ))}
+        {ORDRE.map((slug) => {
+          const geo = model.wings[slug];
+          return geo ? <Place key={slug} slug={slug} geo={geo} level={level(slug)} shell={shell} bind={bind} rotY={-ANGLE_AILE[slug]} /> : null;
+        })}
         <Place slug="hall" geo={model.hall} level={level("hall")} shell={shell} bind={bind} />
         <Place slug="entree" geo={model.porch} level={level("entree")} shell={shell} bind={bind} />
       </group>

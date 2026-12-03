@@ -33,18 +33,6 @@
   min-height: 520px;
 }
 
-/* Cadre de la clé (KeyViewer remplit son parent) : même nuit de galerie que la scène des autres pièces */
-.keyFrame {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  background: radial-gradient(70% 60% at 50% 42%, rgba(199, 157, 72, 0.13), transparent 70%), var(--night-950);
-}
-
 /* « Sortir » : toujours visible, en haut de la colonne du cartel */
 .exitWrap {
   grid-column: 2;

@@ -216,7 +216,8 @@
 }
 .title {
   margin-top: 0.4rem;
-  font-size: clamp(2.2rem, 3.4vw, 3.3rem);
+  font-size: clamp(2rem, 2.9vw, 2.9rem);
+  line-height: 1.04;
   color: var(--ivory);
 }
 .rule {
@@ -252,6 +253,44 @@
 .count {
   font-size: 0.9rem;
   color: var(--text-dim);
+}
+
+.legend {
+  display: grid;
+  gap: 0.22rem;
+  margin: 0.1rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.swatchBrass,
+.swatchIvory {
+  flex: none;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  border: 1px solid rgba(11, 11, 15, 0.5);
+}
+.swatchBrass {
+  background: radial-gradient(circle at 35% 30%, #f1d78f, #b88f43);
+}
+.swatchIvory {
+  background: radial-gradient(circle at 35% 30%, #fffaf0, #d9cfb6);
+  outline: 1px dashed var(--brass-300);
+  outline-offset: 1px;
+}
+.empty {
+  padding: 1rem 1.2rem;
+  background: #14141b;
+  border: 1px solid var(--line-strong);
+  color: var(--text-dim);
+  pointer-events: auto;
 }
 
 .listWrap {
