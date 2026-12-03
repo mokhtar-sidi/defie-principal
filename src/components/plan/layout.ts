@@ -43,10 +43,10 @@ export const PORCH_Z0 = Math.sqrt(HALL_IN * HALL_IN - PORCH_WALL_X * PORCH_WALL_
 export const PORCH_ROOF_Z0 = Math.sqrt(HALL_OUT * HALL_OUT - PORCH_WALL_X * PORCH_WALL_X) - 0.12;
 export const CANOPY = { half: 2.4, zBack: PORCH_Z + 0.85, zFront: PORCH_Z + 3.05, yBack: 3.05, yFront: 2.8 };
 
-/** Les ailes du plan, dans l'ordre des salles (SALLES) ; une salle sans angle dans `ANGLE_AILE` n'a pas d'aile dessinée. */
 /** Le cadran 2006 → 2046 au centre du hall : socle, plateau annulaire (rayons extérieur et intérieur), rayon et longueur des encoches (m). */
 export const CADRAN = { plinthR: 2.8, plinthH: 0.5, outer: 2.5, inner: 1.5, plateH: 0.14, notchR: 2.0, notchLen: 0.7 } as const;
 
+/** Les ailes du plan, dans l'ordre des salles (SALLES) ; une salle sans angle dans `ANGLE_AILE` n'a pas d'aile dessinée. */
 export const ORDRE: SalleSlug[] = SALLES.map((s) => s.slug).filter((slug) => slug in ANGLE_AILE);
 export const ENTRY_ANGLE = Math.PI / 2;
 

@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/ui/Reveal";
-import { IMAGES } from "@/data/story";
 import {
+  DESSINS,
   ANNONCE_FINALE,
   ANNONCE_RETROUVE,
   FINALE,
@@ -170,7 +170,7 @@ export function SouvenirExperience() {
         <style>{`[data-souvenir-js]{display:none!important}`}</style>
         <section className={styles.sansJs} aria-labelledby="souvenir-nojs-titre">
           <h2 id="souvenir-nojs-titre">{LISTE_TITRE}</h2>
-          <img src={IMAGES.courEclairee.src} width={IMAGES.courEclairee.width} height={IMAGES.courEclairee.height} alt={IMAGES.courEclairee.alt} />
+          <img src={DESSINS.eclaire.src} width={1280} height={655} alt={DESSINS.eclaire.alt} />
           <ol>
             {REPERES.map((r) => (
               <li key={r.id}>
