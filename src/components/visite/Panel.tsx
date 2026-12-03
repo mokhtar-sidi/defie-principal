@@ -11,7 +11,6 @@ import Link from "next/link";
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type MutableRefObject, type Ref } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { PieceThumb } from "@/components/ui/PieceThumb";
-import { StatusChip } from "@/components/ui/StatusChip";
 import { ETAPES, NB_ETAPES, type EtapeVisite, type NumeroEtape } from "@/data/visite";
 import { FOCUS_GARDIENNE, IMAGES } from "@/data/story";
 import { useQuality } from "@/lib/quality";
@@ -53,29 +52,26 @@ function MoinsLoupe() {
 }
 
 /* ── Visuels ── */
-function PortraitGardienne() {
-  const { src, width, height, alt } = IMAGES.gardienne;
+/** Photographie recadrée sur son point d'intérêt (visage, main, serrure) : le cadre est un conteneur pour les unités `cqw`/`cqh`. */
+function PhotoRecadree({ image, fx }: { image: { src: string; width: number; height: number; alt: string }; fx: number }) {
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      className={styles.focusImg}
-      src={src}
-      alt={alt}
-      width={width}
-      height={height}
-      decoding="async"
-      style={{ "--fx": FOCUS_GARDIENNE.recadrageX, "--ratio": width / height } as CSSProperties}
-    />
+    <div className={styles.focusBox}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        className={styles.focusImg}
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        decoding="async"
+        style={{ "--fx": fx, "--ratio": image.width / image.height } as CSSProperties}
+      />
+    </div>
   );
 }
 
-function CourEclairee() {
-  const { src, width, height, alt } = IMAGES.courEclairee;
-  return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img className={styles.focusImg} src={src} alt={alt} width={width} height={height} decoding="async" style={{ "--fx": 0.7, "--ratio": width / height } as CSSProperties} />
-  );
-}
+const PortraitGardienne = () => <PhotoRecadree image={IMAGES.gardienne} fx={FOCUS_GARDIENNE.recadrageX} />;
+const CourEclairee = () => <PhotoRecadree image={IMAGES.courEclairee} fx={0.7} />;
 
 /** Commandes DOM de la maquette 3D (doublent le glisser-pincer) : chacune agit réellement sur la caméra. */
 function CommandesVue({ apiRef }: { apiRef: MutableRefObject<VueApi | null> }) {
@@ -95,9 +91,8 @@ function CommandesVue({ apiRef }: { apiRef: MutableRefObject<VueApi | null> }) {
       <button type="button" className={styles.vueBtn} onClick={() => apiRef.current?.zoom(1.28)} aria-label="Éloigner la maquette" title="Éloigner">
         <MoinsLoupe />
       </button>
-      <button type="button" className={`${styles.vueBtn} ${styles.vueReset}`} onClick={() => apiRef.current?.reset()} aria-label="Réinitialiser la vue" title="Réinitialiser la vue">
+      <button type="button" className={styles.vueBtn} onClick={() => apiRef.current?.reset()} aria-label="Réinitialiser la vue" title="Réinitialiser la vue">
         <Icon name="compass" size={20} />
-        <span>Réinitialiser la vue</span>
       </button>
     </div>
   );
@@ -136,20 +131,31 @@ function Visuel({ visuel }: { visuel: EtapeVisite["visuel"] }) {
   }
 }
 
-/** Fondu-glissement entre deux visuels ; instantané si l'on réduit les animations. */
+/**
+ * Fondu-glissement entre deux visuels ; instantané si l'on réduit les animations.
+ * `dernier` : la dernière étape qui a un cadre (le cadre replié garde sa légende le temps de se refermer).
+ */
 function useDiaporama(courant: NumeroEtape, reduit: boolean) {
-  const [etat, setEtat] = useState<{ courant: NumeroEtape; sortant: NumeroEtape | null; dir: 1 | -1; anime: boolean }>({
+  const [etat, setEtat] = useState<{ courant: NumeroEtape; sortant: NumeroEtape | null; dir: 1 | -1; anime: boolean; dernier: NumeroEtape }>(() => ({
     courant,
     sortant: null,
     dir: 1,
     anime: false,
-  });
+    dernier: aUnCadre(courant) ? courant : 1,
+  }));
   if (etat.courant !== courant) {
-    setEtat({ courant, sortant: reduit ? null : etat.courant, dir: courant > etat.courant ? 1 : -1, anime: !reduit });
+    setEtat({
+      courant,
+      sortant: reduit ? null : etat.courant,
+      dir: courant > etat.courant ? 1 : -1,
+      anime: !reduit,
+      dernier: aUnCadre(courant) ? courant : etat.dernier,
+    });
   }
   useEffect(() => {
     if (etat.sortant === null) return;
-    const t = window.setTimeout(() => setEtat((s) => ({ ...s, sortant: null })), 360);
+    // Vers une étape sans cadre, le visuel reste le temps que le cadre se referme (0,5 s).
+    const t = window.setTimeout(() => setEtat((s) => ({ ...s, sortant: null })), aUnCadre(etat.courant) ? 360 : 560);
     return () => window.clearTimeout(t);
   }, [etat.sortant, etat.courant]);
   return etat;
@@ -163,44 +169,57 @@ interface Props {
   /** Phrase en cours de narration (surlignée), −1 si rien n'est lu. */
   phraseActive: number;
   titreRef: Ref<HTMLHeadingElement>;
+  /** Placement dans la grille de la page. */
+  className?: string;
 }
 
-export function Panel({ etape, data, recitOuvert, onToggleRecit, phraseActive, titreRef }: Props) {
+export function Panel({ etape, data, recitOuvert, onToggleRecit, phraseActive, titreRef, className }: Props) {
   const { reducedMotion } = useQuality();
   const show = useDiaporama(etape, reducedMotion);
-  const cadre = aUnCadre(show.courant) || (show.sortant !== null && aUnCadre(show.sortant));
   const idRecit = `recit-${etape}`;
 
+  // Le cadre du visuel se replie (sans saut) quand l'étape n'en a pas : à l'étape 4 la cour éclairée occupe le fond de la page.
+  const aCadre = aUnCadre(show.courant);
+  const cadreData = ETAPES[show.dernier - 1];
+
+  // Nouvelle étape : le panneau (qui défile seul sur ordinateur) revient en haut.
+  const racine = useRef<HTMLElement>(null);
+  const premiere = useRef(true);
+  useEffect(() => {
+    if (premiere.current) {
+      premiere.current = false;
+      return;
+    }
+    racine.current?.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+  }, [etape, reducedMotion]);
+
   return (
-    <section className={styles.panel} aria-label="Témoignage de l’étape">
-      {cadre && (
-        <div className={styles.cadre} style={{ "--dir": show.dir } as CSSProperties}>
-          {[show.sortant, show.courant].map((n) => {
-            if (n === null) return null;
-            const sortant = n === show.sortant && n !== show.courant;
-            if (!aUnCadre(n)) return null;
-            return (
-              <div
-                key={n}
-                className={styles.slide}
-                data-phase={sortant ? "out" : show.anime ? "in" : "static"}
-                aria-hidden={sortant ? true : undefined}
-                inert={sortant ? true : undefined}
-              >
-                <Visuel visuel={ETAPES[n - 1].visuel} />
-              </div>
-            );
-          })}
-          <div className={styles.pastille}>
-            <StatusChip statut={data.statut} />
+    <section ref={racine} className={[styles.panel, className].filter(Boolean).join(" ")} aria-label="Témoignage de l’étape">
+      <div className={styles.repli} data-ferme={aCadre ? undefined : "true"} aria-hidden={aCadre ? undefined : true} inert={aCadre ? undefined : true}>
+        <div className={styles.repliInterieur}>
+          <div className={styles.cadre} style={{ "--dir": show.dir } as CSSProperties}>
+            {[show.sortant, show.courant].map((n) => {
+              if (n === null) return null;
+              const sortant = n === show.sortant && n !== show.courant;
+              if (!aUnCadre(n)) return null;
+              return (
+                <div
+                  key={n}
+                  className={styles.slide}
+                  data-phase={sortant ? (aCadre ? "out" : "static") : show.anime ? "in" : "static"}
+                  aria-hidden={sortant ? true : undefined}
+                  inert={sortant ? true : undefined}
+                >
+                  <Visuel visuel={ETAPES[n - 1].visuel} />
+                </div>
+              );
+            })}
           </div>
+          <p className={styles.legende} key={`legende-${cadreData.numero}`}>
+            {cadreData.legende}
+          </p>
         </div>
-      )}
-      {cadre && (
-        <p className={styles.legende} key={`legende-${etape}`}>
-          {data.legende}
-        </p>
-      )}
+      </div>
 
       <article className={styles.cartel} key={etape}>
         <h2 ref={titreRef} tabIndex={-1} className={styles.titre}>

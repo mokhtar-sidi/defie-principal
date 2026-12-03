@@ -1,0 +1,7 @@
+
+  ✗ 404 · pièce introuvable : « cle-2046 »
+
+  Vouliez-vous dire :
+    curl -sL https://votre-site/piece/cle-salle-de-lecture-2046
+
+  La liste des 12 pièces : curl -sL https://votre-site/chronologie

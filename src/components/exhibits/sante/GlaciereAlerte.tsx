@@ -288,18 +288,16 @@ export default function GlaciereAlerte({ explode = 0 }: ExhibitProps) {
       cross: new THREE.MeshStandardMaterial({ color: "#ffffff", map: patina ?? undefined, roughness: 0.5, metalness: 0.1, envMapIntensity: 0.9 }),
       brass: new THREE.MeshStandardMaterial({ color: COLORS.brass400, roughness: 0.27, metalness: 1, envMapIntensity: 1.6 }),
       graphite: new THREE.MeshPhysicalMaterial({ color: "#16171c", roughness: 0.38, metalness: 0.2, clearcoat: 0.5, clearcoatRoughness: 0.3, envMapIntensity: 1.1 }),
-      display: new THREE.MeshStandardMaterial({ color: "#000000", emissive: "#ffffff", emissiveMap: dispTex ?? undefined, emissiveIntensity: 1.35, roughness: 0.4, metalness: 0 }),
+      display: new THREE.MeshStandardMaterial({ color: "#000000", emissive: "#ffffff", emissiveMap: dispTex ?? undefined, emissiveIntensity: 1.5, roughness: 0.85, metalness: 0, envMapIntensity: 0.04 }),
       glass: new THREE.MeshPhysicalMaterial({
         color: "#000000",
-        roughness: 0.05,
+        roughness: 0.16,
         metalness: 0,
-        ior: 1.5,
-        clearcoat: 1,
-        clearcoatRoughness: 0.03,
+        ior: 1.45,
         transparent: true,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
-        envMapIntensity: 1.3,
+        envMapIntensity: 0.16,
       }),
       vial: new THREE.MeshStandardMaterial({ color: "#dfe9e2", roughness: 0.3, metalness: 0, envMapIntensity: 0.8 }),
       vialCap: new THREE.MeshStandardMaterial({ color: "#5f927c", roughness: 0.4, metalness: 0.7, envMapIntensity: 1.2 }),
@@ -315,8 +313,8 @@ export default function GlaciereAlerte({ explode = 0 }: ExhibitProps) {
   // LED d'alerte : respiration douce (figée si l'utilisateur réduit les animations)
   useFrame(({ clock }) => {
     const t = reducedMotion ? 0.25 : 0.5 + 0.5 * Math.sin(clock.elapsedTime * 2.6);
-    if (ledRef.current) ledRef.current.emissiveIntensity = 1.1 + 1.9 * t;
-    if (haloRef.current) haloRef.current.opacity = 0.05 + 0.12 * t;
+    if (ledRef.current) ledRef.current.emissiveIntensity = 0.7 + 1.3 * t;
+    if (haloRef.current) haloRef.current.opacity = 0.04 + 0.1 * t;
   });
 
   const handles = useMemo(() => [1, -1], []);
@@ -348,6 +346,9 @@ export default function GlaciereAlerte({ explode = 0 }: ExhibitProps) {
       {/* plaque blanche + croix médicale verte patinée, face avant */}
       <mesh geometry={k.panel} material={m.panel} position={[0, 0.108, W / 2 + 0.0006]} rotation={[Math.PI / 2, 0, 0]} />
       <mesh geometry={k.cross} material={m.cross} position={[0, 0.108, W / 2 + 0.0016]} castShadow />
+      {[-1, 1].flatMap((sx) => [-1, 1].map((sy) => (
+        <mesh key={`${sx}${sy}`} geometry={k.screw} material={m.brass} position={[sx * 0.047, 0.108 + sy * 0.047, W / 2 + 0.0017]} />
+      )))}
 
       {/* poignées rigides aux deux extrémités */}
       {handles.map((s) => (
@@ -402,7 +403,7 @@ export default function GlaciereAlerte({ explode = 0 }: ExhibitProps) {
               {/* LED d'alerte (ambre), posée à droite de l'afficheur */}
               <group position={[0.0585, 0, 0.0012]}>
                 <mesh geometry={k.ledDome}>
-                  <meshStandardMaterial ref={ledRef} color="#2a1206" emissive="#ff7d16" emissiveIntensity={2.2} roughness={0.25} />
+                  <meshStandardMaterial ref={ledRef} color="#2a1206" emissive="#ff6a0a" emissiveIntensity={1.4} roughness={0.25} />
                 </mesh>
                 <mesh geometry={k.halo} renderOrder={5}>
                   <meshBasicMaterial ref={haloRef} color="#ff8a24" transparent opacity={0.12} blending={THREE.AdditiveBlending} depthWrite={false} />

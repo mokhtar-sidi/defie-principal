@@ -112,6 +112,10 @@
 .ombre {
   display: none;
 }
+/* Répliques invisibles des pages, pour mesurer la plus haute (voir MesureurPages) : ni vues, ni lues, sans effet sur la mise en page */
+.mesureur {
+  display: none;
+}
 .fermoir,
 .signet {
   display: none;
@@ -122,6 +126,17 @@
   .bloc {
     grid-template-columns: 1fr 1fr;
     gap: 0;
+  }
+  .mesureur {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    pointer-events: none;
   }
   .demi {
     min-height: var(--page-h);

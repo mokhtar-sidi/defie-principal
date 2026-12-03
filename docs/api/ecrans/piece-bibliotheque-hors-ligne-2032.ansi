@@ -1,0 +1,31 @@
+[38;5;178m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;178m│[0m  [1;38;5;178mMÉMOIRES DE 2046[0m[38;5;245m  ·  [0m[38;5;178mSALLE COMMUNICATION[0m                   [38;5;245mpièce 4 sur 4[0m  [38;5;178m│[0m
+[38;5;178m└────────────────────────────────────────────────────────────────────────────┘[0m
+[38;5;178m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;178m│[0m [38;5;178m2032[0m[38;5;245m · Chinguetti, Mauritanie[0m                         [38;5;141m[scénario imaginé][0m   [38;5;178m│[0m
+[38;5;178m│[0m [1;38;5;178mLa bibliothèque hors ligne[0m                                                 [38;5;178m│[0m
+[38;5;178m├────────────────────────────────────────────────────────────────────────────┤[0m
+[38;5;178m│[0m Scénario imaginé : une bibliothèque garde en mémoire un récit              [38;5;178m│[0m
+[38;5;178m│[0m enregistré, sans aucune connexion.                                         [38;5;178m│[0m
+[38;5;178m│[0m                                                                            [38;5;178m│[0m
+[38;5;178m│[0m Quand le réseau revient, le récit est transmis tout seul, sans que         [38;5;178m│[0m
+[38;5;178m│[0m personne ait à tout recommencer.                                           [38;5;178m│[0m
+[38;5;178m│[0m                                                                            [38;5;178m│[0m
+[38;5;178m│[0m La mémoire reste en lieu sûr, même quand la connexion s'arrête.            [38;5;178m│[0m
+[38;5;178m└────────────────────────────────────────────────────────────────────────────┘[0m
+
+  [38;5;245mÉvénement      [0mUne bibliothèque conserve un récit enregistré hors ligne et
+  [38;5;245m               [0mle transmet au retour du réseau.
+  [38;5;245mTaille réelle  [0mBoîtier ≈ 25 cm
+  [38;5;245mAssociée à     [0mCâble sous-marin ACE[38;5;245m (2012)[0m
+    [1;38;5;116mcurl -sL https://votre-site/piece/cable-ace-nouakchott-2012[0m
+
+  [1;38;5;154m★ Garder dans mon carnet[0m
+    [1;38;5;116mcurl -d carnet=ada https://votre-site/piece/bibliotheque-hors-ligne-2032[0m
+    [38;5;245m(exemple : gardée dans 7 carnets)[0m
+
+  [38;5;245m──────────────────────────────────────────────────────────────────────────[0m
+  [38;5;178m◂ [0mprécédente · Billet tactile (2029) :
+    [1;38;5;116mcurl -sL https://votre-site/piece/billet-tactile-2029[0m
+  [38;5;178m▸ [0mRetour à la salle Communication :
+    [1;38;5;116mcurl -sL https://votre-site/salle/communication[0m

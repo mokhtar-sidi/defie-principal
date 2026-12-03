@@ -5,7 +5,8 @@
  * sur leurs socles, projecteurs chauds + faisceaux, poussière. Fond et brume de nuit.
  * Montée dans un <SceneCanvas> (jamais côté serveur).
  */
-import type { MutableRefObject } from "react";
+import { useMemo, type MutableRefObject } from "react";
+import * as THREE from "three";
 import { Dust } from "@/components/three/Dust";
 import { GalleryEnvironment } from "@/components/three/GalleryEnvironment";
 import { GalleryFloor } from "@/components/three/GalleryFloor";
@@ -71,6 +72,12 @@ export default function SalleScene({
   onDragStart,
 }: Props) {
   const { tier, reducedMotion } = useQuality();
+  // un projecteur doux sur la porte de sortie, derrière le visiteur (sinon elle se perd dans la nuit)
+  const doorTarget = useMemo(() => {
+    const t = new THREE.Object3D();
+    t.position.set(0, 1.9, 6.3);
+    return t;
+  }, []);
   return (
     <>
       <color attach="background" args={["#0b0b0f"]} />
@@ -79,6 +86,12 @@ export default function SalleScene({
       <ambientLight intensity={0.05} color="#ffe9c8" />
 
       <RoomWall teinte={salle.teinte} icone={salle.icone} numero={salle.numero} />
+      {tier !== "low" && (
+        <>
+          <primitive object={doorTarget} />
+          <spotLight position={[0, 5, 3.1]} target={doorTarget} angle={0.5} penumbra={1} decay={2} intensity={48} color="#ffdcae" />
+        </>
+      )}
       <GalleryFloor size={46} color="#18171d" />
       <FloorRings />
 

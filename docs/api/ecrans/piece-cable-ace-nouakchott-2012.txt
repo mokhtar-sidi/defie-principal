@@ -1,0 +1,44 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE COMMUNICATION                   pièce 2 sur 4  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2012 · Nouakchott, Mauritanie                      [histoire documentée]   │
+│ Le câble sous-marin ACE                                                    │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2012, la station du câble sous-marin ACE entre en service à             │
+│ Nouakchott.                                                                │
+│                                                                            │
+│ Posé au fond de l'Atlantique, le câble relie la côte ouest-africaine au    │
+│ reste du monde.                                                            │
+│                                                                            │
+│ Sa coupe montre les couches qui protègent les fibres optiques : acier,     │
+│ cuivre et plastique autour de fils très fins.                              │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Mise en service de la station du câble sous-marin ACE à
+                 Nouakchott.
+  Taille réelle  Tronçon d'exposition ≈ 40 cm (diamètre réel : quelques
+                 centimètres)
+  Note           Date : décembre 2012, d'après le rapport d'achèvement de la
+                 Banque mondiale (le câble ACE devient opérationnel en
+                 Mauritanie).
+  Source         Banque mondiale
+                 Rapport d'achèvement WARCIP (Mauritanie, Togo) — câble ACE
+                 opérationnel en décembre 2012
+                 https://documents1.worldbank.org/curated/en/
+                 099915008262277976/pdf/BOSIB0ef45e1210300bb6f0e08fc7c02a45.
+                 pdf
+  Associée à     Boîtier de bibliothèque (2032)
+    curl -sL https://votre-site/piece/bibliotheque-hors-ligne-2032
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/cable-ace-nouakchott-2012
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · Convention · article 21 (2006) :
+    curl -sL https://votre-site/piece/convention-handicap-2006
+  ▸ suivante · Billet tactile (2029) :
+    curl -sL https://votre-site/piece/billet-tactile-2029
+  ▸ Retour à la salle Communication :
+    curl -sL https://votre-site/salle/communication

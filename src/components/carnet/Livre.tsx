@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { DeckleDefs } from "./deckle";
 import { FermoirLaiton, SignetRuban } from "./decor";
 import styles from "./Livre.module.css";
@@ -23,6 +23,8 @@ export function Livre({
   chargement = false,
   vide = false,
   cleEntree,
+  hauteurPage,
+  mesure,
 }: {
   gauche: ReactNode;
   droite: ReactNode;
@@ -32,9 +34,20 @@ export function Livre({
   vide?: boolean;
   /** Change à chaque nouvelle double page en affichage empilé : relance l'animation d'entrée. */
   cleEntree?: string;
+  /** Hauteur commune à toutes les doubles pages (px), mesurée par `MesureurPages` : le livre ne change jamais de taille. */
+  hauteurPage?: number;
+  /** Répliques invisibles servant à mesurer cette hauteur (livre ouvert seulement). */
+  mesure?: ReactNode;
 }) {
   return (
-    <div className={styles.livre} data-carnet="livre" data-chargement={chargement || undefined} data-vide={vide || undefined} data-tourne={feuille?.sens}>
+    <div
+      className={styles.livre}
+      data-carnet="livre"
+      data-chargement={chargement || undefined}
+      data-vide={vide || undefined}
+      data-tourne={feuille?.sens}
+      style={hauteurPage ? ({ "--page-h": `${hauteurPage}px` } as CSSProperties) : undefined}
+    >
       <DeckleDefs />
       <div className={styles.bloc} inert={feuille ? true : undefined}>
         <div key={`g-${cleEntree ?? ""}`} className={`${styles.demi} ${styles.gauche}`}>
@@ -66,6 +79,7 @@ export function Livre({
         )}
 
         <span className={styles.reliure} aria-hidden="true" />
+        {mesure}
       </div>
       <FermoirLaiton className={styles.fermoir} />
       <SignetRuban className={styles.signet} />

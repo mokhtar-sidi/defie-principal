@@ -21,9 +21,10 @@
   color: var(--brass-300);
   font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   line-height: 1;
+  white-space: nowrap;
 }
 .h1 {
   margin: 0;

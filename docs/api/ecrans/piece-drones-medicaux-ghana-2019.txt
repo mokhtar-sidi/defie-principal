@@ -1,0 +1,38 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE SANTÉ                           pièce 1 sur 4  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2019 · Omenako, Ghana                              [histoire documentée]   │
+│ Des drones pour livrer des soins                                           │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2019, le Ghana lance un service qui livre des produits de santé par     │
+│ drones.                                                                    │
+│                                                                            │
+│ Quand la route est longue ou coupée, le ciel devient un chemin vers les    │
+│ centres de santé isolés.                                                   │
+│                                                                            │
+│ Le musée en garde l'idée : la distance ne doit plus décider de qui         │
+│ reçoit des soins.                                                          │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Lancement d'un service de livraison médicale par drones.
+  Taille réelle  Maquette d'exposition ≈ 60 cm d'envergure
+  Note           Lancement le 24 avril 2019 ; communiqué de l'OMS Afrique
+                 publié le 29 avril 2019.
+  Source         OMS Afrique
+                 Le vice-président du Ghana lance le service de livraison par
+                 drones
+                 https://www.afro.who.int/countries/ghana/news/his-
+                 excellency-vice-president-republic-ghana-launches-ghanas-
+                 drone-delivery-service
+  Associée à     Colis médical (2035)
+    curl -sL https://votre-site/piece/colis-oued-2035
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/drones-medicaux-ghana-2019
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ▸ suivante · Flacon de vaccin RTS,S (2021) :
+    curl -sL https://votre-site/piece/vaccin-rts-s-2021
+  ▸ Retour à la salle Santé : curl -sL https://votre-site/salle/sante

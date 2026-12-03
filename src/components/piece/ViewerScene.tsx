@@ -72,15 +72,17 @@ interface Home {
 }
 
 /** Rayon du socle d'après l'emprise de l'objet. */
-const plinthRadiusFor = (meta: ExhibitMeta) => Math.min(0.9, Math.max(0.2, meta.radius * 1.18));
+const plinthRadiusFor = (meta: ExhibitMeta) => Math.min(0.9, Math.max(0.17, meta.radius * 1.18));
 
 /**
  * Cadrage d'origine : on cadre la plus grande des deux sphères (objet, dessus du socle),
- * contrainte par la plus petite des deux ouvertures de la caméra.
+ * contrainte par la plus petite des deux ouvertures de la caméra. Un tout petit objet (flacon, billet…) ne doit pas
+ * être noyé dans son socle : l'influence du socle est plafonnée à ~2 fois celle de l'objet.
  */
 function computeHome(meta: ExhibitMeta, aspect: number, heightPx: number): Home {
   const { height, radius } = meta;
-  const bound = Math.max(Math.hypot(radius, height / 2), plinthRadiusFor(meta) * 0.95);
+  const objet = Math.hypot(radius, height / 2);
+  const bound = Math.max(objet, Math.min(plinthRadiusFor(meta) * 0.95, objet * 2.1));
   const vHalf = THREE.MathUtils.degToRad(VIEWER_FOV / 2);
   const hHalf = Math.atan(Math.tan(vHalf) * Math.max(0.35, aspect));
   const dist = Math.max(bound / Math.sin(vHalf), bound / Math.sin(hHalf)) * 1.4;
@@ -385,7 +387,7 @@ export default function ViewerScene({ meta, apiRef, autoRotate, reducedMotion, t
         minPolarAngle={MIN_POLAR}
         maxPolarAngle={MAX_POLAR}
         autoRotate={autoRotate && !reducedMotion}
-        autoRotateSpeed={1.3}
+        autoRotateSpeed={0.9}
         onStart={handleStart}
       />
     </>

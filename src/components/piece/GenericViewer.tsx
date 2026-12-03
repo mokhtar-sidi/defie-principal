@@ -34,7 +34,8 @@ export default function GenericViewer({ slug, className }: { slug: string; class
   const meta = getExhibit(slug);
   const { ready, use3D, reducedMotion, tier } = useQuality();
   const apiRef = useRef<ViewerApi | null>(null);
-  const [auto, setAuto] = useState(false);
+  // Expérience de référence : rotation très lente tant que le visiteur n'y touche pas (désactivable, jamais sous « réduire les animations »)
+  const [auto, setAuto] = useState(true);
   const [engaged, setEngaged] = useState(false);
   const [coarse, setCoarse] = useState(false);
   const [message, setMessage] = useState("");
@@ -49,7 +50,11 @@ export default function GenericViewer({ slug, className }: { slug: string; class
     if (reducedMotion) setAuto(false);
   }, [reducedMotion]);
 
-  const onInteract = useCallback(() => setEngaged(true), []);
+  // Dès que l'on touche à la pièce (glisser, clavier, boutons), la rotation automatique s'arrête
+  const onInteract = useCallback(() => {
+    setEngaged(true);
+    setAuto(false);
+  }, []);
 
   const reset = useCallback(() => {
     apiRef.current?.reset();
@@ -58,12 +63,11 @@ export default function GenericViewer({ slug, className }: { slug: string; class
   }, []);
 
   const toggleAuto = useCallback(() => {
-    setAuto((a) => {
-      setMessage(a ? "Rotation automatique désactivée." : "Rotation automatique activée.");
-      return !a;
-    });
+    const next = !auto;
+    setAuto(next);
+    setMessage(next ? "Rotation automatique activée." : "Rotation automatique désactivée.");
     setEngaged(true);
-  }, []);
+  }, [auto]);
 
   const onKeyDown = useCallback(
     (e: KeyboardEvent<HTMLDivElement>) => {

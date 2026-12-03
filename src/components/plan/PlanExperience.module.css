@@ -1,0 +1,126 @@
+/* Écran Plan : colonne sombre + maquette sur ivoire (desktop) ; maquette puis feuille repliable (mobile). */
+.page {
+  background: var(--night-950);
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(360px, 30vw, 480px) minmax(0, 1fr);
+  height: calc(100svh - var(--header-h));
+  min-height: 600px;
+  margin-top: var(--header-h);
+  background: #ece5d4; /* même ivoire que la maquette (MAQUETTE.sol) : le canvas se fond dans la page */
+  isolation: isolate;
+}
+/* pendant le vol de caméra : plus aucune interaction */
+.stage[data-busy] {
+  pointer-events: none;
+}
+
+.scene {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+}
+
+/* curseur de transparence : en haut à droite de la scène */
+.slider {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 25;
+  display: grid;
+  justify-items: end;
+  gap: 0.4rem;
+}
+.sliderLabel {
+  padding: 0.18rem 0.5rem;
+  background: rgba(236, 229, 212, 0.86);
+  color: #14141b;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.tools {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 25;
+}
+.caption {
+  position: absolute;
+  left: 1.1rem;
+  bottom: 1.15rem;
+  z-index: 25;
+  max-width: min(36ch, 48%);
+  color: rgba(20, 20, 27, 0.72);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+/* bouton carré à contour ivoire, comme le curseur et les étiquettes (lisible sur l'ivoire de la maquette) */
+.reset {
+  min-height: 44px;
+  border: 1px solid var(--ivory);
+  border-radius: 0;
+  background: color-mix(in srgb, var(--night-850) 90%, transparent);
+  color: var(--ivory);
+  backdrop-filter: blur(4px);
+}
+.reset:hover {
+  border-color: var(--ivory);
+  background: var(--night-700);
+}
+
+@media (max-width: 960px) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    min-height: 520px;
+  }
+  .scene {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 36svh;
+  }
+  /* petit écran : curseur et retour de vue en bas de la scène, la maquette garde tout le haut */
+  .slider {
+    top: auto;
+    bottom: 0.6rem;
+    left: 0.6rem;
+    right: auto;
+    justify-items: start;
+  }
+  .sliderLabel {
+    display: none;
+  }
+  .tools {
+    right: 0.6rem;
+    bottom: 0.6rem;
+  }
+  .reset {
+    width: 46px;
+    padding: 0;
+  }
+  .resetText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .caption {
+    display: none;
+  }
+}

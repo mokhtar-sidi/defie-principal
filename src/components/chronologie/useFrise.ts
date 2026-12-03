@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { ScrollTrigger, gsap, useGSAP } from "@/lib/gsap";
-import { CHARNIERE, DEBUT, DUREE, fraction } from "./donnees";
+import { CHARNIERE, DEBUT, DUREE, LIBELLES_REPERES, fraction } from "./donnees";
 
 /**
  * Frise épinglée : ordinateur, fenêtre assez haute ET sans réduction des animations.
@@ -44,6 +44,8 @@ export function useFrise(annees: number[]) {
   const hudRail = useRef<HTMLDivElement>(null);
   const btnPrec = useRef<HTMLButtonElement>(null);
   const btnSuiv = useRef<HTMLButtonElement>(null);
+  const titrePrec = useRef<HTMLSpanElement>(null);
+  const titreSuiv = useRef<HTMLSpanElement>(null);
 
   const declencheur = useRef<ScrollTrigger | null>(null);
   const arrets = useRef<number[]>([]);
@@ -135,12 +137,33 @@ export function useFrise(annees: number[]) {
           tl.fromTo(murFroid.current, { opacity: 0 }, { opacity: 1, duration: 0.26, ease: "power1.inOut" }, 0.37);
         }
 
+        /** Précédent / Suivant : actifs seulement s'il reste un repère de ce côté, et titrés (« 2013 · Centrale… »). */
+        const voisins = { prec: "\u0000", suiv: "\u0000" };
+        const ecrireVoisin = (
+          cle: "prec" | "suiv",
+          annee: number | undefined,
+          bouton: HTMLButtonElement | null,
+          titre: HTMLSpanElement | null,
+        ) => {
+          const libelle = annee === undefined ? "" : (LIBELLES_REPERES[annee] ?? String(annee));
+          if (libelle === voisins[cle]) return;
+          voisins[cle] = libelle;
+          bouton?.setAttribute("aria-disabled", String(annee === undefined));
+          bouton?.setAttribute(
+            "aria-label",
+            libelle ? `Repère ${cle === "prec" ? "précédent" : "suivant"} : ${libelle}` : `Repère ${cle === "prec" ? "précédent" : "suivant"}`,
+          );
+          if (titre) titre.textContent = libelle;
+        };
         const boutons = () => {
           const st = declencheur.current;
           const a = DEBUT + (st ? st.progress : tl.progress()) * DUREE;
           const liste = arrets.current;
-          btnPrec.current?.setAttribute("aria-disabled", String(!liste.some((x) => x < a - EPS)));
-          btnSuiv.current?.setAttribute("aria-disabled", String(!liste.some((x) => x > a + EPS)));
+          let avant: number | undefined;
+          for (const x of liste) if (x < a - EPS) avant = x;
+          const apres = liste.find((x) => x > a + EPS);
+          ecrireVoisin("prec", avant, btnPrec.current, titrePrec.current);
+          ecrireVoisin("suiv", apres, btnSuiv.current, titreSuiv.current);
         };
 
         const maj = () => {
@@ -285,7 +308,16 @@ export function useFrise(annees: number[]) {
     frise,
     pret,
     refs: { racine, scene, piste, tete, murFroid, arcade },
-    hud: { racine: hudRacine, annee: hudAnnee, periode: hudPeriode, rail: hudRail, prec: btnPrec, suiv: btnSuiv },
+    hud: {
+      racine: hudRacine,
+      annee: hudAnnee,
+      periode: hudPeriode,
+      rail: hudRail,
+      prec: btnPrec,
+      suiv: btnSuiv,
+      titrePrec,
+      titreSuiv,
+    },
     aller,
     surFocus,
     surRail,

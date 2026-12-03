@@ -81,9 +81,9 @@ const { landmarkX: LM, hallR, porchD } = DIM;
 export const LIEUX: Record<LieuSlug, Lieu> = {
   energie: { slug: "energie", label: "Salle Énergie", centre: surAile("energie", LM, 1.7), ancre: surAile("energie", LM, 5.5), decalage: [64, -58] },
   sante: { slug: "sante", label: "Salle Santé", centre: surAile("sante", LM, 1.7), ancre: surAile("sante", LM, 5.9), decalage: [-64, -58] },
-  communication: { slug: "communication", label: "Salle Communication", centre: surAile("communication", LM, 1.7), ancre: surAile("communication", LM, 5.9), decalage: [70, -54] },
-  hall: { slug: "hall", label: "Hall", centre: [0, 2.2, 0], ancre: [0, 6.6, 0], decalage: [0, -70] },
-  entree: { slug: "entree", label: "Entrée", centre: [0, 1.6, hallR + porchD - 0.6], ancre: [0, 3.9, hallR + porchD + 1.0], decalage: [-76, 36] },
+  communication: { slug: "communication", label: "Salle Communication", centre: surAile("communication", LM, 1.7), ancre: surAile("communication", LM, 5.9), decalage: [104, -26] },
+  hall: { slug: "hall", label: "Hall", centre: [0, 2.2, 0], ancre: [0, 6.6, 0], decalage: [-92, -58] },
+  entree: { slug: "entree", label: "Entrée", centre: [0, 1.6, hallR + porchD - 0.6], ancre: [0, 3.9, hallR + porchD + 1.0], decalage: [-120, 26] },
 };
 
 /** Ordre de lecture des lieux (listes, labels). */
@@ -101,7 +101,7 @@ function poseAile(slug: SalleSlug): CameraPose {
  */
 export const POSES: Record<"hero" | "ensemble" | "entree" | "hall" | SalleSlug, CameraPose> = {
   hero: { position: [12.5, 10.2, 22.5], cible: [0, 1.2, 0], fov: 36 },
-  ensemble: { position: [16, 20.5, 27], cible: [0, 0.2, -0.6], fov: 38 },
+  ensemble: { position: [15.5, 26, 28], cible: [0, 0.6, 1.0], fov: 38 },
   entree: { position: [3.6, 2.5, 17.8], cible: [0, 1.7, 8.2], fov: 40 },
   hall: { position: [4.4, 5.6, 12.8], cible: [0, 1.5, 0], fov: 40 },
   energie: poseAile("energie"),

@@ -1,0 +1,31 @@
+[38;5;178m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;178m│[0m  [1;38;5;178mMÉMOIRES DE 2046[0m[38;5;245m  ·  [0m[38;5;178mSALLE SANTÉ[0m                           [38;5;245mpièce 3 sur 4[0m  [38;5;178m│[0m
+[38;5;178m└────────────────────────────────────────────────────────────────────────────┘[0m
+[38;5;178m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;178m│[0m [38;5;178m2035[0m[38;5;245m · Un oued du sud de la Mauritanie[0m                [38;5;141m[scénario imaginé][0m   [38;5;178m│[0m
+[38;5;178m│[0m [1;38;5;178mLe colis qui franchit l'oued[0m                                               [38;5;178m│[0m
+[38;5;178m├────────────────────────────────────────────────────────────────────────────┤[0m
+[38;5;178m│[0m Scénario imaginé : après de fortes pluies, l'oued coupe la piste du        [38;5;178m│[0m
+[38;5;178m│[0m dispensaire.                                                               [38;5;178m│[0m
+[38;5;178m│[0m                                                                            [38;5;178m│[0m
+[38;5;178m│[0m Un câble léger et un petit chariot suffisent à faire passer le colis       [38;5;178m│[0m
+[38;5;178m│[0m médical jusqu'à l'autre rive.                                              [38;5;178m│[0m
+[38;5;178m│[0m                                                                            [38;5;178m│[0m
+[38;5;178m│[0m Une solution simple pour que la pluie n'arrête plus les soins.             [38;5;178m│[0m
+[38;5;178m└────────────────────────────────────────────────────────────────────────────┘[0m
+
+  [38;5;245mÉvénement      [0mUn colis médical franchit un oued après de fortes pluies.
+  [38;5;245mTaille réelle  [0mColis ≈ 35 cm
+  [38;5;245mAssociée à     [0mDrone de livraison médicale[38;5;245m (2019)[0m
+    [1;38;5;116mcurl -sL https://votre-site/piece/drones-medicaux-ghana-2019[0m
+
+  [1;38;5;154m★ Garder dans mon carnet[0m
+    [1;38;5;116mcurl -d carnet=ada https://votre-site/piece/colis-oued-2035[0m
+    [38;5;245m(exemple : gardée dans 7 carnets)[0m
+
+  [38;5;245m──────────────────────────────────────────────────────────────────────────[0m
+  [38;5;178m◂ [0mprécédente · Flacon de vaccin RTS,S (2021) :
+    [1;38;5;116mcurl -sL https://votre-site/piece/vaccin-rts-s-2021[0m
+  [38;5;178m▸ [0msuivante · Glacière connectée (2038) :
+    [1;38;5;116mcurl -sL https://votre-site/piece/alerte-glaciere-2038[0m
+  [38;5;178m▸ [0mRetour à la salle Santé : [1;38;5;116mcurl -sL https://votre-site/salle/sante[0m

@@ -17,7 +17,8 @@ import { blurField, canUseDOM, ctx2d, newCanvas, normalMapFromHeights, paintPixe
 import { layoutBraille, type BrailleLine } from "./kit/braille";
 import { MeshBuilder, domeGeometry, extrudeShape, mergeGeos, slabGeometry, sweepProfile } from "./kit/geometry";
 import { fbm2, hash1, mulberry32, noise2, smoothstep } from "./kit/noise";
-import { clothTextures, rgb, woodTextures, type TexSet } from "./kit/textures";
+import { useOak } from "./kit/oak";
+import { clothTextures, rgb, type TexSet } from "./kit/textures";
 
 /* ───────────── Dimensions (mètres) ───────────── */
 const WP = 0.145; // largeur d'une page
@@ -588,7 +589,7 @@ const CORNERS: Array<{ x: number; z: number; ry: number }> = [
 export default function LivreBraille(_props: ExhibitProps) {
   const { tier } = useQuality();
   const q = tier === "low" ? 0.6 : 1;
-  const wood = useSharedTextures(`oak-${q}`, () => woodTextures(11, q, { light: "#a38963", dark: "#6c5236" }));
+  const wood = useOak(q);
   const cloth = useSharedTextures(`cloth-indigo-${q}`, () => clothTextures(5, q, "#1a2162"));
   const root = useRef<THREE.Group>(null);
   // lumière rasante venant de la gauche, très basse (≈ 6° au-dessus du plan de la page)

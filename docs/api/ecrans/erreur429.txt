@@ -1,0 +1,3 @@
+
+  ✗ 429 · trop de requêtes
+  Patientez 12 secondes (en-tête Retry-After) puis relancez la commande.

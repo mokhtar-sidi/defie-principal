@@ -52,8 +52,9 @@ export interface SlotLayout {
   /** Centre visuel de l'ensemble socle + objet (y monde) et inclinaison du regard pour le viser. */
   focusY: number;
   aimPitch: number;
-  /** Sommet de l'ensemble (y monde) et point d'ancrage de l'étiquette. */
+  /** Sommet de l'ensemble (y monde) et hauteur d'ancrage de l'étiquette. */
   topY: number;
+  labelY: number;
   /** Facteur de champ quand on regarde la pièce (1 = pas de zoom ; < 1 = on s'approche des petits objets). */
   zoomK: number;
 }
@@ -93,29 +94,28 @@ export function computeSlots(metas: ExhibitMeta[]): SlotLayout[] {
     } else if (hanging) {
       plinthR = clamp(objR * 0.95 + 0.08, 0.5, 0.82);
     } else {
-      plinthR = clamp(objR * 1.08 + 0.07, 0.32, 0.64);
+      plinthR = clamp(objR * 1.08 + 0.07, 0.32, 0.7);
     }
 
     const hangY = hanging ? 0.9 : 0;
     const top = vitrine && glass ? plinthH + glass.h : hanging ? plinthH + hangY + objH : plinthH + objH;
 
-    // centre visuel : le haut de l'objet compte plus que le fût du socle
-    let yMin: number;
-    let yMax: number;
-    if (vitrine && glass) {
-      yMin = plinthH - 0.05;
-      yMax = top;
-    } else if (hanging) {
-      yMin = 0.45;
-      yMax = top + 0.1;
-    } else {
-      yMin = 0.32;
-      yMax = top + 0.05;
-    }
-    const focusY = (yMin + yMax) / 2;
+    // point visé : le regard cherche l'objet lui-même, un peu au-dessus du plateau du socle
+    // (le dessus du socle et son anneau restent dans le bas du cadre, le fût et la plaque au-dessous)
+    let focusY: number;
+    if (vitrine && glass) focusY = plinthH + Math.max(0.1, glass.h * 0.42);
+    else if (hanging) focusY = plinthH + hangY + objH * 0.5 - 0.06;
+    else focusY = plinthH + clamp(0.17 + objH * 0.5, 0.2, 0.5);
+
+    // ancrage de l'étiquette : juste au-dessus de l'objet (dans la vitrine pour les petites pièces)
+    const labelY = vitrine && glass ? plinthH + objH + 0.07 : top + 0.07;
 
     // plus l'objet est petit, plus le regard « s'approche » (champ resserré) quand on le fixe
-    const zoomK = vitrine ? clamp(0.4 + (meta.realSizeCm / 12) * 0.12, 0.4, 0.58) : clamp(0.7 + (meta.realSizeCm / 140) * 0.3, 0.74, 0.96);
+    const zoomK = vitrine
+      ? clamp(0.27 + (meta.realSizeCm / 12) * 0.07, 0.27, 0.4)
+      : hanging
+        ? clamp(0.66 + objR * 0.5, 0.82, 0.97)
+        : clamp(0.35 + 0.81 * Math.max(plinthR, objR * 1.05), 0.56, 1);
 
     return {
       index,
@@ -137,6 +137,7 @@ export function computeSlots(metas: ExhibitMeta[]): SlotLayout[] {
       focusY,
       aimPitch: Math.atan2(focusY - EYE_Y, r),
       topY: top,
+      labelY,
       zoomK,
     };
   });

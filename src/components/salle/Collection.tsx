@@ -13,6 +13,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SaveToNotebook } from "@/components/ui/SaveToNotebook";
 import { SALLES, lienPiece, type Piece, type Salle, type SalleSlug } from "@/data/collection";
 import styles from "./Collection.module.css";
+import { ThumbBackdrop } from "./ThumbBackdrop";
 
 const FILTRE_TEXTE = { documente: "pièces documentées", imagine: "pièces imaginées" } as const;
 
@@ -60,6 +61,7 @@ export function Collection({
             <li key={p.slug}>
               <Reveal delay={i * 0.06} className={styles.card}>
                 <div className={styles.thumbWrap}>
+                  <ThumbBackdrop piece={p} />
                   <PieceThumb slug={p.slug} className={styles.thumb} />
                 </div>
                 <PieceCartel piece={p} as="h3" className={styles.cartel}>

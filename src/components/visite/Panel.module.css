@@ -1,26 +1,36 @@
 /* Panneau de l'étape : visuel + cartel sur un bloc encre. Ordinateur : colonne de droite. Téléphone : feuille sous la maquette. */
 
 .panel {
-  align-self: end;
   display: flex;
   flex-direction: column;
   min-height: 0;
-  max-height: 100%;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: rgba(243, 235, 216, 0.3) transparent;
   background: var(--night-850);
   color: var(--ivory);
-  border: 1px solid rgba(243, 235, 216, 0.16);
-  box-shadow: 0 30px 60px -30px rgba(20, 20, 27, 0.6);
 }
 
 /* ── Visuel ── */
+/* Repli sans saut : la rangée de grille passe de 1fr à 0fr. */
+.repli {
+  display: grid;
+  grid-template-rows: 1fr;
+  flex: none;
+  transition: grid-template-rows 0.5s var(--ease-out);
+}
+.repli[data-ferme="true"] {
+  grid-template-rows: 0fr;
+}
+.repliInterieur {
+  min-height: 0;
+  overflow: hidden;
+}
 .cadre {
   position: relative;
   flex: none;
-  height: var(--frame-h, 250px);
+  height: clamp(230px, 30svh, 330px);
   background: var(--night-950);
   overflow: hidden;
   isolation: isolate;
@@ -54,16 +64,6 @@
     opacity: 0;
     transform: translate3d(calc(var(--dir, 1) * -22px), 0, 0);
   }
-}
-
-.pastille {
-  position: absolute;
-  left: 10px;
-  top: 10px;
-  z-index: 3;
-  border-radius: 999px;
-  background: rgba(11, 11, 15, 0.78);
-  backdrop-filter: blur(6px);
 }
 
 .legende {
@@ -127,13 +127,13 @@
 /* ── Commandes de la maquette 3D (doublent le glisser-pincer) ── */
 .vue {
   position: absolute;
-  left: 50%;
-  bottom: 10px;
+  right: 10px;
+  top: 10px;
   z-index: 4;
   display: flex;
+  flex-direction: column;
   gap: 2px;
   padding: 4px;
-  transform: translateX(-50%);
   background: rgba(11, 11, 15, 0.84);
   border: 1px solid var(--line-strong);
   backdrop-filter: blur(6px);
@@ -324,19 +324,22 @@
 }
 
 /* ── Téléphone et tablette : feuille sous la maquette ── */
+@media (prefers-reduced-motion: reduce) {
+  .repli {
+    transition: none;
+  }
+}
+
 @media (max-width: 1099px) {
   .panel {
-    align-self: stretch;
-    max-height: none;
     overflow: visible;
-    border: 0;
     border-radius: 18px 18px 0 0;
     box-shadow: 0 -16px 36px -12px rgba(20, 20, 27, 0.4);
   }
   .cadre {
     height: auto;
     aspect-ratio: 16 / 10;
-    max-height: 56svh;
+    max-height: min(56svh, 420px);
     border-radius: 18px 18px 0 0;
   }
   .cartel {
@@ -354,10 +357,5 @@
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
-  }
-}
-@media (max-width: 460px) {
-  .vueReset span {
-    display: none;
   }
 }

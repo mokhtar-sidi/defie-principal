@@ -13,7 +13,7 @@ import { DebugStats } from "./shared/DebugStats";
 import { chordSpan, holePath, innerShape, noseShape, stripShape, surf, wedgeShape, wingPart, yFoil, type Foil } from "./shared/airfoil";
 import { box, crease, merge, rrShape, slab } from "./shared/geo";
 import { useAsset } from "./shared/tex";
-import { makeBrushed, makeFelt, makeFilm, makeWeave, makeWingCells } from "./shared/wingTex";
+import { makeBrass, makeFelt, makeFilm, makeWeave, makeWingCells } from "./shared/wingTex";
 
 const FOIL: Foil = { m: 0.04, p: 0.4, t: 0.13 };
 const HALF = 0.6;
@@ -128,7 +128,7 @@ function build() {
   const weave = makeWeave();
   weave.repeat.set(1 / 0.03, 1 / 0.03);
   const felt = makeFelt();
-  const brushed = makeBrushed(0.3, 0.14);
+  const { brass, brushed } = makeBrass();
 
   const cellUV = (X: number, c: number): [number, number] => [X / CELL_TILE, (c - C_NOSE) / (C_TE - C_NOSE)];
   const filmUV = (X: number, c: number): [number, number] => [X / RIB_STEP, c];
@@ -166,17 +166,9 @@ function build() {
     specularIntensity: 0.6,
     envMapIntensity: 0.65,
   });
-  const filmMat = new THREE.MeshStandardMaterial({ map: film, color: "#bcb9b0", roughness: 0.55, envMapIntensity: 0.45 });
-  const foamMat = new THREE.MeshStandardMaterial({ color: "#b8ae98", roughness: 0.85, envMapIntensity: 0.35 });
-  const ribMat = new THREE.MeshStandardMaterial({ color: "#a39d8c", roughness: 0.8, envMapIntensity: 0.4 });
-  const brass = new THREE.MeshPhysicalMaterial({
-    color: "#dcbd70",
-    metalness: 1,
-    roughness: 1,
-    roughnessMap: brushed,
-    anisotropy: 0.55,
-    envMapIntensity: 1.7,
-  });
+  const filmMat = new THREE.MeshStandardMaterial({ map: film, color: "#b9c3d4", roughness: 0.5, envMapIntensity: 0.5 });
+  const foamMat = new THREE.MeshStandardMaterial({ color: "#c0c5cc", roughness: 0.85, envMapIntensity: 0.35 });
+  const ribMat = new THREE.MeshStandardMaterial({ color: "#aeb5c0", roughness: 0.8, envMapIntensity: 0.4 });
   const feltMat = new THREE.MeshStandardMaterial({ map: felt, color: "#9a9288", roughness: 1, envMapIntensity: 0.2 });
   return { cells, film, weave, felt, brushed, nose, bottom, top, wedge, spars, ribs, plates, pads, feet, carbon, cellsMat, filmMat, foamMat, ribMat, brass, feltMat };
 }

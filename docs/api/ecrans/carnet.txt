@@ -1,0 +1,21 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  CARNET « ada »                     2 pièces gardées  │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  ◆ La salle de lecture, 2046  [scénario imaginé]
+    Salle Énergie · Nouakchott, Mauritanie
+    « Elle ouvre la salle même quand le courant s'arrête. »  — votre réflexion
+    curl -sL https://votre-site/piece/cle-salle-de-lecture-2046
+  ◆ Nouakchott, 2013  [histoire documentée]
+    Salle Énergie · Nouakchott, Mauritanie
+    curl -sL https://votre-site/piece/centrale-nouakchott-2013
+
+  DOUBLE PAGE COMPLÈTE
+  ──────────────────────────────────────────────────────────────────────────
+  2013 Nouakchott  ←→  2046 La salle de lecture
+  une réalisation documentée et le futur qu'elle rend possible
+
+  ──────────────────────────────────────────────────────────────────────────
+  ▸ Voir ce carnet sur le web : https://votre-site/carnet/ada
+  ▸ Garder une autre pièce :
+    curl -d carnet=ada https://votre-site/piece/{slug}

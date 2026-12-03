@@ -1,0 +1,24 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  VISITE GUIDÉE                         étape 1 sur 4  │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Sur les traces de la clé
+  ●──○──○──○  1/4
+
+  RENCONTRER LA GARDIENNE
+  Nouakchott, 2046  [scénario imaginé]
+  La gardienne, la main sur la serrure de la salle de lecture.
+
+  ▍ Nouakchott, 2046. Au fond de la cour d'une école, une porte verte,
+    patinée par les années.
+  ▍ Voici la gardienne, dans sa melhafa indigo.
+  ▍ Dans sa main, une clé : celle de la salle de lecture.
+  ▍ « Quand le courant s'arrête dans le quartier, la salle reste
+    allumée », nous dit-elle.
+  ▍ Cette clé, elle ne la quitte jamais : c'est une promesse faite aux
+    élèves.
+
+  Récit imaginé : la gardienne et ses paroles appartiennent à la fiction.
+
+  ──────────────────────────────────────────────────────────────────────────
+  ▸ étape 2 · Examiner la clé : curl -sL https://votre-site/visite/2

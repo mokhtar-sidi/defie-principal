@@ -1,0 +1,38 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE SANTÉ                           pièce 2 sur 4  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2021 · Genève, siège de l'OMS                      [histoire documentée]   │
+│ Le vaccin antipaludique RTS,S                                              │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En octobre 2021, l'OMS recommande le vaccin RTS,S contre le paludisme      │
+│ pour les enfants des zones où la maladie circule le plus.                  │
+│                                                                            │
+│ Un simple flacon, conservé au froid, contribue à protéger un enfant        │
+│ d'une maladie qui touche encore de nombreuses familles.                    │
+│                                                                            │
+│ Elle fait suite à un programme pilote mené au Ghana, au Kenya et au        │
+│ Malawi, et ouvre la voie à une utilisation plus large du vaccin.           │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Recommandation de l'OMS concernant le vaccin antipaludique
+                 RTS,S pour les enfants dans les zones concernées.
+  Taille réelle  Flacon d'exposition ≈ 5 cm
+  Source         Organisation mondiale de la santé
+                 WHO recommends groundbreaking malaria vaccine for children
+                 at risk
+                 https://www.who.int/news/item/06-10-2021-who-recommends-
+                 groundbreaking-malaria-vaccine-for-children-at-risk
+  Associée à     Glacière connectée (2038)
+    curl -sL https://votre-site/piece/alerte-glaciere-2038
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/vaccin-rts-s-2021
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · Drone de livraison médicale (2019) :
+    curl -sL https://votre-site/piece/drones-medicaux-ghana-2019
+  ▸ suivante · Colis médical (2035) :
+    curl -sL https://votre-site/piece/colis-oued-2035
+  ▸ Retour à la salle Santé : curl -sL https://votre-site/salle/sante

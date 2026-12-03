@@ -1,0 +1,27 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  VISITE GUIDÉE                         étape 2 sur 4  │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Sur les traces de la clé
+  ●──●──○──○  2/4
+
+  EXAMINER LA CLÉ
+  Nouakchott, 2046  [scénario imaginé]
+  Clé de la salle de lecture · taille réelle ≈ 7 cm, porte-clés ≈ 4,5 cm.
+
+  ▍ Approchez-vous : du laiton usé, un anneau d'acier, un porte-clés
+    d'ivoire fendillé.
+  ▍ Elle ne mesure qu'environ sept centimètres.
+  ▍ Chaque éraflure raconte un geste répété, soir après soir.
+  ▍ Faites-la tourner sous la lumière : le laiton y garde la trace des
+    mains.
+  ▍ Pourquoi avons-nous rapporté cette clé de 2046 ? C'est la question qui
+    guide cette visite.
+
+  Récit imaginé : cette clé appartient à la fiction de 2046.
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ étape 1 · Rencontrer la gardienne : curl -sL https://votre-site/visite/1
+  ▸ étape 3 · Découvrir la centrale de 2013 :
+    curl -sL https://votre-site/visite/3
+  ▸ Observer la clé en détail : curl -sL https://votre-site/cle

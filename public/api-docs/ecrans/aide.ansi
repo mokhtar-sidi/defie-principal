@@ -1,0 +1,47 @@
+[38;5;178m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;178m│[0m  [1;38;5;178mMÉMOIRES DE 2046[0m[38;5;245m  ·  [0m[38;5;178mAIDE[0m                           [38;5;245mtoutes les commandes[0m  [38;5;178m│[0m
+[38;5;178m└────────────────────────────────────────────────────────────────────────────┘[0m
+
+  [1;38;5;178mLIRE[0m
+  [38;5;245m──────────────────────────────────────────────────────────────────────────[0m
+  [38;5;245m# accueil[0m
+  [1;38;5;116mcurl -sL https://votre-site/[0m
+  [38;5;245m# plan du musée[0m
+  [1;38;5;116mcurl -sL https://votre-site/plan[0m
+  [38;5;245m# frise 2006 → 2046[0m
+  [1;38;5;116mcurl -sL https://votre-site/chronologie[0m
+  [38;5;245m# filtrer par salle[0m
+  [1;38;5;116mcurl -sL https://votre-site/chronologie?salle=sante[0m
+  [38;5;245m# energie · sante · communication[0m
+  [1;38;5;116mcurl -sL https://votre-site/salle/{salle}[0m
+  [38;5;245m# fiche d'une pièce (12 pièces)[0m
+  [1;38;5;116mcurl -sL https://votre-site/piece/{slug}[0m
+  [38;5;245m# raccourci : la clé de 2046[0m
+  [1;38;5;116mcurl -sL https://votre-site/cle[0m
+  [38;5;245m# visite guidée, étape par étape[0m
+  [1;38;5;116mcurl -sL https://votre-site/visite/{1..4}[0m
+  [38;5;245m# le souvenir de 2046[0m
+  [1;38;5;116mcurl -sL https://votre-site/souvenir[0m
+  [38;5;245m# animation (8 s)[0m
+  [1;38;5;116mcurl -sNL https://votre-site/souvenir/animation[0m
+  [38;5;245m# relire un carnet[0m
+  [1;38;5;116mcurl -sL https://votre-site/carnet/{nom}[0m
+
+  [1;38;5;178mAGIR[0m
+  [38;5;245m──────────────────────────────────────────────────────────────────────────[0m
+  [38;5;245m# garder dans le carnet « ada »[0m
+  [1;38;5;116mcurl -d carnet=ada https://votre-site/cle[0m
+  [38;5;245m# retirer du carnet[0m
+  [1;38;5;116mcurl -d "carnet=ada&action=retirer" https://votre-site/cle[0m
+  [38;5;245m# ajouter une réflexion (≤ 280)[0m
+  [1;38;5;116mcurl -d "carnet=ada&reflexion=…" https://votre-site/cle[0m
+
+  [1;38;5;178mOPTIONS[0m  [38;5;245m(à ajouter à n'importe quelle adresse)[0m
+  [38;5;245m──────────────────────────────────────────────────────────────────────────[0m
+  [1;38;5;116m?couleur=0    [0msans couleurs (aucun code ANSI)
+  [1;38;5;116m?ascii=1      [0mcadres et flèches en ASCII pur (+ - | > <)
+  [1;38;5;116m?format=text  [0mforcer le texte, même depuis un navigateur
+  [1;38;5;116m?format=html  [0mforcer la page web, même depuis curl
+
+  [38;5;245m──────────────────────────────────────────────────────────────────────────[0m
+  [38;5;178m▸ [0mRetour à l'accueil : [1;38;5;116mcurl -sL https://votre-site/[0m

@@ -1,0 +1,2133 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Mémoires de 2046 — version terminal (« curl-moi ça »)",
+    "version": "1.0.0",
+    "description": "Spécification **design-first** de la **version terminal** de *Mémoires de 2046* pour le défi **« curl-moi ça »** (Othila Academy · hub Niort Tech).\n\n**Principe.** Une seule application, un seul jeu de données (`src/data/*.ts`), trois vues du même contenu, choisies selon le client :\n\n| Client | Reçoit | Sur |\n|---|---|---|\n| Navigateur | `text/html` : le site web habituel | les mêmes adresses |\n| `curl`, `wget`, scripts | `text/plain; charset=utf-8` : un écran de 80 colonnes, couleurs ANSI | les mêmes adresses |\n| Tests, front, scripts | `application/json` : les données brutes | `/api/…` |\n\n> **État au 03/12/2026 : contrat à implémenter.** Les routes terminal décrites ici ne sont **pas encore branchées** dans l'application. Les écrans d'exemple sont **fabriqués à partir des vraies données du musée** par `node scripts/openapi-build.mjs` : ils fixent la cible (contenu, mise en page, 80 colonnes). Chaque opération porte `x-statut` ; `x-palier` indique le palier du barème qu'elle sert.\n>\n> **Voir les couleurs** : la [galerie des écrans](./ecrans.html) affiche chaque exemple tel que le terminal le rendra ; dans un terminal, `cat docs/api/ecrans/accueil.ansi`.\n\n## La commande du jury\n\n```bash\ncurl -sL --max-time 10 https://votre-site\n```\n\nLe jury travaille en deux temps : il lit d'abord une **copie enregistrée** des réponses où **seules les couleurs sont rendues** (pas les déplacements de curseur) ; les **animations** ne sont regardées **en direct** que pour les dix meilleures équipes. **Soignez l'écran fixe d'abord** ; l'animation vit à part (`GET /souvenir/animation`). En cas d'égalité, la lisibilité à 80 colonnes départage.\n\n## Les paliers du barème → opérations\n\n| Palier | Points | Opérations |\n|---|---|---|\n| **Accueil** (éliminatoire) | — | `GET /` : nom, propos en **trois lignes**, liste des commandes, aucune balise HTML |\n| **Parcours** | 6 | 7 écrans réels : `/plan` · `/chronologie` · `/salle/{slug}` · `/piece/{slug}` · `/visite/{etape}` · `/souvenir` · `/carnet/{nom}` (3 suffisent ; navigation claire) |\n| **Interaction** | 6 | `POST /piece/{slug}` : garder / retirer une pièce → visible dans `GET /carnet/{nom}`, sur la fiche (compteur) et **sur le web** |\n| **Panache** | 6 | couleurs, cadres, frise, plan ASCII, `GET /souvenir/animation` |\n| **Lien avec le sujet** | 2 | la clé, la lumière, le carnet : la version terminal raconte la même histoire que le site |\n\nRègles du défi à respecter partout : chaque commande répond en **moins de 10 secondes** · **80 colonnes**, UTF-8 · **aucune authentification** · site en ligne **jusqu'au vendredi 11 décembre** · pas de contenu choquant.\n\n## Négociation du client\n\nUne seule fonction `choisirVue(requête)`, appliquée avant tout rendu, dans cet ordre :\n\n1. `?format=text|txt|plain|ansi` → terminal · `?format=html|web` → page web (tester un navigateur depuis curl, et l'inverse).\n2. En-têtes internes de Next.js (`RSC`, `Next-Action`, `Next-Router-*`) ou chemins `/_next/*`, `/images/*`, `/pieces/*`, `/api-docs/*`… → **toujours** la réponse normale (sinon la navigation du site casse).\n3. `Sec-Fetch-Dest: document | iframe | frame` → page web (un navigateur navigue ; `fetch()` envoie `empty`).\n4. `Accept` contient `text/html` → page web.\n5. Sinon → **terminal**. `curl` annonce `Accept: */*` et `User-Agent: curl/8.x` ; `wget`, HTTPie, PowerShell, `python-requests`… tombent aussi ici.\n\n**Réponses terminal** : `Content-Type: text/plain; charset=utf-8` · `Vary: Accept, User-Agent` · `Cache-Control: no-store` · statut HTTP exact (404 pour une pièce inconnue, pas un 200 « poli »).\n\n**Piège CDN.** La même URL renvoie deux corps. Sans `Vary` (ou `no-store`), un cache peut servir le texte à un navigateur : « un navigateur voit toujours le site normal » serait violé. Beaucoup de CDN ignorent `Vary: User-Agent` : préférez `no-store` sur ces chemins.\n\n**Pas de redirection** sur les chemins de commande : un `POST` suivi d'un `301/302` devient un `GET`. Le `-L` du jury suit les redirections, inutile d'en créer.\n\n## Charte terminal : 80 colonnes\n\n- **Largeur** : ≤ **78 colonnes** par ligne (marge de 2 : certaines consoles Windows ajoutent une ligne vide à 80 pile). Compter les **caractères affichés**, pas les octets, hors codes ANSI.\n- **UTF-8 normalisé NFC** (é en un seul caractère). Remplacer les espaces insécables `U+00A0` / `U+202F` du site (typographie française) par des espaces simples, et `’` par `'` : ils s'affichent mal dans certains terminaux. Pas d'émoji (largeur variable) ; cadres `─│┌┐└┘╔═╗`, blocs `▀▄█░▒▓`, flèches `→ ◂ ▸`.\n- **Aucune balise HTML** et aucun `<` / `>` hors flèches : le jury vérifie la racine.\n- **Couleurs** : séquences `ESC[…m` à **256 couleurs** (pas de truecolor : non rendu partout) ; chaque segment coloré **se referme** (`ESC[0m`) pour que chaque ligne soit autonome. **Aucun déplacement de curseur** sur les écrans fixes. `?couleur=0` retire tout ANSI ; `?ascii=1` remplace cadres et flèches par `+ - | > <`.\n- **Statuts** : toujours dits en mots (« histoire documentée » / « scénario imaginé »), jamais par la couleur seule. Le **vert vif** de l'Équipe 404 n'apparaît que pour la **sélection** (étape courante, pièce gardée), comme sur le site.\n- **Navigation** : chaque écran finit par 1 à 3 lignes `▸ …` avec la **commande exacte** à copier ; les URL longues sont coupées après `/ - _ . ? & =`.\n- **Fins de ligne** `\\n`, un `\\n` final. Chaque trame d'animation finit par `\\n` (sans `-N`, curl n'affiche que les lignes complètes).\n- Les commandes affichées reprennent **l'adresse réelle de la requête** (schéma + `Host`) ; les exemples utilisent `https://votre-site`. Si une ligne dépasse 78 colonnes avec une adresse longue, la description passe sur la ligne du dessus.\n\n### Palette (jetons → SGR 256 couleurs)\n\n| Jeton | SGR | Usage |\n|---|---|---|\n| `titre` | `ESC[1;38;5;178m` | titres, nom du musée (laiton, gras) |\n| `accent` | `ESC[38;5;178m` | filets, puces, accents (laiton) |\n| `laiton` | `ESC[38;5;178m` | aile Énergie, objets en laiton (idem accent) |\n| `commande` | `ESC[1;38;5;116m` | commandes à copier (cyan clair, gras) |\n| `documente` | `ESC[38;5;72m` | « histoire documentée » (vert patiné) |\n| `imagine` | `ESC[38;5;141m` | « scénario imaginé » (indigo clair) |\n| `selection` | `ESC[1;38;5;154m` | SÉLECTION seulement : étape courante, pièce gardée (vert vif Équipe 404) |\n| `discret` | `ESC[38;5;245m` | texte secondaire, slugs, légendes (gris) |\n| `erreur` | `ESC[1;38;5;203m` | erreurs (rouge doux) |\n| `indigo` | `ESC[38;5;105m` | aile Communication, panneaux (indigo clair) |\n| `porte` | `ESC[1;38;5;72m` | porte verte patinée |\n\n## Interaction : « Garder dans un carnet »\n\nÉtat côté serveur : `carnets[nom] → { slug → { ajoutee_le, reflexion? } }`.\n\n- `POST /piece/{slug}` (ou `POST /cle`), corps `application/x-www-form-urlencoded` (`curl -d`) **ou** JSON : `carnet` (nom, `^[a-z0-9][a-z0-9-]{1,23}$` ; absent → le serveur en crée un, `visiteur-xxxxxx`, et le dit dans la réponse et l'en-tête `X-Carnet`), `action` = `garder` (défaut) | `retirer`, `reflexion` (≤ 280 caractères, optionnelle).\n- **Idempotent** : garder deux fois la même pièce ne crée pas de doublon (`200` au lieu de `201`).\n- **Effet visible des deux côtés** : `GET /carnet/{nom}` (terminal **et** page web du même chemin) ; compteur « gardée dans N carnets » sur la fiche (terminal, web, et `gardee_dans` dans `GET /api/pieces/{slug}`). La page web `/carnet/{nom}` est **à créer** : lecture du carnet serveur + bouton « Reprendre dans mon carnet » qui copie les pièces dans le carnet local du navigateur (le carnet web actuel est local à l'appareil).\n- Un carnet n'est **pas listé** (aucun index public) : qui connaît le nom le lit. Aucune authentification, comme le demande le défi.\n- **Sécurité (important).** Du texte saisi puis renvoyé dans un terminal permet d'**injecter des séquences d'échappement** (changer le titre de la fenêtre, effacer l'écran…). Supprimer `ESC` et tous les caractères de contrôle (C0/C1, sauf espace) de `carnet` et `reflexion` **à l'écriture et à la lecture** ; échapper en HTML côté web ; limiter le corps à 2 Ko ; limiter à ~30 requêtes/minute/IP (`429` + `Retry-After`) ; plafonner le nombre de carnets (ex. 5 000).\n\n## Mise en œuvre conseillée (Next.js 16)\n\n1. **Séparer données et affichage** (c'est tout le défi). Les données restent dans `src/data/*.ts`. Ajouter `src/lib/terminal/` : des **fonctions pures** `(données) → string`, un écran = une fonction (`scripts/openapi/ecrans.mjs` en est la maquette exécutable : même contenu, mêmes largeurs) ; et `src/lib/etat/` pour le carnet (`garder`, `retirer`, `lire`, `compteur`).\n2. **Aiguiller** vers les routes terminal :\n   - `proxy.ts` (Next 16, ex-`middleware`, runtime Node.js) à la racine ou dans `src/` : appliquer `choisirVue()` puis `NextResponse.rewrite(new URL(\"/terminal\" + pathname, request.url))` ; `config.matcher` qui exclut `/_next`, `/images`, `/pieces`, `/api`, `/api-docs`, `/favicon…`. **Voie complète** (toutes les règles ci-dessus, `Sec-Fetch-Dest` compris).\n   - ou `rewrites()` dans `next.config.ts` avec `has: [{ type: \"header\", key: \"user-agent\", value: \"(.*)(curl|Wget|HTTPie)(.*)\" }]` (même principe que l'exemple « content negotiation » de la doc Next) : plus court, mais limité aux expressions simples → bon pour démarrer, à compléter.\n3. **Route handlers** `src/app/terminal/**/route.ts` : `export const dynamic = \"force-dynamic\"`, `new Response(texte, { headers })` avec les en-têtes ci-dessus ; `POST` lit `await request.formData()` ou `await request.json()`.\n4. **Animation** : `ReadableStream` qui émet une trame toutes les ~120 ms (`ESC[H` + trame) et **se termine d'elle-même avant 9 s** ; en-têtes `Cache-Control: no-cache, no-transform` et `X-Accel-Buffering: no`. La dernière trame = l'écran fixe `/souvenir`. Le jury n'utilise pas `-N` : terminer **chaque trame par `\\n`**.\n5. **État** : serveur Node (`next start`, VPS, Docker) → fichier JSON (écriture atomique) ou SQLite ; plateforme **serverless** → mémoire et disque sont éphémères : Redis/KV managé. Le site doit rester en ligne jusqu'au **11 décembre** : vérifier que l'état survit à un redémarrage.\n6. **Budget temps** : < 10 s par commande, visez < 1 s : écrans fixes pré-calculés, aucun appel réseau externe dans le chemin d'une requête, attention aux fonctions serverless « endormies » (la première requête du jury est la racine).\n7. **Hébergeur** : certains bloquent `curl` (anti-bot, WAF) : **tester avec le vrai `curl`, depuis un autre réseau** (4G), jamais seulement en local. Sous Windows : `curl.exe`.\n\n## Recette (avant le jury)\n\n```bash\nS=https://votre-site\ncurl -sL --max-time 10 $S | head -40                       # accueil : texte, 3 lignes de propos, commandes\ncurl -sL --max-time 10 $S | grep -c '<[a-zA-Z/]'           # 0 : aucune balise HTML\ncurl -sIL $S | grep -i -E 'content-type|vary|cache-control' # text/plain; charset=utf-8 + Vary\ncurl -sL $S/plan | LC_ALL=C.UTF-8 awk 'length($0) > 78 { print NR\": \"length($0) }'   # aucune ligne > 78\ncurl -d carnet=essai $S/cle && curl -sL $S/carnet/essai   # l'état change (terminal)\n#   puis ouvrir $S/carnet/essai dans un navigateur : même état (web)\ncurl -sL -H 'Accept: text/html' -A 'Mozilla/5.0' $S | head -3   # un navigateur reçoit du HTML\ntime curl -sNL --max-time 10 $S/souvenir/animation > /dev/null   # < 10 s, se termine seule\n```\n\n## Fichiers de ce dépôt\n\n| Fichier | Rôle |\n|---|---|\n| `docs/api/openapi.yaml` · `openapi.json` | cette spécification (importable dans Swagger Editor, Postman, Insomnia, Prism) |\n| `docs/api/ecrans/*.txt` · `*.ansi` | tous les écrans d'exemple, sans et avec couleurs (`cat` dans un terminal) |\n| `scripts/openapi-build.mjs` | régénère tout depuis `src/data/*.ts` (`node scripts/openapi-build.mjs`) |\n| `/api-docs` | cette page (Swagger UI hébergé par l'application, sans réseau) |\n| `/api-docs/ecrans.html` | galerie des écrans en couleurs |\n\n*Simuler avant d'implémenter* : `npx @stoplight/prism-cli mock docs/api/openapi.yaml` sert les exemples ci-dessous (`curl -s localhost:4010/plan -H 'Accept: text/plain'`).\n",
+    "contact": {
+      "name": "Équipe 404 — Nuit de l'Info 2026"
+    }
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Cette instance (même origine que cette page) : « Try it out » fonctionne ici une fois les routes branchées"
+    },
+    {
+      "url": "http://localhost:3000",
+      "description": "Développement local (npm run dev)"
+    },
+    {
+      "url": "https://{domaine}",
+      "description": "Production (remplacer par l'adresse publiée)",
+      "variables": {
+        "domaine": {
+          "default": "votre-site"
+        }
+      }
+    }
+  ],
+  "tags": [
+    {
+      "name": "Parcours",
+      "description": "Écrans de consultation : **Accueil** (palier éliminatoire) et **Parcours** (6 pts). Mêmes chemins que le site web : un navigateur reçoit la page, `curl` reçoit ce texte sur 80 colonnes."
+    },
+    {
+      "name": "Interaction",
+      "description": "L'action qui **modifie l'état** (palier Interaction, 6 pts) : garder / retirer une pièce dans un carnet. Effet visible côté terminal **et** côté web."
+    },
+    {
+      "name": "Panache",
+      "description": "Couleurs, cadres, frise, plan ASCII (écrans fixes) et animation en direct (6 pts). L'écran fixe passe avant l'animation."
+    },
+    {
+      "name": "Données (JSON)",
+      "description": "Couche de données partagée par les trois vues (web, terminal, scripts). Facultative pour le défi, mais c'est elle qui rend la version terminal rapide à écrire : `garder()` est **la même fonction** pour `POST /piece/{slug}` et `PUT /api/carnets/…`."
+    }
+  ],
+  "externalDocs": {
+    "description": "Galerie des écrans en couleurs",
+    "url": "./ecrans.html"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "Parcours"
+        ],
+        "summary": "Accueil : nom, propos en trois lignes, commandes",
+        "description": "**Palier éliminatoire.** La commande du jury vise cette adresse : `curl -sL --max-time 10 https://votre-site`. Réponse en **texte brut** : nom de l'application, **propos en trois lignes**, liste des commandes à copier-coller, **aucune balise HTML**. Un navigateur reçoit la page d'accueil du site (3D) à la même adresse.",
+        "operationId": "accueil",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Couleur"
+          },
+          {
+            "$ref": "#/components/parameters/Ascii"
+          },
+          {
+            "$ref": "#/components/parameters/Format"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Écran d'accueil (80 colonnes).",
+            "headers": {
+              "Content-Type": {
+                "description": "Toujours `text/plain; charset=utf-8` pour le terminal.",
+                "schema": {
+                  "type": "string",
+                  "example": "text/plain; charset=utf-8"
+                }
+              },
+              "Vary": {
+                "$ref": "#/components/headers/Vary"
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/CacheControl"
+              }
+            },
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "╔════════════════════════════════════════════════════════════════════════════╗\n║                                                             ╭───╮        ║\n║   M É M O I R E S   D E   2 0 4 6                           │ ○ │        ║\n║   ─────────────────────────────────                         ╰─┬─╯        ║\n║   le musée numérique des réussites humaines                   │          ║\n║   2006 → 2046 · Équipe 404 · Nuit de l'Info 2026              ├──╴       ║\n║                                                               │          ║\n║                                                               ├─╴        ║\n║                                                               ╰──╴       ║\n╚════════════════════════════════════════════════════════════════════════════╝\n\n  En 2026, l'Équipe 404 revient d'un voyage en 2046 ; ses\n  souvenirs s'effacent, alors elle ouvre ce musée pour raconter\n  les réussites humaines observées entre 2006 et 2046.\n\n  « Pourquoi avons-nous rapporté cette clé de 2046 ? »\n\n  COMMANDES  (remplacez l'adresse par celle de votre site)\n  ──────────────────────────────────────────────────────────────────────────\n  curl -sL https://votre-site/plan           le plan du musée\n  curl -sL https://votre-site/chronologie    la frise 2006 → 2046\n  curl -sL https://votre-site/salle/energie  une salle du musée\n  curl -sL https://votre-site/cle            la clé de 2046\n  curl -sL https://votre-site/visite         visite guidée en 4 étapes\n  curl -sL https://votre-site/souvenir       le souvenir de 2046\n  curl -d carnet=ada https://votre-site/cle  garder la clé (carnet ada)\n  curl -sL https://votre-site/carnet/ada     relire le carnet « ada »\n  curl -sL https://votre-site/aide           toutes les commandes\n\n  salles : energie · sante · communication\n  ■ histoire documentée   ■ scénario imaginé (2027 → 2046)\n\n  Même contenu que le site web : ouvrez https://votre-site dans un navigateur."
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "<!DOCTYPE html>\n<html lang=\"fr\">\n  <head><title>Mémoires de 2046</title></head>\n  <body>… le site web habituel (Next.js) …</body>\n</html>"
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/Texte429"
+          }
+        },
+        "x-palier": "accueil",
+        "x-statut": "contrat — à implémenter"
+      }
+    },
+    "/aide": {
+      "get": {
+        "tags": [
+          "Parcours"
+        ],
+        "summary": "Toutes les commandes et options",
+        "description": "Liste exhaustive des commandes (lire, agir) et des options `?couleur`, `?ascii`, `?format`. Écran **terminal seulement** : un navigateur est renvoyé vers `/` (`302`).",
+        "operationId": "aide",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Couleur"
+          },
+          {
+            "$ref": "#/components/parameters/Ascii"
+          },
+          {
+            "$ref": "#/components/parameters/Format"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Écran d'aide.",
+            "headers": {
+              "Content-Type": {
+                "description": "Toujours `text/plain; charset=utf-8` pour le terminal.",
+                "schema": {
+                  "type": "string",
+                  "example": "text/plain; charset=utf-8"
+                }
+              },
+              "Vary": {
+                "$ref": "#/components/headers/Vary"
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/CacheControl"
+              }
+            },
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "┌────────────────────────────────────────────────────────────────────────────┐\n│  MÉMOIRES DE 2046  ·  AIDE                           toutes les commandes  │\n└────────────────────────────────────────────────────────────────────────────┘\n\n  LIRE\n  ──────────────────────────────────────────────────────────────────────────\n  # accueil\n  curl -sL https://votre-site/\n  # plan du musée\n  curl -sL https://votre-site/plan\n  # frise 2006 → 2046\n  curl -sL https://votre-site/chronologie\n  # filtrer par salle\n  curl -sL https://votre-site/chronologie?salle=sante\n  # energie · sante · communication\n  curl -sL https://votre-site/salle/{salle}\n  # fiche d'une pièce (12 pièces)\n  curl -sL https://votre-site/piece/{slug}\n  # raccourci : la clé de 2046\n  curl -sL https://votre-site/cle\n  # visite guidée, étape par étape\n  curl -sL https://votre-site/visite/{1..4}\n  # le souvenir de 2046\n  curl -sL https://votre-site/souvenir\n  # animation (8 s)\n  curl -sNL https://votre-site/souvenir/animation\n  # relire un carnet\n  curl -sL https://votre-site/carnet/{nom}\n\n  AGIR\n  ──────────────────────────────────────────────────────────────────────────\n  # garder dans le carnet « ada »\n  curl -d carnet=ada https://votre-site/cle\n  # retirer du carnet\n  curl -d \"carnet=ada&action=retirer\" https://votre-site/cle\n  # ajouter une réflexion (≤ 280)\n  curl -d \"carnet=ada&reflexion=…\" https://votre-site/cle\n\n  OPTIONS  (à ajouter à n'importe quelle adresse)\n  ──────────────────────────────────────────────────────────────────────────\n  ?couleur=0    sans couleurs (aucun code ANSI)\n  ?ascii=1      cadres et flèches en ASCII pur (+ - | > <)\n  ?format=text  forcer le texte, même depuis un navigateur\n  ?format=html  forcer la page web, même depuis curl\n\n  ──────────────────────────────────────────────────────────────────────────\n  ▸ Retour à l'accueil : curl -sL https://votre-site/"
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "<!DOCTYPE html>\n<html lang=\"fr\">\n  <head><title>Mémoires de 2046</title></head>\n  <body>… le site web habituel (Next.js) …</body>\n</html>"
+              }
+            }
+          },
+          "302": {
+            "description": "Navigateur : redirigé vers la page d'accueil du site.",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string",
+                  "example": "/"
+                }
+              }
+            }
+          }
+        },
+        "x-palier": "parcours",
+        "x-statut": "contrat — à implémenter"
+      }
+    },
+    "/plan": {
+      "get": {
+        "tags": [
+          "Parcours"
+        ],
+        "summary": "Plan du musée : trois salles autour du hall",
+        "description": "Plan **schématique** vu de dessus (hall central, ailes Énergie au fond, Santé à gauche, Communication à droite, porte verte à l'entrée), puis les trois salles avec leur accroche et leur commande. Mêmes salles que le plan 3D du site.",
+        "operationId": "plan",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Couleur"
+          },
+          {
+            "$ref": "#/components/parameters/Ascii"
+          },
+          {
+            "$ref": "#/components/parameters/Format"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Plan ASCII + liste des salles.",
+            "headers": {
+              "Content-Type": {
+                "description": "Toujours `text/plain; charset=utf-8` pour le terminal.",
+                "schema": {
+                  "type": "string",
+                  "example": "text/plain; charset=utf-8"
+                }
+              },
+              "Vary": {
+                "$ref": "#/components/headers/Vary"
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/CacheControl"
+              }
+            },
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "┌────────────────────────────────────────────────────────────────────────────┐\n│  MÉMOIRES DE 2046  ·  PLAN DU MUSÉE            vue de dessus, schématique  │\n└────────────────────────────────────────────────────────────────────────────┘\n\n                           ┌───────────────────────┐\n                           │     01 · ÉNERGIE      │\n                           │    panneau solaire    │\n                           └───────────┬───────────┘\n                                       │\n                               ╭───────┴───────╮\n   ┌───────────────────────┐   │               │   ┌───────────────────────┐\n   │      02 · SANTÉ       ├───┤     HALL      ├───┤  03 · COMMUNICATION   │\n   │     colis médical     │   │    départ     │   │   câble sous-marin    │\n   └───────────────────────┘   │               │   └───────────────────────┘\n                               ╰───────┬───────╯\n                                       │\n                                      ▐█▌ entrée · porte verte\n                                 ▔▔▔▔▔▔▔▔▔▔▔▔▔\n\n  TROIS SALLES AUTOUR DU HALL\n  ──────────────────────────────────────────────────────────────────────────\n  01  Énergie  4 pièces · 2 documentées · 2 imaginées\n      « De la lumière du jour à la lampe du soir. »\n      curl -sL https://votre-site/salle/energie\n  02  Santé  4 pièces · 2 documentées · 2 imaginées\n      « Soigner, même quand la route est longue. »\n      curl -sL https://votre-site/salle/sante\n  03  Communication  4 pièces · 2 documentées · 2 imaginées\n      « Faire circuler la parole, pour tous. »\n      curl -sL https://votre-site/salle/communication\n\n  ──────────────────────────────────────────────────────────────────────────\n  ▸ La frise du temps : curl -sL https://votre-site/chronologie\n  ▸ Commencer la visite : curl -sL https://votre-site/visite"
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "<!DOCTYPE html>\n<html lang=\"fr\">\n  <head><title>Mémoires de 2046</title></head>\n  <body>… le site web habituel (Next.js) …</body>\n</html>"
+              }
+            }
+          }
+        },
+        "x-palier": "parcours",
+        "x-statut": "contrat — à implémenter"
+      }
+    },
+    "/chronologie": {
+      "get": {
+        "tags": [
+          "Parcours"
+        ],
+        "summary": "Frise 2006 → 2046 (charnière 2026)",
+        "description": "Les **12 pièces** par année, avec une frise horizontale (points verts = histoire documentée, violets = scénario imaginé, charnière 2026 en laiton). Filtre `?salle=` pour ne garder qu'une salle. Chaque ligne donne le **slug** à utiliser dans `/piece/{slug}`.",
+        "operationId": "chronologie",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/FiltreSalle"
+          },
+          {
+            "$ref": "#/components/parameters/Couleur"
+          },
+          {
+            "$ref": "#/components/parameters/Ascii"
+          },
+          {
+            "$ref": "#/components/parameters/Format"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Frise et table des pièces.",
+            "headers": {
+              "Content-Type": {
+                "description": "Toujours `text/plain; charset=utf-8` pour le terminal.",
+                "schema": {
+                  "type": "string",
+                  "example": "text/plain; charset=utf-8"
+                }
+              },
+              "Vary": {
+                "$ref": "#/components/headers/Vary"
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/CacheControl"
+              }
+            },
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "┌────────────────────────────────────────────────────────────────────────────┐\n│  MÉMOIRES DE 2046  ·  CHRONOLOGIE                             2006 → 2046  │\n└────────────────────────────────────────────────────────────────────────────┘\n\n  12 pièces, de 2006 à 2046. Charnière : 2026, l'année d'aujourd'hui.\n\n    ●─────────●─●────●───●───●───────┃────●────●────●────●─────●──────●\n  2006                             2026                             2046\n\n  ANNÉE  SALLE           PIÈCE\n  ──────────────────────────────────────────────────────────────────────────\n  2006   Communication  Convention · article 21         documentée\n                        convention-handicap-2006\n  2012   Communication  Câble sous-marin ACE            documentée\n                        cable-ace-nouakchott-2012\n  2013   Énergie        Centrale solaire Cheikh Zayed   documentée\n                        centrale-nouakchott-2013\n  2016   Énergie        Aile de Solar Impulse 2         documentée\n                        solar-impulse-2-2016\n  2019   Santé          Drone de livraison médicale     documentée\n                        drones-medicaux-ghana-2019\n  2021   Santé          Flacon de vaccin RTS,S          documentée\n                        vaccin-rts-s-2021\n  ━━━ 2026 ━ aujourd'hui ━ avant : documenté · après : imaginé ━━━━━━━━\n  2029   Communication  Billet tactile                  imaginée\n                        billet-tactile-2029\n  2032   Communication  Boîtier de bibliothèque         imaginée\n                        bibliotheque-hors-ligne-2032\n  2035   Santé          Colis médical                   imaginée\n                        colis-oued-2035\n  2038   Santé          Glacière connectée              imaginée\n                        alerte-glaciere-2038\n  2042   Énergie        Aile cartographe                imaginée\n                        aile-cartographe-2042\n  2046   Énergie        Clé de la salle de lecture      imaginée\n                        cle-salle-de-lecture-2046\n\n  ──────────────────────────────────────────────────────────────────────────\n  ▸ Ouvrir une pièce : curl -sL https://votre-site/piece/{slug}\n  ▸ Filtrer par salle : curl -sL https://votre-site/chronologie?salle=sante"
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "<!DOCTYPE html>\n<html lang=\"fr\">\n  <head><title>Mémoires de 2046</title></head>\n  <body>… le site web habituel (Next.js) …</body>\n</html>"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Texte400"
+          }
+        },
+        "x-palier": "parcours",
+        "x-statut": "contrat — à implémenter"
+      }
+    },
+    "/salle/{slug}": {
+      "get": {
+        "tags": [
+          "Parcours"
+        ],
+        "summary": "Salle thématique : Énergie, Santé ou Communication",
+        "description": "Accroche de la salle, objet repère du plan, ses **4 pièces** en ordre chronologique (année, titre court, statut) avec la commande de chacune, puis salle précédente / suivante.",
+        "operationId": "salle",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SalleChemin"
+          },
+          {
+            "$ref": "#/components/parameters/Couleur"
+          },
+          {
+            "$ref": "#/components/parameters/Ascii"
+          },
+          {
+            "$ref": "#/components/parameters/Format"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Écran de la salle.",
+            "headers": {
+              "Content-Type": {
+                "description": "Toujours `text/plain; charset=utf-8` pour le terminal.",
+                "schema": {
+                  "type": "string",
+                  "example": "text/plain; charset=utf-8"
+                }
+              },
+              "Vary": {
+                "$ref": "#/components/headers/Vary"
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/CacheControl"
+              }
+            },
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                },
+                "examples": {
+                  "energie": {
+                    "summary": "Salle Énergie",
+                    "value": "┌────────────────────────────────────────────────────────────────────────────┐\n│  MÉMOIRES DE 2046  ·  SALLE ÉNERGIE                       salle 01 sur 03  │\n└────────────────────────────────────────────────────────────────────────────┘\n\n  « De la lumière du jour à la lampe du soir. »\n  Objet du plan : Panneau solaire\n\n  4 PIÈCES  (ordre chronologique)\n  ──────────────────────────────────────────────────────────────────────────\n  2013  Centrale solaire Cheikh Zayed      [histoire documentée]\n        curl -sL https://votre-site/piece/centrale-nouakchott-2013\n  2016  Aile de Solar Impulse 2            [histoire documentée]\n        curl -sL https://votre-site/piece/solar-impulse-2-2016\n  2042  Aile cartographe                   [scénario imaginé]\n        curl -sL https://votre-site/piece/aile-cartographe-2042\n  2046  Clé de la salle de lecture         [scénario imaginé]\n        curl -sL https://votre-site/piece/cle-salle-de-lecture-2046\n\n  ──────────────────────────────────────────────────────────────────────────\n  ▸ Salle suivante (Santé) : curl -sL https://votre-site/salle/sante\n  ▸ Retour au plan : curl -sL https://votre-site/plan"
+                  },
+                  "sante": {
+                    "summary": "Salle Santé",
+                    "value": "┌────────────────────────────────────────────────────────────────────────────┐\n│  MÉMOIRES DE 2046  ·  SALLE SANTÉ                         salle 02 sur 03  │\n└────────────────────────────────────────────────────────────────────────────┘\n\n  « Soigner, même quand la route est longue. »\n  Objet du plan : Colis médical\n\n  4 PIÈCES  (ordre chronologique)\n  ──────────────────────────────────────────────────────────────────────────\n  2019  Drone de livraison médicale        [histoire documentée]\n        curl -sL https://votre-site/piece/drones-medicaux-ghana-2019\n  2021  Flacon de vaccin RTS,S             [histoire documentée]\n        curl -sL https://votre-site/piece/vaccin-rts-s-2021\n  2035  Colis médical                      [scénario imaginé]\n        curl -sL https://votre-site/piece/colis-oued-2035\n  2038  Glacière connectée                 [scénario imaginé]\n        curl -sL https://votre-site/piece/alerte-glaciere-2038\n\n  ──────────────────────────────────────────────────────────────────────────\n  ▸ Salle précédente (Énergie) : curl -sL https://votre-site/salle/energie\n  ▸ Salle suivante (Communication) :\n    curl -sL https://votre-site/salle/communication\n  ▸ Retour au plan : curl -sL https://votre-site/plan"
+                  },
+                  "communication": {
+                    "summary": "Salle Communication",
+                    "value": "┌────────────────────────────────────────────────────────────────────────────┐\n│  MÉMOIRES DE 2046  ·  SALLE COMMUNICATION                 salle 03 sur 03  │\n└────────────────────────────────────────────────────────────────────────────┘\n\n  « Faire circuler la parole, pour tous. »\n  Objet du plan : Câble sous-marin\n\n  4 PIÈCES  (ordre chronologique)\n  ──────────────────────────────────────────────────────────────────────────\n  2006  Convention · article 21            [histoire documentée]\n        curl -sL https://votre-site/piece/convention-handicap-2006\n  2012  Câble sous-marin ACE               [histoire documentée]\n        curl -sL https://votre-site/piece/cable-ace-nouakchott-2012\n  2029  Billet tactile                     [scénario imaginé]\n        curl -sL https://votre-site/piece/billet-tactile-2029\n  2032  Boîtier de bibliothèque            [scénario imaginé]\n        curl -sL https://votre-site/piece/bibliotheque-hors-ligne-2032\n\n  ──────────────────────────────────────────────────────────────────────────\n  ▸ Salle précédente (Santé) : curl -sL https://votre-site/salle/sante\n  ▸ Retour au plan : curl -sL https://votre-site/plan"
+                  }
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "<!DOCTYPE html>\n<html lang=\"fr\">\n  <head><title>Mémoires de 2046</title></head>\n  <body>… le site web habituel (Next.js) …</body>\n</html>"
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/Texte404"
+          }
+        },
+        "x-palier": "parcours",
+        "x-statut": "contrat — à implémenter"
+      }
+    },
+    "/piece/{slug}": {
+      "get": {
+        "tags": [
+          "Parcours"
+        ],
+        "summary": "Fiche d'une pièce (12 pièces)",
+        "description": "Fiche de la pièce : cartel (année, lieu, **statut**), résumé, événement, taille réelle, **source officielle** pour les pièces documentées (URL coupée sur 78 colonnes), pièce associée (double page du carnet), pièces **précédente / suivante** de la salle (avec leur titre), et la commande pour **garder** la pièce. Tout récit de 2027 à 2046 porte « scénario imaginé ».",
+        "operationId": "piece",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PieceChemin"
+          },
+          {
+            "$ref": "#/components/parameters/Couleur"
+          },
+          {
+            "$ref": "#/components/parameters/Ascii"
+          },
+          {
+            "$ref": "#/components/parameters/Format"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Fiche de la pièce.",
+            "headers": {
+              "Content-Type": {
+                "description": "Toujours `text/plain; charset=utf-8` pour le terminal.",
+                "schema": {
+                  "type": "string",
+                  "example": "text/plain; charset=utf-8"
+                }
+              },
+              "Vary": {
+                "$ref": "#/components/headers/Vary"
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/CacheControl"
+              }
+            },
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                },
+                "examples": {
+                  "centrale-nouakchott-2013": {
+                    "summary": "2013 · Centrale solaire Cheikh Zayed (documentée)",
+                    "value": "┌────────────────────────────────────────────────────────────────────────────┐\n│  MÉMOIRES DE 2046  ·  SALLE ÉNERGIE                         pièce 1 sur 4  │\n└────────────────────────────────────────────────────────────────────────────┘\n┌────────────────────────────────────────────────────────────────────────────┐\n│ 2013 · Nouakchott, Mauritanie                      [histoire documentée]   │\n│ La centrale solaire Cheikh Zayed                                           │\n├────────────────────────────────────────────────────────────────────────────┤\n│ En 2013, la centrale solaire Cheikh Zayed est inaugurée à Nouakchott :     │\n│ 15 MW de panneaux alignés face au soleil.                                  │\n│                                                                            │\n│ Sa maquette montre le geste le plus simple de l'énergie solaire :          │\n│ transformer la lumière du jour en électricité.                             │\n│                                                                            │\n│ C'est l'origine bien réelle de l'histoire que raconte la clé de 2046.      │\n└────────────────────────────────────────────────────────────────────────────┘\n\n  Événement      Inauguration de la centrale solaire Cheikh Zayed, d'une\n                 puissance de 15 MW.\n  Taille réelle  Maquette d'exposition ≈ 90 cm de large\n  Note           La date désigne l'inauguration de cette centrale.\n  Source         Masdar\n                 Africa's Largest Solar PV Plant in Mauritania Launched\n                 https://masdar.ae/en/news/newsroom/masdar-launches-\n                 africa8217s-largest-solar-pv-plant-in-mauritania\n  Associée à     Clé de la salle de lecture (2046)\n    curl -sL https://votre-site/piece/cle-salle-de-lecture-2046\n\n  ★ Garder dans mon carnet\n    curl -d carnet=ada https://votre-site/piece/centrale-nouakchott-2013\n    (exemple : gardée dans 7 carnets)\n\n  ──────────────────────────────────────────────────────────────────────────\n  ▸ suivante · Aile de Solar Impulse 2 (2016) :\n    curl -sL https://votre-site/piece/solar-impulse-2-2016\n  ▸ Retour à la salle Énergie : curl -sL https://votre-site/salle/energie"
+                  },
+                  "solar-impulse-2-2016": {
+                    "summary": "2016 · Aile de Solar Impulse 2 (documentée)",
+                    "value": "┌────────────────────────────────────────────────────────────────────────────┐\n│  MÉMOIRES DE 2046  ·  SALLE ÉNERGIE                         pièce 2 sur 4  │\n└────────────────────────────────────────────────────────────────────────────┘\n┌────────────────────────────────────────────────────────────────────────────┐\n│ 2016 · Abu Dhabi (arrivée du tour du monde)        [histoire documentée]   │\n│ Une aile de Solar Impulse 2                                                │\n├────────────────────────────────────────────────────────────────────────────┤\n│ Entre mars 2015 et juillet 2016, l'avion Solar Impulse 2 fait le tour du   │\n│ monde par étapes, propulsé par le seul soleil.                             │\n│                                                                            │\n│ Ses ailes sont couvertes de cellules solaires : l'énergie captée le jour   │\n│ recharge des batteries qui prennent le relais la nuit.                     │\n│                                                                            │\n│ La section exposée ici est un fragment de cette aile, dont l'envergure     │\n│ atteint 72 m.                                                              │\n└────────────────────────────────────────────────────────────────────────────┘\n\n  Événement      Solar Impulse 2 achève son tour du monde solaire par étapes.\n  Taille réelle  Section d'aile ≈ 1,2 m (envergure réelle : 72 m)\n  Note           Arrivée à Abu Dhabi le 26 juillet 2016, après plus de 17\n                 mois et 16 escales.\n  Source         Fédération aéronautique internationale\n                 Solar Impulse 2 completes first round-the-world solar flight\n                 https://www-2025.fai.org/news/done-solar-impulse-2-\n                 completes-first-round-world-solar-flight-and-writes-\n                 aviation-history\n  Associée à     Aile cartographe (2042)\n    curl -sL https://votre-site/piece/aile-cartographe-2042\n\n  ★ Garder dans mon carnet\n    curl -d carnet=ada https://votre-site/piece/solar-impulse-2-2016\n    (exemple : gardée dans 7 carnets)\n\n  ──────────────────────────────────────────────────────────────────────────\n  ◂ précédente · Centrale solaire Cheikh Zayed (2013) :\n    curl -sL https://votre-site/piece/centrale-nouakchott-2013\n  ▸ suivante · Aile cartographe (2042) :\n    curl -sL https://votre-site/piece/aile-cartographe-2042\n  ▸ Retour à la salle Énergie : curl -sL https://votre-site/salle/energie"
+                  },
+                  "aile-cartographe-2042": {
+                    "summary": "2042 · Aile cartographe (imaginée)",
+                    "value": "┌────────────────────────────────────────────────────────────────────────────┐\n│  MÉMOIRES DE 2046  ·  SALLE ÉNERGIE                         pièce 3 sur 4  │\n└────────────────────────────────────────────────────────────────────────────┘\n┌────────────────────────────────────────────────────────────────────────────┐\n│ 2042 · Vallée du fleuve, sud de la Mauritanie         [scénario imaginé]   │\n│ L'aile cartographe                                                         │\n├────────────────────────────────────────────────────────────────────────────┤\n│ Scénario imaginé : après une crue, un drone à aile solaire survole les     │\n│ pistes et signale celles qui sont encore praticables.                      │\n│                                                                            │\n│ L'énergie du jour lui donne des heures de vol ; ses cartes aident les      │\n│ équipes à choisir un itinéraire sûr.                                       │\n│                                                                            │\n│ Rien de tout cela n'existe encore : c'est un futur possible, inspiré de    │\n│ l'aile de 2016.                                                            │\n└────────────────────────────────────────────────────────────────────────────┘\n\n  Événement      Une aile solaire aide à cartographier les routes après une\n                 crue.\n  Taille réelle  Maquette imaginée ≈ 1,4 m d'envergure\n  Associée à     Aile de Solar Impulse 2 (2016)\n    curl -sL https://votre-site/piece/solar-impulse-2-2016\n\n  ★ Garder dans mon carnet\n    curl -d carnet=ada https://votre-site/piece/aile-cartographe-2042\n    (exemple : gardée dans 7 carnets)\n\n  ──────────────────────────────────────────────────────────────────────────\n  ◂ précédente · Aile de Solar Impulse 2 (2016) :\n    curl -sL https://votre-site/piece/solar-impulse-2-2016\n  ▸ suivante · Clé de la salle de lecture (2046) :\n    curl -sL https://votre-site/piece/cle-salle-de-lecture-2046\n  ▸ Retour à la salle Énergie : curl -sL https://votre-site/salle/energie"
+                  },
+                  "cle-salle-de-lecture-2046": {
+                    "summary": "2046 · Clé de la salle de lecture (imaginée)",
+                    "value": "┌────────────────────────────────────────────────────────────────────────────┐\n│  MÉMOIRES DE 2046  ·  SALLE ÉNERGIE                         pièce 4 sur 4  │\n└────────────────────────────────────────────────────────────────────────────┘\n┌────────────────────────────────────────────────────────────────────────────┐\n│ 2046 · Nouakchott, Mauritanie                         [scénario imaginé]   │\n│ La clé de la salle de lecture                                              │\n├────────────────────────────────────────────────────────────────────────────┤\n│ Cette clé appartient à la gardienne d'une école de          ╭───╮          │\n│ quartier, à Nouakchott.                                     │ ○ │          │\n│                                                             ╰─┬─╯          │\n│ Elle ouvre la salle de lecture, la seule pièce où la          │            │\n│ lumière tient quand le courant du quartier s'arrête.          ├──╴         │\n│                                                               │            │\n│ Ce soir-là, grâce à l'énergie stockée pendant la journée,     ├─╴          │\n│ elle a rouvert la porte pour des élèves qui préparaient       ╰──╴         │\n│ leur examen.                                                               │\n└────────────────────────────────────────────────────────────────────────────┘\n\n  Événement      La gardienne ouvre la salle de lecture, alimentée par\n                 l'énergie solaire stockée.\n  Taille réelle  Clé ≈ 7 cm · porte-clés ≈ 4,5 cm\n  Associée à     Centrale solaire Cheikh Zayed (2013)\n    curl -sL https://votre-site/piece/centrale-nouakchott-2013\n\n  ★ Garder dans mon carnet\n    curl -d carnet=ada https://votre-site/cle\n    (exemple : gardée dans 7 carnets)\n\n  ──────────────────────────────────────────────────────────────────────────\n  ◂ précédente · Aile cartographe (2042) :\n    curl -sL https://votre-site/piece/aile-cartographe-2042\n  ▸ Retour à la salle Énergie : curl -sL https://votre-site/salle/energie"
+                  },
+                  "drones-medicaux-ghana-2019": {
+                    "summary": "2019 · Drone de livraison médicale (documentée)",
+                    "value": "┌────────────────────────────────────────────────────────────────────────────┐\n│  MÉMOIRES DE 2046  ·  SALLE SANTÉ                           pièce 1 sur 4  │\n└────────────────────────────────────────────────────────────────────────────┘\n┌────────────────────────────────────────────────────────────────────────────┐\n│ 2019 · Omenako, Ghana                              [histoire documentée]   │\n│ Des drones pour livrer des soins                                           │\n├────────────────────────────────────────────────────────────────────────────┤\n│ En 2019, le Ghana lance un service qui livre des produits de santé par     │\n│ drones.                                                                    │\n│                                                                            │\n│ Quand la route est longue ou coupée, le ciel devient un chemin vers les    │\n│ centres de santé isolés.                                                   │\n│                                                                            │\n│ Le musée en garde l'idée : la distance ne doit plus décider de qui         │\n│ reçoit des soins.                                                          │\n└────────────────────────────────────────────────────────────────────────────┘\n\n  Événement      Lancement d'un service de livraison médicale par drones.\n  Taille réelle  Maquette d'exposition ≈ 60 cm d'envergure\n  Note           Lancement le 24 avril 2019 ; communiqué de l'OMS Afrique\n                 publié le 29 avril 2019.\n  Source         OMS Afrique\n                 Le vice-président du Ghana lance le service de livraison par\n                 drones\n                 https://www.afro.who.int/countries/ghana/news/his-\n                 excellency-vice-president-republic-ghana-launches-ghanas-\n                 drone-delivery-service\n  Associée à     Colis médical (2035)\n    curl -sL https://votre-site/piece/colis-oued-2035\n\n  ★ Garder dans mon carnet\n    curl -d carnet=ada https://votre-site/piece/drones-medicaux-ghana-2019\n    (exemple : gardée dans 7 carnets)\n\n  ──────────────────────────────────────────────────────────────────────────\n  ▸ suivante · Flacon de vaccin RTS,S (2021) :\n    curl -sL https://votre-site/piece/vaccin-rts-s-2021\n  ▸ Retour à la salle Santé : curl -sL https://votre-site/salle/sante"
+                  },
+                  "vaccin-rts-s-2021": {
+                    "summary": "2021 · Flacon de vaccin RTS,S (documentée)",
+                    "value": "┌────────────────────────────────────────────────────────────────────────────┐\n│  MÉMOIRES DE 2046  ·  SALLE SANTÉ                           pièce 2 sur 4  │\n└────────────────────────────────────────────────────────────────────────────┘\n┌────────────────────────────────────────────────────────────────────────────┐\n│ 2021 · Genève, siège de l'OMS                      [histoire documentée]   │\n│ Le vaccin antipaludique RTS,S                                              │\n├────────────────────────────────────────────────────────────────────────────┤\n│ En octobre 2021, l'OMS recommande le vaccin RTS,S contre le paludisme      │\n│ pour les enfants des zones où la maladie circule le plus.                  │\n│                                                                            │\n│ Un simple flacon, conservé au froid, contribue à protéger un enfant        │\n│ d'une maladie qui touche encore de nombreuses familles.                    │\n│                                                                            │\n│ Elle fait suite à un programme pilote mené au Ghana, au Kenya et au        │\n│ Malawi, et ouvre la voie à une utilisation plus large du vaccin.           │\n└────────────────────────────────────────────────────────────────────────────┘\n\n  Événement      Recommandation de l'OMS concernant le vaccin antipaludique\n                 RTS,S pour les enfants dans les zones concernées.\n  Taille réelle  Flacon d'exposition ≈ 5 cm\n  Source         Organisation mondiale de la santé\n                 WHO recommends groundbreaking malaria vaccine for children\n                 at risk\n                 https://www.who.int/news/item/06-10-2021-who-recommends-\n                 groundbreaking-malaria-vaccine-for-children-at-risk\n  Associée à     Glacière connectée (2038)\n    curl -sL https://votre-site/piece/alerte-glaciere-2038\n\n  ★ Garder dans mon carnet\n    curl -d carnet=ada https://votre-site/piece/vaccin-rts-s-2021\n    (exemple : gardée dans 7 carnets)\n\n  ──────────────────────────────────────────────────────────────────────────\n  ◂ précédente · Drone de livraison médicale (2019) :\n    curl -sL https://votre-site/piece/drones-medicaux-ghana-2019\n  ▸ suivante · Colis médical (2035) :\n    curl -sL https://votre-site/piece/colis-oued-2035\n  ▸ Retour à la salle Santé : curl -sL https://votre-site/salle/sante"
+                  },
+                  "colis-oued-2035": {
+                    "summary": "2035 · Colis médical (imaginée)",
+                    "value": "┌────────────────────────────────────────────────────────────────────────────┐\n│  MÉMOIRES DE 2046  ·  SALLE SANTÉ                           pièce 3 sur 4  │\n└────────────────────────────────────────────────────────────────────────────┘\n┌────────────────────────────────────────────────────────────────────────────┐\n│ 2035 · Un oued du sud de la Mauritanie                [scénario imaginé]   │\n│ Le colis qui franchit l'oued                                               │\n├────────────────────────────────────────────────────────────────────────────┤\n│ Scénario imaginé : après de fortes pluies, l'oued coupe la piste du        │\n│ dispensaire.                                                               │\n│                                                                            │\n│ Un câble léger et un petit chariot suffisent à faire passer le colis       │\n│ médical jusqu'à l'autre rive.                                              │\n│                                                                            │\n│ Une solution simple pour que la pluie n'arrête plus les soins.             │\n└────────────────────────────────────────────────────────────────────────────┘\n\n  Événement      Un colis médical franchit un oued après de fortes pluies.\n  Taille réelle  Colis ≈ 35 cm\n  Associée à     Drone de livraison médicale (2019)\n    curl -sL https://votre-site/piece/drones-medicaux-ghana-2019\n\n  ★ Garder dans mon carnet\n    curl -d carnet=ada https://votre-site/piece/colis-oued-2035\n    (exemple : gardée dans 7 carnets)\n\n  ──────────────────────────────────────────────────────────────────────────\n  ◂ précédente · Flacon de vaccin RTS,S (2021) :\n    curl -sL https://votre-site/piece/vaccin-rts-s-2021\n  ▸ suivante · Glacière connectée (2038) :\n    curl -sL https://votre-site/piece/alerte-glaciere-2038\n  ▸ Retour à la salle Santé : curl -sL https://votre-site/salle/sante"
+                  },
+                  "alerte-glaciere-2038": {
+                    "summary": "2038 · Glacière connectée (imaginée)",
+                    "value": "┌────────────────────────────────────────────────────────────────────────────┐\n│  MÉMOIRES DE 2046  ·  SALLE SANTÉ                           pièce 4 sur 4  │\n└────────────────────────────────────────────────────────────────────────────┘\n┌────────────────────────────────────────────────────────────────────────────┐\n│ 2038 · Trarza, Mauritanie                             [scénario imaginé]   │\n│ L'alerte de la glacière                                                    │\n├────────────────────────────────────────────────────────────────────────────┤\n│ Scénario imaginé : un capteur surveille la température d'une glacière de   │\n│ vaccins.                                                                   │\n│                                                                            │\n│ Quand elle monte trop, une alerte prévient l'équipe avant le départ de     │\n│ la tournée.                                                                │\n│                                                                            │\n│ Les doses sont vérifiées à temps, avant d'arriver jusqu'aux enfants.       │\n└────────────────────────────────────────────────────────────────────────────┘\n\n  Événement      Une alerte de température permet à une équipe de vérifier sa\n                 glacière avant une tournée de vaccination.\n  Taille réelle  Glacière ≈ 40 cm\n  Associée à     Flacon de vaccin RTS,S (2021)\n    curl -sL https://votre-site/piece/vaccin-rts-s-2021\n\n  ★ Garder dans mon carnet\n    curl -d carnet=ada https://votre-site/piece/alerte-glaciere-2038\n    (exemple : gardée dans 7 carnets)\n\n  ──────────────────────────────────────────────────────────────────────────\n  ◂ précédente · Colis médical (2035) :\n    curl -sL https://votre-site/piece/colis-oued-2035\n  ▸ Retour à la salle Santé : curl -sL https://votre-site/salle/sante"
+                  },
+                  "convention-handicap-2006": {
+                    "summary": "2006 · Convention · article 21 (documentée)",
+                    "value": "┌────────────────────────────────────────────────────────────────────────────┐\n│  MÉMOIRES DE 2046  ·  SALLE COMMUNICATION                   pièce 1 sur 4  │\n└────────────────────────────────────────────────────────────────────────────┘\n┌────────────────────────────────────────────────────────────────────────────┐\n│ 2006 · New York, Nations unies                     [histoire documentée]   │\n│ La Convention relative aux droits des personnes handicapées                │\n├────────────────────────────────────────────────────────────────────────────┤\n│ Adoptée en 2006 par les Nations unies, la Convention reconnaît les         │\n│ droits des personnes handicapées.                                          │\n│                                                                            │\n│ Son article 21 traite de l'accès à l'information : documents en braille,   │\n│ langue des signes, formats adaptés.                                        │\n│                                                                            │\n│ Le musée l'expose sous la forme d'un livre en braille : l'information      │\n│ doit pouvoir être lue par tous.                                            │\n└────────────────────────────────────────────────────────────────────────────┘\n\n  Événement      Adoption de la Convention relative aux droits des personnes\n                 handicapées ; son article 21 traite de l'accès à\n                 l'information.\n  Taille réelle  Livre d'exposition ≈ 30 cm\n  Note           Adoption le 13 décembre 2006, au siège des Nations unies à\n                 New York.\n  Source         Nations unies\n                 Article 21 — Liberté d'expression et d'opinion et accès à\n                 l'information\n                 https://social.desa.un.org/issues/disability/crpd/article-\n                 21-freedom-of-expression-and-opinion-and-access-to-\n                 information\n  Associée à     Billet tactile (2029)\n    curl -sL https://votre-site/piece/billet-tactile-2029\n\n  ★ Garder dans mon carnet\n    curl -d carnet=ada https://votre-site/piece/convention-handicap-2006\n    (exemple : gardée dans 7 carnets)\n\n  ──────────────────────────────────────────────────────────────────────────\n  ▸ suivante · Câble sous-marin ACE (2012) :\n    curl -sL https://votre-site/piece/cable-ace-nouakchott-2012\n  ▸ Retour à la salle Communication :\n    curl -sL https://votre-site/salle/communication"
+                  },
+                  "cable-ace-nouakchott-2012": {
+                    "summary": "2012 · Câble sous-marin ACE (documentée)",
+                    "value": "┌────────────────────────────────────────────────────────────────────────────┐\n│  MÉMOIRES DE 2046  ·  SALLE COMMUNICATION                   pièce 2 sur 4  │\n└────────────────────────────────────────────────────────────────────────────┘\n┌────────────────────────────────────────────────────────────────────────────┐\n│ 2012 · Nouakchott, Mauritanie                      [histoire documentée]   │\n│ Le câble sous-marin ACE                                                    │\n├────────────────────────────────────────────────────────────────────────────┤\n│ En 2012, la station du câble sous-marin ACE entre en service à             │\n│ Nouakchott.                                                                │\n│                                                                            │\n│ Posé au fond de l'Atlantique, le câble relie la côte ouest-africaine au    │\n│ reste du monde.                                                            │\n│                                                                            │\n│ Sa coupe montre les couches qui protègent les fibres optiques : acier,     │\n│ cuivre et plastique autour de fils très fins.                              │\n└────────────────────────────────────────────────────────────────────────────┘\n\n  Événement      Mise en service de la station du câble sous-marin ACE à\n                 Nouakchott.\n  Taille réelle  Tronçon d'exposition ≈ 40 cm (diamètre réel : quelques\n                 centimètres)\n  Note           Date : décembre 2012, d'après le rapport d'achèvement de la\n                 Banque mondiale (le câble ACE devient opérationnel en\n                 Mauritanie).\n  Source         Banque mondiale\n                 Rapport d'achèvement WARCIP (Mauritanie, Togo) — câble ACE\n                 opérationnel en décembre 2012\n                 https://documents1.worldbank.org/curated/en/\n                 099915008262277976/pdf/BOSIB0ef45e1210300bb6f0e08fc7c02a45.\n                 pdf\n  Associée à     Boîtier de bibliothèque (2032)\n    curl -sL https://votre-site/piece/bibliotheque-hors-ligne-2032\n\n  ★ Garder dans mon carnet\n    curl -d carnet=ada https://votre-site/piece/cable-ace-nouakchott-2012\n    (exemple : gardée dans 7 carnets)\n\n  ──────────────────────────────────────────────────────────────────────────\n  ◂ précédente · Convention · article 21 (2006) :\n    curl -sL https://votre-site/piece/convention-handicap-2006\n  ▸ suivante · Billet tactile (2029) :\n    curl -sL https://votre-site/piece/billet-tactile-2029\n  ▸ Retour à la salle Communication :\n    curl -sL https://votre-site/salle/communication"
+                  },
+                  "billet-tactile-2029": {
+                    "summary": "2029 · Billet tactile (imaginée)",
+                    "value": "┌────────────────────────────────────────────────────────────────────────────┐\n│  MÉMOIRES DE 2046  ·  SALLE COMMUNICATION                   pièce 3 sur 4  │\n└────────────────────────────────────────────────────────────────────────────┘\n┌────────────────────────────────────────────────────────────────────────────┐\n│ 2029 · Nouakchott, Mauritanie                         [scénario imaginé]   │\n│ Le billet tactile                                                          │\n├────────────────────────────────────────────────────────────────────────────┤\n│ Scénario imaginé : un billet de musée porte des reliefs que les doigts     │\n│ reconnaissent.                                                             │\n│                                                                            │\n│ Posé sur un lecteur, il déclenche la description sonore de la pièce en     │\n│ hassaniya, la langue du quotidien en Mauritanie.                           │\n│                                                                            │\n│ Un seul billet, deux façons de découvrir la même exposition.               │\n└────────────────────────────────────────────────────────────────────────────┘\n\n  Événement      Un billet tactile donne accès à une description sonore en\n                 hassaniya.\n  Taille réelle  Billet ≈ 12 cm\n  Associée à     Convention · article 21 (2006)\n    curl -sL https://votre-site/piece/convention-handicap-2006\n\n  ★ Garder dans mon carnet\n    curl -d carnet=ada https://votre-site/piece/billet-tactile-2029\n    (exemple : gardée dans 7 carnets)\n\n  ──────────────────────────────────────────────────────────────────────────\n  ◂ précédente · Câble sous-marin ACE (2012) :\n    curl -sL https://votre-site/piece/cable-ace-nouakchott-2012\n  ▸ suivante · Boîtier de bibliothèque (2032) :\n    curl -sL https://votre-site/piece/bibliotheque-hors-ligne-2032\n  ▸ Retour à la salle Communication :\n    curl -sL https://votre-site/salle/communication"
+                  },
+                  "bibliotheque-hors-ligne-2032": {
+                    "summary": "2032 · Boîtier de bibliothèque (imaginée)",
+                    "value": "┌────────────────────────────────────────────────────────────────────────────┐\n│  MÉMOIRES DE 2046  ·  SALLE COMMUNICATION                   pièce 4 sur 4  │\n└────────────────────────────────────────────────────────────────────────────┘\n┌────────────────────────────────────────────────────────────────────────────┐\n│ 2032 · Chinguetti, Mauritanie                         [scénario imaginé]   │\n│ La bibliothèque hors ligne                                                 │\n├────────────────────────────────────────────────────────────────────────────┤\n│ Scénario imaginé : une bibliothèque garde en mémoire un récit              │\n│ enregistré, sans aucune connexion.                                         │\n│                                                                            │\n│ Quand le réseau revient, le récit est transmis tout seul, sans que         │\n│ personne ait à tout recommencer.                                           │\n│                                                                            │\n│ La mémoire reste en lieu sûr, même quand la connexion s'arrête.            │\n└────────────────────────────────────────────────────────────────────────────┘\n\n  Événement      Une bibliothèque conserve un récit enregistré hors ligne et\n                 le transmet au retour du réseau.\n  Taille réelle  Boîtier ≈ 25 cm\n  Associée à     Câble sous-marin ACE (2012)\n    curl -sL https://votre-site/piece/cable-ace-nouakchott-2012\n\n  ★ Garder dans mon carnet\n    curl -d carnet=ada https://votre-site/piece/bibliotheque-hors-ligne-2032\n    (exemple : gardée dans 7 carnets)\n\n  ──────────────────────────────────────────────────────────────────────────\n  ◂ précédente · Billet tactile (2029) :\n    curl -sL https://votre-site/piece/billet-tactile-2029\n  ▸ Retour à la salle Communication :\n    curl -sL https://votre-site/salle/communication"
+                  }
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "<!DOCTYPE html>\n<html lang=\"fr\">\n  <head><title>Mémoires de 2046</title></head>\n  <body>… le site web habituel (Next.js) …</body>\n</html>"
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/Texte404"
+          }
+        },
+        "x-palier": "parcours",
+        "x-statut": "contrat — à implémenter"
+      },
+      "post": {
+        "tags": [
+          "Interaction"
+        ],
+        "summary": "Garder une pièce dans un carnet (ou l'en retirer)",
+        "description": "**Palier Interaction : l'action qui modifie l'état.** Ajoute la pièce au carnet `carnet` (créé à la première pièce ; sans `carnet`, le serveur en crée un et le renvoie dans `X-Carnet`). `action=retirer` l'enlève ; `reflexion` (≤ 280 caractères) s'attache à la pièce.\n\n```bash\ncurl -d carnet=ada https://votre-site/cle\ncurl -d \"carnet=ada&action=retirer\" https://votre-site/cle\n```\n\n**Effet visible des deux côtés** : `GET /carnet/{nom}` en terminal et en page web, compteur « gardée dans N carnets » sur la fiche, `gardee_dans` dans l'API JSON. **Idempotent** : une pièce déjà gardée renvoie `200` (pas de doublon). Pas de redirection (un `301/302` transformerait le `POST` en `GET`). Voir « Interaction » et « Sécurité » dans la description générale.",
+        "operationId": "garderPiece",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PieceChemin"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "description": "Corps `application/x-www-form-urlencoded` (`curl -d`) ou JSON. Tous les champs sont facultatifs.",
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/CorpsGarder"
+              },
+              "examples": {
+                "garder": {
+                  "summary": "Garder dans le carnet « ada »",
+                  "value": {
+                    "carnet": "ada"
+                  }
+                },
+                "retirer": {
+                  "summary": "Retirer du carnet",
+                  "value": {
+                    "carnet": "ada",
+                    "action": "retirer"
+                  }
+                },
+                "reflexion": {
+                  "summary": "Garder avec une réflexion",
+                  "value": {
+                    "carnet": "ada",
+                    "reflexion": "Elle ouvre la salle même quand le courant s'arrête."
+                  }
+                }
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CorpsGarder"
+              },
+              "example": {
+                "carnet": "ada",
+                "action": "garder",
+                "reflexion": "Elle ouvre la salle même quand le courant s'arrête."
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Rien à changer (déjà gardée) ou pièce retirée.",
+            "headers": {
+              "Content-Type": {
+                "description": "Toujours `text/plain; charset=utf-8` pour le terminal.",
+                "schema": {
+                  "type": "string",
+                  "example": "text/plain; charset=utf-8"
+                }
+              },
+              "Vary": {
+                "$ref": "#/components/headers/Vary"
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/CacheControl"
+              },
+              "X-Carnet": {
+                "$ref": "#/components/headers/XCarnet"
+              }
+            },
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                },
+                "examples": {
+                  "deja": {
+                    "summary": "Déjà gardée",
+                    "value": "\n  ✓ Déjà dans le carnet « ada »  (rien n'a changé)\n    La clé de la salle de lecture · 2046\n\n  Relire   curl -sL https://votre-site/carnet/ada"
+                  },
+                  "retiree": {
+                    "summary": "Retirée",
+                    "value": "\n  ✓ Retiré du carnet « ada »\n    La clé de la salle de lecture · 2046\n\n  Votre carnet : 1 pièce gardée.\n  Relire   curl -sL https://votre-site/carnet/ada"
+                  }
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Pièce ajoutée au carnet (nouveau). En-tête `X-Carnet` = nom du carnet.",
+            "headers": {
+              "Content-Type": {
+                "description": "Toujours `text/plain; charset=utf-8` pour le terminal.",
+                "schema": {
+                  "type": "string",
+                  "example": "text/plain; charset=utf-8"
+                }
+              },
+              "Vary": {
+                "$ref": "#/components/headers/Vary"
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/CacheControl"
+              },
+              "X-Carnet": {
+                "$ref": "#/components/headers/XCarnet"
+              }
+            },
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\n  ✓ Gardé dans le carnet « ada »\n    La clé de la salle de lecture · 2046 · Salle Énergie\n\n  ──────────────────────────────────────────────────────────────────────────\n  Votre carnet  2 pièces gardées\n  Cette pièce   gardée dans 7 carnets\n\n  Relire   curl -sL https://votre-site/carnet/ada\n  Le web   https://votre-site/carnet/ada\n  Retirer  curl -d \"carnet=ada&action=retirer\" https://votre-site/cle"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Texte400"
+          },
+          "404": {
+            "$ref": "#/components/responses/Texte404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Texte429"
+          }
+        },
+        "x-palier": "interaction",
+        "x-statut": "contrat — à implémenter"
+      }
+    },
+    "/cle": {
+      "get": {
+        "tags": [
+          "Parcours"
+        ],
+        "summary": "Alias : la clé de la salle de lecture (2046)",
+        "description": "Alias de `/piece/cle-salle-de-lecture-2046` (la clé de 2046 : pièce maîtresse du récit). Même comportement.\n\nFiche de la pièce : cartel (année, lieu, **statut**), résumé, événement, taille réelle, **source officielle** pour les pièces documentées (URL coupée sur 78 colonnes), pièce associée (double page du carnet), pièces **précédente / suivante** de la salle (avec leur titre), et la commande pour **garder** la pièce. Tout récit de 2027 à 2046 porte « scénario imaginé ».",
+        "operationId": "cle",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Couleur"
+          },
+          {
+            "$ref": "#/components/parameters/Ascii"
+          },
+          {
+            "$ref": "#/components/parameters/Format"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Fiche de la clé.",
+            "headers": {
+              "Content-Type": {
+                "description": "Toujours `text/plain; charset=utf-8` pour le terminal.",
+                "schema": {
+                  "type": "string",
+                  "example": "text/plain; charset=utf-8"
+                }
+              },
+              "Vary": {
+                "$ref": "#/components/headers/Vary"
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/CacheControl"
+              }
+            },
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "┌────────────────────────────────────────────────────────────────────────────┐\n│  MÉMOIRES DE 2046  ·  SALLE ÉNERGIE                         pièce 4 sur 4  │\n└────────────────────────────────────────────────────────────────────────────┘\n┌────────────────────────────────────────────────────────────────────────────┐\n│ 2046 · Nouakchott, Mauritanie                         [scénario imaginé]   │\n│ La clé de la salle de lecture                                              │\n├────────────────────────────────────────────────────────────────────────────┤\n│ Cette clé appartient à la gardienne d'une école de          ╭───╮          │\n│ quartier, à Nouakchott.                                     │ ○ │          │\n│                                                             ╰─┬─╯          │\n│ Elle ouvre la salle de lecture, la seule pièce où la          │            │\n│ lumière tient quand le courant du quartier s'arrête.          ├──╴         │\n│                                                               │            │\n│ Ce soir-là, grâce à l'énergie stockée pendant la journée,     ├─╴          │\n│ elle a rouvert la porte pour des élèves qui préparaient       ╰──╴         │\n│ leur examen.                                                               │\n└────────────────────────────────────────────────────────────────────────────┘\n\n  Événement      La gardienne ouvre la salle de lecture, alimentée par\n                 l'énergie solaire stockée.\n  Taille réelle  Clé ≈ 7 cm · porte-clés ≈ 4,5 cm\n  Associée à     Centrale solaire Cheikh Zayed (2013)\n    curl -sL https://votre-site/piece/centrale-nouakchott-2013\n\n  ★ Garder dans mon carnet\n    curl -d carnet=ada https://votre-site/cle\n    (exemple : gardée dans 7 carnets)\n\n  ──────────────────────────────────────────────────────────────────────────\n  ◂ précédente · Aile cartographe (2042) :\n    curl -sL https://votre-site/piece/aile-cartographe-2042\n  ▸ Retour à la salle Énergie : curl -sL https://votre-site/salle/energie"
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "<!DOCTYPE html>\n<html lang=\"fr\">\n  <head><title>Mémoires de 2046</title></head>\n  <body>… le site web habituel (Next.js) …</body>\n</html>"
+              }
+            }
+          }
+        },
+        "x-palier": "parcours",
+        "x-statut": "contrat — à implémenter"
+      },
+      "post": {
+        "tags": [
+          "Interaction"
+        ],
+        "summary": "Alias : garder la clé dans un carnet",
+        "description": "Alias de `/piece/cle-salle-de-lecture-2046` (la clé de 2046 : pièce maîtresse du récit). Même comportement.\n\n**Palier Interaction : l'action qui modifie l'état.** Ajoute la pièce au carnet `carnet` (créé à la première pièce ; sans `carnet`, le serveur en crée un et le renvoie dans `X-Carnet`). `action=retirer` l'enlève ; `reflexion` (≤ 280 caractères) s'attache à la pièce.\n\n```bash\ncurl -d carnet=ada https://votre-site/cle\ncurl -d \"carnet=ada&action=retirer\" https://votre-site/cle\n```\n\n**Effet visible des deux côtés** : `GET /carnet/{nom}` en terminal et en page web, compteur « gardée dans N carnets » sur la fiche, `gardee_dans` dans l'API JSON. **Idempotent** : une pièce déjà gardée renvoie `200` (pas de doublon). Pas de redirection (un `301/302` transformerait le `POST` en `GET`). Voir « Interaction » et « Sécurité » dans la description générale.",
+        "operationId": "garderCle",
+        "parameters": [],
+        "requestBody": {
+          "required": false,
+          "description": "Corps `application/x-www-form-urlencoded` (`curl -d`) ou JSON. Tous les champs sont facultatifs.",
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/CorpsGarder"
+              },
+              "examples": {
+                "garder": {
+                  "summary": "Garder dans le carnet « ada »",
+                  "value": {
+                    "carnet": "ada"
+                  }
+                },
+                "retirer": {
+                  "summary": "Retirer du carnet",
+                  "value": {
+                    "carnet": "ada",
+                    "action": "retirer"
+                  }
+                },
+                "reflexion": {
+                  "summary": "Garder avec une réflexion",
+                  "value": {
+                    "carnet": "ada",
+                    "reflexion": "Elle ouvre la salle même quand le courant s'arrête."
+                  }
+                }
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CorpsGarder"
+              },
+              "example": {
+                "carnet": "ada",
+                "action": "garder",
+                "reflexion": "Elle ouvre la salle même quand le courant s'arrête."
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Rien à changer (déjà gardée) ou pièce retirée.",
+            "headers": {
+              "Content-Type": {
+                "description": "Toujours `text/plain; charset=utf-8` pour le terminal.",
+                "schema": {
+                  "type": "string",
+                  "example": "text/plain; charset=utf-8"
+                }
+              },
+              "Vary": {
+                "$ref": "#/components/headers/Vary"
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/CacheControl"
+              },
+              "X-Carnet": {
+                "$ref": "#/components/headers/XCarnet"
+              }
+            },
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                },
+                "examples": {
+                  "deja": {
+                    "summary": "Déjà gardée",
+                    "value": "\n  ✓ Déjà dans le carnet « ada »  (rien n'a changé)\n    La clé de la salle de lecture · 2046\n\n  Relire   curl -sL https://votre-site/carnet/ada"
+                  },
+                  "retiree": {
+                    "summary": "Retirée",
+                    "value": "\n  ✓ Retiré du carnet « ada »\n    La clé de la salle de lecture · 2046\n\n  Votre carnet : 1 pièce gardée.\n  Relire   curl -sL https://votre-site/carnet/ada"
+                  }
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Pièce ajoutée au carnet (nouveau). En-tête `X-Carnet` = nom du carnet.",
+            "headers": {
+              "Content-Type": {
+                "description": "Toujours `text/plain; charset=utf-8` pour le terminal.",
+                "schema": {
+                  "type": "string",
+                  "example": "text/plain; charset=utf-8"
+                }
+              },
+              "Vary": {
+                "$ref": "#/components/headers/Vary"
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/CacheControl"
+              },
+              "X-Carnet": {
+                "$ref": "#/components/headers/XCarnet"
+              }
+            },
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\n  ✓ Gardé dans le carnet « ada »\n    La clé de la salle de lecture · 2046 · Salle Énergie\n\n  ──────────────────────────────────────────────────────────────────────────\n  Votre carnet  2 pièces gardées\n  Cette pièce   gardée dans 7 carnets\n\n  Relire   curl -sL https://votre-site/carnet/ada\n  Le web   https://votre-site/carnet/ada\n  Retirer  curl -d \"carnet=ada&action=retirer\" https://votre-site/cle"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Texte400"
+          },
+          "429": {
+            "$ref": "#/components/responses/Texte429"
+          }
+        },
+        "x-palier": "interaction",
+        "x-statut": "contrat — à implémenter"
+      }
+    },
+    "/souvenir": {
+      "get": {
+        "tags": [
+          "Parcours"
+        ],
+        "summary": "Souvenir de 2046 : « La lumière est restée »",
+        "description": "La cour de l'école de Nouakchott, éclairée (dessin ASCII en couleurs), la citation de la gardienne signée **Récit imaginé**, et les **trois repères** du trajet de l'énergie : panneaux de l'auvent → local technique (batterie) → lampes. **Écran fixe** : c'est lui que lit la copie enregistrée du jury.",
+        "operationId": "souvenir",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Couleur"
+          },
+          {
+            "$ref": "#/components/parameters/Ascii"
+          },
+          {
+            "$ref": "#/components/parameters/Format"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Écran du souvenir.",
+            "headers": {
+              "Content-Type": {
+                "description": "Toujours `text/plain; charset=utf-8` pour le terminal.",
+                "schema": {
+                  "type": "string",
+                  "example": "text/plain; charset=utf-8"
+                }
+              },
+              "Vary": {
+                "$ref": "#/components/headers/Vary"
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/CacheControl"
+              }
+            },
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "┌────────────────────────────────────────────────────────────────────────────┐\n│  MÉMOIRES DE 2046  ·  SOUVENIR DE 2046                         Nouakchott  │\n└────────────────────────────────────────────────────────────────────────────┘\n\n  LA LUMIÈRE EST RESTÉE  [scénario imaginé]\n\n                ① panneaux de l'auvent\n              ▗▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▖\n              ▐▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▌\n                ┃                                  ┃      ③ lampes\n  ┌───────────┐ ┃                                  ┃          ╷  ╷\n  │  ② local  │ ┃            ╭────╮                ┃    ┌────────────────┐\n  │ technique │ ┃            │████│                ┃    │ ░◉░  ░◉░  ░◉░  │\n  │▐▓▓▓▓▌ pile│ ┃            │████│                ┃    │ ░░░  ░░░  ░░░  │\n  └───────────┘ ┃            │████│                ┃    └────────────────┘\n  ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔\n                          la lumière est restée\n\n  « Ce soir-là, j'ai rouvert la salle. Demain, ils avaient un examen. »\n  — La gardienne · Récit imaginé\n\n  LE TRAJET DE L'ÉNERGIE  trois repères\n  ──────────────────────────────────────────────────────────────────────────\n  ① Panneaux de l'auvent\n    Pendant la journée, ils transforment le soleil en électricité.\n    │\n  ② Local technique\n    Elle garde l'énergie du jour pour la soirée. Le schéma montre son\n    chemin.\n    │\n  ③ Lampes\n    Quand le courant du quartier s'arrête, la salle de lecture reste\n    allumée.\n\n  Vous avez suivi l'énergie jusqu'aux cahiers. Reste la décision.\n\n  ──────────────────────────────────────────────────────────────────────────\n  ▸ Garder ce souvenir dans mon carnet :\n    curl -d carnet=ada https://votre-site/cle\n  ▸ Revoir l'animation : curl -sNL https://votre-site/souvenir/animation"
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "<!DOCTYPE html>\n<html lang=\"fr\">\n  <head><title>Mémoires de 2046</title></head>\n  <body>… le site web habituel (Next.js) …</body>\n</html>"
+              }
+            }
+          }
+        },
+        "x-palier": "parcours",
+        "x-statut": "contrat — à implémenter"
+      }
+    },
+    "/souvenir/animation": {
+      "get": {
+        "tags": [
+          "Panache"
+        ],
+        "summary": "Animation : le croquis devient lumière (8 s)",
+        "description": "**Panache en direct** (vu pour les dix meilleures équipes seulement : soignez d'abord `/souvenir`). Réponse en **flux** (`Transfer-Encoding: chunked`) : ~65 trames, une toutes les 120 ms, qui commencent par `ESC[H` (curseur en haut à gauche) ; le croquis au crayon s'allume peu à peu. **Se termine d'elle-même en moins de 9 s** ; la dernière trame est identique à l'écran fixe `/souvenir`.\n\nContraintes : chaque trame se termine par `\\n` (le jury lance `curl -sL` sans `-N`) ; `Cache-Control: no-cache, no-transform` et `X-Accel-Buffering: no` ; jamais d'animation infinie (coupée à 10 s). Un navigateur est renvoyé vers `/souvenir`.\n\n```bash\ncurl -sNL --max-time 10 https://votre-site/souvenir/animation\n```\n\nL'exemple montre trois trames (la 1ʳᵉ, une intermédiaire, la dernière).",
+        "operationId": "souvenirAnimation",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Couleur"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Flux de trames, terminé en moins de 9 s.",
+            "headers": {
+              "Content-Type": {
+                "description": "Toujours `text/plain; charset=utf-8` pour le terminal.",
+                "schema": {
+                  "type": "string",
+                  "example": "text/plain; charset=utf-8"
+                }
+              },
+              "Vary": {
+                "$ref": "#/components/headers/Vary"
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/CacheControl"
+              }
+            },
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                },
+                "examples": {
+                  "trame-1": {
+                    "summary": "Trame 1 · t = 0 s : le croquis",
+                    "value": "  TRAME 1 · t = 0 s · le croquis\n                ① panneaux de l'auvent\n              ▗▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▖\n              ▐░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░▌\n                ┃                                  ┃      ③ lampes\n  ┌───────────┐ ┃                                  ┃          ╷  ╷\n  │  ② local  │ ┃            ╭────╮                ┃    ┌────────────────┐\n  │ technique │ ┃            │    │                ┃    │  ·    ·    ·   │\n  │(batterie) │ ┃            │    │                ┃    │                │\n  └───────────┘ ┃            │    │                ┃    └────────────────┘\n  ········································································\n                          le crayon s'arrête"
+                  },
+                  "trame-2": {
+                    "summary": "Trame 2 · t = 4 s : la lumière monte",
+                    "value": "  TRAME 2 · t = 4 s · la lumière monte\n                ① panneaux de l'auvent\n              ▗▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▖\n              ▐▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▌\n                ┃                                  ┃      ③ lampes\n  ┌───────────┐ ┃                                  ┃          ╷  ╷\n  │  ② local  │ ┃            ╭────╮                ┃    ┌────────────────┐\n  │ technique │ ┃            │████│                ┃    │ ░◉░  ░◉░  ░◉░  │\n  │▐▓▓▓▓▌ pile│ ┃            │████│                ┃    │ ░░░  ░░░  ░░░  │\n  └───────────┘ ┃            │████│                ┃    └────────────────┘\n  ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔\n                          la lumière est restée"
+                  },
+                  "trame-3": {
+                    "summary": "Trame 3 · t = 8 s : fin (= /souvenir)",
+                    "value": "  TRAME 3 · t = 8 s · fin (= écran fixe /souvenir)\n                ① panneaux de l'auvent\n              ▗▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▖\n              ▐▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▌\n                ┃                                  ┃      ③ lampes\n  ┌───────────┐ ┃                                  ┃          ╷  ╷\n  │  ② local  │ ┃            ╭────╮                ┃    ┌────────────────┐\n  │ technique │ ┃            │████│                ┃    │ ░◉░  ░◉░  ░◉░  │\n  │▐▓▓▓▓▌ pile│ ┃            │████│                ┃    │ ░░░  ░░░  ░░░  │\n  └───────────┘ ┃            │████│                ┃    └────────────────┘\n  ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔\n                          la lumière est restée"
+                  }
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "<!DOCTYPE html>\n<html lang=\"fr\">\n  <head><title>Mémoires de 2046</title></head>\n  <body>… le site web habituel (Next.js) …</body>\n</html>"
+              }
+            }
+          }
+        },
+        "x-palier": "panache",
+        "x-statut": "contrat — à implémenter"
+      }
+    },
+    "/visite": {
+      "get": {
+        "tags": [
+          "Parcours"
+        ],
+        "summary": "Visite guidée : étape 1 (début du parcours en 3 minutes)",
+        "description": "Alias de `/visite/1` : « Sur les traces de la clé », quatre étapes (la gardienne → la clé → la centrale de 2013 → la salle éclairée). Chaque étape donne la commande de l'étape voisine.",
+        "operationId": "visite",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Couleur"
+          },
+          {
+            "$ref": "#/components/parameters/Ascii"
+          },
+          {
+            "$ref": "#/components/parameters/Format"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Étape 1.",
+            "headers": {
+              "Content-Type": {
+                "description": "Toujours `text/plain; charset=utf-8` pour le terminal.",
+                "schema": {
+                  "type": "string",
+                  "example": "text/plain; charset=utf-8"
+                }
+              },
+              "Vary": {
+                "$ref": "#/components/headers/Vary"
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/CacheControl"
+              }
+            },
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "┌────────────────────────────────────────────────────────────────────────────┐\n│  MÉMOIRES DE 2046  ·  VISITE GUIDÉE                         étape 1 sur 4  │\n└────────────────────────────────────────────────────────────────────────────┘\n\n  Sur les traces de la clé\n  ●──○──○──○  1/4\n\n  RENCONTRER LA GARDIENNE\n  Nouakchott, 2046  [scénario imaginé]\n  La gardienne, la main sur la serrure de la salle de lecture.\n\n  ▍ Nouakchott, 2046. Au fond de la cour d'une école, une porte verte,\n    patinée par les années.\n  ▍ Voici la gardienne, dans sa melhafa indigo.\n  ▍ Dans sa main, une clé : celle de la salle de lecture.\n  ▍ « Quand le courant s'arrête dans le quartier, la salle reste\n    allumée », nous dit-elle.\n  ▍ Cette clé, elle ne la quitte jamais : c'est une promesse faite aux\n    élèves.\n\n  Récit imaginé : la gardienne et ses paroles appartiennent à la fiction.\n\n  ──────────────────────────────────────────────────────────────────────────\n  ▸ étape 2 · Examiner la clé : curl -sL https://votre-site/visite/2"
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "<!DOCTYPE html>\n<html lang=\"fr\">\n  <head><title>Mémoires de 2046</title></head>\n  <body>… le site web habituel (Next.js) …</body>\n</html>"
+              }
+            }
+          }
+        },
+        "x-palier": "parcours",
+        "x-statut": "contrat — à implémenter"
+      }
+    },
+    "/visite/{etape}": {
+      "get": {
+        "tags": [
+          "Parcours"
+        ],
+        "summary": "Visite guidée : une étape (1 à 4)",
+        "description": "Une étape de la visite : progression (●●○○), lieu et **statut** (étapes 1, 2 et 4 = récit imaginé ; étape 3 = histoire documentée), récit court, note d'honnêteté, navigation précédente / suivante avec le **titre de l'étape voisine**. Sur le web, le même parcours est `/visite?etape=N`.",
+        "operationId": "visiteEtape",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Etape"
+          },
+          {
+            "$ref": "#/components/parameters/Couleur"
+          },
+          {
+            "$ref": "#/components/parameters/Ascii"
+          },
+          {
+            "$ref": "#/components/parameters/Format"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Étape de la visite.",
+            "headers": {
+              "Content-Type": {
+                "description": "Toujours `text/plain; charset=utf-8` pour le terminal.",
+                "schema": {
+                  "type": "string",
+                  "example": "text/plain; charset=utf-8"
+                }
+              },
+              "Vary": {
+                "$ref": "#/components/headers/Vary"
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/CacheControl"
+              }
+            },
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                },
+                "examples": {
+                  "1": {
+                    "summary": "Étape 1 · Rencontrer la gardienne",
+                    "value": "┌────────────────────────────────────────────────────────────────────────────┐\n│  MÉMOIRES DE 2046  ·  VISITE GUIDÉE                         étape 1 sur 4  │\n└────────────────────────────────────────────────────────────────────────────┘\n\n  Sur les traces de la clé\n  ●──○──○──○  1/4\n\n  RENCONTRER LA GARDIENNE\n  Nouakchott, 2046  [scénario imaginé]\n  La gardienne, la main sur la serrure de la salle de lecture.\n\n  ▍ Nouakchott, 2046. Au fond de la cour d'une école, une porte verte,\n    patinée par les années.\n  ▍ Voici la gardienne, dans sa melhafa indigo.\n  ▍ Dans sa main, une clé : celle de la salle de lecture.\n  ▍ « Quand le courant s'arrête dans le quartier, la salle reste\n    allumée », nous dit-elle.\n  ▍ Cette clé, elle ne la quitte jamais : c'est une promesse faite aux\n    élèves.\n\n  Récit imaginé : la gardienne et ses paroles appartiennent à la fiction.\n\n  ──────────────────────────────────────────────────────────────────────────\n  ▸ étape 2 · Examiner la clé : curl -sL https://votre-site/visite/2"
+                  },
+                  "2": {
+                    "summary": "Étape 2 · Examiner la clé",
+                    "value": "┌────────────────────────────────────────────────────────────────────────────┐\n│  MÉMOIRES DE 2046  ·  VISITE GUIDÉE                         étape 2 sur 4  │\n└────────────────────────────────────────────────────────────────────────────┘\n\n  Sur les traces de la clé\n  ●──●──○──○  2/4\n\n  EXAMINER LA CLÉ\n  Nouakchott, 2046  [scénario imaginé]\n  Clé de la salle de lecture · taille réelle ≈ 7 cm, porte-clés ≈ 4,5 cm.\n\n  ▍ Approchez-vous : du laiton usé, un anneau d'acier, un porte-clés\n    d'ivoire fendillé.\n  ▍ Elle ne mesure qu'environ sept centimètres.\n  ▍ Chaque éraflure raconte un geste répété, soir après soir.\n  ▍ Faites-la tourner sous la lumière : le laiton y garde la trace des\n    mains.\n  ▍ Pourquoi avons-nous rapporté cette clé de 2046 ? C'est la question qui\n    guide cette visite.\n\n  Récit imaginé : cette clé appartient à la fiction de 2046.\n\n  ──────────────────────────────────────────────────────────────────────────\n  ◂ étape 1 · Rencontrer la gardienne : curl -sL https://votre-site/visite/1\n  ▸ étape 3 · Découvrir la centrale de 2013 :\n    curl -sL https://votre-site/visite/3\n  ▸ Observer la clé en détail : curl -sL https://votre-site/cle"
+                  },
+                  "3": {
+                    "summary": "Étape 3 · Découvrir la centrale de 2013",
+                    "value": "┌────────────────────────────────────────────────────────────────────────────┐\n│  MÉMOIRES DE 2046  ·  VISITE GUIDÉE                         étape 3 sur 4  │\n└────────────────────────────────────────────────────────────────────────────┘\n\n  Sur les traces de la clé\n  ●──●──●──○  3/4\n\n  DÉCOUVRIR LA CENTRALE DE 2013\n  Nouakchott, 2013  [histoire documentée]\n  Maquette de la centrale solaire Cheikh Zayed · ≈ 90 cm de large.\n\n  ▍ Remontons à 2013, toujours à Nouakchott.\n  ▍ Cette année-là, la centrale solaire Cheikh Zayed est inaugurée.\n  ▍ Elle aligne 15 MW de panneaux face au soleil.\n  ▍ Sa maquette montre le geste le plus simple : transformer la lumière du\n    jour en électricité.\n  ▍ Ici, rien n'est imaginé : c'est l'origine bien réelle de l'histoire\n    que raconte la clé.\n\n  La date désigne l'inauguration de cette centrale.\n\n  ──────────────────────────────────────────────────────────────────────────\n  ◂ étape 2 · Examiner la clé : curl -sL https://votre-site/visite/2\n  ▸ étape 4 · Retrouver la salle éclairée en 2046 :\n    curl -sL https://votre-site/visite/4"
+                  },
+                  "4": {
+                    "summary": "Étape 4 · Retrouver la salle éclairée en 2046",
+                    "value": "┌────────────────────────────────────────────────────────────────────────────┐\n│  MÉMOIRES DE 2046  ·  VISITE GUIDÉE                         étape 4 sur 4  │\n└────────────────────────────────────────────────────────────────────────────┘\n\n  Sur les traces de la clé\n  ●──●──●──●  4/4\n\n  RETROUVER LA SALLE ÉCLAIRÉE EN 2046\n  Nouakchott, 2046  [scénario imaginé]\n  La cour de l'école à la tombée du jour, fenêtres éclairées.\n\n  ▍ Retour en 2046, un soir de coupure.\n  ▍ Dans la cour, les panneaux de l'auvent ont capté la lumière du jour ;\n    une batterie l'a gardée.\n  ▍ Derrière les fenêtres, la salle de lecture est allumée : des élèves\n    préparent leur examen.\n  ▍ « Ce soir-là, j'ai rouvert la salle. Demain, ils avaient un examen. »\n  ▍ Nous avons rapporté cette clé pour ne pas oublier cette lumière.\n\n  Scénario imaginé : cette soirée n'a pas eu lieu, c'est un futur\n  possible.\n\n  ──────────────────────────────────────────────────────────────────────────\n  ◂ étape 3 · Découvrir la centrale de 2013 :\n    curl -sL https://votre-site/visite/3\n  ▸ Garder le souvenir : curl -d carnet=ada https://votre-site/cle"
+                  }
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "<!DOCTYPE html>\n<html lang=\"fr\">\n  <head><title>Mémoires de 2046</title></head>\n  <body>… le site web habituel (Next.js) …</body>\n</html>"
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/Texte404"
+          }
+        },
+        "x-palier": "parcours",
+        "x-statut": "contrat — à implémenter"
+      }
+    },
+    "/carnet/{nom}": {
+      "get": {
+        "tags": [
+          "Parcours",
+          "Interaction"
+        ],
+        "summary": "Relire un carnet (effet visible de l'interaction)",
+        "description": "Les pièces gardées dans le carnet `nom`, avec réflexions et « double pages » complètes (une réalisation documentée + le futur imaginé qui lui répond). **C'est ici que l'effet du `POST` se voit côté terminal** ; la page web du même chemin affiche le même carnet (à créer : lecture + « Reprendre dans mon carnet »). Un carnet inexistant renvoie `404` avec la commande pour le créer.",
+        "operationId": "carnet",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Nom"
+          },
+          {
+            "$ref": "#/components/parameters/Couleur"
+          },
+          {
+            "$ref": "#/components/parameters/Ascii"
+          },
+          {
+            "$ref": "#/components/parameters/Format"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Carnet.",
+            "headers": {
+              "Content-Type": {
+                "description": "Toujours `text/plain; charset=utf-8` pour le terminal.",
+                "schema": {
+                  "type": "string",
+                  "example": "text/plain; charset=utf-8"
+                }
+              },
+              "Vary": {
+                "$ref": "#/components/headers/Vary"
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/CacheControl"
+              }
+            },
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "┌────────────────────────────────────────────────────────────────────────────┐\n│  MÉMOIRES DE 2046  ·  CARNET « ada »                     2 pièces gardées  │\n└────────────────────────────────────────────────────────────────────────────┘\n\n  ◆ La salle de lecture, 2046  [scénario imaginé]\n    Salle Énergie · Nouakchott, Mauritanie\n    « Elle ouvre la salle même quand le courant s'arrête. »  — votre réflexion\n    curl -sL https://votre-site/piece/cle-salle-de-lecture-2046\n  ◆ Nouakchott, 2013  [histoire documentée]\n    Salle Énergie · Nouakchott, Mauritanie\n    curl -sL https://votre-site/piece/centrale-nouakchott-2013\n\n  DOUBLE PAGE COMPLÈTE\n  ──────────────────────────────────────────────────────────────────────────\n  2013 Nouakchott  ←→  2046 La salle de lecture\n  une réalisation documentée et le futur qu'elle rend possible\n\n  ──────────────────────────────────────────────────────────────────────────\n  ▸ Voir ce carnet sur le web : https://votre-site/carnet/ada\n  ▸ Garder une autre pièce :\n    curl -d carnet=ada https://votre-site/piece/{slug}"
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "<!DOCTYPE html>\n<html lang=\"fr\">\n  <head><title>Mémoires de 2046</title></head>\n  <body>… le site web habituel (Next.js) …</body>\n</html>"
+              }
+            }
+          },
+          "404": {
+            "description": "Aucun carnet de ce nom (il naît à la première pièce gardée).",
+            "headers": {
+              "Content-Type": {
+                "description": "Toujours `text/plain; charset=utf-8` pour le terminal.",
+                "schema": {
+                  "type": "string",
+                  "example": "text/plain; charset=utf-8"
+                }
+              },
+              "Vary": {
+                "$ref": "#/components/headers/Vary"
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/CacheControl"
+              }
+            },
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\n  ✗ 404 · aucun carnet « zoe »  (il naît à la première pièce gardée)\n\n  Le créer : curl -d carnet=zoe https://votre-site/cle"
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/Texte429"
+          }
+        },
+        "x-palier": "interaction",
+        "x-statut": "contrat — à implémenter"
+      }
+    },
+    "/api/salles": {
+      "get": {
+        "tags": [
+          "Données (JSON)"
+        ],
+        "summary": "Les trois salles",
+        "description": "Les salles du musée. Les écrans terminal, la page web et ce JSON lisent la **même source** (`src/data/collection.ts`).",
+        "operationId": "apiSalles",
+        "responses": {
+          "200": {
+            "description": "Liste des salles.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Salle"
+                  }
+                },
+                "example": [
+                  {
+                    "slug": "energie",
+                    "numero": "01",
+                    "nom": "Énergie",
+                    "titre": "Salle Énergie",
+                    "accroche": "De la lumière du jour à la lampe du soir.",
+                    "objetDuPlan": "Panneau solaire"
+                  },
+                  {
+                    "slug": "sante",
+                    "numero": "02",
+                    "nom": "Santé",
+                    "titre": "Salle Santé",
+                    "accroche": "Soigner, même quand la route est longue.",
+                    "objetDuPlan": "Colis médical"
+                  },
+                  {
+                    "slug": "communication",
+                    "numero": "03",
+                    "nom": "Communication",
+                    "titre": "Salle Communication",
+                    "accroche": "Faire circuler la parole, pour tous.",
+                    "objetDuPlan": "Câble sous-marin"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "x-palier": "donnees",
+        "x-statut": "contrat — à implémenter"
+      }
+    },
+    "/api/pieces": {
+      "get": {
+        "tags": [
+          "Données (JSON)"
+        ],
+        "summary": "Les 12 pièces (filtrables)",
+        "description": "Toutes les pièces, triées par année. Filtres `salle` et `statut`. Chaque pièce porte `gardee_dans` (nombre de carnets qui la contiennent).",
+        "operationId": "apiPieces",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/FiltreSalle"
+          },
+          {
+            "$ref": "#/components/parameters/FiltreStatut"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Liste des pièces.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Piece"
+                  }
+                },
+                "example": [
+                  {
+                    "slug": "convention-handicap-2006",
+                    "salle": "communication",
+                    "annee": 2006,
+                    "lieu": "New York, Nations unies",
+                    "titre": "La Convention relative aux droits des personnes handicapées",
+                    "titreCourt": "Convention · article 21",
+                    "evenement": "Adoption de la Convention relative aux droits des personnes handicapées ; son article 21 traite de l'accès à l'information.",
+                    "statut": "documente",
+                    "source": {
+                      "organisme": "Nations unies",
+                      "titre": "Article 21 — Liberté d'expression et d'opinion et accès à l'information",
+                      "url": "https://social.desa.un.org/issues/disability/crpd/article-21-freedom-of-expression-and-opinion-and-access-to-information"
+                    },
+                    "noteDate": "Adoption le 13 décembre 2006, au siège des Nations unies à New York.",
+                    "resume": [
+                      "Adoptée en 2006 par les Nations unies, la Convention reconnaît les droits des personnes handicapées.",
+                      "Son article 21 traite de l'accès à l'information : documents en braille, langue des signes, formats adaptés.",
+                      "Le musée l'expose sous la forme d'un livre en braille : l'information doit pouvoir être lue par tous."
+                    ],
+                    "tailleReelle": "Livre d'exposition ≈ 30 cm",
+                    "associeA": "billet-tactile-2029",
+                    "libelleCarnet": "Nations unies, 2006",
+                    "gardee_dans": 7,
+                    "precedent": null,
+                    "suivant": "cable-ace-nouakchott-2012"
+                  },
+                  {
+                    "slug": "cable-ace-nouakchott-2012",
+                    "salle": "communication",
+                    "annee": 2012,
+                    "lieu": "Nouakchott, Mauritanie",
+                    "titre": "Le câble sous-marin ACE",
+                    "titreCourt": "Câble sous-marin ACE",
+                    "evenement": "Mise en service de la station du câble sous-marin ACE à Nouakchott.",
+                    "statut": "documente",
+                    "source": {
+                      "organisme": "Banque mondiale",
+                      "titre": "Rapport d'achèvement WARCIP (Mauritanie, Togo) — câble ACE opérationnel en décembre 2012",
+                      "url": "https://documents1.worldbank.org/curated/en/099915008262277976/pdf/BOSIB0ef45e1210300bb6f0e08fc7c02a45.pdf"
+                    },
+                    "sourcesComplementaires": [
+                      {
+                        "organisme": "Banque européenne d'investissement",
+                        "titre": "Fiche du projet ACE — station d'atterrissement prévue à Nouakchott",
+                        "url": "https://www.eib.org/en/projects/all/20100365"
+                      }
+                    ],
+                    "noteDate": "Date : décembre 2012, d'après le rapport d'achèvement de la Banque mondiale (le câble ACE devient opérationnel en Mauritanie).",
+                    "resume": [
+                      "En 2012, la station du câble sous-marin ACE entre en service à Nouakchott.",
+                      "Posé au fond de l'Atlantique, le câble relie la côte ouest-africaine au reste du monde.",
+                      "Sa coupe montre les couches qui protègent les fibres optiques : acier, cuivre et plastique autour de fils très fins."
+                    ],
+                    "tailleReelle": "Tronçon d'exposition ≈ 40 cm (diamètre réel : quelques centimètres)",
+                    "associeA": "bibliotheque-hors-ligne-2032",
+                    "libelleCarnet": "Nouakchott, 2012",
+                    "gardee_dans": 7,
+                    "precedent": "convention-handicap-2006",
+                    "suivant": "billet-tactile-2029"
+                  }
+                ]
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Json400"
+          }
+        },
+        "x-palier": "donnees",
+        "x-statut": "contrat — à implémenter"
+      }
+    },
+    "/api/pieces/{slug}": {
+      "get": {
+        "tags": [
+          "Données (JSON)"
+        ],
+        "summary": "Une pièce, avec ses voisines de salle",
+        "description": "La pièce complète (source, résumé, pièce associée…) + `precedent` / `suivant` (slugs dans la salle) + `gardee_dans`.",
+        "operationId": "apiPiece",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PieceChemin"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "La pièce.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Piece"
+                },
+                "example": {
+                  "slug": "cle-salle-de-lecture-2046",
+                  "salle": "energie",
+                  "annee": 2046,
+                  "lieu": "Nouakchott, Mauritanie",
+                  "titre": "La clé de la salle de lecture",
+                  "titreCourt": "Clé de la salle de lecture",
+                  "evenement": "La gardienne ouvre la salle de lecture, alimentée par l'énergie solaire stockée.",
+                  "statut": "imagine",
+                  "resume": [
+                    "Cette clé appartient à la gardienne d'une école de quartier, à Nouakchott.",
+                    "Elle ouvre la salle de lecture, la seule pièce où la lumière tient quand le courant du quartier s'arrête.",
+                    "Ce soir-là, grâce à l'énergie stockée pendant la journée, elle a rouvert la porte pour des élèves qui préparaient leur examen."
+                  ],
+                  "tailleReelle": "Clé ≈ 7 cm · porte-clés ≈ 4,5 cm",
+                  "associeA": "centrale-nouakchott-2013",
+                  "libelleCarnet": "La salle de lecture, 2046",
+                  "image": "/images/cle.jpg",
+                  "gardee_dans": 7,
+                  "precedent": "aile-cartographe-2042",
+                  "suivant": null
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/Json404"
+          }
+        },
+        "x-palier": "donnees",
+        "x-statut": "contrat — à implémenter"
+      }
+    },
+    "/api/carnets/{nom}": {
+      "get": {
+        "tags": [
+          "Données (JSON)"
+        ],
+        "summary": "Un carnet",
+        "description": "Le carnet `nom` en JSON. Même état que `GET /carnet/{nom}` (terminal et web).",
+        "operationId": "apiCarnet",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Nom"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Le carnet.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Carnet"
+                },
+                "example": {
+                  "nom": "ada",
+                  "total": 2,
+                  "pieces": [
+                    {
+                      "slug": "cle-salle-de-lecture-2046",
+                      "ajoutee_le": "2026-12-03T22:14:07Z",
+                      "reflexion": "Elle ouvre la salle même quand le courant s'arrête."
+                    },
+                    {
+                      "slug": "centrale-nouakchott-2013",
+                      "ajoutee_le": "2026-12-03T22:09:51Z",
+                      "reflexion": null
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/Json404"
+          }
+        },
+        "x-palier": "donnees",
+        "x-statut": "contrat — à implémenter"
+      }
+    },
+    "/api/carnets/{nom}/pieces/{slug}": {
+      "put": {
+        "tags": [
+          "Données (JSON)"
+        ],
+        "summary": "Garder une pièce (ressource REST)",
+        "description": "Équivalent JSON de `POST /piece/{slug}` : c'est la **même fonction** de la couche d'état (`garder(nom, slug, reflexion?)`). Le front web peut l'appeler depuis le bouton « Garder dans mon carnet ».",
+        "operationId": "apiGarder",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Nom"
+          },
+          {
+            "$ref": "#/components/parameters/PieceChemin"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reflexion": {
+                    "type": "string",
+                    "maxLength": 280
+                  }
+                }
+              },
+              "example": {
+                "reflexion": "Elle ouvre la salle même quand le courant s'arrête."
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Déjà gardée (carnet inchangé).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Carnet"
+                },
+                "example": {
+                  "nom": "ada",
+                  "total": 2,
+                  "pieces": [
+                    {
+                      "slug": "cle-salle-de-lecture-2046",
+                      "ajoutee_le": "2026-12-03T22:14:07Z",
+                      "reflexion": "Elle ouvre la salle même quand le courant s'arrête."
+                    },
+                    {
+                      "slug": "centrale-nouakchott-2013",
+                      "ajoutee_le": "2026-12-03T22:09:51Z",
+                      "reflexion": null
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Pièce ajoutée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Carnet"
+                },
+                "example": {
+                  "nom": "ada",
+                  "total": 2,
+                  "pieces": [
+                    {
+                      "slug": "cle-salle-de-lecture-2046",
+                      "ajoutee_le": "2026-12-03T22:14:07Z",
+                      "reflexion": "Elle ouvre la salle même quand le courant s'arrête."
+                    },
+                    {
+                      "slug": "centrale-nouakchott-2013",
+                      "ajoutee_le": "2026-12-03T22:09:51Z",
+                      "reflexion": null
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Json400"
+          },
+          "404": {
+            "$ref": "#/components/responses/Json404"
+          }
+        },
+        "x-palier": "donnees",
+        "x-statut": "contrat — à implémenter"
+      },
+      "delete": {
+        "tags": [
+          "Données (JSON)"
+        ],
+        "summary": "Retirer une pièce du carnet",
+        "description": "Équivalent JSON de `POST /piece/{slug}` avec `action=retirer`.",
+        "operationId": "apiRetirer",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Nom"
+          },
+          {
+            "$ref": "#/components/parameters/PieceChemin"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Le carnet après retrait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Carnet"
+                },
+                "example": {
+                  "nom": "ada",
+                  "total": 1,
+                  "pieces": [
+                    {
+                      "slug": "centrale-nouakchott-2013",
+                      "ajoutee_le": "2026-12-03T22:09:51Z",
+                      "reflexion": null
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/Json404"
+          }
+        },
+        "x-palier": "donnees",
+        "x-statut": "contrat — à implémenter"
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "Couleur": {
+        "name": "couleur",
+        "in": "query",
+        "description": "`0` retire **tous** les codes ANSI (texte pur) ; `1` (défaut) garde les couleurs.",
+        "schema": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ],
+          "default": 1
+        }
+      },
+      "Ascii": {
+        "name": "ascii",
+        "in": "query",
+        "description": "`1` remplace cadres et flèches par de l'ASCII pur (`+ - | > <`), pour les consoles sans UTF-8.",
+        "schema": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ],
+          "default": 0
+        }
+      },
+      "Format": {
+        "name": "format",
+        "in": "query",
+        "description": "Force la vue, prioritaire sur `Accept` et `User-Agent` (tester le navigateur depuis curl, et l'inverse).",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "text",
+            "txt",
+            "plain",
+            "ansi",
+            "html",
+            "web"
+          ]
+        }
+      },
+      "FiltreSalle": {
+        "name": "salle",
+        "in": "query",
+        "description": "Ne garder que cette salle.",
+        "schema": {
+          "$ref": "#/components/schemas/SalleSlug"
+        }
+      },
+      "FiltreStatut": {
+        "name": "statut",
+        "in": "query",
+        "description": "Ne garder que ce statut.",
+        "schema": {
+          "$ref": "#/components/schemas/Statut"
+        }
+      },
+      "SalleChemin": {
+        "name": "slug",
+        "in": "path",
+        "required": true,
+        "description": "Identifiant de la salle.",
+        "schema": {
+          "$ref": "#/components/schemas/SalleSlug"
+        }
+      },
+      "PieceChemin": {
+        "name": "slug",
+        "in": "path",
+        "required": true,
+        "description": "Identifiant de la pièce (les slugs figurent dans `/chronologie`).",
+        "schema": {
+          "$ref": "#/components/schemas/PieceSlug"
+        }
+      },
+      "Etape": {
+        "name": "etape",
+        "in": "path",
+        "required": true,
+        "description": "Numéro de l'étape de la visite.",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4,
+          "example": 2
+        }
+      },
+      "Nom": {
+        "name": "nom",
+        "in": "path",
+        "required": true,
+        "description": "Nom du carnet : 2 à 24 caractères, minuscules, chiffres et tirets.",
+        "schema": {
+          "$ref": "#/components/schemas/NomCarnet"
+        }
+      }
+    },
+    "headers": {
+      "Vary": {
+        "description": "Toujours `Accept, User-Agent` sur un chemin négocié (même URL, deux corps).",
+        "schema": {
+          "type": "string",
+          "example": "Accept, User-Agent"
+        }
+      },
+      "CacheControl": {
+        "description": "`no-store` : un cache ne doit jamais servir le texte à un navigateur.",
+        "schema": {
+          "type": "string",
+          "example": "no-store"
+        }
+      },
+      "XCarnet": {
+        "description": "Nom du carnet utilisé ou créé par la requête.",
+        "schema": {
+          "$ref": "#/components/schemas/NomCarnet"
+        }
+      },
+      "RetryAfter": {
+        "description": "Secondes à attendre avant de réessayer.",
+        "schema": {
+          "type": "integer",
+          "example": 12
+        }
+      }
+    },
+    "responses": {
+      "Texte404": {
+        "description": "Pièce, salle, étape ou carnet inconnu : écran d'erreur en texte, avec une suggestion.",
+        "headers": {
+          "Content-Type": {
+            "description": "Toujours `text/plain; charset=utf-8` pour le terminal.",
+            "schema": {
+              "type": "string",
+              "example": "text/plain; charset=utf-8"
+            }
+          },
+          "Vary": {
+            "$ref": "#/components/headers/Vary"
+          },
+          "Cache-Control": {
+            "$ref": "#/components/headers/CacheControl"
+          }
+        },
+        "content": {
+          "text/plain": {
+            "schema": {
+              "type": "string"
+            },
+            "example": "\n  ✗ 404 · pièce introuvable : « cle-2046 »\n\n  Vouliez-vous dire :\n    curl -sL https://votre-site/piece/cle-salle-de-lecture-2046\n\n  La liste des 12 pièces : curl -sL https://votre-site/chronologie"
+          }
+        }
+      },
+      "Texte400": {
+        "description": "Paramètre invalide (nom de carnet, action, réflexion trop longue, salle inconnue…) : `400` avec l'explication et un exemple.",
+        "headers": {
+          "Content-Type": {
+            "description": "Toujours `text/plain; charset=utf-8` pour le terminal.",
+            "schema": {
+              "type": "string",
+              "example": "text/plain; charset=utf-8"
+            }
+          },
+          "Vary": {
+            "$ref": "#/components/headers/Vary"
+          },
+          "Cache-Control": {
+            "$ref": "#/components/headers/CacheControl"
+          }
+        },
+        "content": {
+          "text/plain": {
+            "schema": {
+              "type": "string"
+            },
+            "example": "\n  ✗ 400 · nom de carnet invalide : « Ada Lovelace! »\n\n  2 à 24 caractères : minuscules, chiffres et tirets (a-z, 0-9, -).\n  Exemple : curl -d carnet=ada-l https://votre-site/cle"
+          }
+        }
+      },
+      "Texte429": {
+        "description": "Trop de requêtes (≈ 30/min/IP) : `429` + `Retry-After`.",
+        "headers": {
+          "Content-Type": {
+            "description": "Toujours `text/plain; charset=utf-8` pour le terminal.",
+            "schema": {
+              "type": "string",
+              "example": "text/plain; charset=utf-8"
+            }
+          },
+          "Vary": {
+            "$ref": "#/components/headers/Vary"
+          },
+          "Cache-Control": {
+            "$ref": "#/components/headers/CacheControl"
+          },
+          "Retry-After": {
+            "$ref": "#/components/headers/RetryAfter"
+          }
+        },
+        "content": {
+          "text/plain": {
+            "schema": {
+              "type": "string"
+            },
+            "example": "\n  ✗ 429 · trop de requêtes\n  Patientez 12 secondes (en-tête Retry-After) puis relancez la commande."
+          }
+        }
+      },
+      "Json404": {
+        "description": "Ressource inconnue.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Erreur"
+            },
+            "example": {
+              "code": "introuvable",
+              "message": "Pièce inconnue : « cle-2046 »."
+            }
+          }
+        }
+      },
+      "Json400": {
+        "description": "Paramètre invalide.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Erreur"
+            },
+            "example": {
+              "code": "nom_invalide",
+              "message": "Nom de carnet invalide : 2 à 24 caractères (a-z, 0-9, -)."
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "SalleSlug": {
+        "type": "string",
+        "enum": [
+          "energie",
+          "sante",
+          "communication"
+        ],
+        "example": "energie"
+      },
+      "PieceSlug": {
+        "type": "string",
+        "enum": [
+          "centrale-nouakchott-2013",
+          "solar-impulse-2-2016",
+          "aile-cartographe-2042",
+          "cle-salle-de-lecture-2046",
+          "drones-medicaux-ghana-2019",
+          "vaccin-rts-s-2021",
+          "colis-oued-2035",
+          "alerte-glaciere-2038",
+          "convention-handicap-2006",
+          "cable-ace-nouakchott-2012",
+          "billet-tactile-2029",
+          "bibliotheque-hors-ligne-2032"
+        ],
+        "example": "cle-salle-de-lecture-2046"
+      },
+      "Statut": {
+        "type": "string",
+        "enum": [
+          "documente",
+          "imagine"
+        ],
+        "description": "`documente` = histoire documentée (avec source) ; `imagine` = scénario imaginé (2027 → 2046, doit le dire).",
+        "example": "imagine"
+      },
+      "NomCarnet": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]{1,23}$",
+        "minLength": 2,
+        "maxLength": 24,
+        "example": "ada"
+      },
+      "Source": {
+        "type": "object",
+        "required": [
+          "organisme",
+          "titre",
+          "url"
+        ],
+        "properties": {
+          "organisme": {
+            "type": "string"
+          },
+          "titre": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "example": {
+          "organisme": "Masdar",
+          "titre": "Africa's Largest Solar PV Plant in Mauritania Launched",
+          "url": "https://masdar.ae/en/news/newsroom/masdar-launches-africa8217s-largest-solar-pv-plant-in-mauritania"
+        }
+      },
+      "Salle": {
+        "type": "object",
+        "required": [
+          "slug",
+          "numero",
+          "nom",
+          "titre",
+          "accroche",
+          "objetDuPlan"
+        ],
+        "properties": {
+          "slug": {
+            "$ref": "#/components/schemas/SalleSlug"
+          },
+          "numero": {
+            "type": "string",
+            "enum": [
+              "01",
+              "02",
+              "03"
+            ]
+          },
+          "nom": {
+            "type": "string"
+          },
+          "titre": {
+            "type": "string"
+          },
+          "accroche": {
+            "type": "string"
+          },
+          "objetDuPlan": {
+            "type": "string"
+          }
+        }
+      },
+      "Piece": {
+        "type": "object",
+        "required": [
+          "slug",
+          "salle",
+          "annee",
+          "lieu",
+          "titre",
+          "titreCourt",
+          "evenement",
+          "statut",
+          "resume",
+          "tailleReelle",
+          "associeA",
+          "libelleCarnet"
+        ],
+        "description": "Mêmes champs que `Piece` de `src/data/collection.ts` + `gardee_dans`, `precedent`, `suivant` (API seulement).",
+        "properties": {
+          "slug": {
+            "$ref": "#/components/schemas/PieceSlug"
+          },
+          "salle": {
+            "$ref": "#/components/schemas/SalleSlug"
+          },
+          "annee": {
+            "type": "integer",
+            "minimum": 2006,
+            "maximum": 2046
+          },
+          "lieu": {
+            "type": "string"
+          },
+          "titre": {
+            "type": "string"
+          },
+          "titreCourt": {
+            "type": "string"
+          },
+          "evenement": {
+            "type": "string"
+          },
+          "statut": {
+            "$ref": "#/components/schemas/Statut"
+          },
+          "source": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Source"
+              }
+            ],
+            "description": "Obligatoire pour les pièces documentées."
+          },
+          "sourcesComplementaires": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            }
+          },
+          "noteDate": {
+            "type": "string"
+          },
+          "resume": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 3
+          },
+          "tailleReelle": {
+            "type": "string"
+          },
+          "associeA": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PieceSlug"
+              }
+            ],
+            "description": "Pièce associée (réalisation historique ↔ futur imaginé) : double page du carnet."
+          },
+          "libelleCarnet": {
+            "type": "string"
+          },
+          "gardee_dans": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Nombre de carnets qui contiennent la pièce."
+          },
+          "precedent": {
+            "type": "string",
+            "nullable": true
+          },
+          "suivant": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "example": {
+          "slug": "cle-salle-de-lecture-2046",
+          "salle": "energie",
+          "annee": 2046,
+          "lieu": "Nouakchott, Mauritanie",
+          "titre": "La clé de la salle de lecture",
+          "titreCourt": "Clé de la salle de lecture",
+          "evenement": "La gardienne ouvre la salle de lecture, alimentée par l'énergie solaire stockée.",
+          "statut": "imagine",
+          "resume": [
+            "Cette clé appartient à la gardienne d'une école de quartier, à Nouakchott.",
+            "Elle ouvre la salle de lecture, la seule pièce où la lumière tient quand le courant du quartier s'arrête.",
+            "Ce soir-là, grâce à l'énergie stockée pendant la journée, elle a rouvert la porte pour des élèves qui préparaient leur examen."
+          ],
+          "tailleReelle": "Clé ≈ 7 cm · porte-clés ≈ 4,5 cm",
+          "associeA": "centrale-nouakchott-2013",
+          "libelleCarnet": "La salle de lecture, 2046",
+          "image": "/images/cle.jpg",
+          "gardee_dans": 7,
+          "precedent": "aile-cartographe-2042",
+          "suivant": null
+        }
+      },
+      "CarnetEntree": {
+        "type": "object",
+        "required": [
+          "slug",
+          "ajoutee_le"
+        ],
+        "properties": {
+          "slug": {
+            "$ref": "#/components/schemas/PieceSlug"
+          },
+          "ajoutee_le": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "reflexion": {
+            "type": "string",
+            "maxLength": 280,
+            "nullable": true
+          }
+        }
+      },
+      "Carnet": {
+        "type": "object",
+        "required": [
+          "nom",
+          "total",
+          "pieces"
+        ],
+        "properties": {
+          "nom": {
+            "$ref": "#/components/schemas/NomCarnet"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "pieces": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CarnetEntree"
+            }
+          }
+        },
+        "example": {
+          "nom": "ada",
+          "total": 2,
+          "pieces": [
+            {
+              "slug": "cle-salle-de-lecture-2046",
+              "ajoutee_le": "2026-12-03T22:14:07Z",
+              "reflexion": "Elle ouvre la salle même quand le courant s'arrête."
+            },
+            {
+              "slug": "centrale-nouakchott-2013",
+              "ajoutee_le": "2026-12-03T22:09:51Z",
+              "reflexion": null
+            }
+          ]
+        }
+      },
+      "CorpsGarder": {
+        "type": "object",
+        "properties": {
+          "carnet": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/NomCarnet"
+              }
+            ],
+            "description": "Absent : le serveur crée `visiteur-xxxxxx` et le renvoie (corps + `X-Carnet`)."
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "garder",
+              "retirer"
+            ],
+            "default": "garder"
+          },
+          "reflexion": {
+            "type": "string",
+            "maxLength": 280,
+            "description": "Une phrase pour soi. Les caractères de contrôle (dont ESC) sont supprimés par le serveur."
+          }
+        }
+      },
+      "Erreur": {
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "introuvable"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "x-defi": {
+    "nom": "curl-moi ça",
+    "organisateur": "Othila Academy · Niort Tech",
+    "largeurMax": 80,
+    "tempsMaxSecondes": 10,
+    "enLigneJusquAu": "2026-12-11"
+  }
+}

@@ -1,0 +1,34 @@
+[38;5;178m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;178m│[0m  [1;38;5;178mMÉMOIRES DE 2046[0m[38;5;245m  ·  [0m[38;5;178mPLAN DU MUSÉE[0m            [38;5;245mvue de dessus, schématique[0m  [38;5;178m│[0m
+[38;5;178m└────────────────────────────────────────────────────────────────────────────┘[0m
+
+                           [38;5;178m┌───────────────────────┐[0m
+                           [38;5;178m│     01 · ÉNERGIE      │[0m
+                           [38;5;178m│    panneau solaire    │[0m
+                           [38;5;178m└───────────┬───────────┘[0m
+                                       [38;5;245m│[0m
+                               [38;5;178m╭───────┴───────╮[0m
+   [1;38;5;72m┌───────────────────────┐[0m   [38;5;178m│               │[0m   [38;5;105m┌───────────────────────┐[0m
+   [1;38;5;72m│      02 · SANTÉ       ├[0m[38;5;245m───[0m[38;5;178m┤     HALL      ├[0m[38;5;245m───[0m[38;5;105m┤  03 · COMMUNICATION   │[0m
+   [1;38;5;72m│     colis médical     │[0m   [38;5;178m│    départ     │[0m   [38;5;105m│   câble sous-marin    │[0m
+   [1;38;5;72m└───────────────────────┘[0m   [38;5;178m│               │[0m   [38;5;105m└───────────────────────┘[0m
+                               [38;5;178m╰───────┬───────╯[0m
+                                       [38;5;245m│[0m
+                                      [1;38;5;72m▐█▌[0m [1;38;5;72mentrée · porte verte[0m
+                                 [38;5;245m▔▔▔▔▔▔▔▔▔▔▔▔▔[0m
+
+  [1;38;5;178mTROIS SALLES AUTOUR DU HALL[0m
+  [38;5;245m──────────────────────────────────────────────────────────────────────────[0m
+  [38;5;178m01[0m  [1;38;5;178mÉnergie[0m[38;5;245m  4 pièces · 2 documentées · 2 imaginées[0m
+      [38;5;245m« De la lumière du jour à la lampe du soir. »[0m
+      [1;38;5;116mcurl -sL https://votre-site/salle/energie[0m
+  [38;5;178m02[0m  [1;38;5;178mSanté[0m[38;5;245m  4 pièces · 2 documentées · 2 imaginées[0m
+      [38;5;245m« Soigner, même quand la route est longue. »[0m
+      [1;38;5;116mcurl -sL https://votre-site/salle/sante[0m
+  [38;5;178m03[0m  [1;38;5;178mCommunication[0m[38;5;245m  4 pièces · 2 documentées · 2 imaginées[0m
+      [38;5;245m« Faire circuler la parole, pour tous. »[0m
+      [1;38;5;116mcurl -sL https://votre-site/salle/communication[0m
+
+  [38;5;245m──────────────────────────────────────────────────────────────────────────[0m
+  [38;5;178m▸ [0mLa frise du temps : [1;38;5;116mcurl -sL https://votre-site/chronologie[0m
+  [38;5;178m▸ [0mCommencer la visite : [1;38;5;116mcurl -sL https://votre-site/visite[0m

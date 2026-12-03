@@ -9,6 +9,7 @@
  * Téléphone : barre collante en bas d'écran, sur deux rangées (lecteur, puis précédent / suivant).
  */
 import Link from "next/link";
+import type { Ref } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { ETAPES, NB_ETAPES, etapeHref, type NumeroEtape } from "@/data/visite";
 import { clicInterne } from "./Stepper";
@@ -21,6 +22,10 @@ interface Props {
   recitOuvert: boolean;
   onToggleRecit: () => void;
   onGo: (n: number) => void;
+  /** Placement dans la grille de la page. */
+  className?: string;
+  /** Élément racine (la page mesure sa hauteur pour garder les éléments focalisés hors de la barre collante). */
+  rootRef?: Ref<HTMLDivElement>;
 }
 
 function Arreter() {
@@ -37,7 +42,7 @@ function duree(secondes: number) {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 }
 
-export function Bar({ etape, narration: n, recitOuvert, onToggleRecit, onGo }: Props) {
+export function Bar({ etape, narration: n, recitOuvert, onToggleRecit, onGo, className, rootRef }: Props) {
   const precedente = etape > 1 ? ETAPES[etape - 2] : null;
   const suivante = etape < NB_ETAPES ? ETAPES[etape] : null;
   const actif = n.status !== "idle";
@@ -45,7 +50,7 @@ export function Bar({ etape, narration: n, recitOuvert, onToggleRecit, onGo }: P
   const pourcent = Math.round(n.progress * 100);
 
   return (
-    <div className={styles.bar} data-sans-precedent={precedente ? undefined : "true"}>
+    <div ref={rootRef} className={[styles.bar, className].filter(Boolean).join(" ")} role="group" aria-label="Commandes de la visite" data-sans-precedent={precedente ? undefined : "true"}>
       {precedente && (
         <a className={`${styles.nav} ${styles.prev}`} href={etapeHref(precedente.numero)} onClick={(e) => clicInterne(e, () => onGo(precedente.numero))}>
           <span className={styles.kicker}>

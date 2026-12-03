@@ -159,7 +159,7 @@ export default function HomeScrolly({ onFail }: { onFail: () => void }) {
       if (!track) return;
       const top = window.scrollY + track.getBoundingClientRect().top;
       const total = track.offsetHeight - window.innerHeight;
-      window.scrollTo({ top: top + STOPS[i] * total, behavior: instant || reducedMotion ? "auto" : "smooth" });
+      window.scrollTo({ top: top + STOPS[i] * total, behavior: instant || reducedMotion ? "instant" : "smooth" });
     },
     [reducedMotion],
   );

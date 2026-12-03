@@ -1,0 +1,40 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  CHRONOLOGIE                             2006 → 2046  │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  12 pièces, de 2006 à 2046. Charnière : 2026, l'année d'aujourd'hui.
+
+    ●─────────●─●────●───●───●───────┃────●────●────●────●─────●──────●
+  2006                             2026                             2046
+
+  ANNÉE  SALLE           PIÈCE
+  ──────────────────────────────────────────────────────────────────────────
+  2006   Communication  Convention · article 21         documentée
+                        convention-handicap-2006
+  2012   Communication  Câble sous-marin ACE            documentée
+                        cable-ace-nouakchott-2012
+  2013   Énergie        Centrale solaire Cheikh Zayed   documentée
+                        centrale-nouakchott-2013
+  2016   Énergie        Aile de Solar Impulse 2         documentée
+                        solar-impulse-2-2016
+  2019   Santé          Drone de livraison médicale     documentée
+                        drones-medicaux-ghana-2019
+  2021   Santé          Flacon de vaccin RTS,S          documentée
+                        vaccin-rts-s-2021
+  ━━━ 2026 ━ aujourd'hui ━ avant : documenté · après : imaginé ━━━━━━━━
+  2029   Communication  Billet tactile                  imaginée
+                        billet-tactile-2029
+  2032   Communication  Boîtier de bibliothèque         imaginée
+                        bibliotheque-hors-ligne-2032
+  2035   Santé          Colis médical                   imaginée
+                        colis-oued-2035
+  2038   Santé          Glacière connectée              imaginée
+                        alerte-glaciere-2038
+  2042   Énergie        Aile cartographe                imaginée
+                        aile-cartographe-2042
+  2046   Énergie        Clé de la salle de lecture      imaginée
+                        cle-salle-de-lecture-2046
+
+  ──────────────────────────────────────────────────────────────────────────
+  ▸ Ouvrir une pièce : curl -sL https://votre-site/piece/{slug}
+  ▸ Filtrer par salle : curl -sL https://votre-site/chronologie?salle=sante

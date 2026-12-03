@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Écrans terminal — Mémoires de 2046</title>
+<link rel="icon" href="./favicon-32x32.png">
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#0d0d12;color:#ece5d4;font:16px/1.5 system-ui,sans-serif}
+main{max-width:90ch;margin:0 auto;padding:24px 16px 80px}
+h1{font:600 28px/1.2 Georgia,serif;margin:0 0 6px;color:#e1bd66}
+p.intro{margin:0 0 24px;color:#b9b2a0;max-width:70ch}
+nav{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 28px;font-size:14px}
+a{color:#e1bd66}a:focus-visible{outline:2px solid #bef264;outline-offset:2px}
+section{margin:0 0 34px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:8px}
+h2{font:600 17px/1.3 system-ui,sans-serif;margin:0}
+code{font:13px ui-monospace,Menlo,Consolas,monospace;background:#1d1d27;padding:2px 8px;border-radius:3px;color:#9fd3c5}
+header span{margin-left:auto;font-size:13px}
+pre{margin:0;padding:14px 16px;background:#14141b;border:1px solid #2a2a36;border-radius:4px;overflow-x:auto;width:80ch;max-width:100%;box-sizing:content-box;font:14px/1.28 "DejaVu Sans Mono","Cascadia Mono",Menlo,Consolas,monospace;color:#ece5d4;tab-size:4}
+.regle{font:12px ui-monospace,monospace;color:#6f6f80;margin:0 0 6px}
+</style></head><body><main>
+<h1>Écrans terminal · « curl-moi ça »</h1>
+<p class="intro">Chaque écran est fabriqué à partir des vraies données du musée (<code>src/data</code>) et vérifié : aucune ligne au-delà de 78 colonnes (la boîte ci-dessous en fait 80). Même rendu dans un terminal : <code>cat docs/api/ecrans/accueil.ansi</code>. <a href="./index.html">← Documentation Swagger</a></p>
+<nav aria-label="Écrans"><a href="#accueil">Accueil (palier éliminatoire)</a><a href="#aide">Aide</a><a href="#plan">Plan du musée</a><a href="#chronologie">Frise 2006 → 2046</a><a href="#salle-energie">Salle Énergie</a><a href="#salle-sante">Salle Santé</a><a href="#salle-communication">Salle Communication</a><a href="#piece-cle">Fiche : la clé (pièce imaginée)</a><a href="#piece-centrale">Fiche : la centrale (pièce documentée, avec source)</a><a href="#souvenir">Souvenir de 2046 (écran fixe)</a><a href="#animation-1">Animation : trame 1</a><a href="#animation-2">Animation : trame 2</a><a href="#animation-3">Animation : trame 3 (fin)</a><a href="#visite-1">Visite · étape 1</a><a href="#visite-2">Visite · étape 2</a><a href="#visite-3">Visite · étape 3</a><a href="#visite-4">Visite · étape 4</a><a href="#garder">Interaction : réponse 201</a><a href="#garder-deja">Interaction : déjà gardée (200)</a><a href="#retirer">Interaction : retrait (200)</a><a href="#carnet">Carnet (l'effet de l'interaction)</a><a href="#carnet-introuvable">Carnet inconnu (404)</a><a href="#erreur404">Erreur 404</a><a href="#erreur400">Erreur 400</a><a href="#erreur429">Erreur 429</a><a href="#piece-solar-impulse-2-2016">Fiche : Aile de Solar Impulse 2 (2016)</a><a href="#piece-aile-cartographe-2042">Fiche : Aile cartographe (2042)</a><a href="#piece-drones-medicaux-ghana-2019">Fiche : Drone de livraison médicale (2019)</a><a href="#piece-vaccin-rts-s-2021">Fiche : Flacon de vaccin RTS,S (2021)</a><a href="#piece-colis-oued-2035">Fiche : Colis médical (2035)</a><a href="#piece-alerte-glaciere-2038">Fiche : Glacière connectée (2038)</a><a href="#piece-convention-handicap-2006">Fiche : Convention · article 21 (2006)</a><a href="#piece-cable-ace-nouakchott-2012">Fiche : Câble sous-marin ACE (2012)</a><a href="#piece-billet-tactile-2029">Fiche : Billet tactile (2029)</a><a href="#piece-bibliotheque-hors-ligne-2032">Fiche : Boîtier de bibliothèque (2032)</a><a href="#souvenir-croquis">Souvenir : le croquis seul</a></nav>
+<section id="accueil"><header><h2>Accueil (palier éliminatoire)</h2><code>GET /</code><span><a href="ecrans/accueil.txt">.txt</a> · <a href="ecrans/accueil.ansi">.ansi</a></span></header><pre><span style="color:#d7af00;">╔════════════════════════════════════════════════════════════════════════════╗</span>
+<span style="color:#d7af00;">║</span>                                                             <span style="color:#d7af00;">╭───╮</span>        <span style="color:#d7af00;">║</span>
+<span style="color:#d7af00;">║</span>   <span style="font-weight:700;color:#d7af00;">M É M O I R E S   D E   2 0 4 6</span>                           <span style="color:#d7af00;">│ ○ │</span>        <span style="color:#d7af00;">║</span>
+<span style="color:#d7af00;">║</span>   <span style="color:#8a8a8a;">─────────────────────────────────</span>                         <span style="color:#d7af00;">╰─┬─╯</span>        <span style="color:#d7af00;">║</span>
+<span style="color:#d7af00;">║</span>   le musée numérique des réussites humaines                 <span style="color:#d7af00;">  │  </span>        <span style="color:#d7af00;">║</span>
+<span style="color:#d7af00;">║</span>   <span style="color:#8a8a8a;">2006 → 2046 · Équipe 404 · Nuit de l'Info 2026</span>            <span style="color:#d7af00;">  ├──╴</span>       <span style="color:#d7af00;">║</span>
+<span style="color:#d7af00;">║</span>                                                             <span style="color:#d7af00;">  │  </span>        <span style="color:#d7af00;">║</span>
+<span style="color:#d7af00;">║</span>                                                             <span style="color:#d7af00;">  ├─╴</span>        <span style="color:#d7af00;">║</span>
+<span style="color:#d7af00;">║</span>                                                             <span style="color:#d7af00;">  ╰──╴</span>       <span style="color:#d7af00;">║</span>
+<span style="color:#d7af00;">╚════════════════════════════════════════════════════════════════════════════╝</span>
+
+  En 2026, l'Équipe 404 revient d'un voyage en 2046 ; ses
+  souvenirs s'effacent, alors elle ouvre ce musée pour raconter
+  les réussites humaines observées entre 2006 et 2046.
+
+  <span style="color:#d7af00;">« Pourquoi avons-nous rapporté cette clé de 2046 ? »</span>
+
+  <span style="font-weight:700;color:#d7af00;">COMMANDES</span>  <span style="color:#8a8a8a;">(remplacez l'adresse par celle de votre site)</span>
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/plan         </span>  <span style="color:#8a8a8a;">le plan du musée</span>
+  <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/chronologie  </span>  <span style="color:#8a8a8a;">la frise 2006 → 2046</span>
+  <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/salle/energie</span>  <span style="color:#8a8a8a;">une salle du musée</span>
+  <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/cle          </span>  <span style="color:#8a8a8a;">la clé de 2046</span>
+  <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/visite       </span>  <span style="color:#8a8a8a;">visite guidée en 4 étapes</span>
+  <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/souvenir     </span>  <span style="color:#8a8a8a;">le souvenir de 2046</span>
+  <span style="font-weight:700;color:#87d7d7;">curl -d carnet=ada https://votre-site/cle</span>  <span style="color:#8a8a8a;">garder la clé (carnet ada)</span>
+  <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/carnet/ada   </span>  <span style="color:#8a8a8a;">relire le carnet « ada »</span>
+  <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/aide         </span>  <span style="color:#8a8a8a;">toutes les commandes</span>
+
+  <span style="color:#8a8a8a;">salles : </span>energie · sante · communication
+  <span style="color:#5faf87;">■</span> histoire documentée   <span style="color:#af87ff;">■</span> scénario imaginé (2027 → 2046)
+
+  <span style="color:#8a8a8a;">Même contenu que le site web : ouvrez https://votre-site dans un navigateur.</span></pre></section>
+<section id="aide"><header><h2>Aide</h2><code>GET /aide</code><span><a href="ecrans/aide.txt">.txt</a> · <a href="ecrans/aide.ansi">.ansi</a></span></header><pre><span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span>  <span style="font-weight:700;color:#d7af00;">MÉMOIRES DE 2046</span><span style="color:#8a8a8a;">  ·  </span><span style="color:#d7af00;">AIDE</span>                           <span style="color:#8a8a8a;">toutes les commandes</span>  <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+
+  <span style="font-weight:700;color:#d7af00;">LIRE</span>
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="color:#8a8a8a;"># accueil</span>
+  <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/</span>
+  <span style="color:#8a8a8a;"># plan du musée</span>
+  <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/plan</span>
+  <span style="color:#8a8a8a;"># frise 2006 → 2046</span>
+  <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/chronologie</span>
+  <span style="color:#8a8a8a;"># filtrer par salle</span>
+  <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/chronologie?salle=sante</span>
+  <span style="color:#8a8a8a;"># energie · sante · communication</span>
+  <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/salle/{salle}</span>
+  <span style="color:#8a8a8a;"># fiche d'une pièce (12 pièces)</span>
+  <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/{slug}</span>
+  <span style="color:#8a8a8a;"># raccourci : la clé de 2046</span>
+  <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/cle</span>
+  <span style="color:#8a8a8a;"># visite guidée, étape par étape</span>
+  <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/visite/{1..4}</span>
+  <span style="color:#8a8a8a;"># le souvenir de 2046</span>
+  <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/souvenir</span>
+  <span style="color:#8a8a8a;"># animation (8 s)</span>
+  <span style="font-weight:700;color:#87d7d7;">curl -sNL https://votre-site/souvenir/animation</span>
+  <span style="color:#8a8a8a;"># relire un carnet</span>
+  <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/carnet/{nom}</span>
+
+  <span style="font-weight:700;color:#d7af00;">AGIR</span>
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="color:#8a8a8a;"># garder dans le carnet « ada »</span>
+  <span style="font-weight:700;color:#87d7d7;">curl -d carnet=ada https://votre-site/cle</span>
+  <span style="color:#8a8a8a;"># retirer du carnet</span>
+  <span style="font-weight:700;color:#87d7d7;">curl -d "carnet=ada&amp;action=retirer" https://votre-site/cle</span>
+  <span style="color:#8a8a8a;"># ajouter une réflexion (≤ 280)</span>
+  <span style="font-weight:700;color:#87d7d7;">curl -d "carnet=ada&amp;reflexion=…" https://votre-site/cle</span>
+
+  <span style="font-weight:700;color:#d7af00;">OPTIONS</span>  <span style="color:#8a8a8a;">(à ajouter à n'importe quelle adresse)</span>
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="font-weight:700;color:#87d7d7;">?couleur=0    </span>sans couleurs (aucun code ANSI)
+  <span style="font-weight:700;color:#87d7d7;">?ascii=1      </span>cadres et flèches en ASCII pur (+ - | &gt; &lt;)
+  <span style="font-weight:700;color:#87d7d7;">?format=text  </span>forcer le texte, même depuis un navigateur
+  <span style="font-weight:700;color:#87d7d7;">?format=html  </span>forcer la page web, même depuis curl
+
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="color:#d7af00;">▸ </span>Retour à l'accueil : <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/</span></pre></section>
+<section id="plan"><header><h2>Plan du musée</h2><code>GET /plan</code><span><a href="ecrans/plan.txt">.txt</a> · <a href="ecrans/plan.ansi">.ansi</a></span></header><pre><span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span>  <span style="font-weight:700;color:#d7af00;">MÉMOIRES DE 2046</span><span style="color:#8a8a8a;">  ·  </span><span style="color:#d7af00;">PLAN DU MUSÉE</span>            <span style="color:#8a8a8a;">vue de dessus, schématique</span>  <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+
+                           <span style="color:#d7af00;">┌───────────────────────┐</span>
+                           <span style="color:#d7af00;">│     01 · ÉNERGIE      │</span>
+                           <span style="color:#d7af00;">│    panneau solaire    │</span>
+                           <span style="color:#d7af00;">└───────────┬───────────┘</span>
+                                       <span style="color:#8a8a8a;">│</span>
+                               <span style="color:#d7af00;">╭───────┴───────╮</span>
+   <span style="font-weight:700;color:#5faf87;">┌───────────────────────┐</span>   <span style="color:#d7af00;">│               │</span>   <span style="color:#8787ff;">┌───────────────────────┐</span>
+   <span style="font-weight:700;color:#5faf87;">│      02 · SANTÉ       ├</span><span style="color:#8a8a8a;">───</span><span style="color:#d7af00;">┤     HALL      ├</span><span style="color:#8a8a8a;">───</span><span style="color:#8787ff;">┤  03 · COMMUNICATION   │</span>
+   <span style="font-weight:700;color:#5faf87;">│     colis médical     │</span>   <span style="color:#d7af00;">│    départ     │</span>   <span style="color:#8787ff;">│   câble sous-marin    │</span>
+   <span style="font-weight:700;color:#5faf87;">└───────────────────────┘</span>   <span style="color:#d7af00;">│               │</span>   <span style="color:#8787ff;">└───────────────────────┘</span>
+                               <span style="color:#d7af00;">╰───────┬───────╯</span>
+                                       <span style="color:#8a8a8a;">│</span>
+                                      <span style="font-weight:700;color:#5faf87;">▐█▌</span> <span style="font-weight:700;color:#5faf87;">entrée · porte verte</span>
+                                 <span style="color:#8a8a8a;">▔▔▔▔▔▔▔▔▔▔▔▔▔</span>
+
+  <span style="font-weight:700;color:#d7af00;">TROIS SALLES AUTOUR DU HALL</span>
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="color:#d7af00;">01</span>  <span style="font-weight:700;color:#d7af00;">Énergie</span><span style="color:#8a8a8a;">  4 pièces · 2 documentées · 2 imaginées</span>
+      <span style="color:#8a8a8a;">« De la lumière du jour à la lampe du soir. »</span>
+      <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/salle/energie</span>
+  <span style="color:#d7af00;">02</span>  <span style="font-weight:700;color:#d7af00;">Santé</span><span style="color:#8a8a8a;">  4 pièces · 2 documentées · 2 imaginées</span>
+      <span style="color:#8a8a8a;">« Soigner, même quand la route est longue. »</span>
+      <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/salle/sante</span>
+  <span style="color:#d7af00;">03</span>  <span style="font-weight:700;color:#d7af00;">Communication</span><span style="color:#8a8a8a;">  4 pièces · 2 documentées · 2 imaginées</span>
+      <span style="color:#8a8a8a;">« Faire circuler la parole, pour tous. »</span>
+      <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/salle/communication</span>
+
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="color:#d7af00;">▸ </span>La frise du temps : <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/chronologie</span>
+  <span style="color:#d7af00;">▸ </span>Commencer la visite : <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/visite</span></pre></section>
+<section id="chronologie"><header><h2>Frise 2006 → 2046</h2><code>GET /chronologie</code><span><a href="ecrans/chronologie.txt">.txt</a> · <a href="ecrans/chronologie.ansi">.ansi</a></span></header><pre><span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span>  <span style="font-weight:700;color:#d7af00;">MÉMOIRES DE 2046</span><span style="color:#8a8a8a;">  ·  </span><span style="color:#d7af00;">CHRONOLOGIE</span>                             <span style="color:#8a8a8a;">2006 → 2046</span>  <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+
+  12 pièces, de 2006 à 2046. Charnière : 2026, l'année d'aujourd'hui.
+
+    <span style="color:#5faf87;">●</span><span style="color:#8a8a8a;">─────────</span><span style="color:#5faf87;">●</span><span style="color:#8a8a8a;">─</span><span style="color:#5faf87;">●</span><span style="color:#8a8a8a;">────</span><span style="color:#5faf87;">●</span><span style="color:#8a8a8a;">───</span><span style="color:#5faf87;">●</span><span style="color:#8a8a8a;">───</span><span style="color:#5faf87;">●</span><span style="color:#8a8a8a;">───────</span><span style="color:#d7af00;">┃</span><span style="color:#8a8a8a;">────</span><span style="color:#af87ff;">●</span><span style="color:#8a8a8a;">────</span><span style="color:#af87ff;">●</span><span style="color:#8a8a8a;">────</span><span style="color:#af87ff;">●</span><span style="color:#8a8a8a;">────</span><span style="color:#af87ff;">●</span><span style="color:#8a8a8a;">─────</span><span style="color:#af87ff;">●</span><span style="color:#8a8a8a;">──────</span><span style="color:#af87ff;">●</span>
+  <span style="color:#8a8a8a;">2006</span>                             <span style="color:#d7af00;">2026</span>                             <span style="color:#8a8a8a;">2046</span>
+
+  <span style="font-weight:700;color:#d7af00;">ANNÉE  SALLE           PIÈCE</span>
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="color:#d7af00;">2006</span>   Communication  Convention · article 21         <span style="color:#5faf87;">documentée</span>
+                        <span style="color:#8a8a8a;">convention-handicap-2006</span>
+  <span style="color:#d7af00;">2012</span>   Communication  Câble sous-marin ACE            <span style="color:#5faf87;">documentée</span>
+                        <span style="color:#8a8a8a;">cable-ace-nouakchott-2012</span>
+  <span style="color:#d7af00;">2013</span>   Énergie        Centrale solaire Cheikh Zayed   <span style="color:#5faf87;">documentée</span>
+                        <span style="color:#8a8a8a;">centrale-nouakchott-2013</span>
+  <span style="color:#d7af00;">2016</span>   Énergie        Aile de Solar Impulse 2         <span style="color:#5faf87;">documentée</span>
+                        <span style="color:#8a8a8a;">solar-impulse-2-2016</span>
+  <span style="color:#d7af00;">2019</span>   Santé          Drone de livraison médicale     <span style="color:#5faf87;">documentée</span>
+                        <span style="color:#8a8a8a;">drones-medicaux-ghana-2019</span>
+  <span style="color:#d7af00;">2021</span>   Santé          Flacon de vaccin RTS,S          <span style="color:#5faf87;">documentée</span>
+                        <span style="color:#8a8a8a;">vaccin-rts-s-2021</span>
+  <span style="color:#d7af00;">━━━ 2026 ━ aujourd'hui ━ avant : documenté · après : imaginé ━━━━━━━━</span>
+  <span style="color:#d7af00;">2029</span>   Communication  Billet tactile                  <span style="color:#af87ff;">imaginée</span>
+                        <span style="color:#8a8a8a;">billet-tactile-2029</span>
+  <span style="color:#d7af00;">2032</span>   Communication  Boîtier de bibliothèque         <span style="color:#af87ff;">imaginée</span>
+                        <span style="color:#8a8a8a;">bibliotheque-hors-ligne-2032</span>
+  <span style="color:#d7af00;">2035</span>   Santé          Colis médical                   <span style="color:#af87ff;">imaginée</span>
+                        <span style="color:#8a8a8a;">colis-oued-2035</span>
+  <span style="color:#d7af00;">2038</span>   Santé          Glacière connectée              <span style="color:#af87ff;">imaginée</span>
+                        <span style="color:#8a8a8a;">alerte-glaciere-2038</span>
+  <span style="color:#d7af00;">2042</span>   Énergie        Aile cartographe                <span style="color:#af87ff;">imaginée</span>
+                        <span style="color:#8a8a8a;">aile-cartographe-2042</span>
+  <span style="color:#d7af00;">2046</span>   Énergie        Clé de la salle de lecture      <span style="color:#af87ff;">imaginée</span>
+                        <span style="color:#8a8a8a;">cle-salle-de-lecture-2046</span>
+
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="color:#d7af00;">▸ </span>Ouvrir une pièce : <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/{slug}</span>
+  <span style="color:#d7af00;">▸ </span>Filtrer par salle : <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/chronologie?salle=sante</span></pre></section>
+<section id="salle-energie"><header><h2>Salle Énergie</h2><code>GET /salle/energie</code><span><a href="ecrans/salle-energie.txt">.txt</a> · <a href="ecrans/salle-energie.ansi">.ansi</a></span></header><pre><span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span>  <span style="font-weight:700;color:#d7af00;">MÉMOIRES DE 2046</span><span style="color:#8a8a8a;">  ·  </span><span style="color:#d7af00;">SALLE ÉNERGIE</span>                       <span style="color:#8a8a8a;">salle 01 sur 03</span>  <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+
+  <span style="color:#d7af00;">« De la lumière du jour à la lampe du soir. »</span>
+  <span style="color:#8a8a8a;">Objet du plan : Panneau solaire</span>
+
+  <span style="font-weight:700;color:#d7af00;">4 PIÈCES</span>  <span style="color:#8a8a8a;">(ordre chronologique)</span>
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="color:#d7af00;">2013</span>  Centrale solaire Cheikh Zayed      <span style="color:#5faf87;">[histoire documentée]</span>
+        <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/centrale-nouakchott-2013</span>
+  <span style="color:#d7af00;">2016</span>  Aile de Solar Impulse 2            <span style="color:#5faf87;">[histoire documentée]</span>
+        <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/solar-impulse-2-2016</span>
+  <span style="color:#d7af00;">2042</span>  Aile cartographe                   <span style="color:#af87ff;">[scénario imaginé]</span>
+        <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/aile-cartographe-2042</span>
+  <span style="color:#d7af00;">2046</span>  Clé de la salle de lecture         <span style="color:#af87ff;">[scénario imaginé]</span>
+        <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/cle-salle-de-lecture-2046</span>
+
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="color:#d7af00;">▸ </span>Salle suivante (Santé) : <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/salle/sante</span>
+  <span style="color:#d7af00;">▸ </span>Retour au plan : <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/plan</span></pre></section>
+<section id="salle-sante"><header><h2>Salle Santé</h2><code>GET /salle/sante</code><span><a href="ecrans/salle-sante.txt">.txt</a> · <a href="ecrans/salle-sante.ansi">.ansi</a></span></header><pre><span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span>  <span style="font-weight:700;color:#d7af00;">MÉMOIRES DE 2046</span><span style="color:#8a8a8a;">  ·  </span><span style="color:#d7af00;">SALLE SANTÉ</span>                         <span style="color:#8a8a8a;">salle 02 sur 03</span>  <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+
+  <span style="color:#d7af00;">« Soigner, même quand la route est longue. »</span>
+  <span style="color:#8a8a8a;">Objet du plan : Colis médical</span>
+
+  <span style="font-weight:700;color:#d7af00;">4 PIÈCES</span>  <span style="color:#8a8a8a;">(ordre chronologique)</span>
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="color:#d7af00;">2019</span>  Drone de livraison médicale        <span style="color:#5faf87;">[histoire documentée]</span>
+        <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/drones-medicaux-ghana-2019</span>
+  <span style="color:#d7af00;">2021</span>  Flacon de vaccin RTS,S             <span style="color:#5faf87;">[histoire documentée]</span>
+        <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/vaccin-rts-s-2021</span>
+  <span style="color:#d7af00;">2035</span>  Colis médical                      <span style="color:#af87ff;">[scénario imaginé]</span>
+        <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/colis-oued-2035</span>
+  <span style="color:#d7af00;">2038</span>  Glacière connectée                 <span style="color:#af87ff;">[scénario imaginé]</span>
+        <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/alerte-glaciere-2038</span>
+
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="color:#d7af00;">▸ </span>Salle précédente (Énergie) : <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/salle/energie</span>
+  <span style="color:#d7af00;">▸ </span>Salle suivante (Communication) :
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/salle/communication</span>
+  <span style="color:#d7af00;">▸ </span>Retour au plan : <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/plan</span></pre></section>
+<section id="salle-communication"><header><h2>Salle Communication</h2><code>GET /salle/communication</code><span><a href="ecrans/salle-communication.txt">.txt</a> · <a href="ecrans/salle-communication.ansi">.ansi</a></span></header><pre><span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span>  <span style="font-weight:700;color:#d7af00;">MÉMOIRES DE 2046</span><span style="color:#8a8a8a;">  ·  </span><span style="color:#d7af00;">SALLE COMMUNICATION</span>                 <span style="color:#8a8a8a;">salle 03 sur 03</span>  <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+
+  <span style="color:#d7af00;">« Faire circuler la parole, pour tous. »</span>
+  <span style="color:#8a8a8a;">Objet du plan : Câble sous-marin</span>
+
+  <span style="font-weight:700;color:#d7af00;">4 PIÈCES</span>  <span style="color:#8a8a8a;">(ordre chronologique)</span>
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="color:#d7af00;">2006</span>  Convention · article 21            <span style="color:#5faf87;">[histoire documentée]</span>
+        <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/convention-handicap-2006</span>
+  <span style="color:#d7af00;">2012</span>  Câble sous-marin ACE               <span style="color:#5faf87;">[histoire documentée]</span>
+        <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/cable-ace-nouakchott-2012</span>
+  <span style="color:#d7af00;">2029</span>  Billet tactile                     <span style="color:#af87ff;">[scénario imaginé]</span>
+        <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/billet-tactile-2029</span>
+  <span style="color:#d7af00;">2032</span>  Boîtier de bibliothèque            <span style="color:#af87ff;">[scénario imaginé]</span>
+        <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/bibliotheque-hors-ligne-2032</span>
+
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="color:#d7af00;">▸ </span>Salle précédente (Santé) : <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/salle/sante</span>
+  <span style="color:#d7af00;">▸ </span>Retour au plan : <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/plan</span></pre></section>
+<section id="piece-cle"><header><h2>Fiche : la clé (pièce imaginée)</h2><code>GET /cle</code><span><a href="ecrans/piece-cle.txt">.txt</a> · <a href="ecrans/piece-cle.ansi">.ansi</a></span></header><pre><span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span>  <span style="font-weight:700;color:#d7af00;">MÉMOIRES DE 2046</span><span style="color:#8a8a8a;">  ·  </span><span style="color:#d7af00;">SALLE ÉNERGIE</span>                         <span style="color:#8a8a8a;">pièce 4 sur 4</span>  <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+<span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span> <span style="color:#d7af00;">2046</span><span style="color:#8a8a8a;"> · Nouakchott, Mauritanie</span>                         <span style="color:#af87ff;">[scénario imaginé]</span>   <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> <span style="font-weight:700;color:#d7af00;">La clé de la salle de lecture</span>                                              <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">├────────────────────────────────────────────────────────────────────────────┤</span>
+<span style="color:#d7af00;">│</span> Cette clé appartient à la gardienne d'une école de          <span style="color:#d7af00;">╭───╮</span>          <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> quartier, à Nouakchott.                                     <span style="color:#d7af00;">│ ○ │</span>          <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span>                                                             <span style="color:#d7af00;">╰─┬─╯</span>          <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> Elle ouvre la salle de lecture, la seule pièce où la        <span style="color:#d7af00;">  │  </span>          <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> lumière tient quand le courant du quartier s'arrête.        <span style="color:#d7af00;">  ├──╴</span>         <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span>                                                             <span style="color:#d7af00;">  │  </span>          <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> Ce soir-là, grâce à l'énergie stockée pendant la journée,   <span style="color:#d7af00;">  ├─╴</span>          <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> elle a rouvert la porte pour des élèves qui préparaient     <span style="color:#d7af00;">  ╰──╴</span>         <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> leur examen.                                                               <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+
+  <span style="color:#8a8a8a;">Événement      </span>La gardienne ouvre la salle de lecture, alimentée par
+  <span style="color:#8a8a8a;">               </span>l'énergie solaire stockée.
+  <span style="color:#8a8a8a;">Taille réelle  </span>Clé ≈ 7 cm · porte-clés ≈ 4,5 cm
+  <span style="color:#8a8a8a;">Associée à     </span>Centrale solaire Cheikh Zayed<span style="color:#8a8a8a;"> (2013)</span>
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/centrale-nouakchott-2013</span>
+
+  <span style="font-weight:700;color:#afff00;">★ Garder dans mon carnet</span>
+    <span style="font-weight:700;color:#87d7d7;">curl -d carnet=ada https://votre-site/cle</span>
+    <span style="color:#8a8a8a;">(exemple : gardée dans 7 carnets)</span>
+
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="color:#d7af00;">◂ </span>précédente · Aile cartographe (2042) :
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/aile-cartographe-2042</span>
+  <span style="color:#d7af00;">▸ </span>Retour à la salle Énergie : <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/salle/energie</span></pre></section>
+<section id="piece-centrale"><header><h2>Fiche : la centrale (pièce documentée, avec source)</h2><code>GET /piece/centrale-nouakchott-2013</code><span><a href="ecrans/piece-centrale.txt">.txt</a> · <a href="ecrans/piece-centrale.ansi">.ansi</a></span></header><pre><span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span>  <span style="font-weight:700;color:#d7af00;">MÉMOIRES DE 2046</span><span style="color:#8a8a8a;">  ·  </span><span style="color:#d7af00;">SALLE ÉNERGIE</span>                         <span style="color:#8a8a8a;">pièce 1 sur 4</span>  <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+<span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span> <span style="color:#d7af00;">2013</span><span style="color:#8a8a8a;"> · Nouakchott, Mauritanie</span>                      <span style="color:#5faf87;">[histoire documentée]</span>   <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> <span style="font-weight:700;color:#d7af00;">La centrale solaire Cheikh Zayed</span>                                           <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">├────────────────────────────────────────────────────────────────────────────┤</span>
+<span style="color:#d7af00;">│</span> En 2013, la centrale solaire Cheikh Zayed est inaugurée à Nouakchott :     <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> 15 MW de panneaux alignés face au soleil.                                  <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span>                                                                            <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> Sa maquette montre le geste le plus simple de l'énergie solaire :          <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> transformer la lumière du jour en électricité.                             <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span>                                                                            <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> C'est l'origine bien réelle de l'histoire que raconte la clé de 2046.      <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+
+  <span style="color:#8a8a8a;">Événement      </span>Inauguration de la centrale solaire Cheikh Zayed, d'une
+  <span style="color:#8a8a8a;">               </span>puissance de 15 MW.
+  <span style="color:#8a8a8a;">Taille réelle  </span>Maquette d'exposition ≈ 90 cm de large
+  <span style="color:#8a8a8a;">Note           </span>La date désigne l'inauguration de cette centrale.
+  <span style="color:#8a8a8a;">Source         </span>Masdar
+                 <span style="color:#8a8a8a;">Africa's Largest Solar PV Plant in Mauritania Launched</span>
+                 <span style="font-weight:700;color:#87d7d7;">https://masdar.ae/en/news/newsroom/masdar-launches-</span>
+                 <span style="font-weight:700;color:#87d7d7;">africa8217s-largest-solar-pv-plant-in-mauritania</span>
+  <span style="color:#8a8a8a;">Associée à     </span>Clé de la salle de lecture<span style="color:#8a8a8a;"> (2046)</span>
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/cle-salle-de-lecture-2046</span>
+
+  <span style="font-weight:700;color:#afff00;">★ Garder dans mon carnet</span>
+    <span style="font-weight:700;color:#87d7d7;">curl -d carnet=ada https://votre-site/piece/centrale-nouakchott-2013</span>
+    <span style="color:#8a8a8a;">(exemple : gardée dans 7 carnets)</span>
+
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="color:#d7af00;">▸ </span>suivante · Aile de Solar Impulse 2 (2016) :
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/solar-impulse-2-2016</span>
+  <span style="color:#d7af00;">▸ </span>Retour à la salle Énergie : <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/salle/energie</span></pre></section>
+<section id="souvenir"><header><h2>Souvenir de 2046 (écran fixe)</h2><code>GET /souvenir</code><span><a href="ecrans/souvenir.txt">.txt</a> · <a href="ecrans/souvenir.ansi">.ansi</a></span></header><pre><span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span>  <span style="font-weight:700;color:#d7af00;">MÉMOIRES DE 2046</span><span style="color:#8a8a8a;">  ·  </span><span style="color:#d7af00;">SOUVENIR DE 2046</span>                         <span style="color:#8a8a8a;">Nouakchott</span>  <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+
+  <span style="font-weight:700;color:#d7af00;">LA LUMIÈRE EST RESTÉE</span>  <span style="color:#af87ff;">[scénario imaginé]</span>
+
+                <span style="color:#d7af00;">① panneaux de l'auvent</span>
+              <span style="color:#8787ff;">▗▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▖</span>
+              <span style="color:#8787ff;">▐▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▌</span>
+                <span style="color:#8a8a8a;">┃</span>                                  <span style="color:#8a8a8a;">┃</span>      <span style="color:#d7af00;">③ lampes</span>
+  <span style="color:#d7af00;">┌───────────┐</span> <span style="color:#8a8a8a;">┃</span>                                  <span style="color:#8a8a8a;">┃</span>          <span style="color:#8a8a8a;">╷  ╷</span>
+  <span style="color:#d7af00;">│  ② local  │</span> <span style="color:#8a8a8a;">┃</span>            <span style="color:#8a8a8a;">╭────╮</span>                <span style="color:#8a8a8a;">┃</span>    <span style="color:#d7af00;">┌────────────────┐</span>
+  <span style="color:#d7af00;">│ technique │</span> <span style="color:#8a8a8a;">┃</span>            <span style="font-weight:700;color:#5faf87;">│████│</span>                <span style="color:#8a8a8a;">┃</span>    <span style="color:#d7af00;">│ ░◉░  ░◉░  ░◉░  │</span>
+  <span style="color:#d7af00;">│▐▓▓▓▓▌ pile│</span> <span style="color:#8a8a8a;">┃</span>            <span style="font-weight:700;color:#5faf87;">│████│</span>                <span style="color:#8a8a8a;">┃</span>    <span style="color:#d7af00;">│ ░░░  ░░░  ░░░  │</span>
+  <span style="color:#d7af00;">└───────────┘</span> <span style="color:#8a8a8a;">┃</span>            <span style="font-weight:700;color:#5faf87;">│████│</span>                <span style="color:#8a8a8a;">┃</span>    <span style="color:#d7af00;">└────────────────┘</span>
+  <span style="color:#8a8a8a;">▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔</span>
+                          <span style="color:#d7af00;">la lumière est restée</span>
+
+  <span style="color:#d7af00;">« Ce soir-là, j'ai rouvert la salle. Demain, ils avaient un examen. »</span>
+  <span style="color:#8a8a8a;">— La gardienne · Récit imaginé</span>
+
+  <span style="font-weight:700;color:#d7af00;">LE TRAJET DE L'ÉNERGIE</span>  <span style="color:#8a8a8a;">trois repères</span>
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="color:#d7af00;">①</span> <span style="font-weight:700;color:#d7af00;">Panneaux de l'auvent</span>
+    Pendant la journée, ils transforment le soleil en électricité.
+    <span style="color:#8a8a8a;">│</span>
+  <span style="color:#d7af00;">②</span> <span style="font-weight:700;color:#d7af00;">Local technique</span>
+    Elle garde l'énergie du jour pour la soirée. Le schéma montre son
+    chemin.
+    <span style="color:#8a8a8a;">│</span>
+  <span style="color:#d7af00;">③</span> <span style="font-weight:700;color:#d7af00;">Lampes</span>
+    Quand le courant du quartier s'arrête, la salle de lecture reste
+    allumée.
+
+  <span style="color:#8a8a8a;">Vous avez suivi l'énergie jusqu'aux cahiers. Reste la décision.</span>
+
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="color:#d7af00;">▸ </span>Garder ce souvenir dans mon carnet :
+    <span style="font-weight:700;color:#87d7d7;">curl -d carnet=ada https://votre-site/cle</span>
+  <span style="color:#d7af00;">▸ </span>Revoir l'animation : <span style="font-weight:700;color:#87d7d7;">curl -sNL https://votre-site/souvenir/animation</span></pre></section>
+<section id="animation-1"><header><h2>Animation : trame 1</h2><code>GET /souvenir/animation</code><span><a href="ecrans/animation-1.txt">.txt</a> · <a href="ecrans/animation-1.ansi">.ansi</a></span></header><pre>  <span style="color:#8a8a8a;">TRAME 1 · t = 0 s · le croquis</span>
+                <span style="color:#8a8a8a;">① panneaux de l'auvent</span>
+              <span style="color:#8a8a8a;">▗▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▖</span>
+              <span style="color:#8a8a8a;">▐░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░▌</span>
+                <span style="color:#8a8a8a;">┃</span>                                  <span style="color:#8a8a8a;">┃</span>      <span style="color:#8a8a8a;">③ lampes</span>
+  <span style="color:#8a8a8a;">┌───────────┐</span> <span style="color:#8a8a8a;">┃</span>                                  <span style="color:#8a8a8a;">┃</span>          <span style="color:#8a8a8a;">╷  ╷</span>
+  <span style="color:#8a8a8a;">│  ② local  │</span> <span style="color:#8a8a8a;">┃</span>            <span style="color:#8a8a8a;">╭────╮</span>                <span style="color:#8a8a8a;">┃</span>    <span style="color:#8a8a8a;">┌────────────────┐</span>
+  <span style="color:#8a8a8a;">│ technique │</span> <span style="color:#8a8a8a;">┃</span>            <span style="color:#8a8a8a;">│    │</span>                <span style="color:#8a8a8a;">┃</span>    <span style="color:#8a8a8a;">│  ·    ·    ·   │</span>
+  <span style="color:#8a8a8a;">│(batterie) │</span> <span style="color:#8a8a8a;">┃</span>            <span style="color:#8a8a8a;">│    │</span>                <span style="color:#8a8a8a;">┃</span>    <span style="color:#8a8a8a;">│                │</span>
+  <span style="color:#8a8a8a;">└───────────┘</span> <span style="color:#8a8a8a;">┃</span>            <span style="color:#8a8a8a;">│    │</span>                <span style="color:#8a8a8a;">┃</span>    <span style="color:#8a8a8a;">└────────────────┘</span>
+  <span style="color:#8a8a8a;">········································································</span>
+                          <span style="color:#8a8a8a;">le crayon s'arrête</span></pre></section>
+<section id="animation-2"><header><h2>Animation : trame 2</h2><code>GET /souvenir/animation</code><span><a href="ecrans/animation-2.txt">.txt</a> · <a href="ecrans/animation-2.ansi">.ansi</a></span></header><pre>  <span style="color:#8a8a8a;">TRAME 2 · t = 4 s · la lumière monte</span>
+                <span style="color:#d7af00;">① panneaux de l'auvent</span>
+              <span style="color:#8787ff;">▗▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▖</span>
+              <span style="color:#8787ff;">▐▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▌</span>
+                <span style="color:#8a8a8a;">┃</span>                                  <span style="color:#8a8a8a;">┃</span>      <span style="color:#d7af00;">③ lampes</span>
+  <span style="color:#d7af00;">┌───────────┐</span> <span style="color:#8a8a8a;">┃</span>                                  <span style="color:#8a8a8a;">┃</span>          <span style="color:#8a8a8a;">╷  ╷</span>
+  <span style="color:#d7af00;">│  ② local  │</span> <span style="color:#8a8a8a;">┃</span>            <span style="color:#8a8a8a;">╭────╮</span>                <span style="color:#8a8a8a;">┃</span>    <span style="color:#d7af00;">┌────────────────┐</span>
+  <span style="color:#d7af00;">│ technique │</span> <span style="color:#8a8a8a;">┃</span>            <span style="font-weight:700;color:#5faf87;">│████│</span>                <span style="color:#8a8a8a;">┃</span>    <span style="color:#d7af00;">│ ░◉░  ░◉░  ░◉░  │</span>
+  <span style="color:#d7af00;">│▐▓▓▓▓▌ pile│</span> <span style="color:#8a8a8a;">┃</span>            <span style="font-weight:700;color:#5faf87;">│████│</span>                <span style="color:#8a8a8a;">┃</span>    <span style="color:#d7af00;">│ ░░░  ░░░  ░░░  │</span>
+  <span style="color:#d7af00;">└───────────┘</span> <span style="color:#8a8a8a;">┃</span>            <span style="font-weight:700;color:#5faf87;">│████│</span>                <span style="color:#8a8a8a;">┃</span>    <span style="color:#d7af00;">└────────────────┘</span>
+  <span style="color:#8a8a8a;">▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔</span>
+                          <span style="color:#d7af00;">la lumière est restée</span></pre></section>
+<section id="animation-3"><header><h2>Animation : trame 3 (fin)</h2><code>GET /souvenir/animation</code><span><a href="ecrans/animation-3.txt">.txt</a> · <a href="ecrans/animation-3.ansi">.ansi</a></span></header><pre>  <span style="color:#8a8a8a;">TRAME 3 · t = 8 s · fin (= écran fixe /souvenir)</span>
+                <span style="color:#d7af00;">① panneaux de l'auvent</span>
+              <span style="color:#8787ff;">▗▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▖</span>
+              <span style="color:#8787ff;">▐▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▌</span>
+                <span style="color:#8a8a8a;">┃</span>                                  <span style="color:#8a8a8a;">┃</span>      <span style="color:#d7af00;">③ lampes</span>
+  <span style="color:#d7af00;">┌───────────┐</span> <span style="color:#8a8a8a;">┃</span>                                  <span style="color:#8a8a8a;">┃</span>          <span style="color:#8a8a8a;">╷  ╷</span>
+  <span style="color:#d7af00;">│  ② local  │</span> <span style="color:#8a8a8a;">┃</span>            <span style="color:#8a8a8a;">╭────╮</span>                <span style="color:#8a8a8a;">┃</span>    <span style="color:#d7af00;">┌────────────────┐</span>
+  <span style="color:#d7af00;">│ technique │</span> <span style="color:#8a8a8a;">┃</span>            <span style="font-weight:700;color:#5faf87;">│████│</span>                <span style="color:#8a8a8a;">┃</span>    <span style="color:#d7af00;">│ ░◉░  ░◉░  ░◉░  │</span>
+  <span style="color:#d7af00;">│▐▓▓▓▓▌ pile│</span> <span style="color:#8a8a8a;">┃</span>            <span style="font-weight:700;color:#5faf87;">│████│</span>                <span style="color:#8a8a8a;">┃</span>    <span style="color:#d7af00;">│ ░░░  ░░░  ░░░  │</span>
+  <span style="color:#d7af00;">└───────────┘</span> <span style="color:#8a8a8a;">┃</span>            <span style="font-weight:700;color:#5faf87;">│████│</span>                <span style="color:#8a8a8a;">┃</span>    <span style="color:#d7af00;">└────────────────┘</span>
+  <span style="color:#8a8a8a;">▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔</span>
+                          <span style="color:#d7af00;">la lumière est restée</span></pre></section>
+<section id="visite-1"><header><h2>Visite · étape 1</h2><code>GET /visite/1</code><span><a href="ecrans/visite-1.txt">.txt</a> · <a href="ecrans/visite-1.ansi">.ansi</a></span></header><pre><span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span>  <span style="font-weight:700;color:#d7af00;">MÉMOIRES DE 2046</span><span style="color:#8a8a8a;">  ·  </span><span style="color:#d7af00;">VISITE GUIDÉE</span>                         <span style="color:#8a8a8a;">étape 1 sur 4</span>  <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+
+  <span style="color:#8a8a8a;">Sur les traces de la clé</span>
+  <span style="font-weight:700;color:#afff00;">●</span><span style="color:#8a8a8a;">──</span><span style="color:#8a8a8a;">○</span><span style="color:#8a8a8a;">──</span><span style="color:#8a8a8a;">○</span><span style="color:#8a8a8a;">──</span><span style="color:#8a8a8a;">○</span>  <span style="color:#8a8a8a;">1/4</span>
+
+  <span style="font-weight:700;color:#d7af00;">RENCONTRER LA GARDIENNE</span>
+  Nouakchott, 2046  <span style="color:#af87ff;">[scénario imaginé]</span>
+  <span style="color:#8a8a8a;">La gardienne, la main sur la serrure de la salle de lecture.</span>
+
+  <span style="color:#d7af00;">▍ </span>Nouakchott, 2046. Au fond de la cour d'une école, une porte verte,
+  <span style="color:#d7af00;">  </span>patinée par les années.
+  <span style="color:#d7af00;">▍ </span>Voici la gardienne, dans sa melhafa indigo.
+  <span style="color:#d7af00;">▍ </span>Dans sa main, une clé : celle de la salle de lecture.
+  <span style="color:#d7af00;">▍ </span>« Quand le courant s'arrête dans le quartier, la salle reste
+  <span style="color:#d7af00;">  </span>allumée », nous dit-elle.
+  <span style="color:#d7af00;">▍ </span>Cette clé, elle ne la quitte jamais : c'est une promesse faite aux
+  <span style="color:#d7af00;">  </span>élèves.
+
+  <span style="color:#8a8a8a;">Récit imaginé : la gardienne et ses paroles appartiennent à la fiction.</span>
+
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="color:#d7af00;">▸ </span>étape 2 · Examiner la clé : <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/visite/2</span></pre></section>
+<section id="visite-2"><header><h2>Visite · étape 2</h2><code>GET /visite/2</code><span><a href="ecrans/visite-2.txt">.txt</a> · <a href="ecrans/visite-2.ansi">.ansi</a></span></header><pre><span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span>  <span style="font-weight:700;color:#d7af00;">MÉMOIRES DE 2046</span><span style="color:#8a8a8a;">  ·  </span><span style="color:#d7af00;">VISITE GUIDÉE</span>                         <span style="color:#8a8a8a;">étape 2 sur 4</span>  <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+
+  <span style="color:#8a8a8a;">Sur les traces de la clé</span>
+  <span style="color:#d7af00;">●</span><span style="color:#8a8a8a;">──</span><span style="font-weight:700;color:#afff00;">●</span><span style="color:#8a8a8a;">──</span><span style="color:#8a8a8a;">○</span><span style="color:#8a8a8a;">──</span><span style="color:#8a8a8a;">○</span>  <span style="color:#8a8a8a;">2/4</span>
+
+  <span style="font-weight:700;color:#d7af00;">EXAMINER LA CLÉ</span>
+  Nouakchott, 2046  <span style="color:#af87ff;">[scénario imaginé]</span>
+  <span style="color:#8a8a8a;">Clé de la salle de lecture · taille réelle ≈ 7 cm, porte-clés ≈ 4,5 cm.</span>
+
+  <span style="color:#d7af00;">▍ </span>Approchez-vous : du laiton usé, un anneau d'acier, un porte-clés
+  <span style="color:#d7af00;">  </span>d'ivoire fendillé.
+  <span style="color:#d7af00;">▍ </span>Elle ne mesure qu'environ sept centimètres.
+  <span style="color:#d7af00;">▍ </span>Chaque éraflure raconte un geste répété, soir après soir.
+  <span style="color:#d7af00;">▍ </span>Faites-la tourner sous la lumière : le laiton y garde la trace des
+  <span style="color:#d7af00;">  </span>mains.
+  <span style="color:#d7af00;">▍ </span>Pourquoi avons-nous rapporté cette clé de 2046 ? C'est la question qui
+  <span style="color:#d7af00;">  </span>guide cette visite.
+
+  <span style="color:#8a8a8a;">Récit imaginé : cette clé appartient à la fiction de 2046.</span>
+
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="color:#d7af00;">◂ </span>étape 1 · Rencontrer la gardienne : <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/visite/1</span>
+  <span style="color:#d7af00;">▸ </span>étape 3 · Découvrir la centrale de 2013 :
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/visite/3</span>
+  <span style="color:#d7af00;">▸ </span>Observer la clé en détail : <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/cle</span></pre></section>
+<section id="visite-3"><header><h2>Visite · étape 3</h2><code>GET /visite/3</code><span><a href="ecrans/visite-3.txt">.txt</a> · <a href="ecrans/visite-3.ansi">.ansi</a></span></header><pre><span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span>  <span style="font-weight:700;color:#d7af00;">MÉMOIRES DE 2046</span><span style="color:#8a8a8a;">  ·  </span><span style="color:#d7af00;">VISITE GUIDÉE</span>                         <span style="color:#8a8a8a;">étape 3 sur 4</span>  <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+
+  <span style="color:#8a8a8a;">Sur les traces de la clé</span>
+  <span style="color:#d7af00;">●</span><span style="color:#8a8a8a;">──</span><span style="color:#d7af00;">●</span><span style="color:#8a8a8a;">──</span><span style="font-weight:700;color:#afff00;">●</span><span style="color:#8a8a8a;">──</span><span style="color:#8a8a8a;">○</span>  <span style="color:#8a8a8a;">3/4</span>
+
+  <span style="font-weight:700;color:#d7af00;">DÉCOUVRIR LA CENTRALE DE 2013</span>
+  Nouakchott, 2013  <span style="color:#5faf87;">[histoire documentée]</span>
+  <span style="color:#8a8a8a;">Maquette de la centrale solaire Cheikh Zayed · ≈ 90 cm de large.</span>
+
+  <span style="color:#d7af00;">▍ </span>Remontons à 2013, toujours à Nouakchott.
+  <span style="color:#d7af00;">▍ </span>Cette année-là, la centrale solaire Cheikh Zayed est inaugurée.
+  <span style="color:#d7af00;">▍ </span>Elle aligne 15 MW de panneaux face au soleil.
+  <span style="color:#d7af00;">▍ </span>Sa maquette montre le geste le plus simple : transformer la lumière du
+  <span style="color:#d7af00;">  </span>jour en électricité.
+  <span style="color:#d7af00;">▍ </span>Ici, rien n'est imaginé : c'est l'origine bien réelle de l'histoire
+  <span style="color:#d7af00;">  </span>que raconte la clé.
+
+  <span style="color:#8a8a8a;">La date désigne l'inauguration de cette centrale.</span>
+
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="color:#d7af00;">◂ </span>étape 2 · Examiner la clé : <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/visite/2</span>
+  <span style="color:#d7af00;">▸ </span>étape 4 · Retrouver la salle éclairée en 2046 :
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/visite/4</span></pre></section>
+<section id="visite-4"><header><h2>Visite · étape 4</h2><code>GET /visite/4</code><span><a href="ecrans/visite-4.txt">.txt</a> · <a href="ecrans/visite-4.ansi">.ansi</a></span></header><pre><span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span>  <span style="font-weight:700;color:#d7af00;">MÉMOIRES DE 2046</span><span style="color:#8a8a8a;">  ·  </span><span style="color:#d7af00;">VISITE GUIDÉE</span>                         <span style="color:#8a8a8a;">étape 4 sur 4</span>  <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+
+  <span style="color:#8a8a8a;">Sur les traces de la clé</span>
+  <span style="color:#d7af00;">●</span><span style="color:#8a8a8a;">──</span><span style="color:#d7af00;">●</span><span style="color:#8a8a8a;">──</span><span style="color:#d7af00;">●</span><span style="color:#8a8a8a;">──</span><span style="font-weight:700;color:#afff00;">●</span>  <span style="color:#8a8a8a;">4/4</span>
+
+  <span style="font-weight:700;color:#d7af00;">RETROUVER LA SALLE ÉCLAIRÉE EN 2046</span>
+  Nouakchott, 2046  <span style="color:#af87ff;">[scénario imaginé]</span>
+  <span style="color:#8a8a8a;">La cour de l'école à la tombée du jour, fenêtres éclairées.</span>
+
+  <span style="color:#d7af00;">▍ </span>Retour en 2046, un soir de coupure.
+  <span style="color:#d7af00;">▍ </span>Dans la cour, les panneaux de l'auvent ont capté la lumière du jour ;
+  <span style="color:#d7af00;">  </span>une batterie l'a gardée.
+  <span style="color:#d7af00;">▍ </span>Derrière les fenêtres, la salle de lecture est allumée : des élèves
+  <span style="color:#d7af00;">  </span>préparent leur examen.
+  <span style="color:#d7af00;">▍ </span>« Ce soir-là, j'ai rouvert la salle. Demain, ils avaient un examen. »
+  <span style="color:#d7af00;">▍ </span>Nous avons rapporté cette clé pour ne pas oublier cette lumière.
+
+  <span style="color:#8a8a8a;">Scénario imaginé : cette soirée n'a pas eu lieu, c'est un futur</span>
+  <span style="color:#8a8a8a;">possible.</span>
+
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="color:#d7af00;">◂ </span>étape 3 · Découvrir la centrale de 2013 :
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/visite/3</span>
+  <span style="color:#d7af00;">▸ </span>Garder le souvenir : <span style="font-weight:700;color:#87d7d7;">curl -d carnet=ada https://votre-site/cle</span></pre></section>
+<section id="garder"><header><h2>Interaction : réponse 201</h2><code>POST /cle  (carnet=ada)</code><span><a href="ecrans/garder.txt">.txt</a> · <a href="ecrans/garder.ansi">.ansi</a></span></header><pre>
+  <span style="font-weight:700;color:#afff00;">✓ Gardé dans le carnet « ada »</span>
+    <span style="font-weight:700;color:#d7af00;">La clé de la salle de lecture</span><span style="color:#8a8a8a;"> · 2046 · Salle Énergie</span>
+
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  Votre carnet  2 pièces gardées
+  Cette pièce   gardée dans 7 carnets
+
+  <span style="color:#8a8a8a;">Relire   </span><span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/carnet/ada</span>
+  <span style="color:#8a8a8a;">Le web   </span><span style="font-weight:700;color:#87d7d7;">https://votre-site/carnet/ada</span>
+  <span style="color:#8a8a8a;">Retirer  </span><span style="font-weight:700;color:#87d7d7;">curl -d "carnet=ada&amp;action=retirer" https://votre-site/cle</span></pre></section>
+<section id="garder-deja"><header><h2>Interaction : déjà gardée (200)</h2><code>POST /cle  (carnet=ada)</code><span><a href="ecrans/garder-deja.txt">.txt</a> · <a href="ecrans/garder-deja.ansi">.ansi</a></span></header><pre>
+  <span style="font-weight:700;color:#afff00;">✓ Déjà dans le carnet « ada »</span><span style="color:#8a8a8a;">  (rien n'a changé)</span>
+    <span style="font-weight:700;color:#d7af00;">La clé de la salle de lecture</span><span style="color:#8a8a8a;"> · 2046</span>
+
+  <span style="color:#8a8a8a;">Relire</span>   <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/carnet/ada</span></pre></section>
+<section id="retirer"><header><h2>Interaction : retrait (200)</h2><code>POST /cle  (carnet=ada&action=retirer)</code><span><a href="ecrans/retirer.txt">.txt</a> · <a href="ecrans/retirer.ansi">.ansi</a></span></header><pre>
+  <span style="font-weight:700;color:#afff00;">✓ Retiré du carnet « ada »</span>
+    <span style="font-weight:700;color:#d7af00;">La clé de la salle de lecture</span><span style="color:#8a8a8a;"> · 2046</span>
+
+  <span style="color:#8a8a8a;">Votre carnet : 1 pièce gardée.</span>
+  <span style="color:#8a8a8a;">Relire</span>   <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/carnet/ada</span></pre></section>
+<section id="carnet"><header><h2>Carnet (l'effet de l'interaction)</h2><code>GET /carnet/ada</code><span><a href="ecrans/carnet.txt">.txt</a> · <a href="ecrans/carnet.ansi">.ansi</a></span></header><pre><span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span>  <span style="font-weight:700;color:#d7af00;">MÉMOIRES DE 2046</span><span style="color:#8a8a8a;">  ·  </span><span style="color:#d7af00;">CARNET « ada »</span>                     <span style="color:#8a8a8a;">2 pièces gardées</span>  <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+
+  <span style="font-weight:700;color:#afff00;">◆</span> <span style="font-weight:700;color:#d7af00;">La salle de lecture, 2046</span>  <span style="color:#af87ff;">[scénario imaginé]</span>
+    <span style="color:#8a8a8a;">Salle Énergie · Nouakchott, Mauritanie</span>
+    <span style="color:#d7af00;">« </span>Elle ouvre la salle même quand le courant s'arrête.<span style="color:#d7af00;"> »</span><span style="color:#8a8a8a;">  — votre réflexion</span>
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/cle-salle-de-lecture-2046</span>
+  <span style="font-weight:700;color:#afff00;">◆</span> <span style="font-weight:700;color:#d7af00;">Nouakchott, 2013</span>  <span style="color:#5faf87;">[histoire documentée]</span>
+    <span style="color:#8a8a8a;">Salle Énergie · Nouakchott, Mauritanie</span>
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/centrale-nouakchott-2013</span>
+
+  <span style="font-weight:700;color:#d7af00;">DOUBLE PAGE COMPLÈTE</span>
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="color:#5faf87;">2013 Nouakchott</span><span style="color:#8a8a8a;">  ←→  </span><span style="color:#af87ff;">2046 La salle de lecture</span>
+  <span style="color:#8a8a8a;">une réalisation documentée et le futur qu'elle rend possible</span>
+
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="color:#d7af00;">▸ </span>Voir ce carnet sur le web : <span style="font-weight:700;color:#87d7d7;">https://votre-site/carnet/ada</span>
+  <span style="color:#d7af00;">▸ </span>Garder une autre pièce :
+    <span style="font-weight:700;color:#87d7d7;">curl -d carnet=ada https://votre-site/piece/{slug}</span></pre></section>
+<section id="carnet-introuvable"><header><h2>Carnet inconnu (404)</h2><code>GET /carnet/zoe</code><span><a href="ecrans/carnet-introuvable.txt">.txt</a> · <a href="ecrans/carnet-introuvable.ansi">.ansi</a></span></header><pre>
+  <span style="font-weight:700;color:#ff5f5f;">✗ 404 · aucun carnet « zoe »</span><span style="color:#8a8a8a;">  (il naît à la première pièce gardée)</span>
+
+  <span style="color:#8a8a8a;">Le créer :</span> <span style="font-weight:700;color:#87d7d7;">curl -d carnet=zoe https://votre-site/cle</span></pre></section>
+<section id="erreur404"><header><h2>Erreur 404</h2><code>GET /piece/cle-2046</code><span><a href="ecrans/erreur404.txt">.txt</a> · <a href="ecrans/erreur404.ansi">.ansi</a></span></header><pre>
+  <span style="font-weight:700;color:#ff5f5f;">✗ 404 · pièce introuvable</span> : « cle-2046 »
+
+  <span style="color:#8a8a8a;">Vouliez-vous dire :</span>
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/cle-salle-de-lecture-2046</span>
+
+  <span style="color:#8a8a8a;">La liste des 12 pièces :</span> <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/chronologie</span></pre></section>
+<section id="erreur400"><header><h2>Erreur 400</h2><code>POST /cle  (carnet=Ada Lovelace!)</code><span><a href="ecrans/erreur400.txt">.txt</a> · <a href="ecrans/erreur400.ansi">.ansi</a></span></header><pre>
+  <span style="font-weight:700;color:#ff5f5f;">✗ 400 · nom de carnet invalide</span> : « Ada Lovelace! »
+
+  2 à 24 caractères : minuscules, chiffres et tirets (a-z, 0-9, -).
+  <span style="color:#8a8a8a;">Exemple :</span> <span style="font-weight:700;color:#87d7d7;">curl -d carnet=ada-l https://votre-site/cle</span></pre></section>
+<section id="erreur429"><header><h2>Erreur 429</h2><code>(trop de requêtes)</code><span><a href="ecrans/erreur429.txt">.txt</a> · <a href="ecrans/erreur429.ansi">.ansi</a></span></header><pre>
+  <span style="font-weight:700;color:#ff5f5f;">✗ 429 · trop de requêtes</span>
+  Patientez 12 secondes (en-tête Retry-After) puis relancez la commande.</pre></section>
+<section id="piece-solar-impulse-2-2016"><header><h2>Fiche : Aile de Solar Impulse 2 (2016)</h2><code>GET /piece/solar-impulse-2-2016</code><span><a href="ecrans/piece-solar-impulse-2-2016.txt">.txt</a> · <a href="ecrans/piece-solar-impulse-2-2016.ansi">.ansi</a></span></header><pre><span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span>  <span style="font-weight:700;color:#d7af00;">MÉMOIRES DE 2046</span><span style="color:#8a8a8a;">  ·  </span><span style="color:#d7af00;">SALLE ÉNERGIE</span>                         <span style="color:#8a8a8a;">pièce 2 sur 4</span>  <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+<span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span> <span style="color:#d7af00;">2016</span><span style="color:#8a8a8a;"> · Abu Dhabi (arrivée du tour du monde)</span>        <span style="color:#5faf87;">[histoire documentée]</span>   <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> <span style="font-weight:700;color:#d7af00;">Une aile de Solar Impulse 2</span>                                                <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">├────────────────────────────────────────────────────────────────────────────┤</span>
+<span style="color:#d7af00;">│</span> Entre mars 2015 et juillet 2016, l'avion Solar Impulse 2 fait le tour du   <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> monde par étapes, propulsé par le seul soleil.                             <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span>                                                                            <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> Ses ailes sont couvertes de cellules solaires : l'énergie captée le jour   <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> recharge des batteries qui prennent le relais la nuit.                     <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span>                                                                            <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> La section exposée ici est un fragment de cette aile, dont l'envergure     <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> atteint 72 m.                                                              <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+
+  <span style="color:#8a8a8a;">Événement      </span>Solar Impulse 2 achève son tour du monde solaire par étapes.
+  <span style="color:#8a8a8a;">Taille réelle  </span>Section d'aile ≈ 1,2 m (envergure réelle : 72 m)
+  <span style="color:#8a8a8a;">Note           </span>Arrivée à Abu Dhabi le 26 juillet 2016, après plus de 17
+  <span style="color:#8a8a8a;">               </span>mois et 16 escales.
+  <span style="color:#8a8a8a;">Source         </span>Fédération aéronautique internationale
+                 <span style="color:#8a8a8a;">Solar Impulse 2 completes first round-the-world solar flight</span>
+                 <span style="font-weight:700;color:#87d7d7;">https://www-2025.fai.org/news/done-solar-impulse-2-</span>
+                 <span style="font-weight:700;color:#87d7d7;">completes-first-round-world-solar-flight-and-writes-</span>
+                 <span style="font-weight:700;color:#87d7d7;">aviation-history</span>
+  <span style="color:#8a8a8a;">Associée à     </span>Aile cartographe<span style="color:#8a8a8a;"> (2042)</span>
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/aile-cartographe-2042</span>
+
+  <span style="font-weight:700;color:#afff00;">★ Garder dans mon carnet</span>
+    <span style="font-weight:700;color:#87d7d7;">curl -d carnet=ada https://votre-site/piece/solar-impulse-2-2016</span>
+    <span style="color:#8a8a8a;">(exemple : gardée dans 7 carnets)</span>
+
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="color:#d7af00;">◂ </span>précédente · Centrale solaire Cheikh Zayed (2013) :
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/centrale-nouakchott-2013</span>
+  <span style="color:#d7af00;">▸ </span>suivante · Aile cartographe (2042) :
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/aile-cartographe-2042</span>
+  <span style="color:#d7af00;">▸ </span>Retour à la salle Énergie : <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/salle/energie</span></pre></section>
+<section id="piece-aile-cartographe-2042"><header><h2>Fiche : Aile cartographe (2042)</h2><code>GET /piece/aile-cartographe-2042</code><span><a href="ecrans/piece-aile-cartographe-2042.txt">.txt</a> · <a href="ecrans/piece-aile-cartographe-2042.ansi">.ansi</a></span></header><pre><span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span>  <span style="font-weight:700;color:#d7af00;">MÉMOIRES DE 2046</span><span style="color:#8a8a8a;">  ·  </span><span style="color:#d7af00;">SALLE ÉNERGIE</span>                         <span style="color:#8a8a8a;">pièce 3 sur 4</span>  <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+<span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span> <span style="color:#d7af00;">2042</span><span style="color:#8a8a8a;"> · Vallée du fleuve, sud de la Mauritanie</span>         <span style="color:#af87ff;">[scénario imaginé]</span>   <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> <span style="font-weight:700;color:#d7af00;">L'aile cartographe</span>                                                         <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">├────────────────────────────────────────────────────────────────────────────┤</span>
+<span style="color:#d7af00;">│</span> Scénario imaginé : après une crue, un drone à aile solaire survole les     <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> pistes et signale celles qui sont encore praticables.                      <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span>                                                                            <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> L'énergie du jour lui donne des heures de vol ; ses cartes aident les      <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> équipes à choisir un itinéraire sûr.                                       <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span>                                                                            <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> Rien de tout cela n'existe encore : c'est un futur possible, inspiré de    <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> l'aile de 2016.                                                            <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+
+  <span style="color:#8a8a8a;">Événement      </span>Une aile solaire aide à cartographier les routes après une
+  <span style="color:#8a8a8a;">               </span>crue.
+  <span style="color:#8a8a8a;">Taille réelle  </span>Maquette imaginée ≈ 1,4 m d'envergure
+  <span style="color:#8a8a8a;">Associée à     </span>Aile de Solar Impulse 2<span style="color:#8a8a8a;"> (2016)</span>
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/solar-impulse-2-2016</span>
+
+  <span style="font-weight:700;color:#afff00;">★ Garder dans mon carnet</span>
+    <span style="font-weight:700;color:#87d7d7;">curl -d carnet=ada https://votre-site/piece/aile-cartographe-2042</span>
+    <span style="color:#8a8a8a;">(exemple : gardée dans 7 carnets)</span>
+
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="color:#d7af00;">◂ </span>précédente · Aile de Solar Impulse 2 (2016) :
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/solar-impulse-2-2016</span>
+  <span style="color:#d7af00;">▸ </span>suivante · Clé de la salle de lecture (2046) :
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/cle-salle-de-lecture-2046</span>
+  <span style="color:#d7af00;">▸ </span>Retour à la salle Énergie : <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/salle/energie</span></pre></section>
+<section id="piece-drones-medicaux-ghana-2019"><header><h2>Fiche : Drone de livraison médicale (2019)</h2><code>GET /piece/drones-medicaux-ghana-2019</code><span><a href="ecrans/piece-drones-medicaux-ghana-2019.txt">.txt</a> · <a href="ecrans/piece-drones-medicaux-ghana-2019.ansi">.ansi</a></span></header><pre><span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span>  <span style="font-weight:700;color:#d7af00;">MÉMOIRES DE 2046</span><span style="color:#8a8a8a;">  ·  </span><span style="color:#d7af00;">SALLE SANTÉ</span>                           <span style="color:#8a8a8a;">pièce 1 sur 4</span>  <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+<span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span> <span style="color:#d7af00;">2019</span><span style="color:#8a8a8a;"> · Omenako, Ghana</span>                              <span style="color:#5faf87;">[histoire documentée]</span>   <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> <span style="font-weight:700;color:#d7af00;">Des drones pour livrer des soins</span>                                           <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">├────────────────────────────────────────────────────────────────────────────┤</span>
+<span style="color:#d7af00;">│</span> En 2019, le Ghana lance un service qui livre des produits de santé par     <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> drones.                                                                    <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span>                                                                            <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> Quand la route est longue ou coupée, le ciel devient un chemin vers les    <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> centres de santé isolés.                                                   <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span>                                                                            <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> Le musée en garde l'idée : la distance ne doit plus décider de qui         <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> reçoit des soins.                                                          <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+
+  <span style="color:#8a8a8a;">Événement      </span>Lancement d'un service de livraison médicale par drones.
+  <span style="color:#8a8a8a;">Taille réelle  </span>Maquette d'exposition ≈ 60 cm d'envergure
+  <span style="color:#8a8a8a;">Note           </span>Lancement le 24 avril 2019 ; communiqué de l'OMS Afrique
+  <span style="color:#8a8a8a;">               </span>publié le 29 avril 2019.
+  <span style="color:#8a8a8a;">Source         </span>OMS Afrique
+                 <span style="color:#8a8a8a;">Le vice-président du Ghana lance le service de livraison par</span>
+                 <span style="color:#8a8a8a;">drones</span>
+                 <span style="font-weight:700;color:#87d7d7;">https://www.afro.who.int/countries/ghana/news/his-</span>
+                 <span style="font-weight:700;color:#87d7d7;">excellency-vice-president-republic-ghana-launches-ghanas-</span>
+                 <span style="font-weight:700;color:#87d7d7;">drone-delivery-service</span>
+  <span style="color:#8a8a8a;">Associée à     </span>Colis médical<span style="color:#8a8a8a;"> (2035)</span>
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/colis-oued-2035</span>
+
+  <span style="font-weight:700;color:#afff00;">★ Garder dans mon carnet</span>
+    <span style="font-weight:700;color:#87d7d7;">curl -d carnet=ada https://votre-site/piece/drones-medicaux-ghana-2019</span>
+    <span style="color:#8a8a8a;">(exemple : gardée dans 7 carnets)</span>
+
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="color:#d7af00;">▸ </span>suivante · Flacon de vaccin RTS,S (2021) :
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/vaccin-rts-s-2021</span>
+  <span style="color:#d7af00;">▸ </span>Retour à la salle Santé : <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/salle/sante</span></pre></section>
+<section id="piece-vaccin-rts-s-2021"><header><h2>Fiche : Flacon de vaccin RTS,S (2021)</h2><code>GET /piece/vaccin-rts-s-2021</code><span><a href="ecrans/piece-vaccin-rts-s-2021.txt">.txt</a> · <a href="ecrans/piece-vaccin-rts-s-2021.ansi">.ansi</a></span></header><pre><span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span>  <span style="font-weight:700;color:#d7af00;">MÉMOIRES DE 2046</span><span style="color:#8a8a8a;">  ·  </span><span style="color:#d7af00;">SALLE SANTÉ</span>                           <span style="color:#8a8a8a;">pièce 2 sur 4</span>  <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+<span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span> <span style="color:#d7af00;">2021</span><span style="color:#8a8a8a;"> · Genève, siège de l'OMS</span>                      <span style="color:#5faf87;">[histoire documentée]</span>   <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> <span style="font-weight:700;color:#d7af00;">Le vaccin antipaludique RTS,S</span>                                              <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">├────────────────────────────────────────────────────────────────────────────┤</span>
+<span style="color:#d7af00;">│</span> En octobre 2021, l'OMS recommande le vaccin RTS,S contre le paludisme      <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> pour les enfants des zones où la maladie circule le plus.                  <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span>                                                                            <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> Un simple flacon, conservé au froid, contribue à protéger un enfant        <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> d'une maladie qui touche encore de nombreuses familles.                    <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span>                                                                            <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> Elle fait suite à un programme pilote mené au Ghana, au Kenya et au        <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> Malawi, et ouvre la voie à une utilisation plus large du vaccin.           <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+
+  <span style="color:#8a8a8a;">Événement      </span>Recommandation de l'OMS concernant le vaccin antipaludique
+  <span style="color:#8a8a8a;">               </span>RTS,S pour les enfants dans les zones concernées.
+  <span style="color:#8a8a8a;">Taille réelle  </span>Flacon d'exposition ≈ 5 cm
+  <span style="color:#8a8a8a;">Source         </span>Organisation mondiale de la santé
+                 <span style="color:#8a8a8a;">WHO recommends groundbreaking malaria vaccine for children</span>
+                 <span style="color:#8a8a8a;">at risk</span>
+                 <span style="font-weight:700;color:#87d7d7;">https://www.who.int/news/item/06-10-2021-who-recommends-</span>
+                 <span style="font-weight:700;color:#87d7d7;">groundbreaking-malaria-vaccine-for-children-at-risk</span>
+  <span style="color:#8a8a8a;">Associée à     </span>Glacière connectée<span style="color:#8a8a8a;"> (2038)</span>
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/alerte-glaciere-2038</span>
+
+  <span style="font-weight:700;color:#afff00;">★ Garder dans mon carnet</span>
+    <span style="font-weight:700;color:#87d7d7;">curl -d carnet=ada https://votre-site/piece/vaccin-rts-s-2021</span>
+    <span style="color:#8a8a8a;">(exemple : gardée dans 7 carnets)</span>
+
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="color:#d7af00;">◂ </span>précédente · Drone de livraison médicale (2019) :
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/drones-medicaux-ghana-2019</span>
+  <span style="color:#d7af00;">▸ </span>suivante · Colis médical (2035) :
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/colis-oued-2035</span>
+  <span style="color:#d7af00;">▸ </span>Retour à la salle Santé : <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/salle/sante</span></pre></section>
+<section id="piece-colis-oued-2035"><header><h2>Fiche : Colis médical (2035)</h2><code>GET /piece/colis-oued-2035</code><span><a href="ecrans/piece-colis-oued-2035.txt">.txt</a> · <a href="ecrans/piece-colis-oued-2035.ansi">.ansi</a></span></header><pre><span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span>  <span style="font-weight:700;color:#d7af00;">MÉMOIRES DE 2046</span><span style="color:#8a8a8a;">  ·  </span><span style="color:#d7af00;">SALLE SANTÉ</span>                           <span style="color:#8a8a8a;">pièce 3 sur 4</span>  <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+<span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span> <span style="color:#d7af00;">2035</span><span style="color:#8a8a8a;"> · Un oued du sud de la Mauritanie</span>                <span style="color:#af87ff;">[scénario imaginé]</span>   <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> <span style="font-weight:700;color:#d7af00;">Le colis qui franchit l'oued</span>                                               <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">├────────────────────────────────────────────────────────────────────────────┤</span>
+<span style="color:#d7af00;">│</span> Scénario imaginé : après de fortes pluies, l'oued coupe la piste du        <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> dispensaire.                                                               <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span>                                                                            <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> Un câble léger et un petit chariot suffisent à faire passer le colis       <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> médical jusqu'à l'autre rive.                                              <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span>                                                                            <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> Une solution simple pour que la pluie n'arrête plus les soins.             <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+
+  <span style="color:#8a8a8a;">Événement      </span>Un colis médical franchit un oued après de fortes pluies.
+  <span style="color:#8a8a8a;">Taille réelle  </span>Colis ≈ 35 cm
+  <span style="color:#8a8a8a;">Associée à     </span>Drone de livraison médicale<span style="color:#8a8a8a;"> (2019)</span>
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/drones-medicaux-ghana-2019</span>
+
+  <span style="font-weight:700;color:#afff00;">★ Garder dans mon carnet</span>
+    <span style="font-weight:700;color:#87d7d7;">curl -d carnet=ada https://votre-site/piece/colis-oued-2035</span>
+    <span style="color:#8a8a8a;">(exemple : gardée dans 7 carnets)</span>
+
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="color:#d7af00;">◂ </span>précédente · Flacon de vaccin RTS,S (2021) :
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/vaccin-rts-s-2021</span>
+  <span style="color:#d7af00;">▸ </span>suivante · Glacière connectée (2038) :
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/alerte-glaciere-2038</span>
+  <span style="color:#d7af00;">▸ </span>Retour à la salle Santé : <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/salle/sante</span></pre></section>
+<section id="piece-alerte-glaciere-2038"><header><h2>Fiche : Glacière connectée (2038)</h2><code>GET /piece/alerte-glaciere-2038</code><span><a href="ecrans/piece-alerte-glaciere-2038.txt">.txt</a> · <a href="ecrans/piece-alerte-glaciere-2038.ansi">.ansi</a></span></header><pre><span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span>  <span style="font-weight:700;color:#d7af00;">MÉMOIRES DE 2046</span><span style="color:#8a8a8a;">  ·  </span><span style="color:#d7af00;">SALLE SANTÉ</span>                           <span style="color:#8a8a8a;">pièce 4 sur 4</span>  <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+<span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span> <span style="color:#d7af00;">2038</span><span style="color:#8a8a8a;"> · Trarza, Mauritanie</span>                             <span style="color:#af87ff;">[scénario imaginé]</span>   <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> <span style="font-weight:700;color:#d7af00;">L'alerte de la glacière</span>                                                    <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">├────────────────────────────────────────────────────────────────────────────┤</span>
+<span style="color:#d7af00;">│</span> Scénario imaginé : un capteur surveille la température d'une glacière de   <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> vaccins.                                                                   <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span>                                                                            <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> Quand elle monte trop, une alerte prévient l'équipe avant le départ de     <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> la tournée.                                                                <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span>                                                                            <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> Les doses sont vérifiées à temps, avant d'arriver jusqu'aux enfants.       <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+
+  <span style="color:#8a8a8a;">Événement      </span>Une alerte de température permet à une équipe de vérifier sa
+  <span style="color:#8a8a8a;">               </span>glacière avant une tournée de vaccination.
+  <span style="color:#8a8a8a;">Taille réelle  </span>Glacière ≈ 40 cm
+  <span style="color:#8a8a8a;">Associée à     </span>Flacon de vaccin RTS,S<span style="color:#8a8a8a;"> (2021)</span>
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/vaccin-rts-s-2021</span>
+
+  <span style="font-weight:700;color:#afff00;">★ Garder dans mon carnet</span>
+    <span style="font-weight:700;color:#87d7d7;">curl -d carnet=ada https://votre-site/piece/alerte-glaciere-2038</span>
+    <span style="color:#8a8a8a;">(exemple : gardée dans 7 carnets)</span>
+
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="color:#d7af00;">◂ </span>précédente · Colis médical (2035) :
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/colis-oued-2035</span>
+  <span style="color:#d7af00;">▸ </span>Retour à la salle Santé : <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/salle/sante</span></pre></section>
+<section id="piece-convention-handicap-2006"><header><h2>Fiche : Convention · article 21 (2006)</h2><code>GET /piece/convention-handicap-2006</code><span><a href="ecrans/piece-convention-handicap-2006.txt">.txt</a> · <a href="ecrans/piece-convention-handicap-2006.ansi">.ansi</a></span></header><pre><span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span>  <span style="font-weight:700;color:#d7af00;">MÉMOIRES DE 2046</span><span style="color:#8a8a8a;">  ·  </span><span style="color:#d7af00;">SALLE COMMUNICATION</span>                   <span style="color:#8a8a8a;">pièce 1 sur 4</span>  <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+<span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span> <span style="color:#d7af00;">2006</span><span style="color:#8a8a8a;"> · New York, Nations unies</span>                     <span style="color:#5faf87;">[histoire documentée]</span>   <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> <span style="font-weight:700;color:#d7af00;">La Convention relative aux droits des personnes handicapées</span>                <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">├────────────────────────────────────────────────────────────────────────────┤</span>
+<span style="color:#d7af00;">│</span> Adoptée en 2006 par les Nations unies, la Convention reconnaît les         <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> droits des personnes handicapées.                                          <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span>                                                                            <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> Son article 21 traite de l'accès à l'information : documents en braille,   <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> langue des signes, formats adaptés.                                        <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span>                                                                            <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> Le musée l'expose sous la forme d'un livre en braille : l'information      <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> doit pouvoir être lue par tous.                                            <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+
+  <span style="color:#8a8a8a;">Événement      </span>Adoption de la Convention relative aux droits des personnes
+  <span style="color:#8a8a8a;">               </span>handicapées ; son article 21 traite de l'accès à
+  <span style="color:#8a8a8a;">               </span>l'information.
+  <span style="color:#8a8a8a;">Taille réelle  </span>Livre d'exposition ≈ 30 cm
+  <span style="color:#8a8a8a;">Note           </span>Adoption le 13 décembre 2006, au siège des Nations unies à
+  <span style="color:#8a8a8a;">               </span>New York.
+  <span style="color:#8a8a8a;">Source         </span>Nations unies
+                 <span style="color:#8a8a8a;">Article 21 — Liberté d'expression et d'opinion et accès à</span>
+                 <span style="color:#8a8a8a;">l'information</span>
+                 <span style="font-weight:700;color:#87d7d7;">https://social.desa.un.org/issues/disability/crpd/article-</span>
+                 <span style="font-weight:700;color:#87d7d7;">21-freedom-of-expression-and-opinion-and-access-to-</span>
+                 <span style="font-weight:700;color:#87d7d7;">information</span>
+  <span style="color:#8a8a8a;">Associée à     </span>Billet tactile<span style="color:#8a8a8a;"> (2029)</span>
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/billet-tactile-2029</span>
+
+  <span style="font-weight:700;color:#afff00;">★ Garder dans mon carnet</span>
+    <span style="font-weight:700;color:#87d7d7;">curl -d carnet=ada https://votre-site/piece/convention-handicap-2006</span>
+    <span style="color:#8a8a8a;">(exemple : gardée dans 7 carnets)</span>
+
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="color:#d7af00;">▸ </span>suivante · Câble sous-marin ACE (2012) :
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/cable-ace-nouakchott-2012</span>
+  <span style="color:#d7af00;">▸ </span>Retour à la salle Communication :
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/salle/communication</span></pre></section>
+<section id="piece-cable-ace-nouakchott-2012"><header><h2>Fiche : Câble sous-marin ACE (2012)</h2><code>GET /piece/cable-ace-nouakchott-2012</code><span><a href="ecrans/piece-cable-ace-nouakchott-2012.txt">.txt</a> · <a href="ecrans/piece-cable-ace-nouakchott-2012.ansi">.ansi</a></span></header><pre><span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span>  <span style="font-weight:700;color:#d7af00;">MÉMOIRES DE 2046</span><span style="color:#8a8a8a;">  ·  </span><span style="color:#d7af00;">SALLE COMMUNICATION</span>                   <span style="color:#8a8a8a;">pièce 2 sur 4</span>  <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+<span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span> <span style="color:#d7af00;">2012</span><span style="color:#8a8a8a;"> · Nouakchott, Mauritanie</span>                      <span style="color:#5faf87;">[histoire documentée]</span>   <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> <span style="font-weight:700;color:#d7af00;">Le câble sous-marin ACE</span>                                                    <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">├────────────────────────────────────────────────────────────────────────────┤</span>
+<span style="color:#d7af00;">│</span> En 2012, la station du câble sous-marin ACE entre en service à             <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> Nouakchott.                                                                <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span>                                                                            <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> Posé au fond de l'Atlantique, le câble relie la côte ouest-africaine au    <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> reste du monde.                                                            <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span>                                                                            <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> Sa coupe montre les couches qui protègent les fibres optiques : acier,     <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> cuivre et plastique autour de fils très fins.                              <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+
+  <span style="color:#8a8a8a;">Événement      </span>Mise en service de la station du câble sous-marin ACE à
+  <span style="color:#8a8a8a;">               </span>Nouakchott.
+  <span style="color:#8a8a8a;">Taille réelle  </span>Tronçon d'exposition ≈ 40 cm (diamètre réel : quelques
+  <span style="color:#8a8a8a;">               </span>centimètres)
+  <span style="color:#8a8a8a;">Note           </span>Date : décembre 2012, d'après le rapport d'achèvement de la
+  <span style="color:#8a8a8a;">               </span>Banque mondiale (le câble ACE devient opérationnel en
+  <span style="color:#8a8a8a;">               </span>Mauritanie).
+  <span style="color:#8a8a8a;">Source         </span>Banque mondiale
+                 <span style="color:#8a8a8a;">Rapport d'achèvement WARCIP (Mauritanie, Togo) — câble ACE</span>
+                 <span style="color:#8a8a8a;">opérationnel en décembre 2012</span>
+                 <span style="font-weight:700;color:#87d7d7;">https://documents1.worldbank.org/curated/en/</span>
+                 <span style="font-weight:700;color:#87d7d7;">099915008262277976/pdf/BOSIB0ef45e1210300bb6f0e08fc7c02a45.</span>
+                 <span style="font-weight:700;color:#87d7d7;">pdf</span>
+  <span style="color:#8a8a8a;">Associée à     </span>Boîtier de bibliothèque<span style="color:#8a8a8a;"> (2032)</span>
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/bibliotheque-hors-ligne-2032</span>
+
+  <span style="font-weight:700;color:#afff00;">★ Garder dans mon carnet</span>
+    <span style="font-weight:700;color:#87d7d7;">curl -d carnet=ada https://votre-site/piece/cable-ace-nouakchott-2012</span>
+    <span style="color:#8a8a8a;">(exemple : gardée dans 7 carnets)</span>
+
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="color:#d7af00;">◂ </span>précédente · Convention · article 21 (2006) :
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/convention-handicap-2006</span>
+  <span style="color:#d7af00;">▸ </span>suivante · Billet tactile (2029) :
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/billet-tactile-2029</span>
+  <span style="color:#d7af00;">▸ </span>Retour à la salle Communication :
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/salle/communication</span></pre></section>
+<section id="piece-billet-tactile-2029"><header><h2>Fiche : Billet tactile (2029)</h2><code>GET /piece/billet-tactile-2029</code><span><a href="ecrans/piece-billet-tactile-2029.txt">.txt</a> · <a href="ecrans/piece-billet-tactile-2029.ansi">.ansi</a></span></header><pre><span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span>  <span style="font-weight:700;color:#d7af00;">MÉMOIRES DE 2046</span><span style="color:#8a8a8a;">  ·  </span><span style="color:#d7af00;">SALLE COMMUNICATION</span>                   <span style="color:#8a8a8a;">pièce 3 sur 4</span>  <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+<span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span> <span style="color:#d7af00;">2029</span><span style="color:#8a8a8a;"> · Nouakchott, Mauritanie</span>                         <span style="color:#af87ff;">[scénario imaginé]</span>   <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> <span style="font-weight:700;color:#d7af00;">Le billet tactile</span>                                                          <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">├────────────────────────────────────────────────────────────────────────────┤</span>
+<span style="color:#d7af00;">│</span> Scénario imaginé : un billet de musée porte des reliefs que les doigts     <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> reconnaissent.                                                             <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span>                                                                            <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> Posé sur un lecteur, il déclenche la description sonore de la pièce en     <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> hassaniya, la langue du quotidien en Mauritanie.                           <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span>                                                                            <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> Un seul billet, deux façons de découvrir la même exposition.               <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+
+  <span style="color:#8a8a8a;">Événement      </span>Un billet tactile donne accès à une description sonore en
+  <span style="color:#8a8a8a;">               </span>hassaniya.
+  <span style="color:#8a8a8a;">Taille réelle  </span>Billet ≈ 12 cm
+  <span style="color:#8a8a8a;">Associée à     </span>Convention · article 21<span style="color:#8a8a8a;"> (2006)</span>
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/convention-handicap-2006</span>
+
+  <span style="font-weight:700;color:#afff00;">★ Garder dans mon carnet</span>
+    <span style="font-weight:700;color:#87d7d7;">curl -d carnet=ada https://votre-site/piece/billet-tactile-2029</span>
+    <span style="color:#8a8a8a;">(exemple : gardée dans 7 carnets)</span>
+
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="color:#d7af00;">◂ </span>précédente · Câble sous-marin ACE (2012) :
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/cable-ace-nouakchott-2012</span>
+  <span style="color:#d7af00;">▸ </span>suivante · Boîtier de bibliothèque (2032) :
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/bibliotheque-hors-ligne-2032</span>
+  <span style="color:#d7af00;">▸ </span>Retour à la salle Communication :
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/salle/communication</span></pre></section>
+<section id="piece-bibliotheque-hors-ligne-2032"><header><h2>Fiche : Boîtier de bibliothèque (2032)</h2><code>GET /piece/bibliotheque-hors-ligne-2032</code><span><a href="ecrans/piece-bibliotheque-hors-ligne-2032.txt">.txt</a> · <a href="ecrans/piece-bibliotheque-hors-ligne-2032.ansi">.ansi</a></span></header><pre><span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span>  <span style="font-weight:700;color:#d7af00;">MÉMOIRES DE 2046</span><span style="color:#8a8a8a;">  ·  </span><span style="color:#d7af00;">SALLE COMMUNICATION</span>                   <span style="color:#8a8a8a;">pièce 4 sur 4</span>  <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+<span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span> <span style="color:#d7af00;">2032</span><span style="color:#8a8a8a;"> · Chinguetti, Mauritanie</span>                         <span style="color:#af87ff;">[scénario imaginé]</span>   <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> <span style="font-weight:700;color:#d7af00;">La bibliothèque hors ligne</span>                                                 <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">├────────────────────────────────────────────────────────────────────────────┤</span>
+<span style="color:#d7af00;">│</span> Scénario imaginé : une bibliothèque garde en mémoire un récit              <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> enregistré, sans aucune connexion.                                         <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span>                                                                            <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> Quand le réseau revient, le récit est transmis tout seul, sans que         <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> personne ait à tout recommencer.                                           <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span>                                                                            <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">│</span> La mémoire reste en lieu sûr, même quand la connexion s'arrête.            <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+
+  <span style="color:#8a8a8a;">Événement      </span>Une bibliothèque conserve un récit enregistré hors ligne et
+  <span style="color:#8a8a8a;">               </span>le transmet au retour du réseau.
+  <span style="color:#8a8a8a;">Taille réelle  </span>Boîtier ≈ 25 cm
+  <span style="color:#8a8a8a;">Associée à     </span>Câble sous-marin ACE<span style="color:#8a8a8a;"> (2012)</span>
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/cable-ace-nouakchott-2012</span>
+
+  <span style="font-weight:700;color:#afff00;">★ Garder dans mon carnet</span>
+    <span style="font-weight:700;color:#87d7d7;">curl -d carnet=ada https://votre-site/piece/bibliotheque-hors-ligne-2032</span>
+    <span style="color:#8a8a8a;">(exemple : gardée dans 7 carnets)</span>
+
+  <span style="color:#8a8a8a;">──────────────────────────────────────────────────────────────────────────</span>
+  <span style="color:#d7af00;">◂ </span>précédente · Billet tactile (2029) :
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/piece/billet-tactile-2029</span>
+  <span style="color:#d7af00;">▸ </span>Retour à la salle Communication :
+    <span style="font-weight:700;color:#87d7d7;">curl -sL https://votre-site/salle/communication</span></pre></section>
+<section id="souvenir-croquis"><header><h2>Souvenir : le croquis seul</h2><code>(trame de départ de l'animation)</code><span><a href="ecrans/souvenir-croquis.txt">.txt</a> · <a href="ecrans/souvenir-croquis.ansi">.ansi</a></span></header><pre><span style="color:#d7af00;">┌────────────────────────────────────────────────────────────────────────────┐</span>
+<span style="color:#d7af00;">│</span>  <span style="font-weight:700;color:#d7af00;">MÉMOIRES DE 2046</span><span style="color:#8a8a8a;">  ·  </span><span style="color:#d7af00;">SOUVENIR DE 2046</span>                         <span style="color:#8a8a8a;">Nouakchott</span>  <span style="color:#d7af00;">│</span>
+<span style="color:#d7af00;">└────────────────────────────────────────────────────────────────────────────┘</span>
+
+  <span style="font-weight:700;color:#d7af00;">LA LUMIÈRE EST RESTÉE</span>  <span style="color:#af87ff;">[scénario imaginé]</span>
+
+                <span style="color:#8a8a8a;">① panneaux de l'auvent</span>
+              <span style="color:#8a8a8a;">▗▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▖</span>
+              <span style="color:#8a8a8a;">▐░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░▌</span>
+                <span style="color:#8a8a8a;">┃</span>                                  <span style="color:#8a8a8a;">┃</span>      <span style="color:#8a8a8a;">③ lampes</span>
+  <span style="color:#8a8a8a;">┌───────────┐</span> <span style="color:#8a8a8a;">┃</span>                                  <span style="color:#8a8a8a;">┃</span>          <span style="color:#8a8a8a;">╷  ╷</span>
+  <span style="color:#8a8a8a;">│  ② local  │</span> <span style="color:#8a8a8a;">┃</span>            <span style="color:#8a8a8a;">╭────╮</span>                <span style="color:#8a8a8a;">┃</span>    <span style="color:#8a8a8a;">┌────────────────┐</span>
+  <span style="color:#8a8a8a;">│ technique │</span> <span style="color:#8a8a8a;">┃</span>            <span style="color:#8a8a8a;">│    │</span>                <span style="color:#8a8a8a;">┃</span>    <span style="color:#8a8a8a;">│  ·    ·    ·   │</span>
+  <span style="color:#8a8a8a;">│(batterie) │</span> <span style="color:#8a8a8a;">┃</span>            <span style="color:#8a8a8a;">│    │</span>                <span style="color:#8a8a8a;">┃</span>    <span style="color:#8a8a8a;">│                │</span>
+  <span style="color:#8a8a8a;">└───────────┘</span> <span style="color:#8a8a8a;">┃</span>            <span style="color:#8a8a8a;">│    │</span>                <span style="color:#8a8a8a;">┃</span>    <span style="color:#8a8a8a;">└────────────────┘</span>
+  <span style="color:#8a8a8a;">········································································</span>
+                          <span style="color:#8a8a8a;">le crayon s'arrête</span>
+
+  <span style="color:#8a8a8a;">Un souvenir incomplet. Le crayon s'arrête où la mémoire s'efface.</span></pre></section>
+</main></body></html>

@@ -1,0 +1,5 @@
+
+  [1;38;5;203m✗ 400 · nom de carnet invalide[0m : « Ada Lovelace! »
+
+  2 à 24 caractères : minuscules, chiffres et tirets (a-z, 0-9, -).
+  [38;5;245mExemple :[0m [1;38;5;116mcurl -d carnet=ada-l https://votre-site/cle[0m

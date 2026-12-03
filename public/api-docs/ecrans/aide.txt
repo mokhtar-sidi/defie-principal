@@ -1,0 +1,47 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  AIDE                           toutes les commandes  │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  LIRE
+  ──────────────────────────────────────────────────────────────────────────
+  # accueil
+  curl -sL https://votre-site/
+  # plan du musée
+  curl -sL https://votre-site/plan
+  # frise 2006 → 2046
+  curl -sL https://votre-site/chronologie
+  # filtrer par salle
+  curl -sL https://votre-site/chronologie?salle=sante
+  # energie · sante · communication
+  curl -sL https://votre-site/salle/{salle}
+  # fiche d'une pièce (12 pièces)
+  curl -sL https://votre-site/piece/{slug}
+  # raccourci : la clé de 2046
+  curl -sL https://votre-site/cle
+  # visite guidée, étape par étape
+  curl -sL https://votre-site/visite/{1..4}
+  # le souvenir de 2046
+  curl -sL https://votre-site/souvenir
+  # animation (8 s)
+  curl -sNL https://votre-site/souvenir/animation
+  # relire un carnet
+  curl -sL https://votre-site/carnet/{nom}
+
+  AGIR
+  ──────────────────────────────────────────────────────────────────────────
+  # garder dans le carnet « ada »
+  curl -d carnet=ada https://votre-site/cle
+  # retirer du carnet
+  curl -d "carnet=ada&action=retirer" https://votre-site/cle
+  # ajouter une réflexion (≤ 280)
+  curl -d "carnet=ada&reflexion=…" https://votre-site/cle
+
+  OPTIONS  (à ajouter à n'importe quelle adresse)
+  ──────────────────────────────────────────────────────────────────────────
+  ?couleur=0    sans couleurs (aucun code ANSI)
+  ?ascii=1      cadres et flèches en ASCII pur (+ - | > <)
+  ?format=text  forcer le texte, même depuis un navigateur
+  ?format=html  forcer la page web, même depuis curl
+
+  ──────────────────────────────────────────────────────────────────────────
+  ▸ Retour à l'accueil : curl -sL https://votre-site/

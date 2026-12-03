@@ -282,6 +282,7 @@ export default function SalleScreen({ slug }: { slug: SalleSlug }) {
 
         {/* ── précédent / suivant (titre de la pièce voisine) + cartel ── */}
         <div className={styles.dock}>
+          {(prevIdx !== null || nextIdx !== null) && (
           <nav className={styles.pager} aria-label="Pièces voisines">
             {prevIdx !== null ? (
               <button
@@ -296,9 +297,7 @@ export default function SalleScreen({ slug }: { slug: SalleSlug }) {
                 </span>
                 <span className={styles.pagerTitle}>{items[prevIdx].piece.titreCourt}</span>
               </button>
-            ) : (
-              <span className={styles.pagerGhost} aria-hidden="true" />
-            )}
+            ) : null}
             {nextIdx !== null ? (
               <button
                 type="button"
@@ -312,10 +311,9 @@ export default function SalleScreen({ slug }: { slug: SalleSlug }) {
                 </span>
                 <span className={styles.pagerTitle}>{items[nextIdx].piece.titreCourt}</span>
               </button>
-            ) : (
-              <span className={styles.pagerGhost} aria-hidden="true" />
-            )}
+            ) : null}
           </nav>
+          )}
 
           <section className={styles.cartelZone} aria-label="Pièce sélectionnée">
             <PieceCartel key={current.slug} piece={current} as="h2" compact className={styles.cartel}>

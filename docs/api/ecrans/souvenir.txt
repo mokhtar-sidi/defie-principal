@@ -1,0 +1,40 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SOUVENIR DE 2046                         Nouakchott  │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  LA LUMIÈRE EST RESTÉE  [scénario imaginé]
+
+                ① panneaux de l'auvent
+              ▗▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▖
+              ▐▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▌
+                ┃                                  ┃      ③ lampes
+  ┌───────────┐ ┃                                  ┃          ╷  ╷
+  │  ② local  │ ┃            ╭────╮                ┃    ┌────────────────┐
+  │ technique │ ┃            │████│                ┃    │ ░◉░  ░◉░  ░◉░  │
+  │▐▓▓▓▓▌ pile│ ┃            │████│                ┃    │ ░░░  ░░░  ░░░  │
+  └───────────┘ ┃            │████│                ┃    └────────────────┘
+  ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+                          la lumière est restée
+
+  « Ce soir-là, j'ai rouvert la salle. Demain, ils avaient un examen. »
+  — La gardienne · Récit imaginé
+
+  LE TRAJET DE L'ÉNERGIE  trois repères
+  ──────────────────────────────────────────────────────────────────────────
+  ① Panneaux de l'auvent
+    Pendant la journée, ils transforment le soleil en électricité.
+    │
+  ② Local technique
+    Elle garde l'énergie du jour pour la soirée. Le schéma montre son
+    chemin.
+    │
+  ③ Lampes
+    Quand le courant du quartier s'arrête, la salle de lecture reste
+    allumée.
+
+  Vous avez suivi l'énergie jusqu'aux cahiers. Reste la décision.
+
+  ──────────────────────────────────────────────────────────────────────────
+  ▸ Garder ce souvenir dans mon carnet :
+    curl -d carnet=ada https://votre-site/cle
+  ▸ Revoir l'animation : curl -sNL https://votre-site/souvenir/animation

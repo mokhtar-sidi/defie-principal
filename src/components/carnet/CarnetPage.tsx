@@ -2,12 +2,12 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
-import { Reveal } from "@/components/ui/Reveal";
 import { getPiece } from "@/data/collection";
 import { useCarnet } from "@/lib/carnet";
 import { useQuality } from "@/lib/quality";
 import { PageBlanche, PageVide } from "./CarnetVide";
 import { Livre } from "./Livre";
+import { MesureurPages } from "./MesureurPages";
 import { PageCarnet, PageSquelette, type Cote } from "./PageCarnet";
 import { Pagination } from "./Pagination";
 import { PanneauCollection, type LigneCollection } from "./PanneauCollection";
@@ -63,6 +63,7 @@ export default function CarnetPage() {
   const [cle, setCle] = useState<string | null>(lireCleDemandee);
   const [tourne, setTourne] = useState<Tourne | null>(null);
   const [retrait, setRetrait] = useState<Retrait | null>(null);
+  const [hauteurPage, setHauteurPage] = useState<number | undefined>(undefined);
   const [annonce, setAnnonce] = useState("");
   const [confirmation, setConfirmation] = useState("");
 
@@ -207,16 +208,22 @@ export default function CarnetPage() {
   const pret = carnet.ready;
   const vide = pret && doubles.length === 0;
 
-  const page = (cote: Cote, double: DoublePageCarnet, figee = false) => (
+  const page = (cote: Cote, double: DoublePageCarnet, figee = false, pourMesure = false) => (
     <PageCarnet
       cote={cote}
       double={double}
-      reflexion={carnet.reflexion(double.cle)}
+      reflexion={pourMesure ? "" : carnet.reflexion(double.cle)}
       onReflexion={(texte) => setReflexion(double.cle, texte)}
       onAjouter={ajouter}
       figee={figee}
     />
   );
+
+  // Livre ouvert : on mesure la plus haute des pages pour que le livre garde la même taille à chaque tourne-page
+  const mesure =
+    ouvert && pret && !vide ? (
+      <MesureurPages doubles={doubles} rendre={(cote, double) => page(cote, double, true, true)} onHauteur={setHauteurPage} />
+    ) : undefined;
 
   let livre;
   if (!pret) {
@@ -234,10 +241,20 @@ export default function CarnetPage() {
           recto: page(suivantSens ? "droite" : "gauche", tourne.de, true),
           verso: page(suivantSens ? "gauche" : "droite", tourne.vers, true),
         }}
+        hauteurPage={hauteurPage}
+        mesure={mesure}
       />
     );
   } else {
-    livre = <Livre cleEntree={ouvert ? undefined : courante.cle} gauche={page("gauche", courante)} droite={page("droite", courante)} />;
+    livre = (
+      <Livre
+        cleEntree={ouvert ? undefined : courante.cle}
+        gauche={page("gauche", courante)}
+        droite={page("droite", courante)}
+        hauteurPage={hauteurPage}
+        mesure={mesure}
+      />
+    );
   }
 
   return (
@@ -248,17 +265,17 @@ export default function CarnetPage() {
 
       <div className={styles.contenu}>
         <header className={styles.entete}>
-          <Reveal className={styles.titreBloc}>
+          <div className={styles.titreBloc}>
             <p className="eyebrow">Collection personnelle</p>
             <h1 className={styles.titre}>Mon carnet de visite</h1>
             <span className="rule" aria-hidden="true" />
-          </Reveal>
-          <Reveal delay={0.12} className={styles.noteBloc}>
+          </div>
+          <div className={styles.noteBloc}>
             <p className={styles.note}>
               <Icon name="info" size={20} />
               <span>Votre carnet reste sur cet appareil : rien n’est envoyé.</span>
             </p>
-          </Reveal>
+          </div>
         </header>
 
         <div className={styles.grille}>
@@ -287,7 +304,7 @@ export default function CarnetPage() {
             </div>
           )}
 
-          <Reveal delay={0.1} className={styles.zonePanneau}>
+          <div className={styles.zonePanneau}>
             <PanneauCollection
               pret={pret}
               lignes={lignes}
@@ -302,7 +319,7 @@ export default function CarnetPage() {
               onTelecharger={exporter}
               confirmation={confirmation}
             />
-          </Reveal>
+          </div>
         </div>
       </div>
 

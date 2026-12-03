@@ -1,0 +1,5 @@
+
+  ✓ Déjà dans le carnet « ada »  (rien n'a changé)
+    La clé de la salle de lecture · 2046
+
+  Relire   curl -sL https://votre-site/carnet/ada

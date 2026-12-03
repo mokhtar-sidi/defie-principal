@@ -21,6 +21,7 @@ from PIL import Image, ImageDraw
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+import ring as ringmod  # noqa: E402
 import segment as sg  # noqa: E402
 import textures as tx  # noqa: E402
 
@@ -30,6 +31,8 @@ OUT = ROOT / "public" / "key"
 
 KEY_THICKNESS_MM = 3.2
 TAG_THICKNESS_MM = 3.0
+RING_CENTER_HEIGHT_MM = 4.6      # hauteur du centre de l'anneau : le fil traverse alors les deux trous à mi-épaisseur
+RING_GAP_PX = (722.0, 133.0)     # bout du fil (le « cran » en haut à droite de l'anneau, sur la photo)
 
 
 def r2(a):
@@ -99,6 +102,17 @@ def main():
     # pas de la trame du lin sur la photo : ≈ 5,3 px → en mm
     t_linen["pitchMm"] = round(5.3 * mm_per_px, 3)
 
+    # pose 3D de l'anneau (repère du modèle : X droite, Y haut, Z vers le spectateur, mm)
+    pose = ringmod.solve_ring_pose(r["ring"], fy, mm_per_px, RING_CENTER_HEIGHT_MM, gap_px=RING_GAP_PX)
+    ring3d = {k: (np.round(v, 4).tolist() if isinstance(v, (list, np.ndarray)) else (round(v, 4) if isinstance(v, float) else v)) for k, v in pose.items()}
+    ka = ringmod.hole_axis(kh, fy, mm_per_px, KEY_THICKNESS_MM)
+    ta = ringmod.hole_axis(th, fy, mm_per_px, TAG_THICKNESS_MM)
+    pts = ringmod.ring_points(pose, 1440)
+    for name, ax_ in (("clé", ka), ("porte-clés", ta)):
+        dh = np.hypot(pts[:, 0] - ax_[0], pts[:, 2] - ax_[1])
+        i = int(dh.argmin())
+        print(f"   anneau × trou {name:10s} : écart horizontal {dh[i]:.2f} mm, hauteur du fil {pts[i, 1]:.2f} mm")
+
     sil = {
         "version": 1,
         "source": "/images/cle.jpg",
@@ -133,6 +147,7 @@ def main():
             "wireDiameterPx": r["ring"]["wireDiameterPx"],
             "bandPx": r["ring"]["bandPx"],
         },
+        "ring3d": ring3d,
         "textures": {"brass": t_brass, "ivory": t_ivory, "linen": t_linen},
         "focus": {
             "laiton": {"x": round(head_c[0] - hr * focus_pad, 1), "y": round(head_c[1] - hr * focus_pad, 1), "width": round(2 * hr * focus_pad, 1), "height": round(2 * hr * focus_pad, 1)},

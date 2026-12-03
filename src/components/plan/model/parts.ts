@@ -35,10 +35,12 @@ import {
   WING_V_OUT,
   hallWallPolygons,
   wingLink,
+  wingFar,
   wingLoop,
   wingWallU,
+  type Pt,
 } from "../layout";
-import { Drawing, box, circlePoints, cyl, prism, quad, tris, INK } from "./kit";
+import { Drawing, box, circlePoints, cyl, prism, quad, ribbonTris, tris, INK } from "./kit";
 
 export interface PlaceGeo {
   /** Coque translucide (teintée au survol). */
@@ -56,6 +58,24 @@ export interface PlaceGeo {
   solidEdges: THREE.BufferGeometry | null;
   /** Traits laiton posés sur les éléments opaques (cellules, croisillons) : toujours nets. */
   solidBrass: THREE.BufferGeometry | null;
+  /** Ruban de sélection au sol (vert vif sur liseré encre), visible seulement quand le lieu est sélectionné. */
+  ring: THREE.BufferGeometry | null;
+}
+
+const LIME = "#bef264";
+/** Ruban vert vif cerné d'un liseré encre, posé sur le socle autour d'un chemin (la règle d'or : sélection seulement). */
+function selectionRing(paths: { pts: readonly Pt[]; closed: boolean }[]): THREE.BufferGeometry {
+  const d = new Drawing();
+  const y = BASE_TOP + 0.016;
+  const ink: number[] = [];
+  const lime: number[] = [];
+  for (const { pts: p, closed } of paths) {
+    ink.push(...ribbonTris(p, 0.62, y, closed));
+    lime.push(...ribbonTris(p, 0.46, y + 0.008, closed));
+  }
+  d.solid(tris(ink), { color: INK, strength: 0, threshold: false });
+  d.solid(tris(lime), { color: LIME, strength: 0, threshold: false });
+  return d.faceGeometry()!;
 }
 
 const V3 = (x: number, y: number, z: number) => [x, y, z] as const;
@@ -227,6 +247,7 @@ export function buildWing(slug: SalleSlug, low: boolean): PlaceGeo {
     solid: so.faces,
     solidEdges: so.lines,
     solidBrass: linesOf(solidBrass),
+    ring: selectionRing([{ pts: wingFar(T + 0.26, HALL_OUT), closed: false }]),
   };
 }
 
@@ -299,7 +320,8 @@ export function buildHall(low: boolean): PlaceGeo {
   const so = finish(solid);
   // traits laiton = lignes de détail + contour des huisseries
   const brassGeo = mergeLines([linesOf(brass), portalLines.lineGeometry()]);
-  return { faces: s.faces, edges: s.lines, floor: f.faces, floorLines: f.lines, brass: brassGeo, indigo: null, solid: so.faces, solidEdges: so.lines, solidBrass: linesOf(solidBrass) };
+  const ringPts = circlePoints(HALL_OUT + 0.26, 0, low ? 48 : 96).map(([x, , z]) => [x, z] as Pt);
+  return { faces: s.faces, edges: s.lines, floor: f.faces, floorLines: f.lines, brass: brassGeo, indigo: null, solid: so.faces, solidEdges: so.lines, solidBrass: linesOf(solidBrass), ring: selectionRing([{ pts: ringPts, closed: true }]) };
 }
 
 function mergeLines(list: (THREE.BufferGeometry | null)[]): THREE.BufferGeometry | null {
@@ -321,21 +343,25 @@ export function buildPorch(low: boolean): PlaceGeo {
   const shell = new Drawing();
   const solid = new Drawing();
   const brass: Seg[] = [];
-  const indigo: Seg[] = [];
+  const solidBrass: Seg[] = [];
   const z0 = 4.6;
-  const zFace = PORCH_Z + 0.25;
+  const zFace = PORCH_Z + 0.25; // face avant de la façade
+  const zIn = PORCH_Z - 0.25; // face arrière de la façade
   const wallX = PORCH_HALF + T;
+  const SPRING = 1.85;
+  const FRONT_H = PORCH_H + 0.7;
 
+  // murs latéraux du sas
   for (const sgn of [-1, 1]) {
-    const x0 = sgn * PORCH_HALF;
-    const x1 = sgn * wallX;
+    const xa = sgn * PORCH_HALF;
+    const xb = sgn * wallX;
     shell.solid(
       prism(
         [
-          [Math.min(x0, x1), z0],
-          [Math.max(x0, x1), z0],
-          [Math.max(x0, x1), zFace],
-          [Math.min(x0, x1), zFace],
+          [Math.min(xa, xb), z0],
+          [Math.max(xa, xb), z0],
+          [Math.max(xa, xb), zFace],
+          [Math.min(xa, xb), zFace],
         ],
         SLAB,
         PORCH_H,
@@ -343,56 +369,63 @@ export function buildPorch(low: boolean): PlaceGeo {
       { threshold: 30 },
     );
   }
-  // toit plat du sas
+  // toit plat du sas (s'arrête derrière la façade, qui le dépasse en acrotère)
   shell.solid(
     prism(
       [
         [-wallX, 5.2],
         [wallX, 5.2],
-        [wallX, zFace],
-        [-wallX, zFace],
+        [wallX, zIn + 0.02],
+        [-wallX, zIn + 0.02],
       ],
       PORCH_H,
       PORCH_H + 0.14,
     ),
     { threshold: 30 },
   );
-  // façade percée d'un arc (huisserie laiton)
-  const front = portalBlock(wallX, PORCH_H + 0.14, ENTRY_HALF, 1.45, 0.5);
+  // façade percée d'un arc, cadre laiton
+  const front = portalBlock(wallX, FRONT_H, ENTRY_HALF, SPRING, zFace - zIn);
   front.translate(PORCH_Z, SLAB, 0);
   front.rotateY(-Math.PI / 2);
   shell.solid(front, { color: "#ead9a6", threshold: false, strength: 0.18 });
   const frontLines = new Drawing().edges(front, 30).lineGeometry();
 
-  // porte verte patinée : deux vantaux, imposte, poignées en laiton, seuil
-  const PG = MAQUETTE.porte;
-  const zD = PORCH_Z - 0.1;
+  // porte verte patinée : deux vantaux à panneaux, imposte en éventail, poignées en laiton, seuil
+  const zD = PORCH_Z - 0.06;
+  const zf = zD + 0.045;
+  const leafW = ENTRY_HALF - 0.04;
   for (const sgn of [-1, 1]) {
-    solid.solid(box(ENTRY_HALF - 0.04, 1.45, 0.08, [sgn * (ENTRY_HALF / 2 + 0.01), SLAB + 0.725, zD]), { color: PG, strength: 0.16 });
-    // croisillons du vantail
-    const cx = sgn * (ENTRY_HALF / 2 + 0.01);
-    const zf = zD + 0.045;
-    brass.push(V3(cx, SLAB + 0.05, zf), V3(cx, SLAB + 1.43, zf));
-    for (const y of [0.5, 0.97]) brass.push(V3(cx - ENTRY_HALF / 2 + 0.04, SLAB + y, zf), V3(cx + ENTRY_HALF / 2 - 0.04, SLAB + y, zf));
-    solid.solid(new THREE.SphereGeometry(0.06, 10, 8).translate(sgn * 0.14, SLAB + 0.95, zD + 0.1), { color: "#c79d48", threshold: false, strength: 0.3, smooth: true });
+    const cx = sgn * (leafW / 2 + 0.02);
+    solid.solid(box(leafW, SPRING, 0.08, [cx, SLAB + SPRING / 2, zD]), { color: MAQUETTE.porte, strength: 0.16 });
+    const rect = (xa: number, xb: number, ya: number, yb: number) => solidBrass.push(V3(xa, SLAB + ya, zf), V3(xb, SLAB + ya, zf), V3(xb, SLAB + ya, zf), V3(xb, SLAB + yb, zf), V3(xb, SLAB + yb, zf), V3(xa, SLAB + yb, zf), V3(xa, SLAB + yb, zf), V3(xa, SLAB + ya, zf));
+    const xa = cx - leafW / 2 + 0.12;
+    const xb = cx + leafW / 2 - 0.12;
+    rect(xa, xb, 0.14, 0.82);
+    rect(xa, xb, 0.98, SPRING - 0.12);
+    solid.solid(new THREE.SphereGeometry(0.065, 10, 8).translate(sgn * 0.17, SLAB + 1.0, zD + 0.09), { color: MAQUETTE.laiton, threshold: false, strength: 0.3, smooth: true });
   }
+  const R = ENTRY_HALF - 0.04;
   const trans = new THREE.Shape();
-  trans.moveTo(-ENTRY_HALF + 0.04, 0);
-  trans.absarc(0, 0, ENTRY_HALF - 0.04, Math.PI, 0, true);
+  trans.moveTo(-R, 0);
+  trans.absarc(0, 0, R, Math.PI, 0, true);
   trans.closePath();
-  const transGeo = new THREE.ShapeGeometry(trans, 20);
-  transGeo.translate(0, SLAB + 1.45, zD);
-  solid.solid(transGeo, { color: "#8fb9a6", strength: 0.1, twoSided: true });
-  brass.push(V3(0, SLAB + 1.45, zD + 0.01), V3(0, SLAB + 1.45 + ENTRY_HALF - 0.04, zD + 0.01));
-  solid.solid(box(ENTRY_HALF * 2 + 0.5, 0.05, 0.7, [0, SLAB + 0.025, PORCH_Z + 0.28]), { color: "#e4dcc6", strength: 0.1 });
+  const transGeo = new THREE.ShapeGeometry(trans, 24);
+  transGeo.translate(0, SLAB + SPRING, zD);
+  solid.solid(transGeo, { color: "#5f9a84", strength: 0.1, twoSided: true });
+  for (let k = 0; k <= 6; k++) {
+    const a = (k / 6) * Math.PI;
+    solidBrass.push(V3(0, SLAB + SPRING, zf), V3(R * Math.cos(a), SLAB + SPRING + R * Math.sin(a), zf));
+  }
+  solid.solid(box(ENTRY_HALF * 2 + 0.6, 0.05, 0.8, [0, SLAB + 0.025, PORCH_Z + 0.34]), { color: "#e4dcc6", strength: 0.1 });
 
-  // auvent de panneaux sur poteaux d'acier (comme dans la cour de la photographie)
+  // auvent de panneaux photovoltaïques sur poteaux d'acier (comme dans la cour de la photographie)
   const { half, zBack, zFront, yBack, yFront } = CANOPY;
   const rows = 2;
   const cols = 2;
   const pw = (half * 2) / cols;
   const pd = (zFront - zBack) / rows;
-  const tilt = Math.atan2(yBack - yFront, zFront - zBack);
+  const tilt = Math.atan2(yBack - yFront, zFront - zBack); // pente descendante vers le visiteur
+  const slope = Math.tan(tilt);
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
       const cx = -half + pw * (c + 0.5);
@@ -401,21 +434,22 @@ export function buildPorch(low: boolean): PlaceGeo {
       const g = new THREE.BoxGeometry(pw - 0.08, 0.07, pd - 0.08);
       g.rotateX(tilt);
       g.translate(cx, cy, cz);
-      solid.solid(g, { color: MAQUETTE.panneau, strength: 0.32 });
-      // cellules
+      solid.solid(g, { color: "#34377a", strength: 0.32 });
+      // cellules (traits laiton sur la face supérieure)
       const hx = (pw - 0.08) / 2;
       const hz = (pd - 0.08) / 2;
-      const yAt = (zz: number) => cy + Math.tan(-tilt) * 0 + (zz - cz) * Math.tan(tilt) + 0.04;
+      const yAt = (zz: number) => cy - (zz - cz) * slope + 0.04;
       for (let k = 1; k < 4; k++) {
         const x = cx - hx + (k * 2 * hx) / 4;
-        indigo.push(V3(x, yAt(cz - hz), cz - hz), V3(x, yAt(cz + hz), cz + hz));
+        solidBrass.push(V3(x, yAt(cz - hz), cz - hz), V3(x, yAt(cz + hz), cz + hz));
       }
-      const x0 = cx - hx;
-      const x1 = cx + hx;
-      indigo.push(V3(x0, yAt(cz), cz), V3(x1, yAt(cz), cz));
+      for (let k = 1; k < 3; k++) {
+        const zz = cz - hz + (k * 2 * hz) / 3;
+        solidBrass.push(V3(cx - hx, yAt(zz), zz), V3(cx + hx, yAt(zz), zz));
+      }
     }
   }
-  const postY = (yBack + yFront) / 2 - 0.05;
+  const beamY = (yBack + yFront) / 2 - 0.1;
   for (const sx of [-1, 1]) {
     for (const [pz, yTop] of [
       [zBack + 0.15, yBack - 0.07],
@@ -423,7 +457,7 @@ export function buildPorch(low: boolean): PlaceGeo {
     ] as const) {
       solid.solid(box(0.1, yTop - SLAB, 0.1, [sx * (half - 0.15), SLAB + (yTop - SLAB) / 2, pz]), { color: "#e4dcc6", strength: 0.12 });
     }
-    solid.solid(box(0.08, 0.1, zFront - zBack, [sx * (half - 0.15), postY - 0.0, (zFront + zBack) / 2], [tilt, 0, 0]), { color: "#e4dcc6", strength: 0.1, threshold: 30 });
+    solid.solid(box(0.08, 0.1, zFront - zBack, [sx * (half - 0.15), beamY, (zFront + zBack) / 2], [tilt, 0, 0]), { color: "#e4dcc6", strength: 0.1, threshold: 30 });
   }
   void low;
 
@@ -434,56 +468,63 @@ export function buildPorch(low: boolean): PlaceGeo {
     edges: s.lines,
     floor: null,
     floorLines: null,
-    brass: mergeLines([new Drawing().segments(brass).lineGeometry(), frontLines]),
-    indigo: new Drawing().segments(indigo).lineGeometry(),
+    brass: mergeLines([linesOf(brass), frontLines]),
+    indigo: null,
     solid: so.faces,
     solidEdges: so.lines,
+    solidBrass: linesOf(solidBrass),
+    ring: selectionRing([
+      {
+        pts: [
+          [-(wallX + 0.26), 4.9],
+          [-(wallX + 0.26), zFace + 0.26],
+          [wallX + 0.26, zFace + 0.26],
+          [wallX + 0.26, 4.9],
+        ],
+        closed: false,
+      },
+    ]),
   };
 }
 
 /* ───────────── site : socle de maquette, allée, arbres, jardinières, silhouettes ───────────── */
-export function buildSite(low: boolean): PlaceGeo & { figures: THREE.BufferGeometry; figureEdges: null } {
+export function buildSite(low: boolean): PlaceGeo {
   const solid = new Drawing();
   const lines: Seg[] = [];
 
-  // socle : plateau rond, bord en encre
+  // socle : plateau rond, bord à l'encre
   solid.solid(cyl(BASE_R, BASE_R + 0.06, 0.34, low ? 64 : 112, [0, BASE_TOP - 0.17, 0]), { color: "#e7e0cd", strength: 0.1, threshold: 30 });
   const yl = BASE_TOP + 0.006;
-  for (const r of [BASE_R - 0.7]) {
-    const pts = circlePoints(r, yl, 96);
-    for (let i = 0; i < pts.length; i++) lines.push(pts[i], pts[(i + 1) % pts.length]);
-  }
-  // allée d'accès : deux bordures + joints de dallage
-  const z1 = PORCH_Z + 0.9;
-  const z2 = BASE_R - 0.4;
-  for (const sx of [-2.3, 2.3]) lines.push(V3(sx, yl, z1 + 2.8), V3(sx * 1.35, yl, Math.sqrt(Math.max(BASE_R * BASE_R - (sx * 1.35) ** 2, 0)) - 0.4));
-  for (let z = z1 + 3.4; z < z2 - 0.4; z += 0.9) {
-    const w = 2.3 + ((z - (z1 + 2.8)) / (z2 - z1 - 2.8)) * 0.8;
+  const ring = circlePoints(BASE_R - 0.7, yl, 96);
+  for (let i = 0; i < ring.length; i++) lines.push(ring[i], ring[(i + 1) % ring.length]);
+
+  // allée d'accès : deux bordures qui s'évasent + joints de dallage
+  const z1 = PORCH_Z + 3.7;
+  const edgeZ = (x: number) => Math.sqrt(Math.max(BASE_R * BASE_R - x * x, 0)) - 0.5;
+  for (const sx of [-1, 1]) lines.push(V3(sx * 2.3, yl, z1), V3(sx * 3.1, yl, edgeZ(sx * 3.1)));
+  lines.push(V3(-2.3, yl, z1), V3(2.3, yl, z1));
+  for (let z = z1 + 0.9; z < edgeZ(3.1) - 0.2; z += 0.9) {
+    const w = 2.3 + ((z - z1) / (edgeZ(3.1) - z1)) * 0.8;
     lines.push(V3(-w, yl, z), V3(w, yl, z));
   }
-  // parvis
-  lines.push(V3(-2.3, yl, z1 + 2.8), V3(2.3, yl, z1 + 2.8));
 
-  // jardinières verdigris et leur acacia
+  // jardinières verdigris et leur acacia, de part et d'autre de la porte
   for (const p of PLANTERS) {
     solid.solid(box(p.w, 0.55, p.d, [p.x, BASE_TOP + 0.275, p.z]), { color: "#8fb9a6", strength: 0.18 });
     acacia(solid, p.x, BASE_TOP + 0.55, p.z, 1.1, low);
   }
-
   // arbres de la maquette
   for (const t of TREES) tree(solid, t.x, BASE_TOP, t.z, t.r, t.h, low);
 
-  // silhouettes de visiteurs : échelle humaine
-  const figs = new Drawing();
+  // silhouettes de visiteurs : échelle humaine, à l'encre
   for (const f of FIGURES) {
-    const body = cyl(0.2 * f.s, 0.24 * f.s, 1.1 * f.s, 10, [f.x, BASE_TOP + 0.55 * f.s + 0.02, f.z]);
-    const head = new THREE.SphereGeometry(0.17 * f.s, 12, 8).translate(f.x, BASE_TOP + 1.3 * f.s + 0.02, f.z);
-    figs.solid(body, { color: INK, threshold: false, strength: 0.1, smooth: true });
-    figs.solid(head, { color: INK, threshold: false, strength: 0.1, smooth: true });
+    const body = cyl(0.17 * f.s, 0.23 * f.s, 1.1 * f.s, 10, [f.x, BASE_TOP + SLAB + 0.55 * f.s, f.z]);
+    const head = new THREE.SphereGeometry(0.15 * f.s, 12, 8).translate(f.x, BASE_TOP + SLAB + 1.28 * f.s, f.z);
+    solid.solid(body, { color: FIGURE, threshold: false, strength: 0.3, smooth: true });
+    solid.solid(head, { color: FIGURE, threshold: false, strength: 0.3, smooth: true });
   }
 
   const so = finish(solid);
-  const fg = finish(figs);
   return {
     faces: null,
     edges: null,
@@ -492,20 +533,21 @@ export function buildSite(low: boolean): PlaceGeo & { figures: THREE.BufferGeome
     brass: null,
     indigo: null,
     solid: so.faces,
-    solidEdges: mergeLines([so.lines, new Drawing().segments(lines).lineGeometry()]),
-    figures: fg.faces as THREE.BufferGeometry,
-    figureEdges: null,
+    solidEdges: mergeLines([so.lines, linesOf(lines)]),
+    solidBrass: null,
+    ring: null,
   };
 }
 
-const LEAF = "#d8e2cf";
+const LEAF = "#cddbc0";
+const FIGURE = "#4a4c66";
 
 function tree(d: Drawing, x: number, y: number, z: number, r: number, h: number, low: boolean) {
   d.solid(box(0.16, h, 0.16, [x, y + h / 2, z]), { color: "#d9d2bd", strength: 0.1 });
   const g = new THREE.IcosahedronGeometry(r, low ? 0 : 1);
   g.scale(1, 0.82, 1);
   g.translate(x, y + h + r * 0.55, z);
-  d.solid(g, { color: LEAF, strength: 0.28, threshold: 28 });
+  d.solid(g, { color: LEAF, strength: 0.34, threshold: false });
 }
 
 /** Acacia en parasol (houppier aplati), comme l'arbre de la cour. */
@@ -515,7 +557,5 @@ function acacia(d: Drawing, x: number, y: number, z: number, r: number, low: boo
   const g = new THREE.IcosahedronGeometry(r * 1.35, low ? 0 : 1);
   g.scale(1, 0.46, 1);
   g.translate(x, y + h + 0.25, z);
-  d.solid(g, { color: LEAF, strength: 0.28, threshold: 28 });
+  d.solid(g, { color: LEAF, strength: 0.34, threshold: false });
 }
-
-export { DOOR_HALF };

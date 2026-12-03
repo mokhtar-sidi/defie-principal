@@ -60,3 +60,12 @@ export function repartirCotes(visibles: readonly Piece[]): Record<string, Cote> 
 
 /** Position d'une année sur la frise, de 0 (2006) à 1 (2046). */
 export const fraction = (annee: number): number => (annee - DEBUT) / DUREE;
+
+/**
+ * Intitulé des repères d'arrêt, pour les boutons Précédent / Suivant qui portent le titre du voisin
+ * (« 2013 · Centrale solaire Cheikh Zayed », « 2026 · Charnière »). Une année = une pièce au plus.
+ */
+export const LIBELLES_REPERES: Record<number, string> = {
+  ...Object.fromEntries(ENTREES.map((p) => [p.annee, typo(`${p.annee} · ${p.titreCourt}`)])),
+  [CHARNIERE]: `${CHARNIERE} · Charnière`,
+};

@@ -1,0 +1,21 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE ÉNERGIE                       salle 01 sur 03  │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  « De la lumière du jour à la lampe du soir. »
+  Objet du plan : Panneau solaire
+
+  4 PIÈCES  (ordre chronologique)
+  ──────────────────────────────────────────────────────────────────────────
+  2013  Centrale solaire Cheikh Zayed      [histoire documentée]
+        curl -sL https://votre-site/piece/centrale-nouakchott-2013
+  2016  Aile de Solar Impulse 2            [histoire documentée]
+        curl -sL https://votre-site/piece/solar-impulse-2-2016
+  2042  Aile cartographe                   [scénario imaginé]
+        curl -sL https://votre-site/piece/aile-cartographe-2042
+  2046  Clé de la salle de lecture         [scénario imaginé]
+        curl -sL https://votre-site/piece/cle-salle-de-lecture-2046
+
+  ──────────────────────────────────────────────────────────────────────────
+  ▸ Salle suivante (Santé) : curl -sL https://votre-site/salle/sante
+  ▸ Retour au plan : curl -sL https://votre-site/plan

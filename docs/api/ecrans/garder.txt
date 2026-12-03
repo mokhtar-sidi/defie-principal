@@ -1,0 +1,11 @@
+
+  ✓ Gardé dans le carnet « ada »
+    La clé de la salle de lecture · 2046 · Salle Énergie
+
+  ──────────────────────────────────────────────────────────────────────────
+  Votre carnet  2 pièces gardées
+  Cette pièce   gardée dans 7 carnets
+
+  Relire   curl -sL https://votre-site/carnet/ada
+  Le web   https://votre-site/carnet/ada
+  Retirer  curl -d "carnet=ada&action=retirer" https://votre-site/cle

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mémoires de 2046 — API terminal « curl-moi ça »</title>
+<link rel="stylesheet" href="./swagger-ui.css">
+<link rel="icon" href="./favicon-32x32.png">
+<style>
+body{margin:0;background:#fafafa}
+.barre{background:#14141b;color:#ece5d4;font:600 14px/1.4 system-ui,sans-serif;padding:10px 20px;display:flex;gap:6px 20px;flex-wrap:wrap;align-items:center}
+.barre b{margin-right:auto;font-weight:700}
+.barre a{color:#e1bd66;text-decoration:none}
+.barre a:hover{text-decoration:underline}
+.barre a:focus-visible{outline:2px solid #bef264;outline-offset:2px}
+</style></head><body>
+<nav class="barre" aria-label="Documentation"><b>Mémoires de 2046 · version terminal</b><a href="./ecrans.html">Galerie des écrans (couleurs)</a><a href="./openapi.yaml" download>openapi.yaml</a><a href="./openapi.json" download>openapi.json</a></nav>
+<div id="swagger-ui"></div>
+<script src="./swagger-ui-bundle.js" charset="UTF-8"></script>
+<script>
+window.onload = function () {
+  window.ui = SwaggerUIBundle({
+    url: "./openapi.json",
+    dom_id: "#swagger-ui",
+    deepLinking: true,
+    docExpansion: "list",
+    defaultModelsExpandDepth: 0,
+    displayRequestDuration: true,
+    tryItOutEnabled: true,
+    presets: [SwaggerUIBundle.presets.apis],
+    layout: "BaseLayout"
+  });
+};
+</script></body></html>

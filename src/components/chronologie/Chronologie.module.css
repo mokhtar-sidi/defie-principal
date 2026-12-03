@@ -18,7 +18,6 @@
   --sol-chaud: color-mix(in srgb, var(--sand-200) 30%, var(--ivory));
   --sol-froid: color-mix(in srgb, var(--indigo-300) 30%, var(--ivory));
   --texte-doux: var(--ink-soft);
-  --laiton-encre: var(--brass-700);
 
   /* géométrie de la frise (cqw = largeur de la scène épinglée) */
   --carte-w: clamp(268px, 22.5cqw, 336px);
@@ -124,10 +123,10 @@
   vector-effect: non-scaling-stroke;
 }
 .arcTrait {
-  opacity: 0.5;
+  opacity: 0.42; /* arêtes encre ~0,3–0,35 d'opacité en moyenne (règle « maquette au trait ») */
 }
 .arcTraitDoux {
-  opacity: 0.28;
+  opacity: 0.26;
 }
 
 /* ═══════════ LISTE CHRONOLOGIQUE VERTICALE (défaut) ═══════════ */
@@ -185,7 +184,7 @@
   padding: 0.4rem 0.75rem 0.38rem;
   background: var(--encre);
   color: var(--ivory);
-  font: 600 0.74rem/1 var(--font-sans);
+  font: 600 0.8rem/1 var(--font-sans);
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -231,7 +230,7 @@
 }
 .filtresTitre {
   margin: 0;
-  font: 600 0.74rem/1 var(--font-sans);
+  font: 600 0.8rem/1 var(--font-sans);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--texte-doux);
@@ -273,7 +272,7 @@
 }
 .compteur {
   margin: 0;
-  font-size: 0.98rem;
+  font-size: 1rem;
   color: var(--texte-doux);
 }
 .compteur strong {
@@ -305,6 +304,9 @@
   left: calc(var(--col-annee) + var(--fil));
   border-left: 1px solid var(--encre);
 }
+.racine[data-mode="liste"] .periode[data-periode="imagine"] {
+  padding-top: 1.7rem; /* de l'air sous le bandeau de la charnière */
+}
 .periode[data-periode="imagine"]::before {
   border-left-style: dashed;
   bottom: 1.9rem; /* le fil s'arrête au pied de la dernière étiquette */
@@ -332,14 +334,25 @@
 .periode[data-periode="imagine"] .periodeTitre::before {
   border-style: dashed;
 }
+/* Dates de la période : texte encre (contraste sûr sur sable comme sur indigo), la couleur n'est qu'un repère. */
 .periodeDates {
-  font: 600 0.78rem/1 var(--font-sans);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font: 600 0.82rem/1 var(--font-sans);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--laiton-encre);
+  color: var(--encre);
 }
-.periode[data-periode="imagine"] .periodeDates {
-  color: var(--indigo-500);
+.periodeDates::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: var(--brass-500);
+}
+.periode[data-periode="imagine"] .periodeDates::before {
+  background: var(--indigo-500);
 }
 .liste {
   display: grid;
@@ -359,6 +372,11 @@
   pointer-events: none;
   transition: grid-template-rows 0.55s var(--ease-out), opacity 0.3s ease, visibility 0s linear 0.55s;
 }
+/* Une entrée écartée ne laisse aucune marge : le padding replie lui aussi (sinon 30 px par entrée restent vides). */
+.entree[data-visible="false"] .lien {
+  padding-block: 0;
+  margin-top: 0;
+}
 .lien {
   --m: 12px;
   position: relative;
@@ -373,7 +391,8 @@
   overflow: hidden;
   color: inherit;
   text-decoration: none;
-  transition: opacity 0.9s var(--ease-out), translate 0.9s var(--ease-out);
+  transition: opacity 0.9s var(--ease-out), translate 0.9s var(--ease-out), padding 0.55s var(--ease-out),
+    margin 0.55s var(--ease-out);
 }
 .lien:focus-visible {
   outline: none;
@@ -553,13 +572,16 @@
   padding-left: 0;
   border-left: 0;
   padding-right: 1.6em;
-  font-size: 0.8em;
+  font-size: 0.82em;
 }
 .racine[data-mode="liste"] .source {
-  font-size: 0.78em;
+  font-size: 0.8em;
 }
 .racine[data-mode="liste"] .etiquette .statut {
-  font-size: 0.74rem;
+  font-size: 0.8rem;
+}
+.racine[data-mode="liste"] .onglet {
+  font-size: 0.875rem;
 }
 
 /* Apparition : seulement quand le script est prêt (sans JS, tout est visible) */
@@ -608,7 +630,7 @@
 }
 .charniereEtiquette {
   margin: 0;
-  font: 600 0.7rem/1 var(--font-sans);
+  font: 600 0.78rem/1 var(--font-sans);
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -647,7 +669,7 @@
   padding: 0 1.3rem;
   background: var(--encre);
   color: var(--ivory);
-  font: 600 0.88rem/1.1 var(--font-sans);
+  font: 600 1rem/1.1 var(--font-sans);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   text-decoration: none;
@@ -953,11 +975,11 @@
   transform: translateY(var(--tige)) scale(var(--zoom));
   transform-origin: left top;
 }
-/* Survol, focus, entrée courante : ×1,05 (blocs plus grands que des étiquettes 3D), ancré sur le trait de rappel */
+/* Survol, focus, entrée courante : ×1,1 (règle Saydnaya « actif/survol »), ancré sur le trait de rappel */
 .racine[data-mode="frise"] .lien:hover .etiquette,
 .racine[data-mode="frise"] .lien:focus-visible .etiquette,
 .racine[data-mode="frise"] .entree[data-courant="true"] .etiquette {
-  --zoom: 1.05;
+  --zoom: 1.1;
 }
 .racine[data-mode="frise"] .entree[data-courant="true"] .etiquette {
   box-shadow: inset 0 3px 0 var(--brass-400), 0 22px 34px -18px color-mix(in srgb, var(--encre) 85%, transparent);
@@ -965,7 +987,8 @@
 .racine[data-mode="frise"] .entree[data-statut="imagine"][data-courant="true"] .etiquette {
   box-shadow: inset 0 3px 0 var(--indigo-300), 0 22px 34px -18px color-mix(in srgb, var(--encre) 85%, transparent);
 }
-.racine[data-mode="frise"] .lien:focus-visible .etiquette {
+/* Le focus clavier l'emporte toujours (même sur l'entrée « courante », documentée ou imaginée). */
+.racine[data-mode="frise"] .entree[data-statut] .lien:focus-visible .etiquette {
   box-shadow: 0 0 0 6px var(--lime-404), 0 22px 34px -18px color-mix(in srgb, var(--encre) 85%, transparent);
 }
 .racine[data-mode="frise"] .meta {
@@ -1194,7 +1217,8 @@
   align-items: center;
   gap: 0.6rem;
   min-height: 48px;
-  padding: 0 1.1rem;
+  max-width: clamp(11rem, 17vw, 17rem);
+  padding: 0.3rem 1.1rem;
   border: 1px solid color-mix(in srgb, var(--ivory) 48%, transparent);
   border-radius: 0;
   background: transparent;
@@ -1209,6 +1233,38 @@
   background: var(--ivory);
   border-color: var(--ivory);
   color: var(--encre);
+}
+/* Précédent / Suivant portent le titre du repère voisin (écrit par useFrise), sur deux lignes au plus. */
+.hudTexte {
+  display: grid;
+  gap: 0.22rem;
+  min-width: 0;
+  text-align: left;
+}
+.hudTexteFin {
+  text-align: right;
+}
+.hudSens {
+  line-height: 1;
+}
+.hudTitre {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font: 400 0.8rem/1.2 var(--font-sans);
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: color-mix(in srgb, var(--ivory) 80%, transparent);
+}
+.hudTitre:empty {
+  display: none;
+}
+.hudBouton:hover .hudTitre {
+  color: color-mix(in srgb, var(--encre) 82%, transparent);
+}
+.hudBouton[aria-disabled="true"]:hover .hudTitre {
+  color: color-mix(in srgb, var(--ivory) 80%, transparent);
 }
 .hudBouton[aria-disabled="true"] {
   opacity: 0.38;
@@ -1258,6 +1314,12 @@
   .racine[data-mode="frise"] .etiquette {
     gap: 0.4em;
     padding: 0.75em 0.9em 0.8em;
+  }
+  /* Fenêtre peu haute : l'agrandissement actif/survol passe de ×1,1 à ×1,07 pour rester dans la zone libre. */
+  .racine[data-mode="frise"] .lien:hover .etiquette,
+  .racine[data-mode="frise"] .lien:focus-visible .etiquette,
+  .racine[data-mode="frise"] .entree[data-courant="true"] .etiquette {
+    --zoom: 1.07;
   }
   .racine[data-mode="frise"] .annee {
     font-size: 1.6em;

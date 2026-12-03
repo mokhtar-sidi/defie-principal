@@ -1,0 +1,33 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE COMMUNICATION                   pièce 3 sur 4  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2029 · Nouakchott, Mauritanie                         [scénario imaginé]   │
+│ Le billet tactile                                                          │
+├────────────────────────────────────────────────────────────────────────────┤
+│ Scénario imaginé : un billet de musée porte des reliefs que les doigts     │
+│ reconnaissent.                                                             │
+│                                                                            │
+│ Posé sur un lecteur, il déclenche la description sonore de la pièce en     │
+│ hassaniya, la langue du quotidien en Mauritanie.                           │
+│                                                                            │
+│ Un seul billet, deux façons de découvrir la même exposition.               │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Un billet tactile donne accès à une description sonore en
+                 hassaniya.
+  Taille réelle  Billet ≈ 12 cm
+  Associée à     Convention · article 21 (2006)
+    curl -sL https://votre-site/piece/convention-handicap-2006
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/billet-tactile-2029
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · Câble sous-marin ACE (2012) :
+    curl -sL https://votre-site/piece/cable-ace-nouakchott-2012
+  ▸ suivante · Boîtier de bibliothèque (2032) :
+    curl -sL https://votre-site/piece/bibliotheque-hors-ligne-2032
+  ▸ Retour à la salle Communication :
+    curl -sL https://votre-site/salle/communication

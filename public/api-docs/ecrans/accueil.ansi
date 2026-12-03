@@ -1,0 +1,33 @@
+[38;5;178m╔════════════════════════════════════════════════════════════════════════════╗[0m
+[38;5;178m║[0m                                                             [38;5;178m╭───╮[0m        [38;5;178m║[0m
+[38;5;178m║[0m   [1;38;5;178mM É M O I R E S   D E   2 0 4 6[0m                           [38;5;178m│ ○ │[0m        [38;5;178m║[0m
+[38;5;178m║[0m   [38;5;245m─────────────────────────────────[0m                         [38;5;178m╰─┬─╯[0m        [38;5;178m║[0m
+[38;5;178m║[0m   le musée numérique des réussites humaines                 [38;5;178m  │  [0m        [38;5;178m║[0m
+[38;5;178m║[0m   [38;5;245m2006 → 2046 · Équipe 404 · Nuit de l'Info 2026[0m            [38;5;178m  ├──╴[0m       [38;5;178m║[0m
+[38;5;178m║[0m                                                             [38;5;178m  │  [0m        [38;5;178m║[0m
+[38;5;178m║[0m                                                             [38;5;178m  ├─╴[0m        [38;5;178m║[0m
+[38;5;178m║[0m                                                             [38;5;178m  ╰──╴[0m       [38;5;178m║[0m
+[38;5;178m╚════════════════════════════════════════════════════════════════════════════╝[0m
+
+  En 2026, l'Équipe 404 revient d'un voyage en 2046 ; ses
+  souvenirs s'effacent, alors elle ouvre ce musée pour raconter
+  les réussites humaines observées entre 2006 et 2046.
+
+  [38;5;178m« Pourquoi avons-nous rapporté cette clé de 2046 ? »[0m
+
+  [1;38;5;178mCOMMANDES[0m  [38;5;245m(remplacez l'adresse par celle de votre site)[0m
+  [38;5;245m──────────────────────────────────────────────────────────────────────────[0m
+  [1;38;5;116mcurl -sL https://votre-site/plan         [0m  [38;5;245mle plan du musée[0m
+  [1;38;5;116mcurl -sL https://votre-site/chronologie  [0m  [38;5;245mla frise 2006 → 2046[0m
+  [1;38;5;116mcurl -sL https://votre-site/salle/energie[0m  [38;5;245mune salle du musée[0m
+  [1;38;5;116mcurl -sL https://votre-site/cle          [0m  [38;5;245mla clé de 2046[0m
+  [1;38;5;116mcurl -sL https://votre-site/visite       [0m  [38;5;245mvisite guidée en 4 étapes[0m
+  [1;38;5;116mcurl -sL https://votre-site/souvenir     [0m  [38;5;245mle souvenir de 2046[0m
+  [1;38;5;116mcurl -d carnet=ada https://votre-site/cle[0m  [38;5;245mgarder la clé (carnet ada)[0m
+  [1;38;5;116mcurl -sL https://votre-site/carnet/ada   [0m  [38;5;245mrelire le carnet « ada »[0m
+  [1;38;5;116mcurl -sL https://votre-site/aide         [0m  [38;5;245mtoutes les commandes[0m
+
+  [38;5;245msalles : [0menergie · sante · communication
+  [38;5;72m■[0m histoire documentée   [38;5;141m■[0m scénario imaginé (2027 → 2046)
+
+  [38;5;245mMême contenu que le site web : ouvrez https://votre-site dans un navigateur.[0m

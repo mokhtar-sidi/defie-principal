@@ -22,6 +22,8 @@ import { DOOR_ANCHOR } from "./RoomWall";
 /** Distance entre la caméra et la cible : le « pivot de la tête ». */
 const RC = 0.12;
 const TARGET: [number, number, number] = [0, EYE_Y, 0];
+/** Demi-largeurs d'étiquettes (px), mesurées à la première apparition. */
+const halfWidths = new WeakMap<HTMLElement, number>();
 
 export interface Aim {
   index: number;
@@ -62,7 +64,29 @@ interface Tween {
 export function LookRig({ slots, aim, reducedMotion, composeX, labelRefs, doorLabelRef, shown, exiting, onDragStart }: Props) {
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   const size = useThree((s) => s.size);
+  const getState = useThree((s) => s.get);
   const controlsRef = useRef<OrbitControlsImpl>(null);
+  const gl = useThree((s) => s.gl);
+  // Tactile : un glissement vertical fait défiler la page (la scène n'occupe qu'une partie de l'écran sur mobile),
+  // un glissement horizontal fait tourner le regard. OrbitControls pose `touch-action: none` : on l'assouplit ici.
+  useEffect(() => {
+    const el = gl.domElement;
+    const coarse = window.matchMedia("(pointer: coarse)");
+    const apply = () => {
+      el.style.touchAction = coarse.matches ? "pan-y" : "none";
+    };
+    apply();
+    coarse.addEventListener("change", apply);
+    return () => coarse.removeEventListener("change", apply);
+  }, [gl]);
+  // DEBUG-SALLE (à retirer) : accès aux internes de la scène depuis les scripts de capture
+  useEffect(() => {
+    if (process.env.NODE_ENV === "production") return;
+    (window as unknown as { __salle?: unknown }).__salle = { get: getState };
+    return () => {
+      delete (window as unknown as { __salle?: unknown }).__salle;
+    };
+  }, [getState]);
   const tween = useRef<Tween | null>(null);
   const viewKey = useRef("");
   const exit = useRef<{ t: number; base: THREE.Vector3; dir: THREE.Vector3 } | null>(null);
@@ -83,7 +107,7 @@ export function LookRig({ slots, aim, reducedMotion, composeX, labelRefs, doorLa
 
   // directions (depuis les yeux) vers chaque pièce : sert au resserrement du champ
   const dirs = useMemo(() => slots.map((s) => new THREE.Vector3(s.x, s.focusY - EYE_Y, s.z).normalize()), [slots]);
-  const anchors = useMemo(() => slots.map((s) => new THREE.Vector3(s.x, s.topY + 0.16, s.z)), [slots]);
+  const anchors = useMemo(() => slots.map((s) => new THREE.Vector3(s.x, s.labelY, s.z)), [slots]);
   const doorAnchor = useMemo(() => new THREE.Vector3(...DOOR_ANCHOR), []);
 
   const place = (a: number, p: number) => {
@@ -136,9 +160,8 @@ export function LookRig({ slots, aim, reducedMotion, composeX, labelRefs, doorLa
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [exiting]);
 
-  useFrame((state, dtRaw) => {
+  useFrame((_, dtRaw) => {
     const dt = Math.min(dtRaw, 0.25);
-    const controls = controlsRef.current;
 
     /* 1. vol programmé */
     const tw = tween.current;
@@ -187,36 +210,42 @@ export function LookRig({ slots, aim, reducedMotion, composeX, labelRefs, doorLa
     const cam = camera.position;
     const place2 = (el: HTMLElement | null, anchor: THREE.Vector3, on: boolean, near: number) => {
       if (!el) return;
-      tmp.w.copy(anchor).sub(cam);
-      const dist = tmp.w.length();
-      const front = tmp.d.dot(tmp.w) > 0.2;
-      tmp.v.copy(anchor).project(camera);
-      const edge = Math.max(Math.abs(tmp.v.x), Math.abs(tmp.v.y));
-      if (!on || !front || edge > 1.08) {
+      const hide = () => {
         if (el.dataset.on !== "0") {
           el.dataset.on = "0";
-          el.style.visibility = "hidden";
+          el.style.visibility = "hidden"; // hors de l'ordre de tabulation et des clics
           el.style.opacity = "0";
         }
-        return;
+      };
+      tmp.w.copy(anchor).sub(cam);
+      const dist = tmp.w.length();
+      if (!on || tmp.d.dot(tmp.w) <= 0.2) return hide();
+      tmp.v.copy(anchor).project(camera);
+      const x = (tmp.v.x * 0.5 + 0.5) * W;
+      const y = (-tmp.v.y * 0.5 + 0.5) * H;
+      // largeur de l'étiquette (mesurée une seule fois) : elle s'efface avant de déborder du cadre
+      let half = halfWidths.get(el);
+      if (half === undefined) {
+        half = el.offsetWidth / 2 || 70;
+        halfWidths.set(el, half);
       }
+      if (y < -60 || y > H + 160) return hide();
+      const room = Math.min(x - half, W - x - half); // marge visible de chaque côté de l'étiquette
+      // opacité selon la profondeur (plus loin = plus discret) et selon la proximité des bords
+      const depth = clamp(1.12 - (dist - near) * 0.11, 0.55, 1);
+      const opacity = depth * smooth(-6, 30, room);
+      if (opacity < 0.04) return hide();
       if (el.dataset.on !== "1") {
         el.dataset.on = "1";
         el.style.visibility = "visible";
       }
-      const x = (tmp.v.x * 0.5 + 0.5) * W;
-      const y = (-tmp.v.y * 0.5 + 0.5) * H;
-      // opacité selon la profondeur (plus loin = plus discret) et selon la proximité du bord
-      const depth = clamp(1.12 - (dist - near) * 0.11, 0.55, 1);
-      el.style.opacity = String((depth * smooth(1.08, 0.82, edge)).toFixed(3));
+      el.style.opacity = opacity.toFixed(3);
       el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) translate(-50%,calc(-100% - var(--leader, 54px)))`;
       el.style.zIndex = String(2000 - Math.round(dist * 100));
     };
     for (let i = 0; i < anchors.length; i++) place2(labelRefs.current[i] ?? null, anchors[i], Boolean(shown[i]), 1.7);
     place2(doorLabelRef.current, doorAnchor, true, 6);
 
-    void state;
-    void controls;
   });
 
   return (

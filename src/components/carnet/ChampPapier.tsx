@@ -79,16 +79,16 @@ export function ChampPapier({
         )}
       </div>
       <div className={styles.pied}>
-        <span id={idEtat} className={styles.etat} data-enregistre={enregistre}>
+        <span id={figee ? undefined : idEtat} className={styles.etat} data-enregistre={enregistre}>
           <Icon name={enregistre ? "check" : "info"} size={16} />
           {enregistre ? "Enregistré sur cet appareil" : "S’enregistre tout seul, sur cet appareil"}
         </span>
-        <span id={idCompteur} className={styles.compteur} data-limite={restant <= 40}>
+        <span id={figee ? undefined : idCompteur} className={styles.compteur} data-limite={restant <= 40}>
           {valeur.length}&nbsp;/&nbsp;{LIMITE_CARACTERES}
           <span className="sr-only"> caractères</span>
         </span>
       </div>
-      {aide && (
+      {aide && !figee && (
         <span id={idAide} className="sr-only">
           {aide}
         </span>

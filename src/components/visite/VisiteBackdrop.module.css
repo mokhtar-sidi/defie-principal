@@ -1,0 +1,100 @@
+/* Fond de la visite : sol ivoire, maquette 3D, photographie de la cour à l'étape 4, barre encre sous l'en-tête. */
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: var(--sol);
+}
+
+.scene3d {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+/* Le sol de la maquette est ivoire : on laisse voir le fond de la page pendant le chargement du canvas. */
+.canvas {
+  position: absolute;
+  inset: 0;
+  background: transparent !important;
+}
+
+/* Les étiquettes apparaissent en fondu quand la caméra arrive (le calque reçoit un élément par étiquette). */
+.etiquettes > * {
+  animation: etiquette-entree 0.6s var(--ease-out) both;
+}
+@keyframes etiquette-entree {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Photographie de la cour : à gauche du panneau, jamais derrière lui (la partie éclairée reste visible). */
+.cour {
+  position: absolute;
+  z-index: 5;
+  top: var(--header-h);
+  left: 0;
+  right: var(--panel-w, 0px);
+  bottom: 0;
+  overflow: hidden;
+  background: var(--night-950);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.1s ease 0.2s, visibility 0s linear 1.4s;
+}
+.cour[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1.4s ease 0.55s, visibility 0s;
+}
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% 58%;
+  transform: scale(1.07);
+  transition: transform 2.6s var(--ease-out) 0.3s;
+}
+.cour[data-visible="true"] .photo {
+  transform: none;
+}
+
+.barreHaut {
+  position: absolute;
+  z-index: 6;
+  inset: 0 0 auto 0;
+  height: var(--header-h);
+  background: var(--night-850);
+}
+
+@media (max-width: 1099px), (pointer: coarse) {
+  /* OrbitControls pose `touch-action: none` : le doigt ne ferait plus défiler la page. Le glissement vertical reste à la page. */
+  .scene3d [style*="touch-action"] {
+    touch-action: pan-y !important;
+  }
+}
+@media (max-width: 1099px) {
+  .cour {
+    right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .etiquettes > * {
+    animation: none;
+  }
+  .cour,
+  .cour[data-visible="true"] {
+    transition: none;
+  }
+  .photo {
+    transform: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,25 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  VISITE GUIDÉE                         étape 3 sur 4  │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Sur les traces de la clé
+  ●──●──●──○  3/4
+
+  DÉCOUVRIR LA CENTRALE DE 2013
+  Nouakchott, 2013  [histoire documentée]
+  Maquette de la centrale solaire Cheikh Zayed · ≈ 90 cm de large.
+
+  ▍ Remontons à 2013, toujours à Nouakchott.
+  ▍ Cette année-là, la centrale solaire Cheikh Zayed est inaugurée.
+  ▍ Elle aligne 15 MW de panneaux face au soleil.
+  ▍ Sa maquette montre le geste le plus simple : transformer la lumière du
+    jour en électricité.
+  ▍ Ici, rien n'est imaginé : c'est l'origine bien réelle de l'histoire
+    que raconte la clé.
+
+  La date désigne l'inauguration de cette centrale.
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ étape 2 · Examiner la clé : curl -sL https://votre-site/visite/2
+  ▸ étape 4 · Retrouver la salle éclairée en 2046 :
+    curl -sL https://votre-site/visite/4

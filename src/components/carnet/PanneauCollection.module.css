@@ -37,7 +37,7 @@
 }
 .sousTitre {
   margin-top: 0.3rem;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.17em;
   text-transform: uppercase;
@@ -135,9 +135,12 @@
 .aller:hover {
   background: rgba(243, 235, 216, 0.06);
 }
-/* sélection : barre de vert vif (réservé à la sélection) + fond légèrement éclairci */
-.aller[aria-current="true"] {
+/* sélection : barre de vert vif (réservé à la sélection) + fond légèrement éclairci, sur toute la ligne */
+.ligne:has(.aller[aria-current="true"]) {
   background: rgba(243, 235, 216, 0.08);
+}
+.aller[aria-current="true"]:hover {
+  background: rgba(243, 235, 216, 0.06);
 }
 .aller[aria-current="true"]::before {
   content: "";
@@ -206,7 +209,7 @@
   border-radius: 999px;
   background: transparent;
   color: var(--text-dim);
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
   transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;

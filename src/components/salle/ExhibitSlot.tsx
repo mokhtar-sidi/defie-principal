@@ -166,6 +166,19 @@ function useFlatOrientation(ref: RefObject<THREE.Group | null>, enabled: boolean
   }, [ref, enabled, slug]);
 }
 
+/**
+ * Plateau de pierre posé 1,6 mm au-dessus du fût : le liseré de laiton du kit `Plinth` a son dessus coplanaire
+ * avec celui du fût, ce qui produit un moiré en rayons (z-fighting) vu en plongée. Ce plateau le recouvre.
+ */
+function PlinthTop({ round, radius }: { round: boolean; radius: number }) {
+  return (
+    <mesh position={[0, 0.0016, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+      {round ? <circleGeometry args={[radius * 1.004, 72]} /> : <planeGeometry args={[radius * 2.004, radius * 2.004]} />}
+      <meshStandardMaterial color="#262632" roughness={0.3} metalness={0.3} envMapIntensity={1.3} />
+    </mesh>
+  );
+}
+
 /* ─────────── le poste ─────────── */
 
 interface SlotProps {
@@ -249,6 +262,7 @@ function ExhibitSlotImpl({ slot, meta, piece, state, reducedMotion, tier, onSele
           plate={false}
           selected={state === "selected"}
         >
+          <PlinthTop round={slot.round} radius={slot.plinthR} />
           {vitrine && slot.glass ? (
             <Vitrine w={slot.glass.w} d={slot.glass.d} h={slot.glass.h}>
               <group ref={contentRef}>

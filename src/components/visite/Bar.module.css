@@ -13,7 +13,7 @@
   display: grid;
   align-content: center;
   gap: 7px;
-  min-height: 64px;
+  min-height: 84px;
   padding: 10px 16px;
   background: var(--night-850);
   color: var(--ivory);
@@ -188,6 +188,18 @@
   .rangee {
     flex-wrap: nowrap;
   }
+  /* La progression devient un filet collé au bord haut de la barre : on gagne une rangée. */
+  .ligne {
+    position: absolute;
+    inset: 0 0 auto 0;
+  }
+  .piste {
+    height: 4px;
+    background: rgba(243, 235, 216, 0.16);
+  }
+  .temps {
+    display: none;
+  }
   .prev {
     grid-column: 1;
     grid-row: 2;
@@ -230,9 +242,6 @@
   }
 }
 @media (max-width: 420px) {
-  .temps {
-    display: none;
-  }
   .transcription span {
     font-size: 0.86rem;
   }

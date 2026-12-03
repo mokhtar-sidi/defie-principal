@@ -164,3 +164,41 @@ export function placed(g: THREE.BufferGeometry, x: number, y: number, z: number,
 export const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 /** Rapprochement exponentiel indépendant de la cadence d'images. */
 export const damp = (cur: number, target: number, lambda: number, dt: number) => cur + (target - cur) * (1 - Math.exp(-lambda * dt));
+
+/** Triangle orienté vers le haut (normale y ≥ 0), pour les rubans posés au sol. */
+function up(a: number[], b: number[], c: number[]): number[] {
+  const ny = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]);
+  return ny >= 0 ? [...a, ...b, ...c] : [...a, ...c, ...b];
+}
+
+/** Ruban plat (largeur `width`) qui suit un chemin (x, z) à la hauteur y ; chemin ouvert ou fermé. */
+export function ribbonTris(path: readonly Pt[], width: number, y: number, closed = false): number[] {
+  const out: number[] = [];
+  const n = path.length;
+  const segs = closed ? n : n - 1;
+  const h = width / 2;
+  for (let i = 0; i < segs; i++) {
+    const [ax, az] = path[i];
+    const [bx, bz] = path[(i + 1) % n];
+    let dx = bx - ax;
+    let dz = bz - az;
+    const len = Math.hypot(dx, dz) || 1;
+    dx /= len;
+    dz /= len;
+    const nx = -dz;
+    const nz = dx;
+    // on prolonge les segments aux jonctions intérieures pour que les angles se recouvrent
+    const e0 = closed || i > 0 ? h : 0;
+    const e1 = closed || i < segs - 1 ? h : 0;
+    const x0 = ax - dx * e0;
+    const z0 = az - dz * e0;
+    const x1 = bx + dx * e1;
+    const z1 = bz + dz * e1;
+    const A = [x0 + nx * h, y, z0 + nz * h];
+    const B = [x1 + nx * h, y, z1 + nz * h];
+    const C = [x1 - nx * h, y, z1 - nz * h];
+    const D = [x0 - nx * h, y, z0 - nz * h];
+    out.push(...up(A, B, C), ...up(A, C, D));
+  }
+  return out;
+}

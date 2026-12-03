@@ -10,6 +10,9 @@ export interface HudRefs {
   rail: RefObject<HTMLDivElement | null>;
   prec: RefObject<HTMLButtonElement | null>;
   suiv: RefObject<HTMLButtonElement | null>;
+  /** Titre du repère voisin, écrit par `useFrise` (sous « Précédent » / « Suivant »). */
+  titrePrec: RefObject<HTMLSpanElement | null>;
+  titreSuiv: RefObject<HTMLSpanElement | null>;
 }
 
 /**
@@ -62,10 +65,16 @@ export function Hud({
       <div className={styles.hudBoutons}>
         <button ref={refs.prec} type="button" className={styles.hudBouton} aria-label="Repère précédent" aria-disabled="true" onClick={() => onAller(-1)}>
           <Icon name="arrow-left" size={18} />
-          <span>Précédent</span>
+          <span className={styles.hudTexte}>
+            <span className={styles.hudSens}>Précédent</span>
+            <span ref={refs.titrePrec} className={styles.hudTitre} />
+          </span>
         </button>
         <button ref={refs.suiv} type="button" className={styles.hudBouton} aria-label="Repère suivant" onClick={() => onAller(1)}>
-          <span>Suivant</span>
+          <span className={`${styles.hudTexte} ${styles.hudTexteFin}`}>
+            <span className={styles.hudSens}>Suivant</span>
+            <span ref={refs.titreSuiv} className={styles.hudTitre} />
+          </span>
           <Icon name="arrow-right" size={18} />
         </button>
       </div>

@@ -272,3 +272,20 @@
     margin-top: 0.9rem;
   }
 }
+
+/* téléphones courts : le sous-titre cède la place (le titre, la citation, la phrase et les boutons restent) */
+@media (max-width: 760px) and (max-height: 720px) {
+  .subtitle {
+    display: none;
+  }
+  .quote {
+    margin-top: 0.6rem;
+  }
+  .lede {
+    margin-top: 0.5rem;
+    line-height: 1.36;
+  }
+  .squares {
+    margin-top: 0.65rem;
+  }
+}

@@ -1,0 +1,26 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  VISITE GUIDÉE                         étape 4 sur 4  │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Sur les traces de la clé
+  ●──●──●──●  4/4
+
+  RETROUVER LA SALLE ÉCLAIRÉE EN 2046
+  Nouakchott, 2046  [scénario imaginé]
+  La cour de l'école à la tombée du jour, fenêtres éclairées.
+
+  ▍ Retour en 2046, un soir de coupure.
+  ▍ Dans la cour, les panneaux de l'auvent ont capté la lumière du jour ;
+    une batterie l'a gardée.
+  ▍ Derrière les fenêtres, la salle de lecture est allumée : des élèves
+    préparent leur examen.
+  ▍ « Ce soir-là, j'ai rouvert la salle. Demain, ils avaient un examen. »
+  ▍ Nous avons rapporté cette clé pour ne pas oublier cette lumière.
+
+  Scénario imaginé : cette soirée n'a pas eu lieu, c'est un futur
+  possible.
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ étape 3 · Découvrir la centrale de 2013 :
+    curl -sL https://votre-site/visite/3
+  ▸ Garder le souvenir : curl -d carnet=ada https://votre-site/cle

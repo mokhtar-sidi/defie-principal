@@ -28,7 +28,7 @@ export function mulberry32(seed: number): () => number {
 export interface Noise {
   /** Bruit de valeur lissé dans [0,1], périodique de période `size` cellules. */
   n(x: number, y: number): number;
-  /** Bruit fractal dans [0,1]. Pour une texture qui se raccorde, utiliser une fréquence de base diviseur de `size`. */
+  /** Bruit fractal dans [0,1]. Ne se raccorde PAS d'une tuile à l'autre (voir makeTileNoise dans oued.ts pour une tuile répétée). */
   fbm(x: number, y: number, octaves?: number, gain?: number): number;
 }
 
@@ -234,10 +234,10 @@ export function patinaTex(size = 256, seed = 5): THREE.CanvasTexture | null {
     size,
     size,
     (u, v) => {
-      const a = nz.fbm(u * 8, v * 8, 4);
-      const b = nz.fbm(u * 32 + 7, v * 32 + 3, 2);
-      let c = mixRgb(dark, mid, smoothstep(0.25, 0.62, a));
-      c = mixRgb(c, light, smoothstep(0.58, 0.85, b) * 0.4);
+      const a = nz.fbm(u * 12, v * 12, 4);
+      const b = nz.fbm(u * 64 + 7, v * 64 + 3, 2);
+      let c = mixRgb(dark, mid, smoothstep(0.28, 0.72, a));
+      c = mixRgb(c, light, smoothstep(0.55, 0.9, b) * 0.3);
       const k = 1 + (nz.n(u * 64, v * 64) - 0.5) * 0.06;
       return [c[0] * k, c[1] * k, c[2] * k, 255];
     },

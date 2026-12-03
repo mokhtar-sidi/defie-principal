@@ -128,10 +128,13 @@ export function useNarration(
     rappelRef.current = options?.onSpeakingChange;
   });
 
+  /** Coupe la voix, mais seulement si cette narration parle : on ne touche pas au moteur vocal sinon. */
   const annuler = useCallback(() => {
     jeton.current += 1;
     window.clearTimeout(veilleRef.current);
+    const parlait = enonceRef.current !== null;
     enonceRef.current = null;
+    if (!parlait) return;
     try {
       getSynth()?.cancel();
     } catch {
@@ -261,6 +264,7 @@ export function useNarration(
   // Sortie de la page : la voix ne doit jamais continuer ailleurs.
   useEffect(() => {
     const couper = () => {
+      if (enonceRef.current === null) return;
       try {
         getSynth()?.cancel();
       } catch {

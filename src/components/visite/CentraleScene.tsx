@@ -29,7 +29,7 @@ interface Props {
 
 const HAUTEUR_SOCLE = 0.8;
 const VISEE: [number, number, number] = [0, HAUTEUR_SOCLE + 0.1, 0];
-const HOME = { az: 0.56, pol: Math.PI / 2 - 0.4, dist: 2.45 };
+const HOME = { az: 0.56, pol: Math.PI / 2 - 0.4, dist: 1.95 };
 const INTRO = { az: HOME.az + 0.55, pol: HOME.pol - 0.12, dist: HOME.dist * 1.45 };
 const BORNES = { minDist: HOME.dist * 0.55, maxDist: HOME.dist * 1.55, minPolar: 0.7, maxPolar: 1.5 };
 

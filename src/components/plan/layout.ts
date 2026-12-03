@@ -36,7 +36,7 @@ export const PORTAL_SPRING = 1.9;
 export const PORCH_HALF = DIM.porchW / 2 - T; // demi-largeur intérieure (2,1)
 export const PORCH_Z = HALL_OUT + DIM.porchD; // façade du porche (8,2)
 export const PORCH_H = DIM.porchH;
-export const CANOPY = { half: 2.45, zBack: PORCH_Z + 0.85, zFront: PORCH_Z + 3.35, yBack: 3.05, yFront: 2.75 };
+export const CANOPY = { half: 2.4, zBack: PORCH_Z + 0.85, zFront: PORCH_Z + 3.05, yBack: 3.05, yFront: 2.8 };
 
 export const ORDRE: SalleSlug[] = ["energie", "sante", "communication"];
 export const ENTRY_ANGLE = Math.PI / 2;
@@ -169,22 +169,22 @@ export const TREES: TreeSpec[] = (() => {
   const out: TreeSpec[] = [];
   const add = (r: number, a: number, size: number) => {
     const [x, z] = polar(r, a);
-    out.push({ x, z, r: size, h: 0.9 + size * 0.55 });
+    out.push({ x, z, r: size, h: 0.8 + size * 0.6 });
   };
   // creux entre les ailes (hors porche)
-  add(9.2, deg(-30), 1.25);
-  add(9.2, deg(210), 1.2);
-  add(12.4, deg(-30), 1.0);
-  add(12.4, deg(210), 1.05);
+  add(9.0, deg(-30), 0.85);
+  add(9.0, deg(210), 0.8);
+  add(12.2, deg(-30), 0.7);
+  add(12.2, deg(210), 0.72);
   // lisière
-  const N = 18;
+  const N = 15;
   for (let i = 0; i < N; i++) {
     const a = deg(-90 + (360 * i) / N + (rand() - 0.5) * 8);
     const wob = (rand() - 0.5) * 0.9;
     // pas d'arbre sur l'allée d'accès (vers +z)
     const dA = Math.abs(Math.atan2(Math.sin(a - deg(90)), Math.cos(a - deg(90))));
     if (dA < deg(17)) continue;
-    add(14.0 + wob, a, 0.95 + rand() * 0.55);
+    add(14.0 + wob, a, 0.62 + rand() * 0.34);
   }
   return out;
 })();

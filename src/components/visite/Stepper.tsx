@@ -27,7 +27,7 @@ export function Stepper({ etape, onGo }: Props) {
   return (
     <div className={styles.rail}>
       <header className={styles.intro}>
-        <p className={styles.kicker}>Visite guidée</p>
+        <p className={styles.kicker}>Visite guidée · environ 3 min</p>
         <h1 className={styles.h1}>
           <span>Sur les traces</span> <span>de la clé</span>
         </h1>

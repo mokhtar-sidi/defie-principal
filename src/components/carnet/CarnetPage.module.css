@@ -65,7 +65,7 @@
   position: relative;
   width: min(1480px, 100% - 2 * var(--gutter));
   margin-inline: auto;
-  padding-top: calc(var(--header-h) + clamp(0.9rem, 1.8vw, 1.4rem));
+  padding-top: calc(var(--header-h) + clamp(0.7rem, 1.3vw, 1.1rem));
 }
 
 .entete {
@@ -74,7 +74,25 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 0.2rem 2rem;
-  margin-bottom: clamp(1.1rem, 2vw, 1.5rem);
+  margin-bottom: clamp(0.9rem, 1.6vw, 1.2rem);
+}
+/* Entrée du titre au chargement (CSS seul : visible même avant l'hydratation, jamais « à moitié là » dans une capture) */
+.titreBloc,
+.noteBloc {
+  animation: entreeTitre 0.8s var(--ease-out) both;
+}
+.noteBloc {
+  animation-delay: 0.12s;
+}
+@keyframes entreeTitre {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 .titre {
   margin-top: 0.4rem;
@@ -82,7 +100,7 @@
   color: var(--ivory);
 }
 .titreBloc :global(.rule) {
-  margin-block: 0.9rem 0;
+  margin-block: 0.7rem 0;
 }
 .noteBloc {
   padding-bottom: 0.4rem;
@@ -124,10 +142,29 @@
   grid-area: panneau;
   min-width: 0;
   margin-top: clamp(2rem, 4vw, 2.8rem);
+  /* Entrée au chargement (et non au défilement) : le panneau est toujours là, même sous le pli ou dans une capture pleine page */
+  animation: entreePanneau 0.7s var(--ease-out) 0.15s both;
+}
+@keyframes entreePanneau {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zonePanneau,
+  .titreBloc,
+  .noteBloc {
+    animation: none;
+  }
 }
 .reperes {
   margin: 0 0 0.7rem;
-  font-size: 0.86rem;
+  font-size: 0.9rem;
   font-weight: 700;
   letter-spacing: 0.17em;
   text-transform: uppercase;
@@ -148,18 +185,24 @@
 }
 @media (min-width: 1200px) {
   .grille {
-    grid-template-columns: minmax(0, 1fr) 24rem;
+    grid-template-columns: minmax(0, 1fr) 21rem;
     grid-template-rows: auto minmax(0, 1fr);
     grid-template-areas:
       "livre pagination"
       "livre panneau";
-    column-gap: 2.6rem;
+    column-gap: 1.8rem;
   }
   .zonePagination {
     margin-bottom: 1.5rem;
   }
   .zonePanneau {
     margin-top: 0;
+  }
+}
+@media (min-width: 1366px) {
+  .grille {
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    column-gap: 2.6rem;
   }
 }
 @media (max-width: 819px) {

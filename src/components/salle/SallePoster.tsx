@@ -7,6 +7,7 @@
  */
 import type { CSSProperties } from "react";
 import { PieceThumb } from "@/components/ui/PieceThumb";
+import { ThumbBackdrop } from "./ThumbBackdrop";
 import type { SceneItem } from "./SalleScene";
 import styles from "./SalleScreen.module.css";
 
@@ -35,6 +36,7 @@ export function SallePoster({
             onClick={() => shown[i] && onSelect(i)}
           >
             <div className={styles.nicheFrame}>
+              <ThumbBackdrop piece={piece} />
               <PieceThumb slug={piece.slug} className={styles.nicheImg} />
             </div>
             <figcaption className={styles.nichePlate}>

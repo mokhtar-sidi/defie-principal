@@ -49,6 +49,8 @@ export interface EtapeVisite {
   liens: LienEtape[];
 }
 
+export const etapeHref = (n: number): string => `/visite?etape=${n}`;
+
 const centrale = getPiece(PIECE_ORIGINE);
 const source = centrale?.source;
 
@@ -135,7 +137,10 @@ export const ETAPES: EtapeVisite[] = [
       "Nous avons rapporté cette clé pour ne pas oublier cette lumière.",
     ],
     note: "Scénario imaginé : cette soirée n’a pas eu lieu, c’est un futur possible.",
-    liens: [{ href: "/plan", label: "Quitter la visite" }],
+    liens: [
+      { href: "/plan", label: "Quitter la visite" },
+      { href: etapeHref(1), label: "Recommencer la visite" },
+    ],
   },
 ];
 
@@ -147,4 +152,3 @@ export function etapeDepuisParam(valeur: string | null | undefined): NumeroEtape
   return (Number.isInteger(n) && n >= 1 && n <= NB_ETAPES ? n : 1) as NumeroEtape;
 }
 
-export const etapeHref = (n: number): string => `/visite?etape=${n}`;

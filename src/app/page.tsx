@@ -1,9 +1,11 @@
-/** ⚠️ Page provisoire (lead) — à remplacer par l'agent propriétaire de cet écran. */
+import type { Metadata } from "next";
+import { HomeExperience } from "@/components/home/HomeExperience";
+
+export const metadata: Metadata = {
+  description:
+    "Le musée numérique des réussites humaines (2006-2046). Une gardienne, une clé, trois salles : suivez l’histoire de la clé ou explorez la maquette du musée. Les récits de 2027 à 2046 sont imaginés.",
+};
+
 export default function Page() {
-  return (
-    <div className="page-top container" style={{ minHeight: "70svh" }}>
-      <p className="eyebrow">Écran à construire</p>
-      <h1 style={{ fontSize: "var(--fs-h1)", marginTop: "0.5rem" }}>Accueil</h1>
-    </div>
-  );
+  return <HomeExperience />;
 }

@@ -1,4 +1,5 @@
 /** Textures de voilure : cellules solaires bleu nuit, film blanc nervuré, sergé de carbone, feutre. */
+import * as THREE from "three";
 import { clamp01, makeCanvas, makeNoise, mix, rng, toTexture } from "./tex";
 
 /**
@@ -12,7 +13,7 @@ export function makeWingCells(cols = 16, rows = 14, cell = 32, margin = 12) {
   const { c, g } = makeCanvas(w, h);
   const r = rng(61);
   // film blanc de fond (joints entre cellules et marges)
-  g.fillStyle = "#d8d6cf";
+  g.fillStyle = "#b4b9c6";
   g.fillRect(0, 0, w, h);
   const gap = 1.6;
   const cut = cell * 0.13;
@@ -24,8 +25,8 @@ export function makeWingCells(cols = 16, rows = 14, cell = 32, margin = 12) {
       const v = r();
       const tone = v * 22;
       const grad = g.createLinearGradient(x, y, x + s, y + s);
-      grad.addColorStop(0, `rgb(${14 + tone * 0.4},${26 + tone * 0.9},${86 + tone * 2.2})`);
-      grad.addColorStop(1, `rgb(${8 + tone * 0.3},${16 + tone * 0.7},${54 + tone * 1.6})`);
+      grad.addColorStop(0, `rgb(${11 + tone * 0.35},${21 + tone * 0.8},${72 + tone * 1.9})`);
+      grad.addColorStop(1, `rgb(${6 + tone * 0.3},${13 + tone * 0.6},${45 + tone * 1.4})`);
       g.fillStyle = grad;
       g.beginPath();
       g.moveTo(x + cut, y);
@@ -185,4 +186,20 @@ export function makeBrushed(base = 0.3, spread = 0.16) {
   }
   g.putImageData(img, 0, 0);
   return toTexture(c, { srgb: false, repeat: [1, 1], aniso: 4 });
+}
+
+/** Laiton brossé anisotrope (rugosité striée). Renvoie le matériau et sa texture (à disposer avec le reste). */
+export function makeBrass() {
+  const brushed = makeBrushed(0.3, 0.14);
+  brushed.wrapS = brushed.wrapT = THREE.RepeatWrapping;
+  brushed.repeat.set(8, 8);
+  const brass = new THREE.MeshPhysicalMaterial({
+    color: "#d6b868",
+    metalness: 1,
+    roughness: 1,
+    roughnessMap: brushed,
+    anisotropy: 0.55,
+    envMapIntensity: 1.5,
+  });
+  return { brass, brushed };
 }

@@ -33,7 +33,7 @@ function Vignette({ piece, fantome = false }: { piece: Piece; fantome?: boolean 
 function LieuAnnee({ piece }: { piece: Piece }) {
   return (
     <p className={styles.lieu}>
-      {piece.lieu} · <time dateTime={String(piece.annee)}>{piece.annee}</time>
+      {piece.lieu}&nbsp;·&nbsp;<time dateTime={String(piece.annee)}>{piece.annee}</time>
     </p>
   );
 }
@@ -72,13 +72,17 @@ export function PageCarnet({
   // Si cette pièce n'est pas gardée, la page devient un emplacement fantôme : « Associer : … ».
   const piece = cote === "gauche" ? double.historique : double.imagine;
   const garde = cote === "gauche" ? double.gardeHistorique : double.gardeImagine;
+  // Une réplique (face de la feuille qui tourne, mesure de hauteur) n'est qu'une image : ni article, ni titre, ni id.
+  const Racine = figee ? "div" : "article";
+  const Titre = figee ? "p" : "h2";
+  const idTitre = (slug: string) => (figee ? undefined : idTitrePage(slug));
 
   return (
-    <article
+    <Racine
       className={`${styles.page} ${styles[cote]} on-paper`}
       data-cote={cote}
       data-etat={garde ? "gardee" : "a-completer"}
-      aria-label={`${ETIQUETTE[cote]} : ${garde ? piece.libelleCarnet : `à associer, ${piece.libelleCarnet}`}`}
+      aria-label={figee ? undefined : `${ETIQUETTE[cote]} : ${garde ? piece.libelleCarnet : `à associer, ${piece.libelleCarnet}`}`}
       aria-hidden={figee || undefined}
       inert={figee || undefined}
     >
@@ -91,23 +95,18 @@ export function PageCarnet({
         <>
           <Vignette piece={piece} />
           <div className={styles.legende}>
-            <h2 className={styles.libelle} id={idTitrePage(piece.slug)} tabIndex={-1}>
+            <Titre className={styles.libelle} id={idTitre(piece.slug)} tabIndex={figee ? undefined : -1}>
               {piece.libelleCarnet}
-            </h2>
+            </Titre>
             <LieuAnnee piece={piece} />
-            {/* Page de droite : statut et lien vers la fiche sur une seule ligne (la place est comptée) */}
+            {/* Statut et lien vers la fiche sur une seule ligne, des deux côtés (la place est comptée) */}
             <div className={styles.statutLigne}>
               <StatusChip statut={piece.statut} />
-              {cote === "droite" && <LienFiche piece={piece} />}
+              <LienFiche piece={piece} />
             </div>
             {cote === "gauche" && <p className={styles.evenement}>{piece.evenement}</p>}
             {cote === "gauche" && piece.noteDate && <p className={styles.note}>{piece.noteDate}</p>}
           </div>
-          {cote === "gauche" && (
-            <div className={styles.liens}>
-              <LienFiche piece={piece} />
-            </div>
-          )}
           {/* Page de gauche : la source, en note de bas de page, comme dans un carnet de terrain */}
           {cote === "gauche" && piece.source && (
             <p className={styles.noteSource}>
@@ -124,14 +123,15 @@ export function PageCarnet({
         <>
           <Vignette piece={piece} fantome />
           <div className={styles.legende}>
-            <h2 className={`${styles.libelle} ${styles.libelleFantome}`} id={idTitrePage(piece.slug)} tabIndex={-1}>
+            <Titre className={`${styles.libelle} ${styles.libelleFantome}`} id={idTitre(piece.slug)} tabIndex={figee ? undefined : -1}>
               Associer : {piece.libelleCarnet}
-            </h2>
+            </Titre>
             <LieuAnnee piece={piece} />
             <div className={styles.statutLigne}>
               <StatusChip statut={piece.statut} />
             </div>
-            <p className={styles.evenement}>
+            {/* À droite la place est comptée (réflexions) : la phrase reste dite aux lecteurs d'écran, sans prendre de ligne */}
+            <p className={cote === "gauche" ? styles.evenement : "sr-only"}>
               {cote === "gauche"
                 ? "Cette double page attend sa réalisation historique."
                 : "Cette double page attend son futur imaginé."}
@@ -143,7 +143,7 @@ export function PageCarnet({
               className="btn btn--on-paper"
               onClick={() => onAjouter(piece.slug)}
               aria-label={`Ajouter à mon carnet : ${piece.libelleCarnet}`}
-              data-ajouter={piece.slug}
+              data-ajouter={figee ? undefined : piece.slug}
             >
               <Icon name="bookmark" size={18} />
               Ajouter à mon carnet
@@ -165,7 +165,7 @@ export function PageCarnet({
           />
         </div>
       )}
-    </article>
+    </Racine>
   );
 }
 

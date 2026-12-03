@@ -38,18 +38,18 @@ export const PORTRAIT = {
   z: HALL.zDoor - HALL.bay / 2,
 } as const;
 
-/** Vitrine de la clé, sur l'axe du hall. */
+/** Vitrine de la clé, sur l'axe du hall : socle, cloche de verre, clé suspendue devant un panneau de velours. */
 export const VITRINE = {
   x: 0,
   z: -13,
   plinthH: 1.0,
   plinthHalf: 0.45,
-  glassH: 0.62,
+  glassH: 0.74,
   glassHalf: 0.37,
-  /** Hauteur de la clé (dessus du socle). */
-  keyY: 1.0,
-  /** Grossissement d'exposition de la clé (7 cm réels : on la montre plus grande pour la lire de loin). */
-  keyScale: 3.4,
+  /** Hauteur du centre de la clé au-dessus du socle. */
+  keyY: 0.38,
+  /** Grossissement d'exposition de la clé (≈ 7 cm réels : exposée plus grande pour se lire de loin, comme une maquette). */
+  keyScale: 6.0,
 } as const;
 
 /** Centres des trois ouvertures du fond, dans l'ordre Énergie, Santé, Communication (de gauche à droite). */

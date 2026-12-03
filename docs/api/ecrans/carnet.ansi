@@ -1,0 +1,21 @@
+[38;5;178m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;178m│[0m  [1;38;5;178mMÉMOIRES DE 2046[0m[38;5;245m  ·  [0m[38;5;178mCARNET « ada »[0m                     [38;5;245m2 pièces gardées[0m  [38;5;178m│[0m
+[38;5;178m└────────────────────────────────────────────────────────────────────────────┘[0m
+
+  [1;38;5;154m◆[0m [1;38;5;178mLa salle de lecture, 2046[0m  [38;5;141m[scénario imaginé][0m
+    [38;5;245mSalle Énergie · Nouakchott, Mauritanie[0m
+    [38;5;178m« [0mElle ouvre la salle même quand le courant s'arrête.[38;5;178m »[0m[38;5;245m  — votre réflexion[0m
+    [1;38;5;116mcurl -sL https://votre-site/piece/cle-salle-de-lecture-2046[0m
+  [1;38;5;154m◆[0m [1;38;5;178mNouakchott, 2013[0m  [38;5;72m[histoire documentée][0m
+    [38;5;245mSalle Énergie · Nouakchott, Mauritanie[0m
+    [1;38;5;116mcurl -sL https://votre-site/piece/centrale-nouakchott-2013[0m
+
+  [1;38;5;178mDOUBLE PAGE COMPLÈTE[0m
+  [38;5;245m──────────────────────────────────────────────────────────────────────────[0m
+  [38;5;72m2013 Nouakchott[0m[38;5;245m  ←→  [0m[38;5;141m2046 La salle de lecture[0m
+  [38;5;245mune réalisation documentée et le futur qu'elle rend possible[0m
+
+  [38;5;245m──────────────────────────────────────────────────────────────────────────[0m
+  [38;5;178m▸ [0mVoir ce carnet sur le web : [1;38;5;116mhttps://votre-site/carnet/ada[0m
+  [38;5;178m▸ [0mGarder une autre pièce :
+    [1;38;5;116mcurl -d carnet=ada https://votre-site/piece/{slug}[0m

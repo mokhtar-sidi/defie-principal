@@ -62,7 +62,7 @@ function ArchTransom() {
   return (
     <group>
       <mesh geometry={shape}>
-        <meshStandardMaterial color="#1b1c3d" emissive="#2a2b5c" emissiveIntensity={0.55} roughness={0.2} metalness={0.2} />
+        <meshStandardMaterial color="#181a36" emissive="#2a2b5c" emissiveIntensity={0.3} roughness={0.2} metalness={0.2} />
       </mesh>
       <mesh position={[0, o / 2, 0.01]}>
         <boxGeometry args={[0.025, o, 0.025]} />

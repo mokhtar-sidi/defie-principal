@@ -1,0 +1,33 @@
+[38;5;178m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;178m│[0m  [1;38;5;178mMÉMOIRES DE 2046[0m[38;5;245m  ·  [0m[38;5;178mSALLE COMMUNICATION[0m                   [38;5;245mpièce 3 sur 4[0m  [38;5;178m│[0m
+[38;5;178m└────────────────────────────────────────────────────────────────────────────┘[0m
+[38;5;178m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;178m│[0m [38;5;178m2029[0m[38;5;245m · Nouakchott, Mauritanie[0m                         [38;5;141m[scénario imaginé][0m   [38;5;178m│[0m
+[38;5;178m│[0m [1;38;5;178mLe billet tactile[0m                                                          [38;5;178m│[0m
+[38;5;178m├────────────────────────────────────────────────────────────────────────────┤[0m
+[38;5;178m│[0m Scénario imaginé : un billet de musée porte des reliefs que les doigts     [38;5;178m│[0m
+[38;5;178m│[0m reconnaissent.                                                             [38;5;178m│[0m
+[38;5;178m│[0m                                                                            [38;5;178m│[0m
+[38;5;178m│[0m Posé sur un lecteur, il déclenche la description sonore de la pièce en     [38;5;178m│[0m
+[38;5;178m│[0m hassaniya, la langue du quotidien en Mauritanie.                           [38;5;178m│[0m
+[38;5;178m│[0m                                                                            [38;5;178m│[0m
+[38;5;178m│[0m Un seul billet, deux façons de découvrir la même exposition.               [38;5;178m│[0m
+[38;5;178m└────────────────────────────────────────────────────────────────────────────┘[0m
+
+  [38;5;245mÉvénement      [0mUn billet tactile donne accès à une description sonore en
+  [38;5;245m               [0mhassaniya.
+  [38;5;245mTaille réelle  [0mBillet ≈ 12 cm
+  [38;5;245mAssociée à     [0mConvention · article 21[38;5;245m (2006)[0m
+    [1;38;5;116mcurl -sL https://votre-site/piece/convention-handicap-2006[0m
+
+  [1;38;5;154m★ Garder dans mon carnet[0m
+    [1;38;5;116mcurl -d carnet=ada https://votre-site/piece/billet-tactile-2029[0m
+    [38;5;245m(exemple : gardée dans 7 carnets)[0m
+
+  [38;5;245m──────────────────────────────────────────────────────────────────────────[0m
+  [38;5;178m◂ [0mprécédente · Câble sous-marin ACE (2012) :
+    [1;38;5;116mcurl -sL https://votre-site/piece/cable-ace-nouakchott-2012[0m
+  [38;5;178m▸ [0msuivante · Boîtier de bibliothèque (2032) :
+    [1;38;5;116mcurl -sL https://votre-site/piece/bibliotheque-hors-ligne-2032[0m
+  [38;5;178m▸ [0mRetour à la salle Communication :
+    [1;38;5;116mcurl -sL https://votre-site/salle/communication[0m

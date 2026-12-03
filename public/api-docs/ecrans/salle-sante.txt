@@ -1,0 +1,23 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE SANTÉ                         salle 02 sur 03  │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  « Soigner, même quand la route est longue. »
+  Objet du plan : Colis médical
+
+  4 PIÈCES  (ordre chronologique)
+  ──────────────────────────────────────────────────────────────────────────
+  2019  Drone de livraison médicale        [histoire documentée]
+        curl -sL https://votre-site/piece/drones-medicaux-ghana-2019
+  2021  Flacon de vaccin RTS,S             [histoire documentée]
+        curl -sL https://votre-site/piece/vaccin-rts-s-2021
+  2035  Colis médical                      [scénario imaginé]
+        curl -sL https://votre-site/piece/colis-oued-2035
+  2038  Glacière connectée                 [scénario imaginé]
+        curl -sL https://votre-site/piece/alerte-glaciere-2038
+
+  ──────────────────────────────────────────────────────────────────────────
+  ▸ Salle précédente (Énergie) : curl -sL https://votre-site/salle/energie
+  ▸ Salle suivante (Communication) :
+    curl -sL https://votre-site/salle/communication
+  ▸ Retour au plan : curl -sL https://votre-site/plan

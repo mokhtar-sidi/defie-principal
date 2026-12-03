@@ -15,7 +15,7 @@ const FLASH_OUT = 0.05;
 
 /** [plateau, fondu] du texte de chaque chapitre (en unités de progression, de part et d'autre du repère). */
 const WINDOWS: ReadonlyArray<readonly [number, number]> = [
-  [0.05, 0.085],
+  [0.025, 0.05],
   [0.035, 0.055],
   [0.04, 0.06],
   [0.04, 0.06],
