@@ -1,0 +1,49 @@
+.page {
+  padding-bottom: 4rem;
+}
+.titre {
+  font-size: var(--fs-h2);
+  margin: 0.4rem 0 1.5rem;
+}
+.section {
+  margin-bottom: 2.5rem;
+}
+.h2 {
+  font-size: var(--fs-h3);
+  margin-bottom: 0.9rem;
+}
+
+/* Parent positionné : la zone de scène simulée */
+.stage {
+  position: relative;
+  height: 70vh;
+  min-height: 320px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(rgba(243, 235, 216, 0.05) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgba(243, 235, 216, 0.05) 1px, transparent 1px) 0 0 / 48px 48px,
+    var(--night-900);
+}
+.stageNote {
+  position: absolute;
+  left: 1rem;
+  bottom: 0.8rem;
+  color: var(--text-faint);
+  font-size: 0.95rem;
+}
+.curseur {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+}
+
+.lecture {
+  margin: 0.9rem 0;
+  color: var(--text-dim);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}

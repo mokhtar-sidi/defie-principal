@@ -1,0 +1,88 @@
+/* Aide de première visite : petite fenêtre encre centrée dans la zone de scène (parent positionné). */
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  pointer-events: none; /* la scène reste manipulable ; seule la carte capte les clics */
+}
+
+.card {
+  position: relative;
+  pointer-events: auto;
+  width: min(100%, 29.5rem);
+  padding: 1.2rem 3.4rem 1.2rem 1.35rem;
+  border: 1px solid var(--ivory);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--night-850) 94%, transparent);
+  color: var(--ivory);
+  box-shadow: 0 22px 50px -22px rgba(0, 0, 0, 0.85);
+  animation: fondu-entrant 200ms ease-out both;
+}
+.card[data-state="closing"] {
+  animation: fondu-sortant 200ms ease-in both;
+}
+.card[data-motion="none"] {
+  animation: none;
+}
+
+.text {
+  display: grid;
+  gap: 0.4rem;
+}
+.lead {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.sub {
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--text-dim);
+}
+
+.close {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ivory);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.close:hover {
+  background: rgba(243, 235, 216, 0.12);
+  color: var(--brass-200);
+}
+
+@keyframes fondu-entrant {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes fondu-sortant {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card[data-state="closing"] {
+    animation: none;
+  }
+}

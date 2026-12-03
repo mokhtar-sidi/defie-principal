@@ -1,0 +1,118 @@
+/* Gros bouton carré : bloc plein, capitales, flèche dans le coin. */
+.sq {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: var(--sq, clamp(150px, 12.4vw, 184px));
+  aspect-ratio: 1 / 1;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.85rem 0.95rem 0.95rem;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  text-decoration: none;
+  transition:
+    transform 0.28s var(--ease-out),
+    background 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.28s var(--ease-out);
+}
+.sq:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 22px -14px rgba(23, 22, 27, 0.6);
+}
+.sq:active {
+  transform: translateY(-1px);
+}
+
+.arrow {
+  align-self: flex-end;
+  transition: transform 0.28s var(--ease-out);
+}
+.sq:hover .arrow {
+  transform: translate(3px, -3px);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.kicker {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.label {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(0.92rem, 1.1vw, 1.04rem);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+
+/* Action principale : laiton */
+.primary {
+  background: var(--brass-300);
+  color: var(--ink);
+}
+.primary:hover {
+  background: var(--brass-200);
+}
+
+/* Secondaire sur ivoire : bloc encre */
+.secondary.light {
+  background: var(--ink);
+  color: var(--ivory);
+}
+.secondary.light:hover {
+  background: #2a2830;
+}
+.secondary.light .arrow {
+  color: var(--brass-300);
+}
+
+/* Secondaire sur galerie sombre : bloc translucide, filet ivoire */
+.secondary.dark {
+  background: rgba(11, 11, 15, 0.6);
+  color: var(--ivory);
+  border-color: var(--line-strong);
+  backdrop-filter: blur(6px);
+}
+.secondary.dark:hover {
+  border-color: var(--ivory);
+  background: rgba(243, 235, 216, 0.1);
+}
+.primary.dark {
+  border-color: var(--brass-200);
+}
+
+@media (max-width: 760px) {
+  .sq {
+    width: var(--sq, calc((100% - 10px) / 2));
+    max-width: 176px;
+    padding: 0.7rem 0.75rem 0.8rem;
+  }
+  .kicker {
+    display: none;
+  }
+  .label {
+    font-size: 0.95rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sq:hover,
+  .sq:active {
+    transform: none;
+  }
+  .sq:hover .arrow {
+    transform: none;
+  }
+}

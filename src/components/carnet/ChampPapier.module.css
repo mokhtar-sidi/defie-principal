@@ -1,0 +1,129 @@
+/* Zone d'écriture réglée comme du papier à lignes */
+.champ {
+  --ligne: 1.95rem;
+  --encre: var(--indigo-800);
+  --trait: rgba(48, 52, 100, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-height: 0;
+  flex: 1;
+}
+
+.label {
+  align-self: flex-start;
+  padding-bottom: 0.4rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.4rem, 2vw, 1.65rem);
+  line-height: 1.15;
+  color: var(--encre);
+  background: url("./textures/soulignement.svg") 0 100% / 100% 9px no-repeat;
+}
+
+.zone {
+  flex: 1;
+  display: flex;
+  min-height: calc(var(--ligne) * 3 + 0.3rem);
+}
+
+.texte {
+  flex: 1;
+  width: 100%;
+  min-height: calc(var(--ligne) * 3 + 0.3rem);
+  margin: 0;
+  padding: 0.12rem 0.15rem 0;
+  border: 0;
+  border-radius: 0;
+  resize: none;
+  overflow-y: auto;
+  background-color: transparent;
+  /* les lignes suivent le texte (elles défilent avec lui) */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--ligne) - 1px),
+    var(--trait) calc(var(--ligne) - 1px),
+    var(--trait) var(--ligne)
+  );
+  background-attachment: local;
+  background-origin: content-box;
+  color: var(--encre);
+  caret-color: var(--encre);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.14rem;
+  line-height: var(--ligne);
+  letter-spacing: 0.005em;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(48, 52, 100, 0.4) transparent;
+}
+.texte::placeholder {
+  color: var(--ink-soft);
+  opacity: 1;
+  font-weight: 400;
+}
+.replique {
+  white-space: pre-wrap;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.pied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.15rem 0.9rem;
+  font-size: 1rem;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+.etat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.etat svg {
+  flex: none;
+  transform: translateY(2px);
+}
+.etat[data-enregistre="true"] svg {
+  color: var(--verdigris-700);
+  animation: tamponner 0.5s var(--ease-out);
+}
+@keyframes tamponner {
+  from {
+    transform: translateY(2px) scale(1.5);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(2px) scale(1);
+    opacity: 1;
+  }
+}
+.compteur {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.compteur[data-limite="true"] {
+  color: #8a2c1a;
+  font-weight: 700;
+}
+
+/* ── Variante « fiche » : petite fiche bristol dans le panneau ── */
+.fiche {
+  --trait: rgba(48, 52, 100, 0.26);
+}
+.fiche .label {
+  font-size: 1.35rem;
+}
+.fiche .zone,
+.fiche .texte {
+  min-height: calc(var(--ligne) * 3 + 0.4rem);
+}
+.fiche .texte {
+  font-size: 1.08rem;
+}

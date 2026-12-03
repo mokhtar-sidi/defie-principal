@@ -1,0 +1,143 @@
+/* Curseur « − ▭ + » : rectangle à contour ivoire fin, fond encre translucide, piste fine, poignée carrée.
+   Le vert vif est réservé à la sélection et au focus : le remplissage est laiton, la poignée ivoire. */
+.root {
+  --h: 44px;
+  --thumb: 14px;
+  --piste: color-mix(in srgb, var(--ivory) 52%, transparent);
+  display: inline-flex;
+  align-items: center;
+  width: 14.5rem;
+  max-width: 100%;
+  height: calc(var(--h) + 2px); /* + contour : cibles de 44 px */
+  border: 1px solid var(--ivory);
+  background: color-mix(in srgb, var(--night-850) 82%, transparent);
+  color: var(--ivory);
+  backdrop-filter: blur(4px);
+}
+
+.step {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--h);
+  height: var(--h);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ivory);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.step svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: square;
+}
+.step:hover {
+  background: rgba(243, 235, 216, 0.12);
+  color: var(--brass-200);
+}
+.step[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
+.step[aria-disabled="true"]:hover {
+  background: transparent;
+  color: var(--ivory);
+}
+.step:focus-visible {
+  position: relative;
+  z-index: 1;
+}
+
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: var(--h);
+  margin: 0 8px; /* de la place pour l'anneau de focus de la poignée */
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  /* fin du remplissage : suit le centre de la poignée */
+  --fill: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--p, 0.4));
+}
+
+/* Piste : toute la hauteur est cliquable, mais seul un trait fin est dessiné */
+.range::-webkit-slider-runnable-track {
+  height: var(--h);
+  background:
+    linear-gradient(to right, var(--brass-300) var(--fill), transparent var(--fill)) center / 100% 3px no-repeat,
+    linear-gradient(var(--piste), var(--piste)) center / 100% 1px no-repeat;
+}
+.range::-moz-range-track {
+  height: var(--h);
+  border: 0;
+  background:
+    linear-gradient(to right, var(--brass-300) var(--fill), transparent var(--fill)) center / 100% 3px no-repeat,
+    linear-gradient(var(--piste), var(--piste)) center / 100% 1px no-repeat;
+}
+
+/* Poignée carrée */
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc((var(--h) - var(--thumb)) / 2);
+  border: 0;
+  border-radius: 0;
+  background: var(--ivory);
+  box-shadow: 0 0 0 2px var(--night-850);
+  transition: background 0.2s ease;
+}
+.range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 0;
+  border-radius: 0;
+  background: var(--ivory);
+  box-shadow: 0 0 0 2px var(--night-850);
+  transition: background 0.2s ease;
+}
+.range:hover::-webkit-slider-thumb {
+  background: var(--brass-200);
+}
+.range:hover::-moz-range-thumb {
+  background: var(--brass-200);
+}
+.range:active::-webkit-slider-thumb {
+  background: var(--brass-300);
+}
+.range:active::-moz-range-thumb {
+  background: var(--brass-300);
+}
+
+/* Focus clavier : même anneau que le reste du site (vert vif + liseré sombre), dessiné sur la poignée */
+.range:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.range:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--night-950);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--focus);
+}
+.range:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--night-950);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--focus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step,
+  .range::-webkit-slider-thumb {
+    transition: none;
+  }
+  .range::-moz-range-thumb {
+    transition: none;
+  }
+}

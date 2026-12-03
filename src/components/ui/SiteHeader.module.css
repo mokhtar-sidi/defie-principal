@@ -1,0 +1,214 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  transition: background 0.4s ease, border-color 0.4s ease, backdrop-filter 0.4s ease;
+  border-bottom: 1px solid transparent;
+}
+.header[data-scrolled="true"],
+.header[data-open="true"] {
+  background: rgba(11, 11, 15, 0.82);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom-color: var(--line);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: var(--header-h);
+  width: min(1480px, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  text-decoration: none;
+  color: var(--ivory);
+  min-height: 44px;
+}
+.mono {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+.mono i {
+  font-style: normal;
+  color: var(--brass-300);
+  margin: 0 0.04em;
+}
+.brandName {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--line-strong);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.nav ul {
+  display: flex;
+  gap: clamp(1rem, 2.6vw, 2.6rem);
+}
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0 0.15rem;
+  color: var(--text-dim);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+.link:hover {
+  color: var(--ivory);
+}
+.link[data-active="true"] {
+  color: var(--ivory);
+}
+/* Sélection : soulignement vert vif Équipe 404 */
+.link[data-active="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  height: 2px;
+  background: var(--lime-404);
+  border-radius: 2px;
+}
+.badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: var(--brass-300);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.team {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  padding-left: 1rem;
+  border-left: 1px solid var(--line-strong);
+  white-space: nowrap;
+}
+.right .team {
+  display: inline;
+}
+.navFoot {
+  display: none;
+}
+.mode,
+.modeInfo {
+  min-height: 36px;
+  padding: 0 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+}
+.mode {
+  cursor: pointer;
+}
+.mode:hover {
+  color: var(--ivory);
+  border-color: var(--ivory);
+}
+.mode[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--sand-300);
+  border-color: var(--sand-300);
+}
+.burger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--ivory);
+  cursor: pointer;
+}
+
+@media (max-width: 960px) {
+  .team,
+  .right .team {
+    display: none;
+  }
+  .burger {
+    display: inline-grid;
+  }
+  .brandName {
+    font-size: 1.15rem;
+  }
+  .nav {
+    position: fixed;
+    inset: var(--header-h) 0 0 0;
+    background: rgba(11, 11, 15, 0.97);
+    padding: 2rem var(--gutter);
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: auto;
+  }
+  .header[data-open="true"] .nav {
+    display: flex;
+  }
+  .nav ul {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .link {
+    font-family: var(--font-serif);
+    font-size: 1.9rem;
+    min-height: 60px;
+    border-bottom: 1px solid var(--line);
+    width: 100%;
+    color: var(--ivory);
+  }
+  .link[data-active="true"]::after {
+    left: 0;
+    right: auto;
+    width: 3rem;
+    bottom: 10px;
+  }
+  .navFoot {
+    display: block;
+    color: var(--text-dim);
+  }
+  .navFoot .team {
+    display: inline;
+    border: 0;
+    padding: 0;
+  }
+}
+/* Seuil relevé de 420 à 500 px : avec l'interrupteur « Son d'ambiance », la barre déborderait entre 421 et 470 px */
+@media (max-width: 500px) {
+  .brandName {
+    display: none;
+  }
+  .mono {
+    font-size: 1.7rem;
+  }
+}

@@ -1,0 +1,200 @@
+"use client";
+
+/**
+ * Visualiseur d'une pièce (les 11 pièces autres que la clé) : modèle 3D du registre sur un socle rond,
+ * orbite bornée, commandes DOM (rotation, rotation automatique, réinitialisation, clavier).
+ * Sans 3D (mode léger, WebGL absent, erreur) : l'image de la pièce suffit — mêmes informations, mêmes actions dans le cartel.
+ */
+import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type WheelEvent } from "react";
+import SceneCanvas from "@/components/three/SceneCanvas";
+import { getExhibit } from "@/components/exhibits/registry";
+import { Icon } from "@/components/ui/Icon";
+import { getPiece } from "@/data/collection";
+import { useQuality } from "@/lib/quality";
+import { descriptionPiece } from "./descriptions";
+import { SafeThumb } from "./SafeThumb";
+import ViewerScene, { VIEWER_FOV, type ViewerApi } from "./ViewerScene";
+import styles from "./GenericViewer.module.css";
+
+const CAMERA = { fov: VIEWER_FOV, near: 0.01, far: 80, position: [2.2, 2.0, 2.6] as [number, number, number] };
+/** Pas d'un clic sur « Tourner » (degrés). */
+const STEP = 30;
+
+function ResetIcon() {
+  return (
+    <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      <path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4" />
+      <circle cx="12" cy="12" r="2.2" />
+    </svg>
+  );
+}
+
+export default function GenericViewer({ slug, className }: { slug: string; className?: string }) {
+  const piece = getPiece(slug);
+  const meta = getExhibit(slug);
+  const { ready, use3D, reducedMotion, tier } = useQuality();
+  const apiRef = useRef<ViewerApi | null>(null);
+  const [auto, setAuto] = useState(false);
+  const [engaged, setEngaged] = useState(false);
+  const [coarse, setCoarse] = useState(false);
+  const [message, setMessage] = useState("");
+  const descId = useId();
+
+  useEffect(() => {
+    setCoarse(window.matchMedia("(pointer: coarse)").matches);
+  }, []);
+
+  // « Réduire les animations » : pas de rotation automatique
+  useEffect(() => {
+    if (reducedMotion) setAuto(false);
+  }, [reducedMotion]);
+
+  const onInteract = useCallback(() => setEngaged(true), []);
+
+  const reset = useCallback(() => {
+    apiRef.current?.reset();
+    setAuto(false);
+    setMessage("Vue réinitialisée.");
+  }, []);
+
+  const toggleAuto = useCallback(() => {
+    setAuto((a) => {
+      setMessage(a ? "Rotation automatique désactivée." : "Rotation automatique activée.");
+      return !a;
+    });
+    setEngaged(true);
+  }, []);
+
+  const onKeyDown = useCallback(
+    (e: KeyboardEvent<HTMLDivElement>) => {
+      if (e.target !== e.currentTarget) return;
+      const api = apiRef.current;
+      if (!api) return;
+      switch (e.key) {
+        case "ArrowLeft":
+          api.turn(-STEP / 2);
+          break;
+        case "ArrowRight":
+          api.turn(STEP / 2);
+          break;
+        case "ArrowUp":
+          api.tilt(8);
+          break;
+        case "ArrowDown":
+          api.tilt(-8);
+          break;
+        case "+":
+        case "=":
+          api.zoom(1.2);
+          break;
+        case "-":
+        case "_":
+          api.zoom(1 / 1.2);
+          break;
+        case "Home":
+        case "0":
+          reset();
+          break;
+        default:
+          return;
+      }
+      e.preventDefault();
+    },
+    [reset],
+  );
+
+  // À la souris, la molette fait défiler la page ; Ctrl/⌘ + molette (ou pincement du pavé tactile) zoome.
+  const onWheelCapture = useCallback(
+    (e: WheelEvent<HTMLDivElement>) => {
+      if (!coarse) apiRef.current?.allowWheelZoom(e.ctrlKey || e.metaKey);
+    },
+    [coarse],
+  );
+
+  if (!piece) return null;
+  const description = descriptionPiece(slug, `${piece.titre}.`);
+  const poster = <SafeThumb slug={slug} className={styles.poster} alt={description} />;
+  const interactive = use3D && !!meta;
+
+  return (
+    <div className={[styles.viewer, className].filter(Boolean).join(" ")}>
+      <div
+        className={styles.stage}
+        tabIndex={interactive ? 0 : undefined}
+        role={interactive ? "group" : undefined}
+        aria-label={interactive ? `Visionneuse 3D : ${piece.titreCourt}` : undefined}
+        aria-describedby={interactive ? descId : undefined}
+        onKeyDown={interactive ? onKeyDown : undefined}
+        onWheelCapture={interactive ? onWheelCapture : undefined}
+      >
+        {meta ? (
+          <SceneCanvas
+            className={styles.scene}
+            poster={poster}
+            label={`Modèle 3D. ${description}`}
+            shadows={tier === "high"}
+            camera={CAMERA}
+          >
+            <ViewerScene meta={meta} apiRef={apiRef} autoRotate={auto} reducedMotion={reducedMotion} tier={tier} onInteract={onInteract} />
+          </SceneCanvas>
+        ) : (
+          poster
+        )}
+      </div>
+
+      {interactive && (
+        <>
+          <p id={descId} className="sr-only">
+            Pièce en 3D. Faites glisser pour la faire tourner. Au clavier : flèches pour tourner, plus et moins pour zoomer, Début pour revenir à la vue
+            d’origine.
+          </p>
+          <div className={styles.ui}>
+            <div className={styles.top}>
+              <button type="button" className={`btn btn--ghost btn--sm ${styles.ctl}`} onClick={reset}>
+                <ResetIcon />
+                Réinitialiser la vue
+              </button>
+            </div>
+            <div className={styles.bottom}>
+              <p className={styles.hint} data-hidden={engaged}>
+                <span className={styles.hintPointer}>{coarse ? "Glisser pour tourner · Pincer pour zoomer" : "Glisser pour tourner · Ctrl + molette pour zoomer"}</span>
+                <span className={styles.hintKeys}>Flèches : tourner · + et − : zoomer · Début : réinitialiser</span>
+              </p>
+              <div className={styles.group} role="group" aria-label="Faire tourner la pièce">
+                <button
+                  type="button"
+                  className={`btn btn--ghost btn--sm ${styles.ctl} ${styles.ctlIcon}`}
+                  aria-label="Tourner vers la gauche"
+                  title="Tourner vers la gauche"
+                  onClick={() => apiRef.current?.turn(-STEP)}
+                >
+                  <Icon name="arrow-left" size={20} />
+                </button>
+                {!reducedMotion && (
+                  <button type="button" className={`btn btn--ghost btn--sm ${styles.ctl}`} aria-pressed={auto} onClick={toggleAuto}>
+                    <Icon name="rotate" size={18} />
+                    Rotation automatique
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className={`btn btn--ghost btn--sm ${styles.ctl} ${styles.ctlIcon}`}
+                  aria-label="Tourner vers la droite"
+                  title="Tourner vers la droite"
+                  onClick={() => apiRef.current?.turn(STEP)}
+                >
+                  <Icon name="arrow-right" size={20} />
+                </button>
+              </div>
+            </div>
+          </div>
+          <span className="sr-only" role="status" aria-live="polite">
+            {message}
+          </span>
+        </>
+      )}
+
+      {ready && !use3D && <p className={styles.lightNote}>Image de la pièce · mode léger</p>}
+    </div>
+  );
+}

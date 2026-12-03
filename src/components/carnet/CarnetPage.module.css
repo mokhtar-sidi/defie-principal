@@ -1,0 +1,175 @@
+/* ═════════════ Écran 8 — Mon carnet de visite ═════════════
+   Un livre ouvert, posé sur une pierre sombre, dans une galerie à peine éclairée. */
+
+.scene {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  padding-bottom: clamp(3.5rem, 7vw, 6.5rem);
+}
+
+/* ── Fond de galerie : mur sombre, reflets chauds flous, table de pierre ── */
+.mur,
+.reflets,
+.pierre {
+  position: absolute;
+  inset-inline: 0;
+  pointer-events: none;
+}
+.mur {
+  z-index: -3;
+  top: 0;
+  height: min(82%, 52rem);
+  background:
+    radial-gradient(36% 64% at 15% 0%, rgba(220, 189, 112, 0.22), transparent 72%),
+    radial-gradient(30% 54% at 86% 4%, rgba(163, 203, 182, 0.12), transparent 72%),
+    repeating-linear-gradient(90deg, rgba(243, 235, 216, 0.032) 0 1px, transparent 1px 22rem),
+    linear-gradient(180deg, #121218 0%, #0d0d12 100%);
+}
+.reflets {
+  z-index: -3;
+  top: 0;
+  height: clamp(18rem, 36vw, 28rem);
+  opacity: 0.85;
+  filter: blur(9px);
+  background:
+    radial-gradient(circle at 6% 52%, rgba(255, 222, 168, 0.34) 0 0.8rem, transparent 1.1rem),
+    radial-gradient(circle at 11% 34%, rgba(255, 222, 168, 0.22) 0 1.1rem, transparent 1.5rem),
+    radial-gradient(circle at 17% 58%, rgba(255, 222, 168, 0.18) 0 0.7rem, transparent 1rem),
+    radial-gradient(circle at 44% 26%, rgba(255, 226, 176, 0.16) 0 1.5rem, transparent 2rem),
+    radial-gradient(circle at 63% 44%, rgba(255, 222, 168, 0.2) 0 0.9rem, transparent 1.3rem),
+    radial-gradient(circle at 74% 30%, rgba(163, 203, 182, 0.22) 0 1.2rem, transparent 1.7rem),
+    radial-gradient(circle at 83% 56%, rgba(255, 222, 168, 0.3) 0 0.8rem, transparent 1.2rem),
+    radial-gradient(circle at 93% 36%, rgba(255, 222, 168, 0.24) 0 1.3rem, transparent 1.8rem);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+}
+.pierre {
+  z-index: -2;
+  top: clamp(12rem, 20vw, 17rem);
+  bottom: 0;
+  background:
+    radial-gradient(62% 52% at 34% 30%, rgba(255, 226, 176, 0.14), transparent 74%),
+    radial-gradient(130% 100% at 50% 20%, transparent 55%, rgba(0, 0, 0, 0.55) 100%),
+    url("./textures/pierre.svg") 40% 0 / 1000px 640px,
+    linear-gradient(180deg, #191c1b 0%, #101312 55%, #0b0d0c 100%);
+  box-shadow:
+    inset 0 34px 48px -26px rgba(0, 0, 0, 0.9);
+  /* le bord lointain de la table se fond dans la pénombre ; le bas se perd avant le pied de page */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 5rem, #000 calc(100% - 7rem), transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 5rem, #000 calc(100% - 7rem), transparent 100%);
+}
+
+/* ── Mise en page ── */
+.contenu {
+  position: relative;
+  width: min(1480px, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+  padding-top: calc(var(--header-h) + clamp(0.9rem, 1.8vw, 1.4rem));
+}
+
+.entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.2rem 2rem;
+  margin-bottom: clamp(1.1rem, 2vw, 1.5rem);
+}
+.titre {
+  margin-top: 0.4rem;
+  font-size: calc(var(--fs-h1) * 0.85);
+  color: var(--ivory);
+}
+.titreBloc :global(.rule) {
+  margin-block: 0.9rem 0;
+}
+.noteBloc {
+  padding-bottom: 0.4rem;
+}
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  max-width: 23rem;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--text-dim);
+}
+.note svg {
+  flex: none;
+  margin-top: 0.14rem;
+  color: var(--brass-300);
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "livre"
+    "pagination"
+    "panneau";
+  align-items: start;
+}
+.zoneLivre {
+  grid-area: livre;
+  min-width: 0;
+  scroll-margin-top: calc(var(--header-h) + 14px);
+}
+.zonePagination {
+  grid-area: pagination;
+  min-width: 0;
+}
+.zonePanneau {
+  grid-area: panneau;
+  min-width: 0;
+  margin-top: clamp(2rem, 4vw, 2.8rem);
+}
+.reperes {
+  margin: 0 0 0.7rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.sansScript {
+  margin-top: 1rem;
+  padding: 1rem 1.2rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: 10px;
+  color: var(--text-dim);
+}
+
+@media (min-width: 820px) {
+  .reperes {
+    display: none;
+  }
+}
+@media (min-width: 1200px) {
+  .grille {
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas:
+      "livre pagination"
+      "livre panneau";
+    column-gap: 2.6rem;
+  }
+  .zonePagination {
+    margin-bottom: 1.5rem;
+  }
+  .zonePanneau {
+    margin-top: 0;
+  }
+}
+@media (max-width: 819px) {
+  .titre {
+    font-size: var(--fs-h1);
+  }
+  .scene {
+    padding-bottom: 3.5rem;
+  }
+  .pierre {
+    top: 15rem;
+  }
+}

@@ -1,0 +1,310 @@
+/* ═════════════ Une page du carnet : papier, vignette épinglée, légende manuscrite ═════════════ */
+
+.page {
+  --encre: var(--indigo-800); /* encre bleu nuit de la « main » */
+  --marge: clamp(1.15rem, 2.3vw, 2.15rem);
+  --marge-dos: clamp(1.7rem, 3.1vw, 2.9rem);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: clamp(1rem, 1.8vw, 1.45rem) var(--marge) clamp(1rem, 1.7vw, 1.4rem);
+  color: var(--ink);
+  color-scheme: light;
+  font-size: 1rem;
+  line-height: 1.5;
+  background-color: #f4ecd8;
+  background-image:
+    url("./textures/papier.svg"),
+    url("./textures/vieillissement.svg"),
+    radial-gradient(135% 125% at 50% 42%, transparent 60%, rgba(140, 104, 46, 0.14) 100%),
+    linear-gradient(176deg, #faf4e3 0%, #f5eddb 52%, #eee4cb 100%);
+  background-size: 300px 300px, 640px 640px, 100% 100%, 100% 100%;
+  clip-path: url(#carnet-deckle-f);
+}
+.page * {
+  min-width: 0;
+}
+
+/* Côté dos : marge plus large, bords irréguliers seulement à l'extérieur */
+@media (min-width: 820px) {
+  .gauche {
+    padding-right: var(--marge-dos);
+    clip-path: url(#carnet-deckle-g);
+  }
+  .droite {
+    padding-left: var(--marge-dos);
+    clip-path: url(#carnet-deckle-d);
+  }
+}
+
+/* ── En-tête de page (titre courant) ── */
+.entete {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(23, 22, 27, 0.16);
+}
+.etiquette {
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ── Vignette épinglée ── */
+.vignette {
+  --inclinaison: -1.4deg;
+  position: relative;
+  width: min(100%, 15.75rem);
+  margin: 0.8rem auto 0.1rem;
+  transform: rotate(var(--inclinaison));
+  transform-origin: 50% 0;
+  transition: transform 0.45s var(--ease-out);
+}
+.droite .vignette {
+  --inclinaison: 1.3deg;
+}
+.vignette:hover {
+  transform: rotate(calc(var(--inclinaison) * 0.4)) translateY(-2px);
+}
+.cadre {
+  position: relative;
+  padding: 0.55rem 0.55rem 0.6rem;
+  background: #fcfaf1;
+  box-shadow:
+    0 0 0 1px rgba(60, 40, 10, 0.1),
+    0 1px 1px rgba(40, 25, 5, 0.22),
+    0 3px 6px rgba(40, 25, 5, 0.16),
+    0 14px 20px -9px rgba(40, 25, 5, 0.55);
+}
+.photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #14141b;
+  box-shadow: inset 0 0 0 1px rgba(23, 22, 27, 0.3);
+}
+.titrePiece {
+  margin-top: 0.5rem;
+  padding: 0 0.15rem;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.pince {
+  position: absolute;
+  z-index: 2;
+  top: -1.45rem;
+  left: 50%;
+  width: 2.2rem;
+  height: auto;
+  margin-left: -1.1rem;
+  transform: rotate(6deg);
+  filter: drop-shadow(1px 2px 1.5px rgba(40, 25, 5, 0.45));
+  pointer-events: none;
+}
+
+/* ── Légende manuscrite ── */
+.legende {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.28rem;
+}
+.libelle {
+  display: inline-block;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.15rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.45rem, 2vw, 1.75rem);
+  line-height: 1.15;
+  letter-spacing: 0;
+  color: var(--encre);
+  background: url("./textures/soulignement.svg") 0 100% / 100% 9px no-repeat;
+  text-wrap: balance;
+}
+.libelle:focus-visible {
+  border-radius: 2px;
+}
+.lieu {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.statutLigne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-self: stretch;
+  gap: 0.1rem 1.2rem;
+  margin: 0.2rem 0 0.1rem;
+}
+/* Statut sur papier, en phrase (≥ 16 px) plutôt qu'en petites capitales */
+.statutLigne :global(.chip) {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  padding: 0.22rem 0.8rem 0.24rem;
+}
+.evenement {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #2a2830;
+}
+.note {
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+/* ── Liens ── */
+.liens {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 1.2rem;
+}
+.lien {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(23, 22, 27, 0.35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+  transition: text-decoration-color 0.2s ease;
+}
+.lien:hover {
+  text-decoration-color: var(--ink);
+}
+.lien svg {
+  flex: none;
+  transition: transform 0.25s var(--ease-out);
+}
+.lien:hover svg {
+  transform: translateX(2px);
+}
+
+/* ── Note de bas de page : la source ── */
+.noteSource {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(23, 22, 27, 0.18);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.source {
+  display: inline;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(23, 22, 27, 0.35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+  transition: text-decoration-color 0.2s ease;
+}
+.source:hover {
+  text-decoration-color: var(--ink);
+}
+.sourceOrganisme {
+  font-weight: 700;
+}
+.sourceTitre {
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.source svg {
+  display: inline-block;
+  margin-left: 0.3rem;
+  vertical-align: -0.2em;
+}
+
+/* ── Tampon d'encre ── */
+.tampon {
+  position: absolute;
+  z-index: 3;
+  top: 0.55rem;
+  right: clamp(0.8rem, 1.9vw, 1.5rem);
+  width: clamp(4.6rem, 7vw, 5.6rem);
+  height: auto;
+  color: rgba(45, 50, 118, 0.62);
+  transform: rotate(10deg);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* ── Réflexions (page de droite) ── */
+.reflexions {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  margin-top: 0.35rem;
+}
+
+/* ═════════ Emplacement fantôme : « Associer : … » ═════════ */
+.vignetteFantome {
+  transform: rotate(var(--inclinaison));
+  opacity: 0.9;
+}
+.vignetteFantome:hover {
+  transform: rotate(var(--inclinaison));
+}
+.cadreFantome {
+  background: rgba(252, 250, 241, 0.22);
+  box-shadow: none;
+  outline: 2px dashed rgba(23, 22, 27, 0.4);
+  outline-offset: -1px;
+}
+.cadreFantome .photo {
+  opacity: 0.26;
+  filter: grayscale(1) sepia(0.4);
+  box-shadow: none;
+}
+.cadreFantome .titrePiece {
+  color: var(--ink-soft);
+  font-style: italic;
+  font-weight: 500;
+}
+.libelleFantome {
+  background-image: none;
+  padding-bottom: 0.1rem;
+}
+
+/* ═════════ Squelette (avant lecture du carnet sur l'appareil) ═════════ */
+.squelette {
+  align-items: center;
+  gap: 1rem;
+  min-height: 24rem;
+}
+.squeletteTete {
+  align-self: stretch;
+  height: 1.4rem;
+  border-bottom: 1px solid rgba(23, 22, 27, 0.14);
+}
+.squeletteVignette {
+  width: min(100%, 15.75rem);
+  aspect-ratio: 4 / 3.35;
+  margin-top: 0.8rem;
+  background: rgba(23, 22, 27, 0.07);
+  border-radius: 2px;
+}
+.squeletteLigne {
+  align-self: flex-start;
+  height: 1.1rem;
+  border-radius: 3px;
+  background: rgba(23, 22, 27, 0.08);
+}

@@ -1,0 +1,466 @@
+/* ═══════════════════════════════════════════════════════════════
+   /souvenir — un mur de galerie sombre, un tirage encadré, un cartel papier.
+   Lumière douce d'en haut, vignettage, grain léger. Papier + encre pour les textes ; laiton pour l'action.
+   ═══════════════════════════════════════════════════════════════ */
+
+.root {
+  position: relative;
+}
+
+/* ── Mur de galerie ── */
+.mur {
+  position: relative;
+  overflow: clip;
+  min-height: 100svh;
+  padding: calc(var(--header-h) + clamp(0.9rem, 1.5vw, 1.25rem)) 0 clamp(3.5rem, 7vw, 6rem);
+  background:
+    radial-gradient(ellipse 62% 48% at 36% -6%, rgba(224, 178, 104, 0.2), transparent 70%),
+    radial-gradient(ellipse 50% 42% at 92% 100%, rgba(42, 43, 92, 0.3), transparent 72%),
+    linear-gradient(180deg, var(--night-850) 0%, var(--night-900) 46%, var(--night-950) 100%);
+  isolation: isolate;
+}
+/* grain de plâtre, très discret */
+.mur::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.1;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* vignettage */
+.mur::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 88% 78% at 44% 42%, transparent 46%, rgba(0, 0, 0, 0.66) 100%);
+}
+
+.interieur {
+  width: min(1480px, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+/* ── Titre ── */
+.intro {
+  display: grid;
+  gap: 0.55rem;
+  margin-bottom: clamp(1.2rem, 2vw, 1.6rem);
+}
+.titre {
+  font-size: clamp(2.4rem, 4vw, 3.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.016em;
+  color: var(--ivory);
+  text-shadow: 0 2px 34px rgba(0, 0, 0, 0.55);
+}
+.titre em {
+  font-style: italic;
+  color: var(--brass-200);
+}
+
+/* ── Rangée : tirage à gauche, cartel à droite ; en finale, les actions se posent sous le tirage ── */
+.rangee {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 27vw, 385px);
+  grid-template-areas:
+    "tirage col"
+    "bas col";
+  column-gap: clamp(1.6rem, 3.2vw, 3rem);
+  row-gap: 0;
+  align-items: start;
+}
+.tirage {
+  grid-area: tirage;
+  min-width: 0;
+  animation: accroche 1.2s var(--ease-out) 0.15s both;
+}
+@keyframes accroche {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.col {
+  grid-area: col;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-self: stretch;
+  min-width: 0;
+}
+.col[data-phase="retrouve"],
+.col[data-phase="finale"] {
+  justify-content: flex-start;
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  animation: monte 0.85s var(--ease-out) both;
+}
+@keyframes monte {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* ── Cartel papier / encre ── */
+.cartel {
+  padding: clamp(1.15rem, 1.9vw, 1.65rem);
+}
+.cartelFinale {
+  padding: clamp(1.25rem, 2.1vw, 1.9rem);
+}
+.legende {
+  margin: 0.55rem 0 0.7rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.legende:focus,
+.titreCartel:focus {
+  outline: none;
+  box-shadow: none;
+}
+.phrase {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+}
+.titreCartel {
+  margin-bottom: 0.5rem;
+}
+.consigne {
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+
+/* ── Actions (sur le mur, en laiton) ── */
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+.discret {
+  min-height: 44px;
+}
+
+/* ── Liste numérotée des trois repères (équivalent des étiquettes de l'image) ── */
+.reperes {
+  display: grid;
+  margin-top: 1rem;
+}
+.repere {
+  position: relative;
+}
+.repere:not(:last-child)::after {
+  /* le fil de l'énergie entre deux repères */
+  content: "";
+  position: absolute;
+  left: 25px;
+  top: 52px;
+  bottom: -2px;
+  width: 0;
+  border-left: 2px dotted rgba(122, 90, 37, 0.6);
+  pointer-events: none;
+}
+.repereBtn {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 0.8rem;
+  align-items: start;
+  width: 100%;
+  min-height: 52px;
+  padding: 0.65rem 0.6rem 0.65rem 0.5rem;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  font-size: 1.02rem;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.repereBtn:hover {
+  background: rgba(23, 22, 27, 0.06);
+}
+.repereNum {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1.6px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.1rem;
+  line-height: 1;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.repereTexte {
+  padding-top: 0.28rem;
+  font-weight: 500;
+}
+/* Sélection : disque d'encre + anneau vert vif */
+.repereBtn[data-selected="true"] .repereNum {
+  background: var(--ink);
+  color: var(--ivory);
+  box-shadow:
+    0 0 0 3px var(--paper),
+    0 0 0 6px var(--lime-404);
+}
+.repereBtn[data-selected="true"] .repereTexte {
+  font-weight: 600;
+}
+.repereBtn:focus-visible {
+  border-radius: 3px;
+}
+
+/* Détail : se déplie sous le repère choisi */
+.detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.45s var(--ease-out),
+    visibility 0s linear 0.45s;
+}
+.detail[data-open="true"] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.detailInner {
+  min-height: 0;
+  overflow: hidden;
+  padding-left: calc(0.5rem + 34px + 0.8rem);
+}
+.detailInner p {
+  padding-bottom: 0.7rem;
+  font-size: 1rem;
+  color: #2a2830;
+}
+.detailInner > button {
+  margin-bottom: 0.85rem;
+}
+
+/* ── Finale ── */
+.citation {
+  margin: 1.1rem 0 0;
+}
+.citation blockquote {
+  margin: 0;
+}
+.citation blockquote p {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.5rem, 2.2vw, 1.95rem);
+  line-height: 1.2;
+  letter-spacing: -0.006em;
+  color: var(--ink);
+}
+.citation figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+  margin-top: 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.citation cite {
+  font-style: normal;
+}
+.citation cite::before {
+  content: "— ";
+}
+.reponse {
+  margin-top: 1.2rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(23, 22, 27, 0.2);
+}
+.question {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.answer {
+  margin-top: 0.4rem;
+  font-size: 1.08rem;
+  line-height: 1.5;
+  color: #2a2830;
+}
+
+/* Actions de la finale, sous le tirage */
+.bas {
+  grid-area: bas;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1.1rem clamp(1.4rem, 2.6vw, 2.4rem);
+  align-items: start;
+  margin-top: clamp(1.1rem, 1.6vw, 1.4rem);
+}
+.basGauche {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.basDroite {
+  min-width: 0;
+}
+.gardeBloc {
+  display: grid;
+  gap: 0.7rem;
+}
+.gardeNote {
+  font-size: 0.98rem;
+  color: var(--text-dim);
+}
+.rangeeBoutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+.suggestion {
+  display: grid;
+  gap: 0.35rem;
+  justify-items: start;
+  height: 100%;
+  padding: 0.95rem 1.1rem 1.05rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: rgba(243, 235, 216, 0.04);
+}
+.suggestionTitre {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1.25;
+  color: var(--text);
+}
+.suggestionNote {
+  margin-bottom: 0.45rem;
+  font-size: 0.94rem;
+  color: var(--text-dim);
+}
+.liens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1.4rem;
+}
+.lien {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-dim);
+  font-size: 1rem;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.lien:hover {
+  color: var(--ivory);
+  text-decoration-color: var(--ivory);
+}
+
+/* ── Sans JavaScript ── */
+.sansJs {
+  width: min(1100px, 100% - 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+  display: grid;
+  gap: 1rem;
+}
+.sansJs img {
+  width: 100%;
+  height: auto;
+  border: 7px solid var(--brass-500);
+}
+.sansJs ol {
+  display: grid;
+  gap: 0.6rem;
+  padding-left: 1.4rem;
+  list-style: decimal;
+}
+
+/* ── Tablette et téléphone : une seule colonne, tirage d'abord (mise en page en bloc : le tirage peut s'épingler) ── */
+@media (max-width: 1000px) {
+  .rangee {
+    display: block;
+  }
+  .col {
+    margin-top: 1.7rem;
+  }
+  .bas {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 1.4rem;
+  }
+}
+@media (max-width: 700px) {
+  .mur {
+    min-height: 0;
+    padding-bottom: 3rem;
+  }
+  .intro {
+    margin-bottom: 1.35rem;
+  }
+  .tirage {
+    margin-inline: calc(var(--gutter) * -1);
+  }
+  .col {
+    margin-top: 1.3rem;
+  }
+  .actions :global(.btn) {
+    width: 100%;
+  }
+  .rangeeBoutons {
+    width: 100%;
+  }
+  .rangeeBoutons > * {
+    flex: 1 1 100%;
+  }
+}
+/* Téléphone en portrait : le tirage reste épinglé sous l'en-tête. La pastille « Scénario imaginé » est donc
+   toujours visible, et le repère choisi dans la liste se voit sur l'image sans remonter. */
+@media (max-width: 700px) and (min-height: 560px) {
+  .tirage {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 30;
+    padding: 14px 0 9px;
+    background: var(--night-900);
+  }
+  .tirage::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 16px;
+    pointer-events: none;
+    background: linear-gradient(rgba(11, 11, 15, 0.85), transparent);
+  }
+}

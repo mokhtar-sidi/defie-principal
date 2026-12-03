@@ -1,0 +1,119 @@
+/* « Sortir » et « Précédent / Suivant » : blocs encre, capitales Source Sans 3, texte ivoire. */
+
+/* ── Sortir ── */
+.exit {
+  display: inline-flex;
+  align-items: stretch;
+  max-width: 100%;
+  min-height: var(--exit-h, 46px);
+  border: 1px solid rgba(243, 235, 216, 0.45);
+  border-radius: 2px;
+  background: rgba(20, 20, 27, 0.94);
+  backdrop-filter: blur(10px);
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.9);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.exit:hover {
+  border-color: var(--ivory);
+  background: rgb(31, 31, 41);
+}
+.exitBlock {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0 0.95rem;
+  border-right: 1px solid rgba(243, 235, 216, 0.3);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.exitLabel {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0.5rem 1rem 0.5rem 0.9rem;
+  color: var(--text-dim);
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  transition: color 0.2s ease;
+}
+.exit:hover .exitLabel {
+  color: var(--ivory);
+}
+
+/* ── Précédent / Suivant ── */
+.pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.pageLink {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  min-height: 118px;
+  padding: 0.95rem 1.05rem 1.05rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--night-850);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.25s var(--ease-out);
+}
+.pageLink:hover {
+  border-color: var(--brass-300);
+  background: var(--night-800);
+  transform: translateY(-2px);
+}
+.next {
+  text-align: right;
+}
+.pageLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--brass-200);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.next .pageLabel {
+  justify-self: end;
+}
+.pageTitle {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.pageYear {
+  align-self: end;
+  color: var(--text-faint);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 600px) {
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pageLink {
+    min-height: 0;
+  }
+  .next {
+    text-align: left;
+  }
+  .next .pageLabel {
+    justify-self: start;
+  }
+}

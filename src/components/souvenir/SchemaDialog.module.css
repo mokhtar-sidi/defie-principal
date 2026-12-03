@@ -1,0 +1,250 @@
+/* ═══════════════════════════════════════════════════════════════
+   Schéma de la batterie : dialogue modal sur papier (encre sur papier, jamais de vert vif ici).
+   ═══════════════════════════════════════════════════════════════ */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: grid;
+  place-items: center;
+  padding: clamp(10px, 3vw, 36px);
+  background: rgba(8, 8, 12, 0.82);
+  backdrop-filter: blur(7px);
+  overscroll-behavior: contain;
+  animation: fond 0.35s ease both;
+}
+@keyframes fond {
+  from {
+    opacity: 0;
+  }
+}
+
+.dialog {
+  container: schema / inline-size;
+  display: flex;
+  flex-direction: column;
+  width: min(900px, 100%);
+  max-height: min(92svh, 880px);
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid rgba(23, 22, 27, 0.3);
+  border-radius: 4px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 50px 100px -30px rgba(0, 0, 0, 0.95);
+  animation: monte 0.55s var(--ease-out) both;
+  outline: none;
+}
+@keyframes monte {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+}
+
+.entete {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1rem, 2.6vw, 1.6rem) clamp(1rem, 3vw, 2rem) 1rem;
+  border-bottom: 1px solid rgba(23, 22, 27, 0.16);
+}
+.mention {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--indigo-700);
+}
+.titre {
+  margin-top: 0.4rem;
+  font-size: clamp(1.45rem, 3vw, 2.1rem);
+  color: var(--ink);
+}
+
+.corps {
+  overflow: auto;
+  padding: 1.1rem clamp(1rem, 3vw, 2rem) clamp(1.2rem, 3vw, 2rem);
+  overscroll-behavior: contain;
+}
+.chapeau {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  color: var(--ink-soft);
+}
+
+.schema {
+  margin: 1rem 0 1.4rem;
+  padding: clamp(0.6rem, 2vw, 1.2rem);
+  border: 1px solid rgba(23, 22, 27, 0.18);
+  border-radius: 3px;
+  background: var(--ivory);
+}
+.svgH,
+.svgV {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.svgV {
+  display: none;
+  max-width: 400px;
+  margin-inline: auto;
+}
+@container schema (max-width: 760px) {
+  .svgH {
+    display: none;
+  }
+  .svgV {
+    display: block;
+  }
+}
+
+/* ── Pictogrammes ── */
+.trait,
+.contour,
+.rayon {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rayon {
+  stroke: var(--brass-500);
+}
+.laiton {
+  fill: var(--brass-300);
+  stroke: var(--ink);
+  stroke-width: 2.4;
+}
+.cellule {
+  fill: var(--indigo-700);
+  stroke: var(--ink);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+}
+.grille {
+  fill: none;
+  stroke: rgba(243, 235, 216, 0.6);
+  stroke-width: 1.6;
+}
+.papier2 {
+  fill: var(--paper-2);
+  stroke: var(--ink);
+  stroke-width: 2.6;
+}
+.encre {
+  fill: var(--ink);
+}
+.charge {
+  fill: var(--brass-400);
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+.abatjour {
+  fill: #fffaf0;
+  stroke: var(--ink);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+}
+.ampoule {
+  fill: var(--brass-200);
+  stroke: var(--ink);
+  stroke-width: 2.2;
+}
+.lueurCentre {
+  stop-color: var(--brass-200);
+  stop-opacity: 0.9;
+}
+.lueurBord {
+  stop-color: var(--brass-200);
+  stop-opacity: 0;
+}
+
+/* ── Textes du schéma ── */
+.svgTitre {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+.svgTexte {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  fill: #2a2830;
+}
+.svgTemps {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  fill: var(--ink-soft);
+}
+.accolade {
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 1.4;
+}
+
+/* ── Flèches : quelques passages, puis repos (statiques si réduction des animations) ── */
+.fleche {
+  stroke: var(--ink);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-dasharray: 6 8;
+  animation: marche 1s linear 8;
+}
+.pointe {
+  fill: var(--ink);
+}
+@keyframes marche {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+
+/* ── Description textuelle ── */
+.enClair h3 {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.enClair ol {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.7rem;
+  padding-left: 1.4rem;
+  list-style: decimal;
+  color: #2a2830;
+}
+.enClair li {
+  padding-left: 0.3rem;
+}
+.enClair li::marker {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+@media (max-width: 560px) {
+  .overlay {
+    place-items: end center;
+    padding: 0;
+  }
+  .dialog {
+    width: 100%;
+    max-height: 94svh;
+    border-radius: 10px 10px 0 0;
+  }
+}

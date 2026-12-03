@@ -1,0 +1,151 @@
+/**
+ * Mise en espace de la salle « Pièce 360° » : le visiteur se tient au centre d'une rotonde,
+ * les pièces sont posées sur leurs socles EN ARC autour de lui, face à lui.
+ *
+ * Repère : le visiteur est en (0, EYE_Y, 0) ; l'avant est −Z. Un angle `theta` se compte depuis l'avant,
+ * positif vers la droite (+X). Unités = mètres de scène ; les pièces sont à leur taille de MAQUETTE
+ * (docs/CONTRACT.md) : hauteur de socle et distance s'adaptent à chaque objet pour une échelle crédible.
+ */
+import type { ExhibitMeta } from "@/components/exhibits/types";
+
+/** Hauteur d'yeux du visiteur. */
+export const EYE_Y = 1.55;
+/** Écart angulaire entre deux pièces voisines (une pièce toutes les deux travées de la rotonde). */
+export const ARC_STEP = (40 * Math.PI) / 180;
+/** Rayon d'implantation des socles ordinaires. */
+export const ARC_R = 3.15;
+/** Rayon des vitrines : les très petits objets sont avancés vers le visiteur. */
+export const VITRINE_R = 1.72;
+/** Rotonde : nombre de travées et distance du visiteur au nu intérieur du mur. */
+export const BAYS = 18;
+export const WALL_APOTHEM = 6.2;
+/** Champ de vision vertical de base (degrés). */
+export const BASE_FOV = 52;
+
+/** Limites du regard (depuis l'horizontale) : on peut baisser les yeux vers les socles et lever un peu la tête. */
+export const LOOK_DOWN = 0.5;
+export const LOOK_UP = 0.26;
+
+export interface SlotLayout {
+  index: number;
+  slug: string;
+  display: ExhibitMeta["display"];
+  /** Angle depuis l'avant (−Z), positif vers +X. */
+  theta: number;
+  /** Distance au visiteur. */
+  r: number;
+  x: number;
+  z: number;
+  /** Rotation du socle pour faire face au visiteur. */
+  rotY: number;
+  /** Rotation de l'objet sur son socle (vue de trois quarts). */
+  yaw: number;
+  plinthH: number;
+  plinthR: number;
+  round: boolean;
+  objH: number;
+  objR: number;
+  /** Hauteur (depuis le dessus du socle) à laquelle flotte une pièce suspendue. */
+  hangY: number;
+  /** Vitrine : dimensions intérieures du verre. */
+  glass: { w: number; d: number; h: number } | null;
+  /** Centre visuel de l'ensemble socle + objet (y monde) et inclinaison du regard pour le viser. */
+  focusY: number;
+  aimPitch: number;
+  /** Sommet de l'ensemble (y monde) et point d'ancrage de l'étiquette. */
+  topY: number;
+  /** Facteur de champ quand on regarde la pièce (1 = pas de zoom ; < 1 = on s'approche des petits objets). */
+  zoomK: number;
+}
+
+const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+/** Hauteur de socle selon la taille réelle de l'objet : plus c'est petit, plus on le monte vers les yeux. */
+function plinthHeightFor(meta: ExhibitMeta): number {
+  if (meta.display === "vitrine") return 1.06;
+  if (meta.display === "hanging") return 0.16;
+  const t = clamp((meta.realSizeCm - 25) / (140 - 25), 0, 1); // 0 = petit, 1 = grand
+  return lerp(0.98, 0.76, t);
+}
+
+export function computeSlots(metas: ExhibitMeta[]): SlotLayout[] {
+  const n = metas.length;
+  return metas.map((meta, index) => {
+    const theta = (index - (n - 1) / 2) * ARC_STEP;
+    const display = meta.display;
+    const vitrine = display === "vitrine";
+    const hanging = display === "hanging";
+    const r = vitrine ? VITRINE_R : hanging ? ARC_R + 0.12 : ARC_R;
+    const x = r * Math.sin(theta);
+    const z = -r * Math.cos(theta);
+
+    const plinthH = plinthHeightFor(meta);
+    const objH = Math.max(meta.height, 0.01);
+    const objR = Math.max(meta.radius, 0.04);
+
+    let plinthR: number;
+    let glass: SlotLayout["glass"] = null;
+    if (vitrine) {
+      const w = Math.max(0.26, objR * 2 + 0.1);
+      glass = { w, d: Math.max(0.26, w * 0.86), h: Math.max(0.2, objH + 0.13) };
+      plinthR = Math.max(0.27, w / 2 + 0.07);
+    } else if (hanging) {
+      plinthR = clamp(objR * 0.95 + 0.08, 0.5, 0.82);
+    } else {
+      plinthR = clamp(objR * 1.08 + 0.07, 0.32, 0.64);
+    }
+
+    const hangY = hanging ? 0.9 : 0;
+    const top = vitrine && glass ? plinthH + glass.h : hanging ? plinthH + hangY + objH : plinthH + objH;
+
+    // centre visuel : le haut de l'objet compte plus que le fût du socle
+    let yMin: number;
+    let yMax: number;
+    if (vitrine && glass) {
+      yMin = plinthH - 0.05;
+      yMax = top;
+    } else if (hanging) {
+      yMin = 0.45;
+      yMax = top + 0.1;
+    } else {
+      yMin = 0.32;
+      yMax = top + 0.05;
+    }
+    const focusY = (yMin + yMax) / 2;
+
+    // plus l'objet est petit, plus le regard « s'approche » (champ resserré) quand on le fixe
+    const zoomK = vitrine ? clamp(0.4 + (meta.realSizeCm / 12) * 0.12, 0.4, 0.58) : clamp(0.7 + (meta.realSizeCm / 140) * 0.3, 0.74, 0.96);
+
+    return {
+      index,
+      slug: meta.slug,
+      display,
+      theta,
+      r,
+      x,
+      z,
+      rotY: -theta,
+      yaw: vitrine ? 0 : -0.46,
+      plinthH,
+      plinthR,
+      round: !vitrine,
+      objH,
+      objR,
+      hangY,
+      glass,
+      focusY,
+      aimPitch: Math.atan2(focusY - EYE_Y, r),
+      topY: top,
+      zoomK,
+    };
+  });
+}
+
+/** Ramène un angle dans ]−π, π]. */
+export const wrapPi = (a: number) => {
+  let v = a % (2 * Math.PI);
+  if (v > Math.PI) v -= 2 * Math.PI;
+  if (v <= -Math.PI) v += 2 * Math.PI;
+  return v;
+};

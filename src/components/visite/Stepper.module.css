@@ -1,0 +1,230 @@
+/* Progression de la visite — blocs rectangulaires encre / ivoire posés sur la maquette. */
+
+.rail {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  width: 100%;
+  color: var(--ivory);
+}
+
+/* ── Titre : deux blocs, noir puis ivoire ── */
+.intro {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.kicker {
+  margin: 0;
+  padding: 6px 10px 5px;
+  background: var(--night-850);
+  color: var(--brass-300);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.h1 {
+  margin: 0;
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.4rem, 1.7vw, 1.8rem);
+  line-height: 1;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  text-wrap: nowrap;
+}
+.h1 span {
+  display: block;
+  padding: 0.52em 0.62em 0.46em;
+}
+.h1 span:first-child {
+  background: var(--night-850);
+  color: var(--ivory);
+}
+.h1 span:last-child {
+  background: #f4efe2;
+  color: var(--night-850);
+  border: 2px solid var(--night-850);
+  padding-block: calc(0.52em - 2px) calc(0.46em - 2px);
+}
+
+/* ── Liste des étapes ── */
+.nav {
+  display: grid;
+  gap: 12px;
+}
+.list {
+  display: grid;
+  gap: 6px;
+}
+.step {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 11px;
+  align-items: center;
+  min-height: 56px;
+  padding: 7px 12px 7px 7px;
+  border: 2px solid transparent;
+  background: var(--night-850);
+  color: rgba(243, 235, 216, 0.8);
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.step:hover {
+  background: var(--night-700);
+  color: var(--ivory);
+}
+.num {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: rgba(243, 235, 216, 0.12);
+  color: var(--ivory);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.item[data-state="done"] .num {
+  background: var(--brass-300);
+  color: var(--night-850);
+}
+/* Étape courante = sélection : contour vert vif. */
+.step[aria-current="step"] {
+  border-color: var(--lime-404);
+  color: var(--ivory);
+}
+.step[aria-current="step"] .num {
+  background: var(--ivory);
+  color: var(--night-850);
+}
+.txt {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.label {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--brass-300);
+}
+.name {
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+
+.current {
+  display: none;
+  margin: 0;
+}
+
+.progress {
+  height: 5px;
+  background: rgba(20, 20, 27, 0.16);
+  overflow: hidden;
+}
+.fill {
+  display: block;
+  height: 100%;
+  background: var(--night-850);
+  transition: width 0.5s var(--ease-out);
+}
+
+/* ── Téléphone et tablette : bandeau compact (4 pastilles + nom de l'étape) ── */
+@media (max-width: 1099px) {
+  .rail {
+    gap: 8px;
+  }
+  .intro {
+    gap: 4px;
+  }
+  .kicker {
+    padding: 5px 8px 4px;
+    font-size: 0.66rem;
+  }
+  .h1 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    font-size: clamp(0.95rem, 4.4vw, 1.25rem);
+  }
+  .nav {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: stretch;
+    gap: 8px;
+  }
+  .list {
+    display: flex;
+    gap: 5px;
+  }
+  .step {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    min-height: 44px;
+    height: 100%;
+    padding: 0;
+  }
+  .num {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+  }
+  .item[data-state="done"] .step {
+    background: var(--brass-300);
+  }
+  .step[aria-current="step"] {
+    background: var(--ivory);
+  }
+  /* Les noms restent lus par les lecteurs d'écran, le nom visible est celui de l'étape courante. */
+  .txt {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .current {
+    display: grid;
+    align-content: center;
+    gap: 3px;
+    padding: 6px 10px;
+    background: var(--night-850);
+    min-width: 0;
+  }
+  .currentLabel {
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--brass-300);
+  }
+  .currentName {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    line-height: 1.18;
+    color: var(--ivory);
+    text-wrap: balance;
+  }
+  .progress {
+    grid-column: 1 / -1;
+    height: 4px;
+  }
+}

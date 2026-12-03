@@ -1,0 +1,16 @@
+# dépendances et builds
+node_modules
+.next
+.next-*
+out
+next-env.d.ts
+*.tsbuildinfo
+
+# captures d'écran de vérification
+docs/shots
+.shots
+
+# divers
+.env*
+.DS_Store
+npm-debug.log*
