@@ -300,6 +300,12 @@ figure {
   padding: 0.45rem 1rem;
   font-size: 0.92rem;
 }
+/* Écrans tactiles : cible d'au moins 44 px, même pour les petits boutons. */
+@media (pointer: coarse) {
+  .btn--sm {
+    min-height: 44px;
+  }
+}
 /* Sélection (bascule active) : contour vert vif */
 .btn[aria-pressed="true"] {
   border-color: var(--lime-404);

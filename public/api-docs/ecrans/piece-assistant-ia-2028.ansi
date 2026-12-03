@@ -1,0 +1,35 @@
+[38;5;178m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;178m│[0m  [1;38;5;178mMÉMOIRES DE 2046[0m[38;5;245m  ·  [0m[38;5;178mSALLE NUMÉRIQUE ET IA[0m               [38;5;245mpièce 15 sur 16[0m  [38;5;178m│[0m
+[38;5;178m└────────────────────────────────────────────────────────────────────────────┘[0m
+[38;5;105m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;105m│[0m [38;5;178m2028[0m[38;5;245m · Partout dans le monde[0m                            [38;5;141m[scénario imaginé][0m [38;5;105m│[0m
+[38;5;105m│[0m [1;38;5;178mUn assistant IA pour chaque humain[0m                                         [38;5;105m│[0m
+[38;5;105m├────────────────────────────────────────────────────────────────────────────┤[0m
+[38;5;105m│[0m En 2028, un assistant intelligent accompagne chacun toute la     [38;5;105m╭───────╮[0m [38;5;105m│[0m
+[38;5;105m│[0m journée.                                                         [38;5;105m│[0m [38;5;105m─────[0m [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m                                                                  [38;5;105m│[0m [38;5;245m▒▒▒▒▒[0m [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m Il rappelle, enseigne, conseille et parle toutes les langues.    [38;5;105m│[0m [38;5;245m▒▒▒▒▒[0m [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m                                                                  [38;5;105m│[0m [38;5;245m▒▒▒▒▒[0m [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m Scénario imaginé à partir des assistants conversationnels        [38;5;105m│[0m   [38;5;105m○[0m   [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m d'aujourd'hui.                                                   [38;5;105m╰───────╯[0m [38;5;105m│[0m
+[38;5;105m└────────────────────────────────────────────────────────────────────────────┘[0m
+
+  [38;5;245mÉvénement      [0mChaque personne peut avoir un assistant intelligent qui
+  [38;5;245m               [0ml'accompagne toute la journée.
+  [38;5;245mTaille réelle  [0mUne voix, un écran ou une oreillette
+  [38;5;245mDate           [0m[38;5;141mDate indicative : cette réussite est imaginée, elle n'existe[0m
+  [38;5;245m               [0m[38;5;141mpas encore.[0m
+  [38;5;245mAssociée à     [0mChatGPT[38;5;245m (2022, documentée)[0m
+    [1;38;5;116mcurl -sL https://votre-site/piece/chatgpt-2022[0m
+
+  [38;5;178m★ [0m[1;38;5;178mGarder dans mon carnet[0m
+    [1;38;5;116mcurl -d carnet=ada https://votre-site/piece/assistant-ia-2028[0m
+    [38;5;245m(exemple : gardée dans 7 carnets)[0m
+
+  [38;5;245m──────────────────────────────────────────────────────────────────────────[0m
+  [38;5;178m◂ [0mprécédente · Les images par IA (2022) :
+    [1;38;5;116mcurl -sL https://votre-site/piece/images-ia-2022[0m
+  [38;5;178m▸ [0msuivante · L'oreillette traductrice (2030) :
+    [1;38;5;116mcurl -sL https://votre-site/piece/oreillette-traductrice-2030[0m
+  [38;5;178m▸ [0mRetour à la salle Numérique et IA :
+    [1;38;5;116mcurl -sL https://votre-site/salle/numerique[0m

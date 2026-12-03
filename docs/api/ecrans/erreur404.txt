@@ -1,7 +1,7 @@
 
-  ✗ 404 · pièce introuvable : « cle-2046 »
+  ✗ 404 · pièce introuvable : « base-lunaire »
 
   Vouliez-vous dire :
-    curl -sL https://votre-site/piece/cle-salle-de-lecture-2046
+    curl -sL https://votre-site/piece/base-lunaire-2046
 
-  La liste des 12 pièces : curl -sL https://votre-site/chronologie
+  La liste des 50 pièces : curl -sL https://votre-site/chronologie

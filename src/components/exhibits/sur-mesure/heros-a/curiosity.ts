@@ -264,7 +264,7 @@ function build() {
     const A = new THREE.Vector3(-Math.cos(60 * DEG), Math.sin(60 * DEG), 0);
     const C = new THREE.Vector3(-1.39, 1.0, 0);
     const m = frameAlong(A, C);
-    const core = [cyl(0.15, 0.15, 0.64, 16)];
+    const core: THREE.BufferGeometry[] = [cyl(0.15, 0.15, 0.64, 16)];
     for (let k = 0; k < 8; k++) {
       const a = ((k + 0.5) / 8) * TAU;
       core.push(box(0.13, 0.6, 0.014, [0.215 * Math.cos(a), 0, 0.215 * Math.sin(a)], [0, -a, 0]));

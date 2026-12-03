@@ -49,8 +49,8 @@ const n = (v) => {
 const pt = ([x, y]) => `${n(x)} ${n(y)}`;
 const ligne = (pts, ferme = false) => "M" + pts.map(pt).join("L") + (ferme ? "Z" : "");
 
-/** Courbe lisse (Catmull-Rom → Bézier) qui passe par tous les points. `debut` = "M" (nouveau tracé) ou "L" (suite). */
-function courbe(pts, ferme = false, debut = "M", t = 1 / 6) {
+/** Tracé lisse (Catmull-Rom → Bézier) qui passe par tous les points. `debut` = "M" (nouveau tracé) ou "L" (suite). */
+function lisse(pts, ferme = false, debut = "M", t = 1 / 6) {
   const N = pts.length;
   if (N < 3) return debut + pts.map(pt).join("L") + (ferme ? "Z" : "");
   const g = (i) => (ferme ? pts[(i + N) % N] : pts[borne(i, 0, N - 1)]);
@@ -244,7 +244,7 @@ const GEO = (() => {
     [1180, 428, 6],
     [1134, 389, 4.5],
   ];
-  const porte = { x: 1012, sol: 466, l: 18, h: 22 };
+  const sas = { x: 1012, sol: 466, l: 18, h: 22 };
   const antenne = { x: 1238, sol: 464, haut: 326, plat: { cx: 1229, cy: 318, rx: 24, ry: 9, rot: -66 } };
 
   /** Liaisons : a = câble d'énergie (panneaux → modules), b = conduite de l'eau (cratère → modules). */
@@ -315,7 +315,7 @@ const GEO = (() => {
     etoiles.push({ x, y, r: 0.6 + R() ** 2.4 * 1.4, o: 0.35 + R() * 0.6 });
   }
 
-  return { loin, crete, plaine, ombreCrete, ravines, cratere, mats, terre, robot, phare, faisceau, glace, glaceNoire, rover, base, hublots, porte, antenne, cable, conduite, traces, rochers, crateres, etoiles };
+  return { loin, crete, plaine, ombreCrete, ravines, cratere, mats, terre, robot, phare, faisceau, glace, glaceNoire, rover, base, hublots, sas, antenne, cable, conduite, traces, rochers, crateres, etoiles };
 })();
 
 /* ═════════════════════════ Version « retrouvée » : encre et lavis ═════════════════════════ */
@@ -386,35 +386,35 @@ function dessinEncre(G) {
   );
 
   /* ── Massifs lointains : versants tournés vers le Soleil éclairés ── */
-  add(P(courbe(G.loin) + `L1290 ${H}L-10 ${H}Z`, { fill: "url(#loin)" }));
+  add(P(lisse(G.loin) + `L1290 ${H}L-10 ${H}Z`, { fill: "url(#loin)" }));
   const bandeLoin = G.loin.map(([x, y], i) => {
     const a = G.loin[Math.max(0, i - 1)];
     const c = G.loin[Math.min(G.loin.length - 1, i + 1)];
     const pente = (c[1] - a[1]) / (c[0] - a[0]);
     return [x, y + borne(-pente * 46, 1.6, 15)];
   });
-  add(P(courbe(G.loin) + courbe([...bandeLoin].reverse(), false, "L") + "Z", { fill: "#cdb994", opacity: ".72" }));
-  add(P(courbe(G.loin), { stroke: "#e4d3ad", "stroke-width": "1", fill: "none", opacity: ".55" }));
+  add(P(lisse(G.loin) + lisse([...bandeLoin].reverse(), false, "L") + "Z", { fill: "#cdb994", opacity: ".72" }));
+  add(P(lisse(G.loin), { stroke: "#e4d3ad", "stroke-width": "1", fill: "none", opacity: ".55" }));
   // reliefs lointains, à peine
   add(P("M712 318q30 -6 58 2q24 6 46 2M842 330q36 -8 70 0M960 322q40 -9 84 -2q30 5 52 1M1150 330q40 -8 90 -2", { stroke: "#c4b38f", "stroke-width": "1", fill: "none", opacity: ".35" }));
   add(P("M716 322q30 -4 58 3M964 327q40 -6 82 0", { stroke: ENCRE, "stroke-width": "1", fill: "none", opacity: ".3" }));
 
   /* ── La crête : face éclairée, arête dorée, versant à l'ombre ── */
-  add(P(courbe(G.crete) + "L760 420L-10 470Z", { fill: "url(#crete)" }));
+  add(P(lisse(G.crete) + "L760 420L-10 470Z", { fill: "url(#crete)" }));
   const arete = G.crete.map(([x, y]) => [x, y + lerp(26, 5, borne(x / 720, 0, 1))]);
-  add(P(courbe(G.crete) + courbe([...arete].reverse(), false, "L") + "Z", { fill: "url(#arete)", opacity: ".92" }));
+  add(P(lisse(G.crete) + lisse([...arete].reverse(), false, "L") + "Z", { fill: "url(#arete)", opacity: ".92" }));
   const areteLarge = G.crete.map(([x, y]) => [x, y + lerp(48, 10, borne(x / 720, 0, 1))]);
-  add(P(courbe(arete) + courbe([...areteLarge].reverse(), false, "L") + "Z", { fill: "#d8c294", opacity: ".28" }));
-  defs.push(`<clipPath id="c-ombre"><path d="${courbe(G.ombreCrete, true)}"/></clipPath>`);
-  add(P(courbe(G.ombreCrete, true), { fill: "url(#ombre-crete)" }));
+  add(P(lisse(arete) + lisse([...areteLarge].reverse(), false, "L") + "Z", { fill: "#d8c294", opacity: ".28" }));
+  defs.push(`<clipPath id="c-ombre"><path d="${lisse(G.ombreCrete, true)}"/></clipPath>`);
+  add(P(lisse(G.ombreCrete, true), { fill: "url(#ombre-crete)" }));
   add(P(hachures({ x0: 300, y0: 226, x1: 770, y1: 445, angle: 62, pas: 6.5, R }), { stroke: ENCRE, "stroke-width": ".8", opacity: ".42", "clip-path": "url(#c-ombre)" }));
   for (const r of G.ravines) {
-    const d = courbe(secoue(r, 1.2, R));
+    const d = lisse(secoue(r, 1.2, R));
     add(P(d, { stroke: "#2a2935", "stroke-width": "5", opacity: ".14", fill: "none", transform: "translate(3 0)" }), P(d, { stroke: ENCRE, "stroke-width": "1", opacity: ".5", fill: "none" }));
   }
   // liseré de lumière sur l'arête (côté Soleil), puis plus discret au-delà du sommet
-  add(P(courbe(morceau(G.crete, -10, 520)), { stroke: "#f6e7bf", "stroke-width": "1.4", fill: "none", opacity: ".9" }));
-  add(P(courbe(morceau(G.crete, 500, 760)), { stroke: "#e9d7ab", "stroke-width": "1", fill: "none", opacity: ".45" }));
+  add(P(lisse(morceau(G.crete, -10, 520)), { stroke: "#f6e7bf", "stroke-width": "1.4", fill: "none", opacity: ".9" }));
+  add(P(lisse(morceau(G.crete, 500, 760)), { stroke: "#e9d7ab", "stroke-width": "1", fill: "none", opacity: ".45" }));
 
   /* ── Mâts de panneaux : éclairés de côté, ombres longues sur l'arête ── */
   for (const m of G.mats) {
@@ -437,11 +437,11 @@ function dessinEncre(G) {
   }
 
   /* ── La plaine : régolithe gris-sable, lumière rasante ── */
-  add(P(courbe(G.plaine) + `L1290 ${H}L-10 ${H}Z`, { fill: "url(#sol)" }));
+  add(P(lisse(G.plaine) + `L1290 ${H}L-10 ${H}Z`, { fill: "url(#sol)" }));
   add(`<ellipse cx="420" cy="476" rx="660" ry="190" fill="url(#flaque)"/>`);
-  add(P(courbe(morceau(G.plaine, -10, 760)), { stroke: "#2a2833", "stroke-width": "14", opacity: ".13", fill: "none" }));
-  add(P(courbe(morceau(G.plaine, 760, 1290)), { stroke: "#d9c8a4", "stroke-width": "1.1", fill: "none", opacity: ".6" }));
-  add(P(courbe(morceau(G.plaine, 760, 1290).map(([x, y]) => [x, y + 2])), { stroke: ENCRE, "stroke-width": "1", fill: "none", opacity: ".35" }));
+  add(P(lisse(morceau(G.plaine, -10, 760)), { stroke: "#2a2833", "stroke-width": "14", opacity: ".13", fill: "none" }));
+  add(P(lisse(morceau(G.plaine, 760, 1290)), { stroke: "#d9c8a4", "stroke-width": "1.1", fill: "none", opacity: ".6" }));
+  add(P(lisse(morceau(G.plaine, 760, 1290).map(([x, y]) => [x, y + 2])), { stroke: ENCRE, "stroke-width": "1", fill: "none", opacity: ".35" }));
   // granulation du lavis
   let grainSombre = "";
   let grainClair = "";
@@ -456,18 +456,18 @@ function dessinEncre(G) {
   add(P(grainSombre, { stroke: "#3b3731", "stroke-width": "1.1", "stroke-linecap": "round", opacity: ".3" }), P(grainClair, { stroke: "#ead9b4", "stroke-width": "1.1", "stroke-linecap": "round", opacity: ".35" }));
   // petits cratères : creux à l'ombre à gauche, bord éclairé à droite
   for (const c of G.crateres) {
-    const e = (dx, rx, ry) => courbe(secoue(ellipseFermee(c.x + dx, c.y, rx, ry, 18), Math.min(1.2, c.rx * 0.08), R), true);
+    const e = (dx, rx, ry) => lisse(secoue(ellipseFermee(c.x + dx, c.y, rx, ry, 18), Math.min(1.2, c.rx * 0.08), R), true);
     add(P(e(0, c.rx, c.ry), { fill: "#3d3a44", opacity: ".5" }), P(e(c.rx * 0.22, c.rx * 0.78, c.ry * 0.8), { fill: "#cbb995", opacity: ".55" }));
     add(P(e(0, c.rx, c.ry), { fill: "none", stroke: ENCRE, "stroke-width": n(borne(c.rx / 18, 0.6, 1.2)), opacity: ".45" }));
   }
 
   /* ── Câble d'énergie : des panneaux aux modules ── */
-  const dCable = courbe(secoue(G.cable, 1, R));
+  const dCable = lisse(secoue(G.cable, 1, R));
   add(P(dCable, { fill: "none", stroke: ENCRE, "stroke-width": "3", opacity: ".5" }), P(dCable, { fill: "none", stroke: "#cdb47c", "stroke-width": "1.2" }));
   add(P(G.cable.slice(1, -1).map(([x, y]) => `M${n(x)} ${n(y + 1)}v-6`).join(""), { stroke: ENCRE, "stroke-width": "1.4" }));
 
   /* ── Traces de roues et rover ── */
-  for (const dy of [0, 7]) add(P(courbe(G.traces.map(([x, y]) => [x, y + dy])), { fill: "none", stroke: "#4a463f", "stroke-width": "1.3", "stroke-dasharray": "1.5 3.2", opacity: ".55" }));
+  for (const dy of [0, 7]) add(P(lisse(G.traces.map(([x, y]) => [x, y + dy])), { fill: "none", stroke: "#4a463f", "stroke-width": "1.3", "stroke-dasharray": "1.5 3.2", opacity: ".55" }));
   {
     const { x, y } = G.rover;
     add(P(ligne([[x + 26, y - 2], [x + 160, y + 1], [x + 160, y + 6], [x - 24, y + 4]], true), { fill: ENCRE, opacity: ".45" }));
@@ -488,26 +488,26 @@ function dessinEncre(G) {
 
   /* ── Le grand cratère : lèvre éclairée, fond noir, la glace et le robot ── */
   const K = G.cratere;
-  add(P(courbe(secoue(ellipseFermee(K.cx, K.cy - 3, K.rx + 18, K.ry + 11, 40), 1.6, R), true), { fill: "url(#levre)" }));
-  add(P(courbe(secoue(ellipse(K.cx, K.cy - 3, K.rx + 18, K.ry + 11, Math.PI * 0.95, Math.PI * 1.62, 16), 1, R)), { fill: "none", stroke: "#f3e3ba", "stroke-width": "1.3", opacity: ".8" }));
-  add(P(courbe(secoue(ellipseFermee(K.cx, K.cy, K.rx, K.ry, 40), 1, R), true), { fill: "#07070b" }));
+  add(P(lisse(secoue(ellipseFermee(K.cx, K.cy - 3, K.rx + 18, K.ry + 11, 40), 1.6, R), true), { fill: "url(#levre)" }));
+  add(P(lisse(secoue(ellipse(K.cx, K.cy - 3, K.rx + 18, K.ry + 11, Math.PI * 0.95, Math.PI * 1.62, 16), 1, R)), { fill: "none", stroke: "#f3e3ba", "stroke-width": "1.3", opacity: ".8" }));
+  add(P(lisse(secoue(ellipseFermee(K.cx, K.cy, K.rx, K.ry, 40), 1, R), true), { fill: "#07070b" }));
   const arcParoi = ellipse(K.cx, K.cy, K.rx, K.ry, -1.75, 0.32, 24);
   const dedans = arcParoi.map(([x, y], i) => {
     const u = i / (arcParoi.length - 1);
     const k = 0.3 * Math.sin(Math.PI * u);
     return [x + (K.cx - x) * k, y + (K.cy - y) * k * 1.4];
   });
-  add(P(courbe(arcParoi) + courbe([...dedans].reverse(), false, "L") + "Z", { fill: "url(#paroi)" }));
+  add(P(lisse(arcParoi) + lisse([...dedans].reverse(), false, "L") + "Z", { fill: "url(#paroi)" }));
   add(P(hachures({ x0: 300, y0: 520, x1: 500, y1: 600, angle: 115, pas: 5, R }), { stroke: ENCRE, "stroke-width": ".8", opacity: ".5", "clip-path": "url(#c-paroi)" }));
-  defs.push(`<clipPath id="c-paroi"><path d="${courbe(arcParoi) + courbe([...dedans].reverse(), false, "L")}Z"/></clipPath>`);
+  defs.push(`<clipPath id="c-paroi"><path d="${lisse(arcParoi) + lisse([...dedans].reverse(), false, "L")}Z"/></clipPath>`);
   // faisceau du phare et éclats de glace
   add(P(ligne(G.faisceau, true), { fill: "url(#faisceau)", "clip-path": "url(#c-cuvette)" }));
   add(P(G.glaceNoire.map(([x, y, r]) => `M${n(x)} ${n(y)}h${n(r)}`).join(""), { stroke: "#8ea2df", "stroke-width": "1.2", "stroke-linecap": "round", opacity: ".4" }));
   add(P(G.glace.map(([x, y, r]) => `M${n(x)} ${n(y - r * 1.6)}l${n(r * 0.7)} ${n(r * 1.6)}l${n(-r * 0.7)} ${n(r * 1.6)}l${n(-r * 0.7)} ${n(-r * 1.6)}z`).join(""), { fill: "#f1f6ff", opacity: ".9" }));
   // conduite de l'eau, dans le noir puis sur la plaine
-  const dConduite = courbe(secoue(G.conduite, 0.8, R));
+  const dConduite = lisse(secoue(G.conduite, 0.8, R));
   add(P(dConduite, { fill: "none", stroke: "#5a5143", "stroke-width": "1.8" }));
-  const dehors = courbe(secoue(G.conduite.slice(5), 0.8, R));
+  const dehors = lisse(secoue(G.conduite.slice(5), 0.8, R));
   add(P(dehors, { fill: "none", stroke: ENCRE, "stroke-width": "3.2", opacity: ".5" }), P(dehors, { fill: "none", stroke: "#cfb98a", "stroke-width": "1.4" }));
   // le robot récolteur
   {
@@ -528,7 +528,7 @@ function dessinEncre(G) {
       `</g>`,
     );
   }
-  add(P(courbe(secoue(ellipseFermee(K.cx, K.cy, K.rx, K.ry, 40), 1, R), true), { fill: "none", stroke: ENCRE, "stroke-width": "2" }));
+  add(P(lisse(secoue(ellipseFermee(K.cx, K.cy, K.rx, K.ry, 40), 1, R), true), { fill: "none", stroke: ENCRE, "stroke-width": "2" }));
 
   /* ── La base : ombres longues, modules reliés, hublots chauds, antenne tournée vers la Terre ── */
   const B = G.base;
@@ -580,7 +580,7 @@ function dessinEncre(G) {
   add(talus(B.A.x0, B.A.x1, B.sol), talus(B.C.x0, B.C.x1 + 8, B.sol + 1));
   // sas du dôme, éclairé
   {
-    const { x, sol, l, h } = G.porte;
+    const { x, sol, l, h } = G.sas;
     add(P(`M${x - l / 2 - 3} ${sol}V${sol - h + l / 2}A${l / 2 + 3} ${l / 2 + 3} 0 0 1 ${x + l / 2 + 3} ${sol - h + l / 2}V${sol}Z`, { fill: "#2b2a30", stroke: ENCRE, "stroke-width": "1.3" }));
     add(P(`M${x - l / 2} ${sol}V${sol - h + l / 2}A${l / 2} ${l / 2} 0 0 1 ${x + l / 2} ${sol - h + l / 2}V${sol}Z`, { fill: "url(#vitre)" }));
     add(P(`M${x} ${sol}V${sol - h + 2}`, { stroke: "#8a5b22", "stroke-width": ".8", opacity: ".6" }));
@@ -652,7 +652,7 @@ function dessinCrayon(G) {
       base = [debut, ...pts.slice(1, -1), fin];
     }
     let d = "";
-    for (let p = 0; p < passes; p++) d += droit ? ligne(secoue(base, amp, R), ferme) : courbe(secoue(base, amp, R), ferme);
+    for (let p = 0; p < passes; p++) d += droit ? ligne(secoue(base, amp, R), ferme) : lisse(secoue(base, amp, R), ferme);
     return `<path class="g ${cls}" d="${d}"/>`;
   };
   const droite = (x1, y1, x2, y2, cls, o = {}) => trait([[x1, y1], [x2, y2]], cls, o);
@@ -662,12 +662,12 @@ function dessinCrayon(G) {
   /* ── Étoiles, à gauche seulement : petites croix de crayon ── */
   det.push(`<path class="g f" d="${G.etoiles.filter((e) => e.x < 760).map((e) => `M${n(e.x - 1.6 - e.r)} ${n(e.y)}h${n(3.2 + 2 * e.r)}M${n(e.x)} ${n(e.y - 1.6 - e.r)}v${n(3.2 + 2 * e.r)}`).join("")}"/>`);
   // un voile de graphite très léger sur le ciel, en haut à gauche
-  defs.push(`<clipPath id="c-ciel"><path d="M0 0H760${courbe([...G.crete].reverse(), false, "L")}V0Z"/></clipPath>`);
+  defs.push(`<clipPath id="c-ciel"><path d="M0 0H760${lisse([...G.crete].reverse(), false, "L")}V0Z"/></clipPath>`);
   det.push(`<path class="g f" clip-path="url(#c-ciel)" ${op(0.13)} d="${hachures({ x0: 0, y0: 0, x1: 560, y1: 230, angle: 24, pas: 11, R, jeu: 0.5, manque: 0.4, coupe: 420, coupeJ: 200 })}"/>`);
 
   /* ── Massifs lointains ── */
   det.push(trait(morceau(G.loin, 548, 900), "m", { amp: 1 }));
-  defs.push(`<clipPath id="c-loin"><path d="${courbe(morceau(G.loin, 548, 1290))}L1290 360L548 360Z"/></clipPath>`);
+  defs.push(`<clipPath id="c-loin"><path d="${lisse(morceau(G.loin, 548, 1290))}L1290 360L548 360Z"/></clipPath>`);
   det.push(`<path class="g f" clip-path="url(#c-loin)" d="${hachures({ x0: 600, y0: 270, x1: 900, y1: 360, angle: 70, pas: 4.2, R, jeu: 0.4, coupe: 840, coupeJ: 80 })}"/>`);
   cons.push(trait(morceau(G.loin, 760, 1290), "c t", { amp: 0.6, passes: 1 }));
   cons.push(`<path class="c" ${op(0.3)} d="M560 300H1280"/>`);
@@ -675,7 +675,7 @@ function dessinCrayon(G) {
   /* ── La crête : arête appuyée, versant à l'ombre hachuré ── */
   det.push(trait(G.crete, "e", { amp: 1.2 }));
   det.push(trait(G.crete.map(([x, y]) => [x, y + lerp(24, 6, borne(x / 720, 0, 1))]), "f", { amp: 2, passes: 1 }));
-  defs.push(`<clipPath id="c-ombre"><path d="${courbe(G.ombreCrete, true)}"/></clipPath>`);
+  defs.push(`<clipPath id="c-ombre"><path d="${lisse(G.ombreCrete, true)}"/></clipPath>`);
   det.push(`<path class="g m" clip-path="url(#c-ombre)" d="${hachures({ x0: 300, y0: 226, x1: 780, y1: 450, angle: 62, pas: 5, R, jeu: 0.45, coupe: 700, coupeJ: 120 })}"/>`);
   det.push(`<path class="g f" clip-path="url(#c-ombre)" d="${hachures({ x0: 380, y0: 250, x1: 780, y1: 450, angle: -28, pas: 6.5, R, jeu: 0.5, coupe: 620, coupeJ: 140 })}"/>`);
   for (const r of G.ravines) {
@@ -776,7 +776,7 @@ function dessinCrayon(G) {
     const k = 0.3 * Math.sin(Math.PI * u);
     return [x + (K.cx - x) * k, y + (K.cy - y) * k * 1.4];
   });
-  const paroi = courbe(arcParoi) + courbe([...dedans].reverse(), false, "L") + "Z";
+  const paroi = lisse(arcParoi) + lisse([...dedans].reverse(), false, "L") + "Z";
   det.push(P(paroi, { fill: "#efe6d2", opacity: ".8" }));
   defs.push(`<clipPath id="c-paroi"><path d="${paroi}"/></clipPath>`);
   det.push(`<path class="g f" clip-path="url(#c-paroi)" d="${hachures({ x0: 300, y0: 500, x1: 500, y1: 600, angle: 110, pas: 3.4, R, jeu: 0.4 })}"/>`);
@@ -875,8 +875,8 @@ for (const [nom, contenu] of fichiers) {
 const pc = (v, max) => `${((v / max) * 100).toFixed(1)}%`;
 const hub = GEO.hublots.slice(0, 7);
 const centreHublots = [hub.reduce((a, h) => a + h[0], 0) / hub.length, hub.reduce((a, h) => a + h[1], 0) / hub.length];
-console.log("\nTRAJET a (câble)    :", courbe(GEO.cable));
-console.log("TRAJET b (conduite) :", courbe(GEO.conduite));
+console.log("\nTRAJET a (câble)    :", lisse(GEO.cable));
+console.log("TRAJET b (conduite) :", lisse(GEO.conduite));
 console.log("Glace (ancre 2)     :", GEO.glace.map(([x, y]) => `${Math.round(x)},${Math.round(y)}`).join("  "));
 console.log("Centre des hublots  :", centreHublots.map(Math.round).join(","), `→ ${pc(centreHublots[0], W)} ${pc(centreHublots[1], H)}`);
 console.log("Terre               :", `${GEO.terre.cx},${GEO.terre.cy} r${GEO.terre.r} → ${pc(GEO.terre.cx, W)} ${pc(GEO.terre.cy, H)}`);

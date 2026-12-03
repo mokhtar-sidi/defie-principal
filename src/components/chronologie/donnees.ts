@@ -71,7 +71,7 @@ export const NB_PAR_SALLE: Record<SalleSlug, number> = SALLES.reduce(
  * périodes ; une zone du côté bas lui est réservée pour son ruban (intitulés des deux périodes). */
 
 /** Espace libre entre deux cartes du même côté. */
-const ECART = 0.105;
+const ECART = 0.14;
 /** Décalage entre deux repères consécutifs (les côtés alternent : deux cartes du même côté sont à `2 × PAS`). */
 const PAS = (1 + ECART) / 2;
 /** Dégagement entre le trait de la charnière et la première carte de la période suivante. */

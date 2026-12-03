@@ -1,11 +1,18 @@
 
   ✓ Gardé dans le carnet « ada »
-    La clé de la salle de lecture · 2046 · Salle Énergie
+    Une base permanente sur la Lune · 2046 · Salle Espace et univers
 
   ──────────────────────────────────────────────────────────────────────────
-  Votre carnet  2 pièces gardées
+  Votre carnet  1 pièce gardée
   Cette pièce   gardée dans 7 carnets
 
   Relire   curl -sL https://votre-site/carnet/ada
   Le web   https://votre-site/carnet/ada
-  Retirer  curl -d "carnet=ada&action=retirer" https://votre-site/cle
+  Retirer
+    curl -d "carnet=ada&action=retirer" \
+      https://votre-site/piece/base-lunaire-2046
+
+  ──────────────────────────────────────────────────────────────────────────
+  ▸ Ajouter aussi l'origine (Chandrayaan-3, 2023) :
+    curl -d carnet=ada https://votre-site/piece/chandrayaan-3-2023
+    Elles formeront une double page dans votre carnet.

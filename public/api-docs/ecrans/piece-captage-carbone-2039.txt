@@ -1,0 +1,33 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE ÉNERGIE ET PLANÈTE              pièce 7 sur 8  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2039 · Usines de captage                                [scénario imaginé] │
+│ Le captage du carbone                                                      │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2039, d'immenses usines aspirent le CO₂ de l'air.             ▄▄▄▄▄▄    │
+│                                                                ▄█▀▀  ▀▀█▄  │
+│ Elles ralentissent le changement climatique.                  █   ░▒▒░   █ │
+│                                                                ▀█▄▄  ▄▄█▀  │
+│ Scénario imaginé : de petites usines de ce type                  ▀▀▀▀▀▀    │
+│ fonctionnent déjà.                                                         │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      D'immenses usines aspirent le CO₂ de l'air.
+  Taille réelle  Module de ventilateurs ≈ 10 m
+  Date           Date indicative : cette réussite est imaginée, elle n'existe
+                 pas encore.
+  Associée à     La voiture électrique (2010, documentée)
+    curl -sL https://votre-site/piece/voiture-electrique-2010
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/captage-carbone-2039
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · Les taxis volants (2037) :
+    curl -sL https://votre-site/piece/taxis-volants-2037
+  ▸ suivante · Des océans sans plastique (2040) :
+    curl -sL https://votre-site/piece/oceans-sans-plastique-2040
+  ▸ Retour à la salle Énergie et planète :
+    curl -sL https://votre-site/salle/energie

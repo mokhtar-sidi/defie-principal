@@ -1,0 +1,37 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE ESPACE ET UNIVERS              pièce 6 sur 14  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2015 · Observatoires LIGO, États-Unis                [histoire documentée] │
+│ Les ondes gravitationnelles                                                │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2015, les détecteurs LIGO captent une infime                            │
+│ « vibration » de l'espace.                                       ▄▄▄▄▄     │
+│                                                              ╭─▄███████▄─╮ │
+│ Elle vient de la collision de deux trous noirs, à plus       ╰─▀███████▀─╯ │
+│ d'un milliard d'années-lumière.                                  ▀▀▀▀▀     │
+│                                                                            │
+│ Einstein l'avait prédite cent ans plus tôt.                                │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Les détecteurs LIGO captent la « vibration » de l'espace
+                 causée par la collision de deux trous noirs.
+  Taille réelle  Bras du détecteur : 4 km
+  Date           Signal capté le 14 septembre 2015, annoncé en février 2016.
+  Source         Fondation Nobel
+                 The Nobel Prize in Physics 2017
+                 https://www.nobelprize.org/prizes/physics/2017/summary/
+  Associée à     La base lunaire (2046, imaginée)
+    curl -sL https://votre-site/piece/base-lunaire-2046
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/ondes-gravitationnelles-2015
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · Les fusées réutilisables (2015) :
+    curl -sL https://votre-site/piece/fusees-reutilisables-2015
+  ▸ suivante · L'image d'un trou noir (2019) :
+    curl -sL https://votre-site/piece/trou-noir-2019
+  ▸ Retour à la salle Espace et univers :
+    curl -sL https://votre-site/salle/espace

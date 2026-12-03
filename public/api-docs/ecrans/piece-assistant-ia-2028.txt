@@ -1,0 +1,35 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE NUMÉRIQUE ET IA               pièce 15 sur 16  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2028 · Partout dans le monde                            [scénario imaginé] │
+│ Un assistant IA pour chaque humain                                         │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2028, un assistant intelligent accompagne chacun toute la     ╭───────╮ │
+│ journée.                                                         │ ───── │ │
+│                                                                  │ ▒▒▒▒▒ │ │
+│ Il rappelle, enseigne, conseille et parle toutes les langues.    │ ▒▒▒▒▒ │ │
+│                                                                  │ ▒▒▒▒▒ │ │
+│ Scénario imaginé à partir des assistants conversationnels        │   ○   │ │
+│ d'aujourd'hui.                                                   ╰───────╯ │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Chaque personne peut avoir un assistant intelligent qui
+                 l'accompagne toute la journée.
+  Taille réelle  Une voix, un écran ou une oreillette
+  Date           Date indicative : cette réussite est imaginée, elle n'existe
+                 pas encore.
+  Associée à     ChatGPT (2022, documentée)
+    curl -sL https://votre-site/piece/chatgpt-2022
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/assistant-ia-2028
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · Les images par IA (2022) :
+    curl -sL https://votre-site/piece/images-ia-2022
+  ▸ suivante · L'oreillette traductrice (2030) :
+    curl -sL https://votre-site/piece/oreillette-traductrice-2030
+  ▸ Retour à la salle Numérique et IA :
+    curl -sL https://votre-site/salle/numerique

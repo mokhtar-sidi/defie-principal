@@ -1,6 +1,6 @@
 
   ✓ Retiré du carnet « ada »
-    La clé de la salle de lecture · 2046
+    Une base permanente sur la Lune · 2046
 
-  Votre carnet : 1 pièce gardée.
+  Votre carnet : 1 pièce gardée (Chandrayaan-3, 2023).
   Relire   curl -sL https://votre-site/carnet/ada

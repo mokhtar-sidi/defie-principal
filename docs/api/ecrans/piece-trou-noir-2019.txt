@@ -1,0 +1,37 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE ESPACE ET UNIVERS              pièce 7 sur 14  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2019 · Galaxie M87, observée depuis toute la Terre   [histoire documentée] │
+│ Première image d'un trou noir                                              │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2019, des télescopes du monde entier sont reliés pour                   │
+│ former un télescope de la taille de la Terre.                    ▄▄▄▄▄     │
+│                                                              ╭─▄███████▄─╮ │
+│ Ils photographient pour la première fois un trou noir, au    ╰─▀███████▀─╯ │
+│ cœur de la galaxie M87.                                          ▀▀▀▀▀     │
+│                                                                            │
+│ On y voit un anneau de lumière autour d'une ombre.                         │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Le réseau Event Horizon Telescope publie la première image
+                 d'un trou noir.
+  Taille réelle  Un anneau de lumière autour d'une ombre
+  Date           Image publiée le 10 avril 2019.
+  Source         ESO (Observatoire européen austral)
+                 Astronomers Capture First Image of a Black Hole
+                 https://www.eso.org/public/news/eso1907/
+  Associée à     La base lunaire (2046, imaginée)
+    curl -sL https://votre-site/piece/base-lunaire-2046
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/trou-noir-2019
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · Les ondes gravitationnelles (2015) :
+    curl -sL https://votre-site/piece/ondes-gravitationnelles-2015
+  ▸ suivante · Ingenuity (2021) :
+    curl -sL https://votre-site/piece/ingenuity-2021
+  ▸ Retour à la salle Espace et univers :
+    curl -sL https://votre-site/salle/espace

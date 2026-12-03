@@ -30,7 +30,8 @@ export function Plinth({ position = [0, 0, 0], radius = 0.42, height = 0.9, roun
         {stone}
       </mesh>
       {/* liseré de laiton */}
-      <mesh position={[0, height - 0.012, 0]}>
+      {/* Bandeau de laiton : son dessus est 1 mm SOUS celui du fût (sinon z-fighting en plongée). */}
+      <mesh position={[0, height - 0.013, 0]}>
         {round ? <cylinderGeometry args={[radius * 1.015, radius * 1.015, 0.024, 64]} /> : <boxGeometry args={[radius * 2.03, 0.024, radius * 2.03]} />}
         {brass}
       </mesh>

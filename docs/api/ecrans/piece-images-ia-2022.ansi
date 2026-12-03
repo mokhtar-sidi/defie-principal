@@ -1,0 +1,37 @@
+[38;5;178m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;178m│[0m  [1;38;5;178mMÉMOIRES DE 2046[0m[38;5;245m  ·  [0m[38;5;178mSALLE NUMÉRIQUE ET IA[0m               [38;5;245mpièce 14 sur 16[0m  [38;5;178m│[0m
+[38;5;178m└────────────────────────────────────────────────────────────────────────────┘[0m
+[38;5;105m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;105m│[0m [38;5;178m2022[0m[38;5;245m · En ligne, dans le monde entier[0m                [38;5;72m[histoire documentée][0m [38;5;105m│[0m
+[38;5;105m│[0m [1;38;5;178mLes images générées par IA[0m                                                 [38;5;105m│[0m
+[38;5;105m├────────────────────────────────────────────────────────────────────────────┤[0m
+[38;5;105m│[0m En 2022, des logiciels créent des images à partir d'une          [38;5;105m╭───────╮[0m [38;5;105m│[0m
+[38;5;105m│[0m simple phrase.                                                   [38;5;105m│[0m [38;5;105m─────[0m [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m                                                                  [38;5;105m│[0m [38;5;245m▒▒▒▒▒[0m [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m On écrit « un chat qui peint dans l'espace » : l'image           [38;5;105m│[0m [38;5;245m▒▒▒▒▒[0m [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m apparaît en quelques secondes.                                   [38;5;105m│[0m [38;5;245m▒▒▒▒▒[0m [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m                                                                  [38;5;105m│[0m   [38;5;105m○[0m   [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m Ils posent aussi de nouvelles questions sur le vrai et le        [38;5;105m╰───────╯[0m [38;5;105m│[0m
+[38;5;105m│[0m faux.                                                                      [38;5;105m│[0m
+[38;5;105m└────────────────────────────────────────────────────────────────────────────┘[0m
+
+  [38;5;245mÉvénement      [0mDes logiciels créent des images à partir d'une simple
+  [38;5;245m               [0mdescription écrite.
+  [38;5;245mTaille réelle  [0mUne image de 1 024 × 1 024 pixels
+  [38;5;245mSource         [0mOpenAI
+                 [38;5;245mDALL·E 2[0m
+                 [1;38;5;116mhttps://openai.com/index/dall-e-2/[0m
+  [38;5;245mAssociée à     [0mL'assistant IA[38;5;245m (2028, imaginée)[0m
+    [1;38;5;116mcurl -sL https://votre-site/piece/assistant-ia-2028[0m
+
+  [38;5;178m★ [0m[1;38;5;178mGarder dans mon carnet[0m
+    [1;38;5;116mcurl -d carnet=ada https://votre-site/piece/images-ia-2022[0m
+    [38;5;245m(exemple : gardée dans 7 carnets)[0m
+
+  [38;5;245m──────────────────────────────────────────────────────────────────────────[0m
+  [38;5;178m◂ [0mprécédente · ChatGPT (2022) :
+    [1;38;5;116mcurl -sL https://votre-site/piece/chatgpt-2022[0m
+  [38;5;178m▸ [0msuivante · L'assistant IA (2028) :
+    [1;38;5;116mcurl -sL https://votre-site/piece/assistant-ia-2028[0m
+  [38;5;178m▸ [0mRetour à la salle Numérique et IA :
+    [1;38;5;116mcurl -sL https://votre-site/salle/numerique[0m

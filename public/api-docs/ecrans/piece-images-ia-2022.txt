@@ -1,0 +1,37 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE NUMÉRIQUE ET IA               pièce 14 sur 16  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2022 · En ligne, dans le monde entier                [histoire documentée] │
+│ Les images générées par IA                                                 │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2022, des logiciels créent des images à partir d'une          ╭───────╮ │
+│ simple phrase.                                                   │ ───── │ │
+│                                                                  │ ▒▒▒▒▒ │ │
+│ On écrit « un chat qui peint dans l'espace » : l'image           │ ▒▒▒▒▒ │ │
+│ apparaît en quelques secondes.                                   │ ▒▒▒▒▒ │ │
+│                                                                  │   ○   │ │
+│ Ils posent aussi de nouvelles questions sur le vrai et le        ╰───────╯ │
+│ faux.                                                                      │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Des logiciels créent des images à partir d'une simple
+                 description écrite.
+  Taille réelle  Une image de 1 024 × 1 024 pixels
+  Source         OpenAI
+                 DALL·E 2
+                 https://openai.com/index/dall-e-2/
+  Associée à     L'assistant IA (2028, imaginée)
+    curl -sL https://votre-site/piece/assistant-ia-2028
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/images-ia-2022
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · ChatGPT (2022) :
+    curl -sL https://votre-site/piece/chatgpt-2022
+  ▸ suivante · L'assistant IA (2028) :
+    curl -sL https://votre-site/piece/assistant-ia-2028
+  ▸ Retour à la salle Numérique et IA :
+    curl -sL https://votre-site/salle/numerique

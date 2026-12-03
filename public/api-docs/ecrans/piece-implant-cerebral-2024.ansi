@@ -1,0 +1,36 @@
+[38;5;178m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;178m│[0m  [1;38;5;178mMÉMOIRES DE 2046[0m[38;5;245m  ·  [0m[38;5;178mSALLE SANTÉ ET VIVANT[0m                [38;5;245mpièce 6 sur 12[0m  [38;5;178m│[0m
+[38;5;178m└────────────────────────────────────────────────────────────────────────────┘[0m
+[38;5;108m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;108m│[0m [38;5;178m2024[0m[38;5;245m · États-Unis[0m                                    [38;5;72m[histoire documentée][0m [38;5;108m│[0m
+[38;5;108m│[0m [1;38;5;178mL'implant cérébral[0m                                                         [38;5;108m│[0m
+[38;5;108m├────────────────────────────────────────────────────────────────────────────┤[0m
+[38;5;108m│[0m En 2024, une puce implantée dans le cerveau d'un homme paralysé    [38;5;108m╲━━━━━╱[0m [38;5;108m│[0m
+[38;5;108m│[0m capte l'activité de ses neurones.                                   [38;5;108m╲━━━╱[0m  [38;5;108m│[0m
+[38;5;108m│[0m                                                                      [38;5;108m╲━╱[0m   [38;5;108m│[0m
+[38;5;108m│[0m Il déplace un curseur d'ordinateur par la pensée.                     [38;5;108m╳[0m    [38;5;108m│[0m
+[38;5;108m│[0m                                                                      [38;5;108m╱━╲[0m   [38;5;108m│[0m
+[38;5;108m│[0m Il peut de nouveau jouer, écrire et naviguer seul sur Internet.     [38;5;108m╱━━━╲[0m  [38;5;108m│[0m
+[38;5;108m│[0m                                                                    [38;5;108m╱━━━━━╲[0m [38;5;108m│[0m
+[38;5;108m└────────────────────────────────────────────────────────────────────────────┘[0m
+
+  [38;5;245mÉvénement      [0mUne puce implantée dans le cerveau d'un homme paralysé lui
+  [38;5;245m               [0mpermet de déplacer un curseur par la pensée.
+  [38;5;245mTaille réelle  [0mImplant ≈ 2,3 cm, la taille d'une pièce de monnaie
+  [38;5;245mSource         [0mWikipédia
+                 [38;5;245mNeuralink[0m
+                 [1;38;5;116mhttps://fr.wikipedia.org/wiki/Neuralink[0m
+  [38;5;245mAssociée à     [0mRemarcher[38;5;245m (2041, imaginée)[0m
+    [1;38;5;116mcurl -sL https://votre-site/piece/remarcher-2041[0m
+
+  [38;5;178m★ [0m[1;38;5;178mGarder dans mon carnet[0m
+    [1;38;5;116mcurl -d carnet=ada https://votre-site/piece/implant-cerebral-2024[0m
+    [38;5;245m(exemple : gardée dans 7 carnets)[0m
+
+  [38;5;245m──────────────────────────────────────────────────────────────────────────[0m
+  [38;5;178m◂ [0mprécédente · Le vaccin R21 (2023) :
+    [1;38;5;116mcurl -sL https://votre-site/piece/vaccin-r21-2023[0m
+  [38;5;178m▸ [0msuivante · La livraison par drone (2032) :
+    [1;38;5;116mcurl -sL https://votre-site/piece/livraison-drone-2032[0m
+  [38;5;178m▸ [0mRetour à la salle Santé et vivant :
+    [1;38;5;116mcurl -sL https://votre-site/salle/sante[0m

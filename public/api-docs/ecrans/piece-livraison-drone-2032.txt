@@ -1,0 +1,35 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE SANTÉ ET VIVANT                pièce 7 sur 12  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2032 · Villages isolés                                  [scénario imaginé] │
+│ La livraison par drone                                                     │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2032, de petits drones livrent médicaments et colis aux         ╲━━━━━╱ │
+│ villages isolés.                                                    ╲━━━╱  │
+│                                                                      ╲━╱   │
+│ Le trajet prend quelques minutes au lieu de plusieurs heures de       ╳    │
+│ route.                                                               ╱━╲   │
+│                                                                     ╱━━━╲  │
+│ Scénario imaginé à partir des premiers drones de livraison.        ╱━━━━━╲ │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      De petits drones livrent médicaments et colis aux villages
+                 isolés en quelques minutes.
+  Taille réelle  Drone ≈ 1,5 m d'envergure
+  Date           Date indicative : cette réussite est imaginée, elle n'existe
+                 pas encore.
+  Associée à     Le vaccin R21 (2023, documentée)
+    curl -sL https://votre-site/piece/vaccin-r21-2023
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/livraison-drone-2032
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · L'implant cérébral (2024) :
+    curl -sL https://votre-site/piece/implant-cerebral-2024
+  ▸ suivante · Les organes imprimés (2033) :
+    curl -sL https://votre-site/piece/organes-imprimes-2033
+  ▸ Retour à la salle Santé et vivant :
+    curl -sL https://votre-site/salle/sante

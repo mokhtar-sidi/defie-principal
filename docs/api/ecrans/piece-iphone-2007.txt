@@ -1,0 +1,37 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE NUMÉRIQUE ET IA                pièce 3 sur 16  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2007 · San Francisco, États-Unis                     [histoire documentée] │
+│ Le smartphone moderne (iPhone)                                             │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2007, l'iPhone réunit téléphone, Internet et applications     ╭───────╮ │
+│ derrière un grand écran tactile.                                 │ ───── │ │
+│                                                                  │ ▒▒▒▒▒ │ │
+│ Presque sans boutons, il se commande du bout des doigts.         │ ▒▒▒▒▒ │ │
+│                                                                  │ ▒▒▒▒▒ │ │
+│ Le téléphone devient un ordinateur de poche.                     │   ○   │ │
+│                                                                  ╰───────╯ │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Apple présente l'iPhone : un grand écran tactile, presque
+                 sans boutons, avec Internet et des applications.
+  Taille réelle  11,5 × 6,1 cm
+  Source         Apple
+                 Apple Reinvents the Phone with iPhone
+                 https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-
+                 the-Phone-with-iPhone/
+  Associée à     L'assistant IA (2028, imaginée)
+    curl -sL https://votre-site/piece/assistant-ia-2028
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/iphone-2007
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · Twitter (2006) :
+    curl -sL https://votre-site/piece/twitter-2006
+  ▸ suivante · La liseuse (2007) :
+    curl -sL https://votre-site/piece/kindle-2007
+  ▸ Retour à la salle Numérique et IA :
+    curl -sL https://votre-site/salle/numerique

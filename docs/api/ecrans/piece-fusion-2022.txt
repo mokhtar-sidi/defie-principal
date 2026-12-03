@@ -1,0 +1,38 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE ÉNERGIE ET PLANÈTE              pièce 2 sur 8  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2022 · Livermore, États-Unis                         [histoire documentée] │
+│ Fusion nucléaire : premier succès                                          │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2022, pour la première fois, une réaction de fusion           ▄▄▄▄▄▄    │
+│ produit plus d'énergie qu'elle n'en reçoit.                    ▄█▀▀  ▀▀█▄  │
+│                                                               █   ░▒▒░   █ │
+│ C'est la réaction qui fait briller le Soleil.                  ▀█▄▄  ▄▄█▀  │
+│                                                                  ▀▀▀▀▀▀    │
+│ Un pas vers une énergie propre et quasi illimitée.                         │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Une réaction de fusion produit plus d'énergie que celle
+                 apportée au combustible.
+  Taille réelle  Capsule de combustible ≈ 2 mm
+  Date           Expérience du 5 décembre 2022.
+  Source         Lawrence Livermore National Laboratory
+                 Lawrence Livermore National Laboratory achieves fusion
+                 ignition
+                 https://www.llnl.gov/article/49306/lawrence-livermore-
+                 national-laboratory-achieves-fusion-ignition
+  Associée à     La centrale à fusion (2035, imaginée)
+    curl -sL https://votre-site/piece/centrale-fusion-2035
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/fusion-2022
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · La voiture électrique (2010) :
+    curl -sL https://votre-site/piece/voiture-electrique-2010
+  ▸ suivante · Le dessalement solaire (2031) :
+    curl -sL https://votre-site/piece/dessalement-solaire-2031
+  ▸ Retour à la salle Énergie et planète :
+    curl -sL https://votre-site/salle/energie

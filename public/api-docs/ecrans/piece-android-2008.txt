@@ -1,0 +1,37 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE NUMÉRIQUE ET IA                pièce 5 sur 16  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2008 · Mountain View, États-Unis                     [histoire documentée] │
+│ Android                                                                    │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2008, Google publie Android, un système d'exploitation        ╭───────╮ │
+│ gratuit pour téléphones.                                         │ ───── │ │
+│                                                                  │ ▒▒▒▒▒ │ │
+│ N'importe quel fabricant peut l'utiliser : les smartphones       │ ▒▒▒▒▒ │ │
+│ deviennent abordables.                                           │ ▒▒▒▒▒ │ │
+│                                                                  │   ○   │ │
+│ Des milliards de personnes accèdent ainsi à Internet depuis      ╰───────╯ │
+│ leur poche.                                                                │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Le premier téléphone Android est commercialisé : un système
+                 d'exploitation gratuit pour smartphones.
+  Taille réelle  11,8 × 5,6 cm (premier modèle)
+  Source         Android
+                 Android History
+                 https://www.android.com/history/
+  Associée à     L'assistant IA (2028, imaginée)
+    curl -sL https://votre-site/piece/assistant-ia-2028
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/android-2008
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · La liseuse (2007) :
+    curl -sL https://votre-site/piece/kindle-2007
+  ▸ suivante · Le Bitcoin (2009) :
+    curl -sL https://votre-site/piece/bitcoin-2009
+  ▸ Retour à la salle Numérique et IA :
+    curl -sL https://votre-site/salle/numerique

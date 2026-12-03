@@ -1,0 +1,37 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE NUMÉRIQUE ET IA                pièce 1 sur 16  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2006 · Seattle, États-Unis                           [histoire documentée] │
+│ Le cloud computing                                                         │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2006, Amazon ouvre AWS : stockage et calcul se louent à la    ╭───────╮ │
+│ demande, sur Internet.                                           │ ───── │ │
+│                                                                  │ ▒▒▒▒▒ │ │
+│ Les entreprises n'ont plus besoin d'acheter d'énormes            │ ▒▒▒▒▒ │ │
+│ ordinateurs : elles les louent comme l'électricité.              │ ▒▒▒▒▒ │ │
+│                                                                  │   ○   │ │
+│ Une grande partie des applications d'aujourd'hui tourne dans     ╰───────╯ │
+│ ces centres de données.                                                    │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Amazon lance Amazon Web Services : on loue des serveurs et
+                 du stockage sur Internet.
+  Taille réelle  Baie de serveurs ≈ 2 m de haut
+  Date           La date désigne l'ouverture du premier service de stockage,
+                 Amazon S3, en mars 2006.
+  Source         Amazon Web Services
+                 Announcing Amazon S3 – Simple Storage Service
+                 https://aws.amazon.com/about-aws/whats-new/2006/03/13/
+                 announcing-amazon-s3---simple-storage-service/
+  Associée à     L'assistant IA (2028, imaginée)
+    curl -sL https://votre-site/piece/assistant-ia-2028
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/cloud-2006
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ▸ suivante · Twitter (2006) : curl -sL https://votre-site/piece/twitter-2006
+  ▸ Retour à la salle Numérique et IA :
+    curl -sL https://votre-site/salle/numerique

@@ -84,6 +84,8 @@ export const wrapPi = (a: number) => {
 function plinthHeightFor(meta: ExhibitMeta): number {
   if (meta.display === "vitrine") return 1.06;
   if (meta.display === "hanging") return 0.16;
+  // un relief générique est un dessin, pas un objet à l'échelle : tous les socles ont la même hauteur (anneau régulier)
+  if (meta.generic) return 0.9;
   const t = clamp((meta.realSizeCm - 25) / (140 - 25), 0, 1); // 0 = petit, 1 = grand
   return lerp(0.98, 0.76, t);
 }

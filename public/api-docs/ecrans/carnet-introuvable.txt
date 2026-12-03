@@ -1,4 +1,4 @@
 
   ✗ 404 · aucun carnet « zoe »  (il naît à la première pièce gardée)
 
-  Le créer : curl -d carnet=zoe https://votre-site/cle
+  Le créer : curl -d carnet=zoe https://votre-site/piece/base-lunaire-2046

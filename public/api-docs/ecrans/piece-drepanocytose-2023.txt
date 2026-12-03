@@ -1,0 +1,41 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE SANTÉ ET VIVANT                pièce 4 sur 12  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2023 · Royaume-Uni et États-Unis                     [histoire documentée] │
+│ Thérapie génique de la drépanocytose                                       │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2023, un premier traitement utilisant CRISPR est autorisé.      ╲━━━━━╱ │
+│                                                                     ╲━━━╱  │
+│ Il soigne la drépanocytose, une maladie héréditaire du sang          ╲━╱   │
+│ très douloureuse.                                                     ╳    │
+│                                                                      ╱━╲   │
+│ Les cellules du sang du patient sont modifiées pour fabriquer       ╱━━━╲  │
+│ une hémoglobine qui fonctionne, puis réinjectées.                  ╱━━━━━╲ │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Un premier traitement utilisant CRISPR est autorisé contre
+                 la drépanocytose.
+  Taille réelle  Globule rouge ≈ 7 micromètres
+  Date           Autorisé au Royaume-Uni en novembre 2023, puis aux
+                 États-Unis en décembre 2023.
+  Source         FDA
+                 FDA Approves First Gene Therapies to Treat Patients with
+                 Sickle Cell Disease
+                 https://www.fda.gov/news-events/press-announcements/fda-
+                 approves-first-gene-therapies-treat-patients-sickle-cell-
+                 disease
+  Associée à     Le vaccin contre le cancer (2036, imaginée)
+    curl -sL https://votre-site/piece/vaccin-cancer-2036
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/drepanocytose-2023
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · AlphaFold (2020) :
+    curl -sL https://votre-site/piece/alphafold-2020
+  ▸ suivante · Le vaccin R21 (2023) :
+    curl -sL https://votre-site/piece/vaccin-r21-2023
+  ▸ Retour à la salle Santé et vivant :
+    curl -sL https://votre-site/salle/sante

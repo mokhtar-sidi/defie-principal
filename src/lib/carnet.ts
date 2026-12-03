@@ -18,7 +18,11 @@ export interface CarnetEntry {
 export interface CarnetState {
   version: 1;
   pieces: CarnetEntry[];
-  /** Réflexion par double page, indexée par le slug de la pièce HISTORIQUE de la paire. */
+  /**
+   * Réflexion par double page, rangée sous le slug de la pièce HISTORIQUE quand on passe le slug
+   * d'une pièce appariée ; tout autre identifiant est stocké TEL QUEL (ex. identifiant de paire
+   * `futur:<slug>` utilisé par l'écran carnet). 600 caractères maximum.
+   */
   reflexions: Record<string, string>;
   /** Mot de la fin, en dernière page. */
   motFinal: string;
@@ -109,7 +113,11 @@ export function useCarnet() {
     [add, remove],
   );
 
-  /** Une réflexion par paire, rangée sous le slug de la pièce historique. */
+  /**
+   * Une réflexion par paire, rangée sous le slug de la pièce historique (`doublePage`).
+   * Un identifiant qui n'est pas un slug de pièce (ex. `futur:<slug>`) est utilisé tel quel :
+   * reflexion("futur:x") / setReflexion("futur:x", texte) lisent et écrivent sous "futur:x".
+   */
   const cleReflexion = (slug: string) => doublePage(slug)?.historique.slug ?? slug;
 
   const reflexion = useCallback((slug: string) => s.reflexions[cleReflexion(slug)] ?? "", [s]);

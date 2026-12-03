@@ -157,7 +157,7 @@ export default function SalleScreen({ slug }: { slug: SalleSlug }) {
         </Link>
 
         {/* ── panneau : titre, filtres, liste équivalente ── */}
-        <div className={styles.panel}>
+        <div className={styles.panel} data-salle-panel="">
           <header className={styles.head}>
             <p className="eyebrow">Salle {salle.numero}</p>
             <h1 id="salle-titre" className={styles.title}>

@@ -51,7 +51,7 @@ Chemins en `src/…`. **Lire le fichier réel avant d'utiliser** : l'API ci-dess
 
 | Fichier | Propriétaire | État |
 |---|---|---|
-| `components/three/museumLayout.ts` — `DIM`, `LIEUX`, `ORDRE_LIEUX`, `POSES` (caméras `hero`, `ensemble`, `entree`, `hall`, `energie`, `sante`, `communication`), `LIMITES_ORBITE`, `fitPoseToAspect`, `MAQUETTE` (couleurs). Plan en **trèfle** (hall central, trois ailes à 120°, porche vers +Z) ; géométrie détaillée dans `components/plan/layout.ts` | lead → géométrie reprise par l'agent plan | **fourni** |
+| `components/three/museumLayout.ts` — `DIM`, `LIEUX`, `ORDRE_LIEUX`, `POSES` (caméras `hero`, `ensemble`, `entree`, `hall`, `numerique`, `espace`, `sante`, `energie`), `LIMITES_ORBITE`, `fitPoseToAspect`, `MAQUETTE` (couleurs). Plan en **croix à 45°** (hall central r = 8 m avec le « cadran 2006 → 2046 », quatre ailes : numérique 135°, espace 225°, santé 315°, énergie 45° ; entrée +Z dans le creux entre les deux ailes avant) ; géométrie détaillée dans `components/plan/layout.ts` | lead → géométrie reprise par l'agent plan | **fourni** |
 | `components/three/MuseumBuilding.tsx` — maquette au trait (props : `shellOpacity`, `hovered`, `active`, `autoRotate`, `onHover`, `onSelect`) | lead (stub) → **agent plan** remplace | **stub fonctionnel fourni** |
 | `components/three/ModelLabel.tsx` — étiquette DOM ancrée + trait de rappel (dans un `<Canvas>`) | lead | **fourni** |
 | `components/three/CameraRig.tsx` — vol de caméra vers une `CameraPose` (+ OrbitControls bornés, auto-rotation, détection clic/glissement) | lead | **fourni** |

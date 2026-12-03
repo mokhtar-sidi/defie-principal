@@ -1,0 +1,37 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE NUMÉRIQUE ET IA                pièce 2 sur 16  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2006 · San Francisco, États-Unis                     [histoire documentée] │
+│ Twitter et les réseaux sociaux                                             │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2006, Twitter permet de publier de courts messages lus        ╭───────╮ │
+│ instantanément dans le monde entier.                             │ ───── │ │
+│                                                                  │ ▒▒▒▒▒ │ │
+│ Une nouvelle peut faire le tour du monde en quelques minutes.    │ ▒▒▒▒▒ │ │
+│                                                                  │ ▒▒▒▒▒ │ │
+│ Il change la diffusion de l'information et la façon de           │   ○   │ │
+│ communiquer.                                                     ╰───────╯ │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Le premier message est publié sur Twitter, un site de
+                 messages courts lus instantanément.
+  Taille réelle  Un message de 140 caractères au plus
+  Date           Le premier message date du 21 mars 2006.
+  Source         Wikipédia
+                 X (réseau social)
+                 https://fr.wikipedia.org/wiki/X_(r%C3%A9seau_social)
+  Associée à     L'oreillette traductrice (2030, imaginée)
+    curl -sL https://votre-site/piece/oreillette-traductrice-2030
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/twitter-2006
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · Le cloud (2006) :
+    curl -sL https://votre-site/piece/cloud-2006
+  ▸ suivante · Le smartphone (2007) :
+    curl -sL https://votre-site/piece/iphone-2007
+  ▸ Retour à la salle Numérique et IA :
+    curl -sL https://votre-site/salle/numerique

@@ -216,14 +216,16 @@ export function galleryFov(aspect: number, mobile: boolean) {
 /* ── Monde A : de la vue d'ensemble au seuil de la porte verte ── */
 function worldA(aspect: number, L: SceneLayout): Key[] {
   const hero = POSES.hero;
+  // sur téléphone (écran étroit), un champ plus ouvert : la maquette se cadre de moins loin, avec plus de perspective
+  const heroFov = L.mobile ? 60 : hero.fov;
   const target = vec(hero.cible);
   const fwd = target.clone().sub(vec(hero.position)).normalize();
-  _cam.fov = hero.fov;
+  _cam.fov = heroFov;
   _cam.aspect = aspect;
   _cam.updateProjectionMatrix();
-  const f = fitToSlot(target, fwd, buildingPoints(), L.model, 0.9, vec(hero.position).distanceTo(target), 10, 140);
+  const f = fitToSlot(target, fwd, buildingPoints(), L.model, 0.9, vec(hero.position).distanceTo(target), 10, 200);
   const p0 = target.clone().addScaledVector(fwd, -f.d);
-  const k0: Key = { x: p0.x, y: p0.y, z: p0.z, ...anglesOf(fwd), fov: hero.fov, sx: f.sx, sy: f.sy };
+  const k0: Key = { x: p0.x, y: p0.y, z: p0.z, ...anglesOf(fwd), fov: heroFov, sx: f.sx, sy: f.sy };
 
   const e = fitPoseToAspect(POSES.entree, aspect);
   const ef = vec(e.cible).sub(vec(e.position)).normalize();
@@ -239,7 +241,8 @@ function worldA(aspect: number, L: SceneLayout): Key[] {
 
 /** Points qui bornent le socle et la pièce exposée (invariants par rotation autour de l'axe du socle). */
 function expoPoints(): THREE.Vector3[] {
-  const yLow = EXPO.plinthH * 0.6;
+  // on cadre la pièce et le dessus du socle (le corps du socle sort par le bas du cadre)
+  const yLow = EXPO.plinthH - 0.1;
   const yHigh = EXPO.plinthH + EXPO.objH + 0.08;
   const r = Math.max(EXPO.plinthR, EXPO.objR) + 0.05;
   const pts: THREE.Vector3[] = [];

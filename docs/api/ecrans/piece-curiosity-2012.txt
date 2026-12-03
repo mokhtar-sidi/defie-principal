@@ -1,0 +1,36 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE ESPACE ET UNIVERS              pièce 3 sur 14  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2012 · Cratère Gale, Mars                            [histoire documentée] │
+│ Le rover Curiosity sur Mars                                                │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2012, Curiosity, un robot de la taille d'une voiture,          ▄█▄      │
+│ se pose sur Mars.                                                  ┃       │
+│                                                             ┌──────┸──┐    │
+│ Il étudie les roches du cratère Gale.                       │▒▒▒▒▒▒▒▒▒├──╮ │
+│                                                             └┬───┬───┬┘  ╹ │
+│ Il trouve des preuves que de l'eau y a coulé autrefois.      ●   ●   ●     │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Le rover Curiosity, de la taille d'une voiture, se pose sur
+                 Mars.
+  Taille réelle  ≈ 3 m de long, 899 kg
+  Date           Atterrissage le 6 août 2012.
+  Source         NASA
+                 Mars Science Laboratory: Curiosity Rover
+                 https://science.nasa.gov/mission/msl-curiosity/
+  Associée à     Humains sur Mars (2043, imaginée)
+    curl -sL https://votre-site/piece/humains-sur-mars-2043
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/curiosity-2012
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · Le boson de Higgs (2012) :
+    curl -sL https://votre-site/piece/boson-de-higgs-2012
+  ▸ suivante · Rosetta et Philae (2014) :
+    curl -sL https://votre-site/piece/rosetta-2014
+  ▸ Retour à la salle Espace et univers :
+    curl -sL https://votre-site/salle/espace

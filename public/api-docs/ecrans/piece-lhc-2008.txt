@@ -1,0 +1,36 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE ESPACE ET UNIVERS              pièce 1 sur 14  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2008 · CERN, frontière franco-suisse                 [histoire documentée] │
+│ Le Grand collisionneur de hadrons (LHC)                                    │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2008, le CERN met en service le LHC, la plus grande                     │
+│ machine scientifique du monde.                                   ▄▄▄▄▄     │
+│                                                              ╭─▄███████▄─╮ │
+│ Dans un anneau de 27 km, des particules se percutent         ╰─▀███████▀─╯ │
+│ presque à la vitesse de la lumière.                              ▀▀▀▀▀     │
+│                                                                            │
+│ Ces collisions aident à comprendre l'origine de la                         │
+│ matière.                                                                   │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Le LHC, un anneau de 27 km entre la France et la Suisse,
+                 fait circuler ses premiers faisceaux.
+  Taille réelle  Anneau de 27 km, à 100 m sous terre
+  Date           Premiers faisceaux le 10 septembre 2008.
+  Source         CERN
+                 The Large Hadron Collider
+                 https://home.cern/science/accelerators/large-hadron-collider
+  Associée à     La centrale à fusion (2035, imaginée)
+    curl -sL https://votre-site/piece/centrale-fusion-2035
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/lhc-2008
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ▸ suivante · Le boson de Higgs (2012) :
+    curl -sL https://votre-site/piece/boson-de-higgs-2012
+  ▸ Retour à la salle Espace et univers :
+    curl -sL https://votre-site/salle/espace

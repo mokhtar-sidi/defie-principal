@@ -1,4 +1,4 @@
-/** croquis = cour dessinée · retrouve = cour éclairée + repères · finale = recadrage sur la porte et les fenêtres. */
+/** croquis = base dessinée au crayon · retrouve = encre et lavis + repères · finale = recadrage sur les modules et la Terre. */
 export type Phase = "croquis" | "retrouve" | "finale";
 
 /** 0 = aucun repère choisi. */

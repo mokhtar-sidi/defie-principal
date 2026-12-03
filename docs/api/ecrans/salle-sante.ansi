@@ -1,23 +1,46 @@
 [38;5;178m┌────────────────────────────────────────────────────────────────────────────┐[0m
-[38;5;178m│[0m  [1;38;5;178mMÉMOIRES DE 2046[0m[38;5;245m  ·  [0m[38;5;178mSALLE SANTÉ[0m                         [38;5;245msalle 02 sur 03[0m  [38;5;178m│[0m
+[38;5;178m│[0m  [1;38;5;178mMÉMOIRES DE 2046[0m[38;5;245m  ·  [0m[38;5;178mSALLE SANTÉ ET VIVANT[0m               [38;5;245msalle 03 sur 04[0m  [38;5;178m│[0m
 [38;5;178m└────────────────────────────────────────────────────────────────────────────┘[0m
 
-  [38;5;178m« Soigner, même quand la route est longue. »[0m
-  [38;5;245mObjet du plan : Colis médical[0m
+  [38;5;178m« Lire, corriger et protéger le vivant. »[0m                   [38;5;108m╲━━━━━╱[0m
+  [38;5;245mObjet du plan : double hélice d'ADN[0m                          [38;5;108m╲━━━╱[0m
+                                                                [38;5;108m╲━╱[0m
+  12 pièces : [38;5;72m6 documentées[0m, [38;5;141m6 imaginées[0m                         [38;5;108m╳[0m
+                                                                [38;5;108m╱━╲[0m
+                                                               [38;5;108m╱━━━╲[0m
+                                                              [38;5;108m╱━━━━━╲[0m
 
-  [1;38;5;178m4 PIÈCES[0m  [38;5;245m(ordre chronologique)[0m
+  [1;38;5;178m12 PIÈCES[0m  [38;5;245m(ordre chronologique)[0m
   [38;5;245m──────────────────────────────────────────────────────────────────────────[0m
-  [38;5;178m2019[0m  Drone de livraison médicale        [38;5;72m[histoire documentée][0m
-        [1;38;5;116mcurl -sL https://votre-site/piece/drones-medicaux-ghana-2019[0m
-  [38;5;178m2021[0m  Flacon de vaccin RTS,S             [38;5;72m[histoire documentée][0m
-        [1;38;5;116mcurl -sL https://votre-site/piece/vaccin-rts-s-2021[0m
-  [38;5;178m2035[0m  Colis médical                      [38;5;141m[scénario imaginé][0m
-        [1;38;5;116mcurl -sL https://votre-site/piece/colis-oued-2035[0m
-  [38;5;178m2038[0m  Glacière connectée                 [38;5;141m[scénario imaginé][0m
-        [1;38;5;116mcurl -sL https://votre-site/piece/alerte-glaciere-2038[0m
+  [38;5;178m2012[0m  CRISPR                             [38;5;72m[histoire documentée][0m
+        [1;38;5;116mcurl -sL https://votre-site/piece/crispr-2012[0m
+  [38;5;178m2020[0m  Les vaccins à ARN                  [38;5;72m[histoire documentée][0m
+        [1;38;5;116mcurl -sL https://votre-site/piece/vaccins-arn-2020[0m
+  [38;5;178m2020[0m  AlphaFold                          [38;5;72m[histoire documentée][0m
+        [1;38;5;116mcurl -sL https://votre-site/piece/alphafold-2020[0m
+  [38;5;178m2023[0m  La thérapie génique                [38;5;72m[histoire documentée][0m
+        [1;38;5;116mcurl -sL https://votre-site/piece/drepanocytose-2023[0m
+  [38;5;178m2023[0m  Le vaccin R21                      [38;5;72m[histoire documentée][0m
+        [1;38;5;116mcurl -sL https://votre-site/piece/vaccin-r21-2023[0m
+  [38;5;178m2024[0m  L'implant cérébral                 [38;5;72m[histoire documentée][0m
+        [1;38;5;116mcurl -sL https://votre-site/piece/implant-cerebral-2024[0m
+  [38;5;178m━━━ 2026 ━ aujourd'hui ━━━━━━━━━━━━━━━━━━━━[0m
+  [38;5;178m2032[0m  La livraison par drone             [38;5;141m[scénario imaginé][0m
+        [1;38;5;116mcurl -sL https://votre-site/piece/livraison-drone-2032[0m
+  [38;5;178m2033[0m  Les organes imprimés               [38;5;141m[scénario imaginé][0m
+        [1;38;5;116mcurl -sL https://votre-site/piece/organes-imprimes-2033[0m
+  [38;5;178m2036[0m  Le vaccin contre le cancer         [38;5;141m[scénario imaginé][0m
+        [1;38;5;116mcurl -sL https://votre-site/piece/vaccin-cancer-2036[0m
+  [38;5;178m2038[0m  Le robot domestique                [38;5;141m[scénario imaginé][0m
+        [1;38;5;116mcurl -sL https://votre-site/piece/robot-domestique-2038[0m
+  [38;5;178m2041[0m  Remarcher                          [38;5;141m[scénario imaginé][0m
+        [1;38;5;116mcurl -sL https://votre-site/piece/remarcher-2041[0m
+  [38;5;178m2042[0m  Le quantique médical               [38;5;141m[scénario imaginé][0m
+        [1;38;5;116mcurl -sL https://votre-site/piece/quantique-medical-2042[0m
 
   [38;5;245m──────────────────────────────────────────────────────────────────────────[0m
-  [38;5;178m▸ [0mSalle précédente (Énergie) : [1;38;5;116mcurl -sL https://votre-site/salle/energie[0m
-  [38;5;178m▸ [0mSalle suivante (Communication) :
-    [1;38;5;116mcurl -sL https://votre-site/salle/communication[0m
+  [38;5;178m◂ [0msalle précédente · Espace et univers :
+    [1;38;5;116mcurl -sL https://votre-site/salle/espace[0m
+  [38;5;178m▸ [0msalle suivante · Énergie et planète :
+    [1;38;5;116mcurl -sL https://votre-site/salle/energie[0m
   [38;5;178m▸ [0mRetour au plan : [1;38;5;116mcurl -sL https://votre-site/plan[0m

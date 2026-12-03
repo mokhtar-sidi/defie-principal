@@ -1,0 +1,37 @@
+[38;5;178m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;178m│[0m  [1;38;5;178mMÉMOIRES DE 2046[0m[38;5;245m  ·  [0m[38;5;178mSALLE NUMÉRIQUE ET IA[0m               [38;5;245mpièce 10 sur 16[0m  [38;5;178m│[0m
+[38;5;178m└────────────────────────────────────────────────────────────────────────────┘[0m
+[38;5;105m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;105m│[0m [38;5;178m2017[0m[38;5;245m · Mountain View, États-Unis[0m                     [38;5;72m[histoire documentée][0m [38;5;105m│[0m
+[38;5;105m│[0m [1;38;5;178mLes Transformers[0m                                                           [38;5;105m│[0m
+[38;5;105m├────────────────────────────────────────────────────────────────────────────┤[0m
+[38;5;105m│[0m En 2017, une nouvelle architecture d'IA, le Transformer,         [38;5;105m╭───────╮[0m [38;5;105m│[0m
+[38;5;105m│[0m apprend à comprendre des phrases entières.                       [38;5;105m│[0m [38;5;105m─────[0m [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m                                                                  [38;5;105m│[0m [38;5;245m▒▒▒▒▒[0m [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m Elle repère quels mots comptent les uns pour les autres :        [38;5;105m│[0m [38;5;245m▒▒▒▒▒[0m [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m c'est le mécanisme d'« attention ».                              [38;5;105m│[0m [38;5;245m▒▒▒▒▒[0m [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m                                                                  [38;5;105m│[0m   [38;5;105m○[0m   [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m Elle est à la base des assistants conversationnels comme         [38;5;105m╰───────╯[0m [38;5;105m│[0m
+[38;5;105m│[0m ChatGPT ou Claude.                                                         [38;5;105m│[0m
+[38;5;105m└────────────────────────────────────────────────────────────────────────────┘[0m
+
+  [38;5;245mÉvénement      [0mDes chercheurs de Google publient l'architecture
+  [38;5;245m               [0m« Transformer » dans l'article « Attention Is All You
+  [38;5;245m               [0mNeed ».
+  [38;5;245mTaille réelle  [0mUn schéma d'architecture
+  [38;5;245mSource         [0marXiv
+                 [38;5;245mAttention Is All You Need[0m
+                 [1;38;5;116mhttps://arxiv.org/abs/1706.03762[0m
+  [38;5;245mAssociée à     [0mL'oreillette traductrice[38;5;245m (2030, imaginée)[0m
+    [1;38;5;116mcurl -sL https://votre-site/piece/oreillette-traductrice-2030[0m
+
+  [38;5;178m★ [0m[1;38;5;178mGarder dans mon carnet[0m
+    [1;38;5;116mcurl -d carnet=ada https://votre-site/piece/transformers-2017[0m
+    [38;5;245m(exemple : gardée dans 7 carnets)[0m
+
+  [38;5;245m──────────────────────────────────────────────────────────────────────────[0m
+  [38;5;178m◂ [0mprécédente · AlphaGo (2016) :
+    [1;38;5;116mcurl -sL https://votre-site/piece/alphago-2016[0m
+  [38;5;178m▸ [0msuivante · La 5G (2019) : [1;38;5;116mcurl -sL https://votre-site/piece/reseau-5g-2019[0m
+  [38;5;178m▸ [0mRetour à la salle Numérique et IA :
+    [1;38;5;116mcurl -sL https://votre-site/salle/numerique[0m

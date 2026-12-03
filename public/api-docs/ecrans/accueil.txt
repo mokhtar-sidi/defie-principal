@@ -1,33 +1,36 @@
 ╔════════════════════════════════════════════════════════════════════════════╗
-║                                                             ╭───╮        ║
-║   M É M O I R E S   D E   2 0 4 6                           │ ○ │        ║
-║   ─────────────────────────────────                         ╰─┬─╯        ║
-║   le musée numérique des réussites humaines                   │          ║
-║   2006 → 2046 · Équipe 404 · Nuit de l'Info 2026              ├──╴       ║
-║                                                               │          ║
-║                                                               ├─╴        ║
-║                                                               ╰──╴       ║
+║                                                           ·              · ║
+║   M É M O I R E S   D E   2 0 4 6                             ▄▄████▄▄     ║
+║   ─────────────────────────────────                          █▓▓▓███▓▓█  · ║
+║   Le musée des réussites de l'Humanité · 2006 → 2046      · ██▓▓▓█▓▓████   ║
+║   50 réussites : 33 réelles, 17 imaginées                   ██████▓▓████   ║
+║   Équipe 404 · Nuit de l'Info 2026                        ▔▔▔▔╭───╮ ╭───╮▔ ║
+║                                                               │ ● ├═┤ ● │  ║
+║                                                               ╰───╯ ╰───╯  ║
 ╚════════════════════════════════════════════════════════════════════════════╝
 
   En 2026, l'Équipe 404 revient d'un voyage en 2046 ; ses
-  souvenirs s'effacent, alors elle ouvre ce musée pour raconter
-  les réussites humaines observées entre 2006 et 2046.
+  souvenirs s'effacent, alors elle ouvre ce musée pour
+  raconter cinquante réussites humaines, de 2006 à 2046.
 
-  « Pourquoi avons-nous rapporté cette clé de 2046 ? »
+  « Pourquoi une base sur la Lune en 2046 ? »
 
   COMMANDES  (remplacez l'adresse par celle de votre site)
   ──────────────────────────────────────────────────────────────────────────
-  curl -sL https://votre-site/plan           le plan du musée
-  curl -sL https://votre-site/chronologie    la frise 2006 → 2046
-  curl -sL https://votre-site/salle/energie  une salle du musée
-  curl -sL https://votre-site/cle            la clé de 2046
-  curl -sL https://votre-site/visite         visite guidée en 4 étapes
-  curl -sL https://votre-site/souvenir       le souvenir de 2046
-  curl -d carnet=ada https://votre-site/cle  garder la clé (carnet ada)
-  curl -sL https://votre-site/carnet/ada     relire le carnet « ada »
-  curl -sL https://votre-site/aide           toutes les commandes
+  curl -sL https://votre-site/plan                      le plan du musée
+  curl -sL https://votre-site/chronologie               la frise 2006 → 2046
+  curl -sL https://votre-site/salle/espace              une des 4 salles
+  curl -sL https://votre-site/piece/chandrayaan-3-2023  une des 50 pièces
+  curl -sL https://votre-site/visite                    la visite guidée
+  curl -sL https://votre-site/souvenir                  le souvenir de 2046
+  curl -sL https://votre-site/aide                      toutes les commandes
 
-  salles : energie · sante · communication
-  ■ histoire documentée   ■ scénario imaginé (2027 → 2046)
+  GARDER UNE PIÈCE  (le carnet « ada » naît à la première pièce)
+  ──────────────────────────────────────────────────────────────────────────
+  curl -d carnet=ada https://votre-site/piece/base-lunaire-2046  garder
+  curl -sL https://votre-site/carnet/ada                         relire
+
+  salles : numerique · espace · sante · energie
+  ■ histoire documentée (2006 → 2024)   ■ scénario imaginé (2028 → 2046)
 
   Même contenu que le site web : ouvrez https://votre-site dans un navigateur.

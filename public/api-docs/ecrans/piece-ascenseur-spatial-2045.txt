@@ -1,0 +1,35 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE ESPACE ET UNIVERS             pièce 13 sur 14  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2045 · De l'équateur à l'orbite                         [scénario imaginé] │
+│ L'ascenseur spatial (expérimental)                                         │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2045, un câble géant en matériau ultra-résistant relie                  │
+│ le sol à l'orbite.                                               ▄▄▄▄▄     │
+│                                                              ╭─▄███████▄─╮ │
+│ Un ascenseur y grimpe, à la place des fusées.                ╰─▀███████▀─╯ │
+│                                                                  ▀▀▀▀▀     │
+│ Scénario imaginé et expérimental : aucun matériau n'est                    │
+│ encore assez solide.                                                       │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Un câble géant en matériau ultra-résistant permet à un
+                 ascenseur de monter en orbite.
+  Taille réelle  Un câble de plusieurs dizaines de milliers de km
+  Date           Date indicative : cette réussite est imaginée, elle n'existe
+                 pas encore.
+  Associée à     Les fusées réutilisables (2015, documentée)
+    curl -sL https://votre-site/piece/fusees-reutilisables-2015
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/ascenseur-spatial-2045
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · Humains sur Mars (2043) :
+    curl -sL https://votre-site/piece/humains-sur-mars-2043
+  ▸ suivante · La base lunaire (2046) :
+    curl -sL https://votre-site/piece/base-lunaire-2046
+  ▸ Retour à la salle Espace et univers :
+    curl -sL https://votre-site/salle/espace

@@ -1,21 +1,34 @@
 [38;5;178m┌────────────────────────────────────────────────────────────────────────────┐[0m
-[38;5;178m│[0m  [1;38;5;178mMÉMOIRES DE 2046[0m[38;5;245m  ·  [0m[38;5;178mSALLE ÉNERGIE[0m                       [38;5;245msalle 01 sur 03[0m  [38;5;178m│[0m
+[38;5;178m│[0m  [1;38;5;178mMÉMOIRES DE 2046[0m[38;5;245m  ·  [0m[38;5;178mSALLE ÉNERGIE ET PLANÈTE[0m            [38;5;245msalle 04 sur 04[0m  [38;5;178m│[0m
 [38;5;178m└────────────────────────────────────────────────────────────────────────────┘[0m
 
-  [38;5;178m« De la lumière du jour à la lampe du soir. »[0m
-  [38;5;245mObjet du plan : Panneau solaire[0m
+  [38;5;178m« Produire propre, se déplacer léger, réparer la planète. »[0m       [38;5;179m▄▄▄▄▄▄[0m
+  [38;5;245mObjet du plan : anneau de fusion[0m                             [38;5;179m▄█▀▀[0m  [38;5;179m▀▀█▄[0m
+                                                              [38;5;179m█[0m   [1;38;5;221m░▒▒░[0m   [38;5;179m█[0m
+  8 pièces : [38;5;72m2 documentées[0m, [38;5;141m6 imaginées[0m                        [38;5;179m▀█▄▄[0m  [38;5;179m▄▄█▀[0m
+                                                                 [38;5;179m▀▀▀▀▀▀[0m
 
-  [1;38;5;178m4 PIÈCES[0m  [38;5;245m(ordre chronologique)[0m
+  [1;38;5;178m8 PIÈCES[0m  [38;5;245m(ordre chronologique)[0m
   [38;5;245m──────────────────────────────────────────────────────────────────────────[0m
-  [38;5;178m2013[0m  Centrale solaire Cheikh Zayed      [38;5;72m[histoire documentée][0m
-        [1;38;5;116mcurl -sL https://votre-site/piece/centrale-nouakchott-2013[0m
-  [38;5;178m2016[0m  Aile de Solar Impulse 2            [38;5;72m[histoire documentée][0m
-        [1;38;5;116mcurl -sL https://votre-site/piece/solar-impulse-2-2016[0m
-  [38;5;178m2042[0m  Aile cartographe                   [38;5;141m[scénario imaginé][0m
-        [1;38;5;116mcurl -sL https://votre-site/piece/aile-cartographe-2042[0m
-  [38;5;178m2046[0m  Clé de la salle de lecture         [38;5;141m[scénario imaginé][0m
-        [1;38;5;116mcurl -sL https://votre-site/piece/cle-salle-de-lecture-2046[0m
+  [38;5;178m2010[0m  La voiture électrique              [38;5;72m[histoire documentée][0m
+        [1;38;5;116mcurl -sL https://votre-site/piece/voiture-electrique-2010[0m
+  [38;5;178m2022[0m  La fusion nucléaire                [38;5;72m[histoire documentée][0m
+        [1;38;5;116mcurl -sL https://votre-site/piece/fusion-2022[0m
+  [38;5;178m━━━ 2026 ━ aujourd'hui ━━━━━━━━━━━━━━━━━━━━[0m
+  [38;5;178m2031[0m  Le dessalement solaire             [38;5;141m[scénario imaginé][0m
+        [1;38;5;116mcurl -sL https://votre-site/piece/dessalement-solaire-2031[0m
+  [38;5;178m2034[0m  Les fermes verticales              [38;5;141m[scénario imaginé][0m
+        [1;38;5;116mcurl -sL https://votre-site/piece/fermes-verticales-2034[0m
+  [38;5;178m2035[0m  La centrale à fusion               [38;5;141m[scénario imaginé][0m
+        [1;38;5;116mcurl -sL https://votre-site/piece/centrale-fusion-2035[0m
+  [38;5;178m2037[0m  Les taxis volants                  [38;5;141m[scénario imaginé][0m
+        [1;38;5;116mcurl -sL https://votre-site/piece/taxis-volants-2037[0m
+  [38;5;178m2039[0m  Le captage du carbone              [38;5;141m[scénario imaginé][0m
+        [1;38;5;116mcurl -sL https://votre-site/piece/captage-carbone-2039[0m
+  [38;5;178m2040[0m  Des océans sans plastique          [38;5;141m[scénario imaginé][0m
+        [1;38;5;116mcurl -sL https://votre-site/piece/oceans-sans-plastique-2040[0m
 
   [38;5;245m──────────────────────────────────────────────────────────────────────────[0m
-  [38;5;178m▸ [0mSalle suivante (Santé) : [1;38;5;116mcurl -sL https://votre-site/salle/sante[0m
+  [38;5;178m◂ [0msalle précédente · Santé et vivant :
+    [1;38;5;116mcurl -sL https://votre-site/salle/sante[0m
   [38;5;178m▸ [0mRetour au plan : [1;38;5;116mcurl -sL https://votre-site/plan[0m

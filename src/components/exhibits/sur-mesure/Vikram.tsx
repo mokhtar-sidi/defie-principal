@@ -218,7 +218,7 @@ function buildRover(): Built<Key> {
 function roverPose(t: number): { p: [number, number, number]; pitch: number } {
   const L = RAMP.L;
   const a = RAMP_ANGLE;
-  const s = lerp(0.42 * L, L + 0.055, t);
+  const s = lerp(0.5 * L, L + 0.055, t);
   const onRamp: V3 = [0, RAMP.y - Math.sin(a) * s, RAMP.z + Math.cos(a) * s];
   const footZ = RAMP.z + Math.cos(a) * L;
   const onGround: V3 = [0, 0.001, footZ + (s - L)];

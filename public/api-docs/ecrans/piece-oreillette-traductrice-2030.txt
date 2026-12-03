@@ -1,0 +1,33 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE NUMÉRIQUE ET IA               pièce 16 sur 16  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2030 · Partout dans le monde                            [scénario imaginé] │
+│ L'oreillette traductrice                                                   │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2030, on place une oreillette dans l'oreille et l'on          ╭───────╮ │
+│ comprend instantanément n'importe quelle langue.                 │ ───── │ │
+│                                                                  │ ▒▒▒▒▒ │ │
+│ La langue n'est plus une barrière entre les peuples.             │ ▒▒▒▒▒ │ │
+│                                                                  │ ▒▒▒▒▒ │ │
+│ Scénario imaginé à partir des Transformers et de la              │   ○   │ │
+│ traduction automatique.                                          ╰───────╯ │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Une oreillette traduit instantanément n'importe quelle
+                 langue.
+  Taille réelle  Oreillette ≈ 2 cm
+  Date           Date indicative : cette réussite est imaginée, elle n'existe
+                 pas encore.
+  Associée à     Les Transformers (2017, documentée)
+    curl -sL https://votre-site/piece/transformers-2017
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/oreillette-traductrice-2030
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · L'assistant IA (2028) :
+    curl -sL https://votre-site/piece/assistant-ia-2028
+  ▸ Retour à la salle Numérique et IA :
+    curl -sL https://votre-site/salle/numerique

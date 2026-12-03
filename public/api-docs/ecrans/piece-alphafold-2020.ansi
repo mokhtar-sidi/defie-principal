@@ -1,0 +1,36 @@
+[38;5;178m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;178m│[0m  [1;38;5;178mMÉMOIRES DE 2046[0m[38;5;245m  ·  [0m[38;5;178mSALLE SANTÉ ET VIVANT[0m                [38;5;245mpièce 3 sur 12[0m  [38;5;178m│[0m
+[38;5;178m└────────────────────────────────────────────────────────────────────────────┘[0m
+[38;5;108m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;108m│[0m [38;5;178m2020[0m[38;5;245m · Londres, Royaume-Uni[0m                          [38;5;72m[histoire documentée][0m [38;5;108m│[0m
+[38;5;108m│[0m [1;38;5;178mAlphaFold : l'énigme des protéines[0m                                         [38;5;108m│[0m
+[38;5;108m├────────────────────────────────────────────────────────────────────────────┤[0m
+[38;5;108m│[0m En 2020, l'IA AlphaFold prédit la forme en 3D des protéines.       [38;5;108m╲━━━━━╱[0m [38;5;108m│[0m
+[38;5;108m│[0m                                                                     [38;5;108m╲━━━╱[0m  [38;5;108m│[0m
+[38;5;108m│[0m Connaître cette forme accélère la création de médicaments.           [38;5;108m╲━╱[0m   [38;5;108m│[0m
+[38;5;108m│[0m                                                                       [38;5;108m╳[0m    [38;5;108m│[0m
+[38;5;108m│[0m Ses créateurs reçoivent le prix Nobel de chimie 2024.                [38;5;108m╱━╲[0m   [38;5;108m│[0m
+[38;5;108m│[0m                                                                     [38;5;108m╱━━━╲[0m  [38;5;108m│[0m
+[38;5;108m│[0m                                                                    [38;5;108m╱━━━━━╲[0m [38;5;108m│[0m
+[38;5;108m└────────────────────────────────────────────────────────────────────────────┘[0m
+
+  [38;5;245mÉvénement      [0mLe programme AlphaFold prédit la forme en 3D des protéines
+  [38;5;245m               [0mavec une précision inédite.
+  [38;5;245mTaille réelle  [0mUne protéine de quelques nanomètres
+  [38;5;245mSource         [0mFondation Nobel
+                 [38;5;245mThe Nobel Prize in Chemistry 2024[0m
+                 [1;38;5;116mhttps://www.nobelprize.org/prizes/chemistry/2024/summary/[0m
+  [38;5;245mAssociée à     [0mLe quantique médical[38;5;245m (2042, imaginée)[0m
+    [1;38;5;116mcurl -sL https://votre-site/piece/quantique-medical-2042[0m
+
+  [38;5;178m★ [0m[1;38;5;178mGarder dans mon carnet[0m
+    [1;38;5;116mcurl -d carnet=ada https://votre-site/piece/alphafold-2020[0m
+    [38;5;245m(exemple : gardée dans 7 carnets)[0m
+
+  [38;5;245m──────────────────────────────────────────────────────────────────────────[0m
+  [38;5;178m◂ [0mprécédente · Les vaccins à ARN (2020) :
+    [1;38;5;116mcurl -sL https://votre-site/piece/vaccins-arn-2020[0m
+  [38;5;178m▸ [0msuivante · La thérapie génique (2023) :
+    [1;38;5;116mcurl -sL https://votre-site/piece/drepanocytose-2023[0m
+  [38;5;178m▸ [0mRetour à la salle Santé et vivant :
+    [1;38;5;116mcurl -sL https://votre-site/salle/sante[0m

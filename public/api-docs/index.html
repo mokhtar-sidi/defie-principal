@@ -11,7 +11,7 @@ body{margin:0;background:#fafafa}
 .barre a:hover{text-decoration:underline}
 .barre a:focus-visible{outline:2px solid #bef264;outline-offset:2px}
 </style></head><body>
-<nav class="barre" aria-label="Documentation"><b>Mémoires de 2046 · version terminal</b><a href="./ecrans.html">Galerie des écrans (couleurs)</a><a href="./openapi.yaml" download>openapi.yaml</a><a href="./openapi.json" download>openapi.json</a></nav>
+<nav class="barre" aria-label="Documentation"><b>Mémoires de 2046 · version terminal</b><a href="./reference.html">Référence (sans JavaScript tiers)</a><a href="./ecrans.html">Galerie des écrans (couleurs)</a><a href="./openapi.yaml" download>openapi.yaml</a><a href="./openapi.json" download>openapi.json</a></nav>
 <div id="swagger-ui"></div>
 <script src="./swagger-ui-bundle.js" charset="UTF-8"></script>
 <script>
@@ -19,6 +19,7 @@ window.onload = function () {
   window.ui = SwaggerUIBundle({
     url: "./openapi.json",
     dom_id: "#swagger-ui",
+    validatorUrl: null, // aucun appel au validateur en ligne (aucune ressource réseau)
     deepLinking: true,
     docExpansion: "list",
     defaultModelsExpandDepth: 0,

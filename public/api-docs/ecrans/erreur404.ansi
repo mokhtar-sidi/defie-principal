@@ -1,7 +1,7 @@
 
-  [1;38;5;203m✗ 404 · pièce introuvable[0m : « cle-2046 »
+  [1;38;5;203m✗ 404 · pièce introuvable[0m : « base-lunaire »
 
   [38;5;245mVouliez-vous dire :[0m
-    [1;38;5;116mcurl -sL https://votre-site/piece/cle-salle-de-lecture-2046[0m
+    [1;38;5;116mcurl -sL https://votre-site/piece/base-lunaire-2046[0m
 
-  [38;5;245mLa liste des 12 pièces :[0m [1;38;5;116mcurl -sL https://votre-site/chronologie[0m
+  [38;5;245mLa liste des 50 pièces :[0m [1;38;5;116mcurl -sL https://votre-site/chronologie[0m

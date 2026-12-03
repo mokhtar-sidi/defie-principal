@@ -1,0 +1,36 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE NUMÉRIQUE ET IA                pièce 7 sur 16  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2010 · San Francisco, États-Unis                     [histoire documentée] │
+│ La tablette (iPad)                                                         │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2010, l'iPad s'installe entre le téléphone et                 ╭───────╮ │
+│ l'ordinateur, avec un grand écran tactile.                       │ ───── │ │
+│                                                                  │ ▒▒▒▒▒ │ │
+│ Il se répand dans l'éducation, la lecture et le dessin.          │ ▒▒▒▒▒ │ │
+│                                                                  │ ▒▒▒▒▒ │ │
+│ Un écran qui se tient à deux mains, comme un livre.              │   ○   │ │
+│                                                                  ╰───────╯ │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Apple présente l'iPad, une tablette à grand écran tactile.
+  Taille réelle  24,3 × 19 cm
+  Source         Apple
+                 Apple Launches iPad
+                 https://www.apple.com/newsroom/2010/01/27Apple-Launches-
+                 iPad/
+  Associée à     L'assistant IA (2028, imaginée)
+    curl -sL https://votre-site/piece/assistant-ia-2028
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/ipad-2010
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · Le Bitcoin (2009) :
+    curl -sL https://votre-site/piece/bitcoin-2009
+  ▸ suivante · L'apprentissage profond (2012) :
+    curl -sL https://votre-site/piece/apprentissage-profond-2012
+  ▸ Retour à la salle Numérique et IA :
+    curl -sL https://votre-site/salle/numerique

@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent, type RefObject 
 import { createPortal } from "react-dom";
 import { Icon } from "@/components/ui/Icon";
 import { SCHEMA } from "@/data/souvenir";
-import { SchemaHorizontal, SchemaVertical } from "./SchemaBatterie";
+import { SchemaHorizontal, SchemaVertical } from "./SchemaGlace";
 import styles from "./SchemaDialog.module.css";
 
 const FOCUSABLES =
@@ -18,7 +18,8 @@ interface SchemaDialogProps {
 }
 
 /**
- * Petit schéma de la batterie : dialogue modal (role="dialog", aria-modal).
+ * Petit schéma de la glace (de la glace du cratère à l'eau, à l'air et au carburant) : dialogue modal
+ * (role="dialog", aria-modal).
  * Focus piégé puis rendu à l'élément d'origine, Échap et bouton « Fermer », clic sur le fond, défilement du fond bloqué,
  * reste de la page rendu inerte pour les lecteurs d'écran.
  */

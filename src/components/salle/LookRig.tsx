@@ -89,6 +89,8 @@ export function LookRig({ slots, aim, reducedMotion, composeX, labelRefs, doorLa
   }, [getState]);
   const tween = useRef<Tween | null>(null);
   const viewKey = useRef("");
+  /** Bord droit du panneau de gauche dans le repère du canevas (px) : les étiquettes s'effacent avant de passer dessous. */
+  const insetLeft = useRef(0);
   const exit = useRef<{ t: number; base: THREE.Vector3; dir: THREE.Vector3 } | null>(null);
   const tmp = useMemo(
     () => ({ v: new THREE.Vector3(), d: new THREE.Vector3(), w: new THREE.Vector3(), cam: new THREE.Vector3() }),
@@ -201,6 +203,9 @@ export function LookRig({ slots, aim, reducedMotion, composeX, labelRefs, doorLa
       if (composeX > 0.001) camera.setViewOffset(size.width, size.height, -composeX * size.width, 0, size.width, size.height);
       else camera.clearViewOffset();
       projDirty = true;
+      // le panneau ne recouvre la scène que lorsque le cadrage est décalé (bureau) ; sinon la scène a toute la place
+      const panel = composeX > 0.001 ? document.querySelector<HTMLElement>("[data-salle-panel]") : null;
+      insetLeft.current = panel ? Math.max(0, panel.getBoundingClientRect().right - gl.domElement.getBoundingClientRect().left) : 0;
     }
     if (projDirty) camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
@@ -231,7 +236,7 @@ export function LookRig({ slots, aim, reducedMotion, composeX, labelRefs, doorLa
         halfWidths.set(el, half);
       }
       if (y < -60 || y > H + 160) return hide();
-      const room = Math.min(x - half, W - x - half); // marge visible de chaque côté de l'étiquette
+      const room = Math.min(x - half - insetLeft.current, W - x - half); // marge visible de chaque côté de l'étiquette
       // opacité selon la profondeur (plus loin = plus discret) et selon la proximité des bords
       const depth = clamp(1.12 - (dist - near) * 0.11, 0.55, 1);
       const opacity = depth * smooth(-6, 30, room);

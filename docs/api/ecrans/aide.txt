@@ -4,37 +4,29 @@
 
   LIRE
   ──────────────────────────────────────────────────────────────────────────
-  # accueil
-  curl -sL https://votre-site/
-  # plan du musée
-  curl -sL https://votre-site/plan
-  # frise 2006 → 2046
-  curl -sL https://votre-site/chronologie
-  # filtrer par salle
-  curl -sL https://votre-site/chronologie?salle=sante
-  # energie · sante · communication
-  curl -sL https://votre-site/salle/{salle}
-  # fiche d'une pièce (12 pièces)
-  curl -sL https://votre-site/piece/{slug}
-  # raccourci : la clé de 2046
-  curl -sL https://votre-site/cle
-  # visite guidée, étape par étape
-  curl -sL https://votre-site/visite/{1..4}
-  # le souvenir de 2046
-  curl -sL https://votre-site/souvenir
-  # animation (8 s)
-  curl -sNL https://votre-site/souvenir/animation
-  # relire un carnet
-  curl -sL https://votre-site/carnet/{nom}
+  curl -sL https://votre-site/                          accueil
+  curl -sL https://votre-site/plan                      plan du musée
+  curl -sL https://votre-site/chronologie               frise 2006 → 2046
+  curl -sL https://votre-site/chronologie?salle=espace  filtrer par salle
+  curl -sL https://votre-site/salle/{salle}             une des 4 salles
+  curl -sL https://votre-site/piece/{slug}              une des 50 pièces
+  curl -sL https://votre-site/visite                    visite guidée
+  curl -sL https://votre-site/visite/{1..4}             une étape
+  curl -sL https://votre-site/souvenir                  le souvenir de 2046
+  curl -sNL https://votre-site/souvenir/animation       animation (8 s)
+  curl -sL https://votre-site/carnet/{nom}              relire un carnet
 
-  AGIR
+  {salle} : numerique · espace · sante · energie
+  {slug}  : la liste complète est dans curl -sL https://votre-site/chronologie
+
+  AGIR  (garder une pièce dans un carnet nommé)
   ──────────────────────────────────────────────────────────────────────────
   # garder dans le carnet « ada »
-  curl -d carnet=ada https://votre-site/cle
+  curl -d carnet=ada https://votre-site/piece/{slug}
   # retirer du carnet
-  curl -d "carnet=ada&action=retirer" https://votre-site/cle
+  curl -d "carnet=ada&action=retirer" https://votre-site/piece/{slug}
   # ajouter une réflexion (≤ 280)
-  curl -d "carnet=ada&reflexion=…" https://votre-site/cle
+  curl -d "carnet=ada&reflexion=…" https://votre-site/piece/{slug}
 
   OPTIONS  (à ajouter à n'importe quelle adresse)
   ──────────────────────────────────────────────────────────────────────────

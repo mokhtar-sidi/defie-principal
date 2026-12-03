@@ -1,0 +1,37 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE NUMÉRIQUE ET IA                pièce 6 sur 16  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2009 · Sur Internet                                  [histoire documentée] │
+│ Le Bitcoin et la blockchain                                                │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2009, le réseau Bitcoin démarre : une monnaie numérique       ╭───────╮ │
+│ sans banque centrale.                                            │ ───── │ │
+│                                                                  │ ▒▒▒▒▒ │ │
+│ La blockchain enregistre chaque opération dans un registre       │ ▒▒▒▒▒ │ │
+│ partagé, très difficile à falsifier.                             │ ▒▒▒▒▒ │ │
+│                                                                  │   ○   │ │
+│ L'idée du registre partagé inspire depuis bien d'autres          ╰───────╯ │
+│ usages.                                                                    │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Le réseau Bitcoin démarre : la première monnaie numérique
+                 sans banque centrale.
+  Taille réelle  Un registre numérique, sans objet physique
+  Source         Satoshi Nakamoto
+                 Bitcoin: A Peer-to-Peer Electronic Cash System
+                 https://bitcoin.org/bitcoin.pdf
+  Associée à     L'assistant IA (2028, imaginée)
+    curl -sL https://votre-site/piece/assistant-ia-2028
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/bitcoin-2009
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · Android (2008) :
+    curl -sL https://votre-site/piece/android-2008
+  ▸ suivante · La tablette (2010) :
+    curl -sL https://votre-site/piece/ipad-2010
+  ▸ Retour à la salle Numérique et IA :
+    curl -sL https://votre-site/salle/numerique

@@ -36,8 +36,10 @@ const VB = 19.4; // demi-côté du cadre (m)
 const SPAN = VB * 2;
 const pts = (list: readonly Pt[]) => list.map(([x, z]) => `${x.toFixed(3)},${z.toFixed(3)}`).join(" ");
 const place = (slug: SalleSlug, u: number, v = 0): Pt => toWorld(ANGLE_AILE[slug], u, v);
-const pct = (x: number, z: number): CSSProperties => ({ left: `${((x + VB) / SPAN) * 100}%`, top: `${((z + VB) / SPAN) * 100}%` });
+const pct = (x: number, z: number): CSSProperties => ({ left: `${f3(((x + VB) / SPAN) * 100)}%`, top: `${f3(((z + VB) / SPAN) * 100)}%` });
 const TAU = Math.PI * 2;
+/** Arrondi au millimètre : le rendu serveur et le rendu client doivent produire les mêmes attributs SVG (sin/cos diffèrent au dernier chiffre). */
+const f3 = (n: number) => Math.round(n * 1000) / 1000;
 
 interface Props {
   hover?: LieuSlug | null;
@@ -84,7 +86,7 @@ function Glyph({ slug }: { slug: SalleSlug }) {
       return (
         <>
           {RUNGS.map((r, i) => (
-            <line key={i} x1={r.x} y1={r.y} x2={-r.x} y2={r.y} stroke={i % 2 ? "#4a4f9a" : "#b0603f"} className={styles.rung} />
+            <line key={i} x1={f3(r.x)} y1={f3(r.y)} x2={f3(-r.x)} y2={f3(r.y)} stroke={i % 2 ? "#4a4f9a" : "#b0603f"} className={styles.rung} />
           ))}
           <path d={HELIX_A} className={styles.strandA} />
           <path d={HELIX_B} className={styles.strandB} />
@@ -95,7 +97,7 @@ function Glyph({ slug }: { slug: SalleSlug }) {
         <>
           <path d="M -1.55 0 a 1.55 1.55 0 1 0 3.1 0 a 1.55 1.55 0 1 0 -3.1 0 M -0.66 0 a 0.66 0.66 0 1 1 1.32 0 a 0.66 0.66 0 1 1 -1.32 0" fillRule="evenodd" fill="#dcd6c2" />
           {COILS.map((a) => (
-            <line key={a} x1={0.66 * Math.cos(a)} y1={0.66 * Math.sin(a)} x2={1.55 * Math.cos(a)} y2={1.55 * Math.sin(a)} className={styles.coil} />
+            <line key={a} x1={f3(0.66 * Math.cos(a))} y1={f3(0.66 * Math.sin(a))} x2={f3(1.55 * Math.cos(a))} y2={f3(1.55 * Math.sin(a))} className={styles.coil} />
           ))}
           <circle r={0.26} fill="#c8c3af" />
         </>
@@ -120,11 +122,11 @@ function Landmark({ slug }: { slug: SalleSlug }) {
 function CadranGlyph() {
   const { plinthR, outer, inner, notchR, notchLen } = CADRAN;
   const N = NB_REELLES + NB_IMAGINEES;
-  const dir = (phi: number, r: number): [number, number] => [r * Math.sin(phi), -r * Math.cos(phi)];
+  const dir = (phi: number, r: number): [number, number] => [f3(r * Math.sin(phi)), f3(-r * Math.cos(phi))];
   const phiM = ((NB_REELLES - 0.5) / N) * TAU;
   const [hx, hy] = dir(phiM, outer - 0.1);
   const [px, py] = dir(phiM, outer + 0.14);
-  const [tx, ty] = [Math.cos(phiM), Math.sin(phiM)];
+  const [tx, ty] = [f3(Math.cos(phiM)), f3(Math.sin(phiM))];
   return (
     <g className={styles.cadran}>
       <circle r={plinthR} fill="#f1ecdc" />
@@ -142,7 +144,7 @@ function CadranGlyph() {
         });
       })}
       <line x1={0} y1={0} x2={hx} y2={hy} className={styles.hand} />
-      <polygon points={`${px},${py} ${px + tx * 0.55},${py + ty * 0.55} ${px + tx * 0.2 + (px / 2.64) * 0.3},${py + ty * 0.2 + (py / 2.64) * 0.3}`} className={styles.flag} />
+      <polygon points={`${px},${py} ${f3(px + tx * 0.55)},${f3(py + ty * 0.55)} ${f3(px + tx * 0.2 + (px / 2.64) * 0.3)},${f3(py + ty * 0.2 + (py / 2.64) * 0.3)}`} className={styles.flag} />
       <circle r={0.2} className={styles.hub} />
     </g>
   );
@@ -162,7 +164,7 @@ export function PlanPoster({ hover = null, selected = null, onHover }: Props) {
           <circle r={BASE_R - 0.7} className={styles.baseRing} />
           <path d={`M -2.5 ${PORCH_Z + 3.7} L -3.5 ${BASE_R - 0.5} M 2.5 ${PORCH_Z + 3.7} L 3.5 ${BASE_R - 0.5}`} className={styles.path} />
           {TREES.map((t, i) => (
-            <circle key={i} cx={t.x} cy={t.z} r={t.r} className={styles.tree} />
+            <circle key={i} cx={f3(t.x)} cy={f3(t.z)} r={f3(t.r)} className={styles.tree} />
           ))}
 
           {/* auvent de panneaux : cellules */}

@@ -1,0 +1,33 @@
+[38;5;178m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;178m│[0m  [1;38;5;178mMÉMOIRES DE 2046[0m[38;5;245m  ·  [0m[38;5;178mSALLE NUMÉRIQUE ET IA[0m               [38;5;245mpièce 16 sur 16[0m  [38;5;178m│[0m
+[38;5;178m└────────────────────────────────────────────────────────────────────────────┘[0m
+[38;5;105m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;105m│[0m [38;5;178m2030[0m[38;5;245m · Partout dans le monde[0m                            [38;5;141m[scénario imaginé][0m [38;5;105m│[0m
+[38;5;105m│[0m [1;38;5;178mL'oreillette traductrice[0m                                                   [38;5;105m│[0m
+[38;5;105m├────────────────────────────────────────────────────────────────────────────┤[0m
+[38;5;105m│[0m En 2030, on place une oreillette dans l'oreille et l'on          [38;5;105m╭───────╮[0m [38;5;105m│[0m
+[38;5;105m│[0m comprend instantanément n'importe quelle langue.                 [38;5;105m│[0m [38;5;105m─────[0m [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m                                                                  [38;5;105m│[0m [38;5;245m▒▒▒▒▒[0m [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m La langue n'est plus une barrière entre les peuples.             [38;5;105m│[0m [38;5;245m▒▒▒▒▒[0m [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m                                                                  [38;5;105m│[0m [38;5;245m▒▒▒▒▒[0m [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m Scénario imaginé à partir des Transformers et de la              [38;5;105m│[0m   [38;5;105m○[0m   [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m traduction automatique.                                          [38;5;105m╰───────╯[0m [38;5;105m│[0m
+[38;5;105m└────────────────────────────────────────────────────────────────────────────┘[0m
+
+  [38;5;245mÉvénement      [0mUne oreillette traduit instantanément n'importe quelle
+  [38;5;245m               [0mlangue.
+  [38;5;245mTaille réelle  [0mOreillette ≈ 2 cm
+  [38;5;245mDate           [0m[38;5;141mDate indicative : cette réussite est imaginée, elle n'existe[0m
+  [38;5;245m               [0m[38;5;141mpas encore.[0m
+  [38;5;245mAssociée à     [0mLes Transformers[38;5;245m (2017, documentée)[0m
+    [1;38;5;116mcurl -sL https://votre-site/piece/transformers-2017[0m
+
+  [38;5;178m★ [0m[1;38;5;178mGarder dans mon carnet[0m
+    [1;38;5;116mcurl -d carnet=ada https://votre-site/piece/oreillette-traductrice-2030[0m
+    [38;5;245m(exemple : gardée dans 7 carnets)[0m
+
+  [38;5;245m──────────────────────────────────────────────────────────────────────────[0m
+  [38;5;178m◂ [0mprécédente · L'assistant IA (2028) :
+    [1;38;5;116mcurl -sL https://votre-site/piece/assistant-ia-2028[0m
+  [38;5;178m▸ [0mRetour à la salle Numérique et IA :
+    [1;38;5;116mcurl -sL https://votre-site/salle/numerique[0m

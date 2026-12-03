@@ -1,0 +1,52 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE NUMÉRIQUE ET IA               salle 01 sur 04  │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  « Du téléphone de poche aux machines qui dialoguent. »      ╭───────╮
+  Objet du plan : smartphone                                  │ ───── │
+                                                              │ ▒▒▒▒▒ │
+  16 pièces : 14 documentées, 2 imaginées                     │ ▒▒▒▒▒ │
+                                                              │ ▒▒▒▒▒ │
+                                                              │   ○   │
+                                                              ╰───────╯
+
+  16 PIÈCES  (ordre chronologique)
+  ──────────────────────────────────────────────────────────────────────────
+  2006  Le cloud                           [histoire documentée]
+        curl -sL https://votre-site/piece/cloud-2006
+  2006  Twitter                            [histoire documentée]
+        curl -sL https://votre-site/piece/twitter-2006
+  2007  Le smartphone                      [histoire documentée]
+        curl -sL https://votre-site/piece/iphone-2007
+  2007  La liseuse                         [histoire documentée]
+        curl -sL https://votre-site/piece/kindle-2007
+  2008  Android                            [histoire documentée]
+        curl -sL https://votre-site/piece/android-2008
+  2009  Le Bitcoin                         [histoire documentée]
+        curl -sL https://votre-site/piece/bitcoin-2009
+  2010  La tablette                        [histoire documentée]
+        curl -sL https://votre-site/piece/ipad-2010
+  2012  L'apprentissage profond            [histoire documentée]
+        curl -sL https://votre-site/piece/apprentissage-profond-2012
+  2016  AlphaGo                            [histoire documentée]
+        curl -sL https://votre-site/piece/alphago-2016
+  2017  Les Transformers                   [histoire documentée]
+        curl -sL https://votre-site/piece/transformers-2017
+  2019  La 5G                              [histoire documentée]
+        curl -sL https://votre-site/piece/reseau-5g-2019
+  2019  L'ordinateur quantique             [histoire documentée]
+        curl -sL https://votre-site/piece/ordinateur-quantique-2019
+  2022  ChatGPT                            [histoire documentée]
+        curl -sL https://votre-site/piece/chatgpt-2022
+  2022  Les images par IA                  [histoire documentée]
+        curl -sL https://votre-site/piece/images-ia-2022
+  ━━━ 2026 ━ aujourd'hui ━━━━━━━━━━━━━━━━━━━━
+  2028  L'assistant IA                     [scénario imaginé]
+        curl -sL https://votre-site/piece/assistant-ia-2028
+  2030  L'oreillette traductrice           [scénario imaginé]
+        curl -sL https://votre-site/piece/oreillette-traductrice-2030
+
+  ──────────────────────────────────────────────────────────────────────────
+  ▸ salle suivante · Espace et univers :
+    curl -sL https://votre-site/salle/espace
+  ▸ Retour au plan : curl -sL https://votre-site/plan

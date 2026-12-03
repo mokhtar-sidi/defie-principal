@@ -89,12 +89,17 @@ export function chargerDonnees() {
 }
 
 async function charger() {
-  // src/data/*.ts n'est pas déclaré « module » : Node le signale à chaque import, sans conséquence ici.
+  // src/data/*.ts n'est pas déclaré « module » : Node le signale à chaque import (depuis le fil des hooks, qui hérite
+  // de l'environnement au moment de register()), sans conséquence ici.
+  const avant = process.env.NODE_NO_WARNINGS;
+  process.env.NODE_NO_WARNINGS = "1";
+  register("./ts-resolve.mjs", import.meta.url);
+  if (avant === undefined) delete process.env.NODE_NO_WARNINGS;
+  else process.env.NODE_NO_WARNINGS = avant;
   process.removeAllListeners("warning");
   process.on("warning", (w) => {
     if (w?.code !== "MODULE_TYPELESS_PACKAGE_JSON" && w?.name !== "ExperimentalWarning") console.warn(`${w.name}: ${w.message}`);
   });
-  register("./ts-resolve.mjs", import.meta.url);
   const repli = [];
   const imp = async (rel) => {
     try {
@@ -268,17 +273,29 @@ export function controleContenuInPage({ interdits, raster, autorises, mentions }
     if (own && own.length <= 60 && mentionRe.test(own) && visible(e)) cands.add(e);
   }
   const liste = [...cands].filter((e) => ![...cands].some((o) => o !== e && o.contains(e)));
+  // partie réellement visible d'un visuel : rognée par les ancêtres en overflow ≠ visible (image agrandie dans un cadre…)
+  const rectVisible = (v) => {
+    let { left, top, right, bottom } = v.getBoundingClientRect();
+    for (let p = v.parentElement; p && p !== document.documentElement; p = p.parentElement) {
+      const cs = getComputedStyle(p);
+      if (cs.overflowX === "visible" && cs.overflowY === "visible") continue;
+      const q = p.getBoundingClientRect();
+      if (cs.overflowX !== "visible") (left = Math.max(left, q.left)), (right = Math.min(right, q.right));
+      if (cs.overflowY !== "visible") (top = Math.max(top, q.top)), (bottom = Math.min(bottom, q.bottom));
+    }
+    return { left, top, right, bottom, width: Math.max(0, right - left), height: Math.max(0, bottom - top) };
+  };
   const aire = innerWidth * innerHeight;
   const visuels = [];
   for (const v of body.querySelectorAll("img, picture, video, canvas, svg")) {
     const tag = v.tagName.toLowerCase();
     if (!visible(v) || (tag === "svg" && v.parentElement?.closest("svg"))) continue;
-    const r = v.getBoundingClientRect();
+    const r = rectVisible(v);
     if (r.width < 32 || r.height < 32 || (tag === "svg" && (r.width < 64 || r.height < 64))) continue;
     if ((tag === "canvas" || tag === "svg") && r.width * r.height >= 0.85 * aire) continue; // décor plein écran
-    visuels.push(v);
+    visuels.push([v, r]);
   }
-  for (const f of fonds) if (visible(f)) visuels.push(f);
+  for (const f of fonds) if (visible(f)) visuels.push([f, rectVisible(f)]);
   const alpha = (c) => {
     let m = c.match(/^rgba?\(([^)]+)\)$/);
     if (m) {
@@ -306,11 +323,10 @@ export function controleContenuInPage({ interdits, raster, autorises, mentions }
     const a = c.getBoundingClientRect();
     const aa = a.width * a.height;
     if (!aa) continue;
-    for (const v of visuels) {
+    for (const [v, r] of visuels) {
       if (c.contains(v)) continue; // icône de la pastille
       const tag = v.tagName.toLowerCase();
       if (v.contains(c) && tag !== "svg") continue;
-      const r = v.getBoundingClientRect();
       const ix = Math.max(0, Math.min(a.right, r.right) - Math.max(a.left, r.left));
       const iy = Math.max(0, Math.min(a.bottom, r.bottom) - Math.max(a.top, r.top));
       if (ix * iy < 0.6 * aa || surPanneau(c, v, aa)) continue;

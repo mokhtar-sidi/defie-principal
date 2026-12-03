@@ -443,8 +443,8 @@
     flex: 1 1 100%;
   }
 }
-/* Téléphone en portrait : le tirage reste épinglé sous l'en-tête. La pastille « Scénario imaginé » est donc
-   toujours visible, et le repère choisi dans la liste se voit sur l'image sans remonter. */
+/* Téléphone en portrait : le tirage reste épinglé sous l'en-tête. Sa légende « Scénario imaginé » reste donc
+   toujours visible, et le repère choisi dans la liste se voit sur le dessin sans remonter. */
 @media (max-width: 700px) and (min-height: 560px) {
   .tirage {
     position: sticky;

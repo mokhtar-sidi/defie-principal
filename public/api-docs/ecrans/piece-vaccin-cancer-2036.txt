@@ -1,0 +1,35 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE SANTÉ ET VIVANT                pièce 9 sur 12  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2036 · À l'hôpital                                      [scénario imaginé] │
+│ Le vaccin personnalisé contre le cancer                                    │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2036, un vaccin est fabriqué pour chaque patient, selon sa      ╲━━━━━╱ │
+│ tumeur.                                                             ╲━━━╱  │
+│                                                                      ╲━╱   │
+│ Il apprend au corps à reconnaître et détruire les cellules            ╳    │
+│ malades.                                                             ╱━╲   │
+│                                                                     ╱━━━╲  │
+│ Scénario imaginé à partir des vaccins à ARN messager.              ╱━━━━━╲ │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Un vaccin fabriqué pour chaque patient apprend au corps à
+                 détruire sa tumeur.
+  Taille réelle  Flacon ≈ 4 cm
+  Date           Date indicative : cette réussite est imaginée, elle n'existe
+                 pas encore.
+  Associée à     Les vaccins à ARN (2020, documentée)
+    curl -sL https://votre-site/piece/vaccins-arn-2020
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/vaccin-cancer-2036
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · Les organes imprimés (2033) :
+    curl -sL https://votre-site/piece/organes-imprimes-2033
+  ▸ suivante · Le robot domestique (2038) :
+    curl -sL https://votre-site/piece/robot-domestique-2038
+  ▸ Retour à la salle Santé et vivant :
+    curl -sL https://votre-site/salle/sante

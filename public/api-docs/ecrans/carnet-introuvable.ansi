@@ -1,4 +1,4 @@
 
   [1;38;5;203m✗ 404 · aucun carnet « zoe »[0m[38;5;245m  (il naît à la première pièce gardée)[0m
 
-  [38;5;245mLe créer :[0m [1;38;5;116mcurl -d carnet=zoe https://votre-site/cle[0m
+  [38;5;245mLe créer :[0m [1;38;5;116mcurl -d carnet=zoe https://votre-site/piece/base-lunaire-2046[0m

@@ -1,0 +1,35 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE ESPACE ET UNIVERS             pièce 12 sur 14  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2043 · Mars                                             [scénario imaginé] │
+│ Les premiers humains sur Mars                                              │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2043, des astronautes marchent sur Mars pour la                         │
+│ première fois.                                                   ▄▄▄▄▄     │
+│                                                              ╭─▄███████▄─╮ │
+│ Ils y séjournent plusieurs semaines.                         ╰─▀███████▀─╯ │
+│                                                                  ▀▀▀▀▀     │
+│ Scénario imaginé : des robots comme Curiosity ont préparé                  │
+│ le terrain.                                                                │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Des astronautes marchent sur Mars pour la première fois et y
+                 séjournent plusieurs semaines.
+  Taille réelle  Habitat ≈ 8 m
+  Date           Date indicative : cette réussite est imaginée, elle n'existe
+                 pas encore.
+  Associée à     Curiosity (2012, documentée)
+    curl -sL https://votre-site/piece/curiosity-2012
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/humains-sur-mars-2043
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · Chandrayaan-3 (2023) :
+    curl -sL https://votre-site/piece/chandrayaan-3-2023
+  ▸ suivante · L'ascenseur spatial (2045) :
+    curl -sL https://votre-site/piece/ascenseur-spatial-2045
+  ▸ Retour à la salle Espace et univers :
+    curl -sL https://votre-site/salle/espace

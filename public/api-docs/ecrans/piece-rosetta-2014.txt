@@ -1,0 +1,38 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE ESPACE ET UNIVERS              pièce 4 sur 14  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2014 · Comète 67P/Tchourioumov-Guérassimenko         [histoire documentée] │
+│ Atterrissage sur une comète (Rosetta)                                      │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2014, le module Philae, largué par la sonde européenne                  │
+│ Rosetta, se pose sur une comète.                                 ▄▄▄▄▄     │
+│                                                              ╭─▄███████▄─╮ │
+│ C'est la première fois qu'un engin se pose sur un tel        ╰─▀███████▀─╯ │
+│ objet voyageant dans l'espace.                                   ▀▀▀▀▀     │
+│                                                                            │
+│ Rosetta accompagne ensuite la comète pendant près de deux                  │
+│ ans.                                                                       │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Le petit module Philae, largué par la sonde Rosetta, se pose
+                 sur une comète.
+  Taille réelle  Philae ≈ 1 m de côté, 100 kg
+  Date           Atterrissage le 12 novembre 2014.
+  Source         Wikipédia
+                 Rosetta (sonde spatiale)
+                 https://fr.wikipedia.org/wiki/Rosetta_(sonde_spatiale)
+  Associée à     La base lunaire (2046, imaginée)
+    curl -sL https://votre-site/piece/base-lunaire-2046
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/rosetta-2014
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · Curiosity (2012) :
+    curl -sL https://votre-site/piece/curiosity-2012
+  ▸ suivante · Les fusées réutilisables (2015) :
+    curl -sL https://votre-site/piece/fusees-reutilisables-2015
+  ▸ Retour à la salle Espace et univers :
+    curl -sL https://votre-site/salle/espace

@@ -1,0 +1,34 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE ÉNERGIE ET PLANÈTE              pièce 5 sur 8  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2035 · Première centrale à fusion                       [scénario imaginé] │
+│ La centrale à fusion                                                       │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2035, la première centrale à fusion produit de                ▄▄▄▄▄▄    │
+│ l'électricité.                                                 ▄█▀▀  ▀▀█▄  │
+│                                                               █   ░▒▒░   █ │
+│ Elle reproduit la réaction du Soleil, sans gaz polluants.      ▀█▄▄  ▄▄█▀  │
+│                                                                  ▀▀▀▀▀▀    │
+│ Scénario imaginé à partir du premier succès de 2022.                       │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      La première centrale produit une électricité propre par
+                 fusion nucléaire.
+  Taille réelle  Réacteur en anneau ≈ 30 m
+  Date           Date indicative : cette réussite est imaginée, elle n'existe
+                 pas encore.
+  Associée à     La fusion nucléaire (2022, documentée)
+    curl -sL https://votre-site/piece/fusion-2022
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/centrale-fusion-2035
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · Les fermes verticales (2034) :
+    curl -sL https://votre-site/piece/fermes-verticales-2034
+  ▸ suivante · Les taxis volants (2037) :
+    curl -sL https://votre-site/piece/taxis-volants-2037
+  ▸ Retour à la salle Énergie et planète :
+    curl -sL https://votre-site/salle/energie

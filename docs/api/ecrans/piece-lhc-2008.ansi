@@ -1,0 +1,36 @@
+[38;5;178m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;178m│[0m  [1;38;5;178mMÉMOIRES DE 2046[0m[38;5;245m  ·  [0m[38;5;178mSALLE ESPACE ET UNIVERS[0m              [38;5;245mpièce 1 sur 14[0m  [38;5;178m│[0m
+[38;5;178m└────────────────────────────────────────────────────────────────────────────┘[0m
+[38;5;173m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;173m│[0m [38;5;178m2008[0m[38;5;245m · CERN, frontière franco-suisse[0m                 [38;5;72m[histoire documentée][0m [38;5;173m│[0m
+[38;5;173m│[0m [1;38;5;178mLe Grand collisionneur de hadrons (LHC)[0m                                    [38;5;173m│[0m
+[38;5;173m├────────────────────────────────────────────────────────────────────────────┤[0m
+[38;5;173m│[0m En 2008, le CERN met en service le LHC, la plus grande                     [38;5;173m│[0m
+[38;5;173m│[0m machine scientifique du monde.                                   [38;5;173m▄▄▄▄▄[0m     [38;5;173m│[0m
+[38;5;173m│[0m                                                              [38;5;173m╭─▄███████▄─╮[0m [38;5;173m│[0m
+[38;5;173m│[0m Dans un anneau de 27 km, des particules se percutent         [38;5;173m╰─▀███████▀─╯[0m [38;5;173m│[0m
+[38;5;173m│[0m presque à la vitesse de la lumière.                              [38;5;173m▀▀▀▀▀[0m     [38;5;173m│[0m
+[38;5;173m│[0m                                                                            [38;5;173m│[0m
+[38;5;173m│[0m Ces collisions aident à comprendre l'origine de la                         [38;5;173m│[0m
+[38;5;173m│[0m matière.                                                                   [38;5;173m│[0m
+[38;5;173m└────────────────────────────────────────────────────────────────────────────┘[0m
+
+  [38;5;245mÉvénement      [0mLe LHC, un anneau de 27 km entre la France et la Suisse,
+  [38;5;245m               [0mfait circuler ses premiers faisceaux.
+  [38;5;245mTaille réelle  [0mAnneau de 27 km, à 100 m sous terre
+  [38;5;245mDate           [0mPremiers faisceaux le 10 septembre 2008.
+  [38;5;245mSource         [0mCERN
+                 [38;5;245mThe Large Hadron Collider[0m
+                 [1;38;5;116mhttps://home.cern/science/accelerators/large-hadron-collider[0m
+  [38;5;245mAssociée à     [0mLa centrale à fusion[38;5;245m (2035, imaginée)[0m
+    [1;38;5;116mcurl -sL https://votre-site/piece/centrale-fusion-2035[0m
+
+  [38;5;178m★ [0m[1;38;5;178mGarder dans mon carnet[0m
+    [1;38;5;116mcurl -d carnet=ada https://votre-site/piece/lhc-2008[0m
+    [38;5;245m(exemple : gardée dans 7 carnets)[0m
+
+  [38;5;245m──────────────────────────────────────────────────────────────────────────[0m
+  [38;5;178m▸ [0msuivante · Le boson de Higgs (2012) :
+    [1;38;5;116mcurl -sL https://votre-site/piece/boson-de-higgs-2012[0m
+  [38;5;178m▸ [0mRetour à la salle Espace et univers :
+    [1;38;5;116mcurl -sL https://votre-site/salle/espace[0m

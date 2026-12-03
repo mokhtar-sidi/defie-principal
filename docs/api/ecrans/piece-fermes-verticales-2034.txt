@@ -1,0 +1,35 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE ÉNERGIE ET PLANÈTE              pièce 4 sur 8  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2034 · Au cœur des villes                               [scénario imaginé] │
+│ Les fermes verticales                                                      │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2034, des immeubles entiers cultivent des légumes,            ▄▄▄▄▄▄    │
+│ étage par étage.                                               ▄█▀▀  ▀▀█▄  │
+│                                                               █   ░▒▒░   █ │
+│ Ils utilisent peu d'eau et aucun pesticide.                    ▀█▄▄  ▄▄█▀  │
+│                                                                  ▀▀▀▀▀▀    │
+│ Scénario imaginé à partir des fermes d'intérieur qui                       │
+│ existent déjà.                                                             │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Des immeubles entiers cultivent des légumes, étage par
+                 étage.
+  Taille réelle  Tour de vingt étages
+  Date           Date indicative : cette réussite est imaginée, elle n'existe
+                 pas encore.
+  Associée à     CRISPR (2012, documentée)
+    curl -sL https://votre-site/piece/crispr-2012
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/fermes-verticales-2034
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · Le dessalement solaire (2031) :
+    curl -sL https://votre-site/piece/dessalement-solaire-2031
+  ▸ suivante · La centrale à fusion (2035) :
+    curl -sL https://votre-site/piece/centrale-fusion-2035
+  ▸ Retour à la salle Énergie et planète :
+    curl -sL https://votre-site/salle/energie

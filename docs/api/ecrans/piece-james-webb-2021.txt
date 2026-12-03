@@ -1,0 +1,35 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE ESPACE ET UNIVERS              pièce 9 sur 14  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2021 · À 1,5 million de km de la Terre               [histoire documentée] │
+│ Le télescope James Webb                                                    │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2021, le télescope spatial James Webb est lancé : le                    │
+│ plus puissant jamais envoyé dans l'espace.                       ▄▄▄▄▄     │
+│                                                              ╭─▄███████▄─╮ │
+│ Il observe des galaxies nées peu après le Big Bang.          ╰─▀███████▀─╯ │
+│                                                                  ▀▀▀▀▀     │
+│ Il étudie aussi l'atmosphère de planètes lointaines.                       │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Le télescope spatial James Webb est lancé depuis Kourou, en
+                 Guyane.
+  Taille réelle  Miroir de 6,5 m de diamètre
+  Date           Lancement le 25 décembre 2021.
+  Source         NASA
+                 James Webb Space Telescope
+                 https://science.nasa.gov/mission/webb/
+  Associée à     La base lunaire (2046, imaginée)
+    curl -sL https://votre-site/piece/base-lunaire-2046
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/james-webb-2021
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · Ingenuity (2021) :
+    curl -sL https://votre-site/piece/ingenuity-2021
+  ▸ suivante · DART (2022) : curl -sL https://votre-site/piece/dart-2022
+  ▸ Retour à la salle Espace et univers :
+    curl -sL https://votre-site/salle/espace

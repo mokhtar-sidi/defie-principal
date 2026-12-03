@@ -1,0 +1,37 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE ESPACE ET UNIVERS              pièce 8 sur 14  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2021 · Cratère Jezero, Mars                          [histoire documentée] │
+│ Premier vol sur une autre planète                                          │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2021, Ingenuity, un petit hélicoptère, décolle sur                      │
+│ Mars.                                                            ▄▄▄▄▄     │
+│                                                              ╭─▄███████▄─╮ │
+│ C'est le premier vol motorisé sur une autre planète.         ╰─▀███████▀─╯ │
+│                                                                  ▀▀▀▀▀     │
+│ Prévu pour cinq vols, il en réalise soixante-douze.                        │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Le petit hélicoptère Ingenuity réalise le premier vol
+                 motorisé hors de la Terre.
+  Taille réelle  1,8 kg, pales de 1,2 m
+  Date           Premier vol le 19 avril 2021.
+  Source         NASA
+                 Ingenuity Mars Helicopter
+                 https://science.nasa.gov/mission/mars-2020-perseverance/
+                 ingenuity-mars-helicopter/
+  Associée à     La livraison par drone (2032, imaginée)
+    curl -sL https://votre-site/piece/livraison-drone-2032
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/ingenuity-2021
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · L'image d'un trou noir (2019) :
+    curl -sL https://votre-site/piece/trou-noir-2019
+  ▸ suivante · Le télescope James Webb (2021) :
+    curl -sL https://votre-site/piece/james-webb-2021
+  ▸ Retour à la salle Espace et univers :
+    curl -sL https://votre-site/salle/espace

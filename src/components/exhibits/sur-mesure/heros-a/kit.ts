@@ -218,11 +218,17 @@ export interface Palette {
   glass: THREE.MeshStandardMaterial;
 }
 
+/**
+ * Recul de profondeur des faces qui portent un trait : sans lui, les arêtes dessinées « se battent » avec les faces
+ * et apparaissent en pointillés.
+ */
+export const BEHIND_LINES = { polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 } as const;
+
 /** Matériaux mats de maquette. Le laiton reste lisible même sans carte d'environnement (métal partiel). */
 export function makePalette(): Palette {
   return {
-    ivory: new THREE.MeshStandardMaterial({ color: TINTS.ivory, roughness: 0.82, metalness: 0 }),
-    bone: new THREE.MeshStandardMaterial({ color: TINTS.bone, roughness: 0.85, metalness: 0 }),
+    ivory: new THREE.MeshStandardMaterial({ color: TINTS.ivory, roughness: 0.82, metalness: 0, ...BEHIND_LINES }),
+    bone: new THREE.MeshStandardMaterial({ color: TINTS.bone, roughness: 0.85, metalness: 0, ...BEHIND_LINES }),
     anthracite: new THREE.MeshStandardMaterial({ color: TINTS.anthracite, roughness: 0.74, metalness: 0.12 }),
     graphite: new THREE.MeshStandardMaterial({ color: TINTS.graphite, roughness: 0.6, metalness: 0.3 }),
     brass: new THREE.MeshStandardMaterial({ color: TINTS.brass, roughness: 0.36, metalness: 0.7, envMapIntensity: 1.2 }),

@@ -96,6 +96,16 @@ export default function HomeScene({ driver, layout, reducedMotion, tier }: HomeS
       }
     }
 
+    // monde A : le brouillard suit l'éloignement de la caméra (sur téléphone la maquette est cadrée de plus loin : elle ne doit pas s'effacer)
+    if (w === "A") {
+      const fog = scene.fog as THREE.Fog | null;
+      if (fog) {
+        const k = Math.max(1, Math.hypot(s.x, s.y, s.z) / 70);
+        fog.near = 58 * k;
+        fog.far = 125 * k;
+      }
+    }
+
     // parallaxe amortie
     const k = 1 - Math.exp(-3 * Math.min(dt, 0.1));
     par.current.x += (par.current.tx - par.current.x) * k;

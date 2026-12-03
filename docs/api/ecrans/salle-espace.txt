@@ -1,0 +1,47 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE ESPACE ET UNIVERS             salle 02 sur 04  │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  « Regarder plus loin, aller plus loin. »
+  Objet du plan : télescope                                       ▄▄▄▄▄
+                                                              ╭─▄███████▄─╮
+  14 pièces : 11 documentées, 3 imaginées                     ╰─▀███████▀─╯
+                                                                  ▀▀▀▀▀
+
+  14 PIÈCES  (ordre chronologique)
+  ──────────────────────────────────────────────────────────────────────────
+  2008  Le LHC                             [histoire documentée]
+        curl -sL https://votre-site/piece/lhc-2008
+  2012  Le boson de Higgs                  [histoire documentée]
+        curl -sL https://votre-site/piece/boson-de-higgs-2012
+  2012  Curiosity                          [histoire documentée]
+        curl -sL https://votre-site/piece/curiosity-2012
+  2014  Rosetta et Philae                  [histoire documentée]
+        curl -sL https://votre-site/piece/rosetta-2014
+  2015  Les fusées réutilisables           [histoire documentée]
+        curl -sL https://votre-site/piece/fusees-reutilisables-2015
+  2015  Les ondes gravitationnelles        [histoire documentée]
+        curl -sL https://votre-site/piece/ondes-gravitationnelles-2015
+  2019  L'image d'un trou noir             [histoire documentée]
+        curl -sL https://votre-site/piece/trou-noir-2019
+  2021  Ingenuity                          [histoire documentée]
+        curl -sL https://votre-site/piece/ingenuity-2021
+  2021  Le télescope James Webb            [histoire documentée]
+        curl -sL https://votre-site/piece/james-webb-2021
+  2022  DART                               [histoire documentée]
+        curl -sL https://votre-site/piece/dart-2022
+  2023  Chandrayaan-3                      [histoire documentée]
+        curl -sL https://votre-site/piece/chandrayaan-3-2023
+  ━━━ 2026 ━ aujourd'hui ━━━━━━━━━━━━━━━━━━━━
+  2043  Humains sur Mars                   [scénario imaginé]
+        curl -sL https://votre-site/piece/humains-sur-mars-2043
+  2045  L'ascenseur spatial                [scénario imaginé]
+        curl -sL https://votre-site/piece/ascenseur-spatial-2045
+  2046  La base lunaire                    [scénario imaginé]
+        curl -sL https://votre-site/piece/base-lunaire-2046
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ salle précédente · Numérique et IA :
+    curl -sL https://votre-site/salle/numerique
+  ▸ salle suivante · Santé et vivant : curl -sL https://votre-site/salle/sante
+  ▸ Retour au plan : curl -sL https://votre-site/plan

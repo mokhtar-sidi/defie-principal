@@ -1,0 +1,37 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE ESPACE ET UNIVERS             pièce 10 sur 14  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2022 · Astéroïde Dimorphos                           [histoire documentée] │
+│ Dévier un astéroïde (DART)                                                 │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2022, la sonde DART de la NASA percute volontairement                   │
+│ un petit astéroïde, Dimorphos.                                   ▄▄▄▄▄     │
+│                                                              ╭─▄███████▄─╮ │
+│ Le choc raccourcit son orbite autour d'un astéroïde plus     ╰─▀███████▀─╯ │
+│ grand.                                                           ▀▀▀▀▀     │
+│                                                                            │
+│ C'est un premier test pour protéger un jour la Terre.                      │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      La sonde DART percute volontairement l'astéroïde Dimorphos
+                 et modifie sa trajectoire.
+  Taille réelle  Sonde ≈ 570 kg au moment de l'impact
+  Date           Impact le 26 septembre 2022.
+  Source         NASA
+                 DART
+                 https://science.nasa.gov/mission/dart/
+  Associée à     La base lunaire (2046, imaginée)
+    curl -sL https://votre-site/piece/base-lunaire-2046
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/dart-2022
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · Le télescope James Webb (2021) :
+    curl -sL https://votre-site/piece/james-webb-2021
+  ▸ suivante · Chandrayaan-3 (2023) :
+    curl -sL https://votre-site/piece/chandrayaan-3-2023
+  ▸ Retour à la salle Espace et univers :
+    curl -sL https://votre-site/salle/espace

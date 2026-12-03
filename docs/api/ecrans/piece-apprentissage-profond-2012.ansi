@@ -1,0 +1,38 @@
+[38;5;178m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;178m│[0m  [1;38;5;178mMÉMOIRES DE 2046[0m[38;5;245m  ·  [0m[38;5;178mSALLE NUMÉRIQUE ET IA[0m                [38;5;245mpièce 8 sur 16[0m  [38;5;178m│[0m
+[38;5;178m└────────────────────────────────────────────────────────────────────────────┘[0m
+[38;5;105m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;105m│[0m [38;5;178m2012[0m[38;5;245m · Toronto, Canada[0m                               [38;5;72m[histoire documentée][0m [38;5;105m│[0m
+[38;5;105m│[0m [1;38;5;178mL'apprentissage profond[0m                                                    [38;5;105m│[0m
+[38;5;105m├────────────────────────────────────────────────────────────────────────────┤[0m
+[38;5;105m│[0m En 2012, un réseau de neurones entraîné sur plus d'un million    [38;5;105m╭───────╮[0m [38;5;105m│[0m
+[38;5;105m│[0m d'images surpasse tous les autres programmes de                  [38;5;105m│[0m [38;5;105m─────[0m [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m reconnaissance d'images.                                         [38;5;105m│[0m [38;5;245m▒▒▒▒▒[0m [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m                                                                  [38;5;105m│[0m [38;5;245m▒▒▒▒▒[0m [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m Ces réseaux, inspirés du cerveau, apprennent à partir            [38;5;105m│[0m [38;5;245m▒▒▒▒▒[0m [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m d'exemples.                                                      [38;5;105m│[0m   [38;5;105m○[0m   [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m                                                                  [38;5;105m╰───────╯[0m [38;5;105m│[0m
+[38;5;105m│[0m C'est la base de l'intelligence artificielle actuelle.                     [38;5;105m│[0m
+[38;5;105m└────────────────────────────────────────────────────────────────────────────┘[0m
+
+  [38;5;245mÉvénement      [0mUn réseau de neurones profond remporte largement le concours
+  [38;5;245m               [0mde reconnaissance d'images ImageNet.
+  [38;5;245mTaille réelle  [0mEntraîné sur deux cartes graphiques de ≈ 27 cm
+  [38;5;245mSource         [0mNeurIPS
+                 [38;5;245mImageNet Classification with Deep Convolutional Neural[0m
+                 [38;5;245mNetworks[0m
+                 [1;38;5;116mhttps://papers.nips.cc/paper_files/paper/2012/hash/[0m
+                 [1;38;5;116mc399862d3b9d6b76c8436e924a68c45b-Abstract.html[0m
+  [38;5;245mAssociée à     [0mLe robot domestique[38;5;245m (2038, imaginée)[0m
+    [1;38;5;116mcurl -sL https://votre-site/piece/robot-domestique-2038[0m
+
+  [38;5;178m★ [0m[1;38;5;178mGarder dans mon carnet[0m
+    [1;38;5;116mcurl -d carnet=ada https://votre-site/piece/apprentissage-profond-2012[0m
+    [38;5;245m(exemple : gardée dans 7 carnets)[0m
+
+  [38;5;245m──────────────────────────────────────────────────────────────────────────[0m
+  [38;5;178m◂ [0mprécédente · La tablette (2010) :
+    [1;38;5;116mcurl -sL https://votre-site/piece/ipad-2010[0m
+  [38;5;178m▸ [0msuivante · AlphaGo (2016) : [1;38;5;116mcurl -sL https://votre-site/piece/alphago-2016[0m
+  [38;5;178m▸ [0mRetour à la salle Numérique et IA :
+    [1;38;5;116mcurl -sL https://votre-site/salle/numerique[0m

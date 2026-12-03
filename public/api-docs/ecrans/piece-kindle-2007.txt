@@ -1,0 +1,36 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE NUMÉRIQUE ET IA                pièce 4 sur 16  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2007 · Seattle, États-Unis                           [histoire documentée] │
+│ La liseuse (Kindle)                                                        │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2007, la liseuse Kindle tient des milliers de livres dans     ╭───────╮ │
+│ un appareil léger.                                               │ ───── │ │
+│                                                                  │ ▒▒▒▒▒ │ │
+│ Son écran à « encre électronique » est aussi reposant pour       │ ▒▒▒▒▒ │ │
+│ les yeux que le papier.                                          │ ▒▒▒▒▒ │ │
+│                                                                  │   ○   │ │
+│ Lire devient possible partout, sans transporter une              ╰───────╯ │
+│ bibliothèque.                                                              │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Amazon lance le Kindle, une liseuse à « encre
+                 électronique ».
+  Taille réelle  19 × 13,5 cm
+  Source         Wikipédia
+                 Amazon Kindle
+                 https://fr.wikipedia.org/wiki/Amazon_Kindle
+  Associée à     L'assistant IA (2028, imaginée)
+    curl -sL https://votre-site/piece/assistant-ia-2028
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/kindle-2007
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · Le smartphone (2007) :
+    curl -sL https://votre-site/piece/iphone-2007
+  ▸ suivante · Android (2008) : curl -sL https://votre-site/piece/android-2008
+  ▸ Retour à la salle Numérique et IA :
+    curl -sL https://votre-site/salle/numerique

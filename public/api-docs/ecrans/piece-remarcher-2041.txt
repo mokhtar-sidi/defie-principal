@@ -1,0 +1,35 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE SANTÉ ET VIVANT               pièce 11 sur 12  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2041 · Centres de rééducation                           [scénario imaginé] │
+│ Remarcher grâce au cerveau                                                 │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2041, des puces relient le cerveau à la moelle épinière.        ╲━━━━━╱ │
+│                                                                     ╲━━━╱  │
+│ Des personnes paralysées remarchent.                                 ╲━╱   │
+│                                                                       ╳    │
+│ Scénario imaginé à partir des implants cérébraux d'aujourd'hui.      ╱━╲   │
+│                                                                     ╱━━━╲  │
+│                                                                    ╱━━━━━╲ │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Des puces relient le cerveau à la moelle épinière : des
+                 personnes paralysées remarchent.
+  Taille réelle  Deux implants ≈ 2 cm
+  Date           Date indicative : cette réussite est imaginée, elle n'existe
+                 pas encore.
+  Associée à     L'implant cérébral (2024, documentée)
+    curl -sL https://votre-site/piece/implant-cerebral-2024
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/remarcher-2041
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · Le robot domestique (2038) :
+    curl -sL https://votre-site/piece/robot-domestique-2038
+  ▸ suivante · Le quantique médical (2042) :
+    curl -sL https://votre-site/piece/quantique-medical-2042
+  ▸ Retour à la salle Santé et vivant :
+    curl -sL https://votre-site/salle/sante

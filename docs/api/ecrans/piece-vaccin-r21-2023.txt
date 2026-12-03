@@ -1,0 +1,38 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE SANTÉ ET VIVANT                pièce 5 sur 12  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2023 · Genève (OMS) et Oxford (Royaume-Uni)          [histoire documentée] │
+│ Nouveau vaccin antipaludique (R21)                                         │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2023, l'OMS recommande un nouveau vaccin bon marché contre      ╲━━━━━╱ │
+│ le paludisme, le R21.                                               ╲━━━╱  │
+│                                                                      ╲━╱   │
+│ Le paludisme tue de nombreux enfants, surtout en Afrique.             ╳    │
+│                                                                      ╱━╲   │
+│ Ce vaccin, mis au point à Oxford, peut être fabriqué en grande      ╱━━━╲  │
+│ quantité.                                                          ╱━━━━━╲ │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      L'OMS recommande le vaccin R21/Matrix-M contre le paludisme.
+  Taille réelle  Flacon ≈ 4 cm
+  Date           Recommandation du 2 octobre 2023.
+  Source         Organisation mondiale de la santé
+                 WHO recommends R21/Matrix-M vaccine for malaria prevention
+                 https://www.who.int/news/item/02-10-2023-who-recommends-r21-
+                 matrix-m-vaccine-for-malaria-prevention-in-updated-advice-
+                 on-immunization
+  Associée à     La livraison par drone (2032, imaginée)
+    curl -sL https://votre-site/piece/livraison-drone-2032
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/vaccin-r21-2023
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · La thérapie génique (2023) :
+    curl -sL https://votre-site/piece/drepanocytose-2023
+  ▸ suivante · L'implant cérébral (2024) :
+    curl -sL https://votre-site/piece/implant-cerebral-2024
+  ▸ Retour à la salle Santé et vivant :
+    curl -sL https://votre-site/salle/sante

@@ -1,0 +1,38 @@
+[38;5;178m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;178m│[0m  [1;38;5;178mMÉMOIRES DE 2046[0m[38;5;245m  ·  [0m[38;5;178mSALLE SANTÉ ET VIVANT[0m                [38;5;245mpièce 5 sur 12[0m  [38;5;178m│[0m
+[38;5;178m└────────────────────────────────────────────────────────────────────────────┘[0m
+[38;5;108m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;108m│[0m [38;5;178m2023[0m[38;5;245m · Genève (OMS) et Oxford (Royaume-Uni)[0m          [38;5;72m[histoire documentée][0m [38;5;108m│[0m
+[38;5;108m│[0m [1;38;5;178mNouveau vaccin antipaludique (R21)[0m                                         [38;5;108m│[0m
+[38;5;108m├────────────────────────────────────────────────────────────────────────────┤[0m
+[38;5;108m│[0m En 2023, l'OMS recommande un nouveau vaccin bon marché contre      [38;5;108m╲━━━━━╱[0m [38;5;108m│[0m
+[38;5;108m│[0m le paludisme, le R21.                                               [38;5;108m╲━━━╱[0m  [38;5;108m│[0m
+[38;5;108m│[0m                                                                      [38;5;108m╲━╱[0m   [38;5;108m│[0m
+[38;5;108m│[0m Le paludisme tue de nombreux enfants, surtout en Afrique.             [38;5;108m╳[0m    [38;5;108m│[0m
+[38;5;108m│[0m                                                                      [38;5;108m╱━╲[0m   [38;5;108m│[0m
+[38;5;108m│[0m Ce vaccin, mis au point à Oxford, peut être fabriqué en grande      [38;5;108m╱━━━╲[0m  [38;5;108m│[0m
+[38;5;108m│[0m quantité.                                                          [38;5;108m╱━━━━━╲[0m [38;5;108m│[0m
+[38;5;108m└────────────────────────────────────────────────────────────────────────────┘[0m
+
+  [38;5;245mÉvénement      [0mL'OMS recommande le vaccin R21/Matrix-M contre le paludisme.
+  [38;5;245mTaille réelle  [0mFlacon ≈ 4 cm
+  [38;5;245mDate           [0mRecommandation du 2 octobre 2023.
+  [38;5;245mSource         [0mOrganisation mondiale de la santé
+                 [38;5;245mWHO recommends R21/Matrix-M vaccine for malaria prevention[0m
+                 [1;38;5;116mhttps://www.who.int/news/item/02-10-2023-who-recommends-r21-[0m
+                 [1;38;5;116mmatrix-m-vaccine-for-malaria-prevention-in-updated-advice-[0m
+                 [1;38;5;116mon-immunization[0m
+  [38;5;245mAssociée à     [0mLa livraison par drone[38;5;245m (2032, imaginée)[0m
+    [1;38;5;116mcurl -sL https://votre-site/piece/livraison-drone-2032[0m
+
+  [38;5;178m★ [0m[1;38;5;178mGarder dans mon carnet[0m
+    [1;38;5;116mcurl -d carnet=ada https://votre-site/piece/vaccin-r21-2023[0m
+    [38;5;245m(exemple : gardée dans 7 carnets)[0m
+
+  [38;5;245m──────────────────────────────────────────────────────────────────────────[0m
+  [38;5;178m◂ [0mprécédente · La thérapie génique (2023) :
+    [1;38;5;116mcurl -sL https://votre-site/piece/drepanocytose-2023[0m
+  [38;5;178m▸ [0msuivante · L'implant cérébral (2024) :
+    [1;38;5;116mcurl -sL https://votre-site/piece/implant-cerebral-2024[0m
+  [38;5;178m▸ [0mRetour à la salle Santé et vivant :
+    [1;38;5;116mcurl -sL https://votre-site/salle/sante[0m

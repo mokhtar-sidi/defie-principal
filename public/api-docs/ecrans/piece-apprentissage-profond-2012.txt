@@ -1,0 +1,38 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE NUMÉRIQUE ET IA                pièce 8 sur 16  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2012 · Toronto, Canada                               [histoire documentée] │
+│ L'apprentissage profond                                                    │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2012, un réseau de neurones entraîné sur plus d'un million    ╭───────╮ │
+│ d'images surpasse tous les autres programmes de                  │ ───── │ │
+│ reconnaissance d'images.                                         │ ▒▒▒▒▒ │ │
+│                                                                  │ ▒▒▒▒▒ │ │
+│ Ces réseaux, inspirés du cerveau, apprennent à partir            │ ▒▒▒▒▒ │ │
+│ d'exemples.                                                      │   ○   │ │
+│                                                                  ╰───────╯ │
+│ C'est la base de l'intelligence artificielle actuelle.                     │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Un réseau de neurones profond remporte largement le concours
+                 de reconnaissance d'images ImageNet.
+  Taille réelle  Entraîné sur deux cartes graphiques de ≈ 27 cm
+  Source         NeurIPS
+                 ImageNet Classification with Deep Convolutional Neural
+                 Networks
+                 https://papers.nips.cc/paper_files/paper/2012/hash/
+                 c399862d3b9d6b76c8436e924a68c45b-Abstract.html
+  Associée à     Le robot domestique (2038, imaginée)
+    curl -sL https://votre-site/piece/robot-domestique-2038
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/apprentissage-profond-2012
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · La tablette (2010) :
+    curl -sL https://votre-site/piece/ipad-2010
+  ▸ suivante · AlphaGo (2016) : curl -sL https://votre-site/piece/alphago-2016
+  ▸ Retour à la salle Numérique et IA :
+    curl -sL https://votre-site/salle/numerique

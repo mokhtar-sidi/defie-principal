@@ -1,0 +1,32 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE ÉNERGIE ET PLANÈTE              pièce 8 sur 8  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2040 · Les océans du monde                              [scénario imaginé] │
+│ Des océans sans plastique                                                  │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2040, navires et robots ramassent le plastique en mer.        ▄▄▄▄▄▄    │
+│                                                                ▄█▀▀  ▀▀█▄  │
+│ De nouveaux matériaux se dégradent tout seuls.                █   ░▒▒░   █ │
+│                                                                ▀█▄▄  ▄▄█▀  │
+│ Scénario imaginé à partir des premiers barrages flottants        ▀▀▀▀▀▀    │
+│ de collecte.                                                               │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Navires et robots ramassent le plastique en mer ; de
+                 nouveaux matériaux se dégradent tout seuls.
+  Taille réelle  Barrage flottant ≈ 800 m
+  Date           Date indicative : cette réussite est imaginée, elle n'existe
+                 pas encore.
+  Associée à     L'apprentissage profond (2012, documentée)
+    curl -sL https://votre-site/piece/apprentissage-profond-2012
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/oceans-sans-plastique-2040
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · Le captage du carbone (2039) :
+    curl -sL https://votre-site/piece/captage-carbone-2039
+  ▸ Retour à la salle Énergie et planète :
+    curl -sL https://votre-site/salle/energie

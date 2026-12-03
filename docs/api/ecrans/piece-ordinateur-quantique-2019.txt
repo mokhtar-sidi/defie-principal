@@ -1,0 +1,38 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE NUMÉRIQUE ET IA               pièce 12 sur 16  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2019 · Santa Barbara, États-Unis                     [histoire documentée] │
+│ L'ordinateur quantique                                                     │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2019, Google annonce que son processeur quantique résout      ╭───────╮ │
+│ en quelques minutes un calcul très particulier.                  │ ───── │ │
+│                                                                  │ ▒▒▒▒▒ │ │
+│ Selon l'équipe, un ordinateur classique aurait mis des           │ ▒▒▒▒▒ │ │
+│ milliers d'années.                                               │ ▒▒▒▒▒ │ │
+│                                                                  │   ○   │ │
+│ Ces machines exploitent la physique des atomes et travaillent    ╰───────╯ │
+│ presque au zéro absolu.                                                    │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Google annonce que son processeur quantique résout en
+                 quelques minutes un calcul hors de portée d'un ordinateur
+                 classique.
+  Taille réelle  Une puce de 53 qubits, dans un cryostat
+  Source         Nature
+                 Quantum supremacy using a programmable superconducting
+                 processor
+                 https://www.nature.com/articles/s41586-019-1666-5
+  Associée à     Le quantique médical (2042, imaginée)
+    curl -sL https://votre-site/piece/quantique-medical-2042
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/ordinateur-quantique-2019
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · La 5G (2019) :
+    curl -sL https://votre-site/piece/reseau-5g-2019
+  ▸ suivante · ChatGPT (2022) : curl -sL https://votre-site/piece/chatgpt-2022
+  ▸ Retour à la salle Numérique et IA :
+    curl -sL https://votre-site/salle/numerique

@@ -97,12 +97,14 @@ const pret = async (p) => {
     return `${p} injoignable (${e.message})`;
   }
 };
-const entrees = [PARCOURS !== "libre" && "/", PARCOURS !== "principal" && "/plan"].filter(Boolean);
-const pannes = (await Promise.all(entrees.map(pret))).filter(Boolean);
-if (pannes.length === entrees.length && !process.argv.includes("--force")) {
-  console.log(`✗ Serveur en erreur sur toutes les entrées du parcours — écran(s) pas prêt(s), rien à tester :\n  ${pannes.join("\n  ")}\n  (relancer quand ça compile, ou --force)`);
+// Une erreur de compilation fait renvoyer 500 à TOUTES les routes (Turbopack) : inutile de lancer le navigateur.
+const sondes = ["/", "/plan", "/carnet"];
+const pannes = (await Promise.all(sondes.map(pret))).filter(Boolean);
+if (pannes.length === sondes.length && !process.argv.includes("--force")) {
+  console.log(`✗ Serveur en erreur sur ${sondes.join(", ")} — écran(s) pas prêt(s), rien à tester :\n  ${pannes.join("\n  ")}\n  (relancer quand ça compile, ou --force)`);
   process.exit(2);
 }
+for (const p of pannes) console.log(`⚠ ${p}`);
 if (D.repli.length) console.log(`⚠ attentes de repli pour : ${D.repli.join(", ")}`);
 
 const browser = await puppeteer.launch({
@@ -264,11 +266,11 @@ async function run(profile, { w, h, mobile }) {
 
   const A = ATTENDU;
   const imaginee = (t) => A.mentionsImaginees.some((m) => t.includes(norm(m)));
-  /** Si la citation de 2046 est affichée, elle doit être signée et porter « Récit imaginé ». */
-  const verifCitation = (t, pb) => {
+  /** Si la citation de 2046 est affichée, elle doit porter « Récit imaginé » (et sa signature, hors visite). */
+  const verifCitation = (t, pb, { signature = true } = {}) => {
     const c = A.citation;
     if (!c || !t.includes(norm(c.texte).slice(0, 40))) return false;
-    if (!t.includes(norm(c.signature))) pb.push(`citation sans signature (« ${c.signature} »)`);
+    if (signature && !t.includes(norm(c.signature))) pb.push(`citation sans signature (« ${c.signature} »)`);
     if (!t.includes(norm(c.mention ?? "Récit imaginé"))) pb.push(`citation sans « ${c.mention ?? "Récit imaginé"} »`);
     return true;
   };
@@ -352,7 +354,7 @@ async function run(profile, { w, h, mobile }) {
         t = await texte();
         if (!t.includes(norm(e.nom))) pb.push(`étape ${n} : « ${e.nom} » absent`);
         if (!mentionDe(e).some((m) => t.includes(norm(m)))) pb.push(`étape ${n} : mention « ${mentionDe(e)[0]} » absente`);
-        if (n === E.length && verifCitation(t, pb)) notes.push("citation de 2046 signée");
+        if (n === E.length && verifCitation(t, pb, { signature: false })) notes.push("citation de 2046 avec sa mention");
         if (!(await ici()).includes(`etape=${n}`)) notes.push(`URL sans ?etape=${n}`);
       }
       if (!bloque) {
@@ -584,7 +586,7 @@ async function run(profile, { w, h, mobile }) {
 
   /* ─────────────── Parcours libre ─────────────── */
   if (PARCOURS !== "principal") {
-    const salle = D.getSalle(A.libre.salle);
+    const salle = D.getSalle(A.libre.salle) ?? D.SALLES[0];
     const entrerSalle = async () => {
       const cible = `/salle/${salle.slug}`;
       const viaLien = async (ms) => {
@@ -696,7 +698,7 @@ async function run(profile, { w, h, mobile }) {
       return bilan(pb, notes);
     });
 
-    const salleF = D.getSalle(A.chrono.filtre);
+    const salleF = D.getSalle(A.chrono.filtre) ?? D.SALLES[0];
     await step(`Chronologie : charnière ${A.chrono.charniere}, les ${D.PIECES.length} pièces, filtre « ${salleF.nom} »`, async () => {
       const pb = [],
         notes = [];

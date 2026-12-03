@@ -11,14 +11,14 @@ import { useMemo } from "react";
 import * as THREE from "three";
 import type { ExhibitProps } from "../types";
 import { FALCON, falconGeometry, falconTextures } from "./heros-a/falcon";
-import { makePalette, useMaterials } from "./heros-a/kit";
+import { BEHIND_LINES, makePalette, useMaterials } from "./heros-a/kit";
 import { Trait } from "./heros-a/Trait";
 
 function makeFalconMaterials() {
   const t = falconTextures();
   return {
     ...makePalette(),
-    hull: new THREE.MeshStandardMaterial({ map: t.hull, color: "#ffffff", roughness: 0.8, metalness: 0 }),
+    hull: new THREE.MeshStandardMaterial({ map: t.hull, color: "#ffffff", roughness: 0.8, metalness: 0, ...BEHIND_LINES }),
     concrete: new THREE.MeshStandardMaterial({ map: t.pad, color: "#ffffff", roughness: 0.92, metalness: 0 }),
     nozzle: new THREE.MeshStandardMaterial({ color: "#3a3a40", roughness: 0.5, metalness: 0.55, side: THREE.DoubleSide }),
   };

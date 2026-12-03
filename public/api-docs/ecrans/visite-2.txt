@@ -2,26 +2,27 @@
 │  MÉMOIRES DE 2046  ·  VISITE GUIDÉE                         étape 2 sur 4  │
 └────────────────────────────────────────────────────────────────────────────┘
 
-  Sur les traces de la clé
-  ●──●──○──○  2/4
+  LA ROUTE DE LA LUNE · Quatre étapes, environ trois minutes.
 
-  EXAMINER LA CLÉ
-  Nouakchott, 2046  [scénario imaginé]
-  Clé de la salle de lecture · taille réelle ≈ 7 cm, porte-clés ≈ 4,5 cm.
+  ●━━━━━━━━━━━━━●─────────────○─────────────○  2/4                ╓╖
+  2012          2015          2023          2046                  ║║
+                                                                  ║║
+  LA FUSÉE QUI REVIENT                                            ║║
+  Cap Canaveral, États-Unis · 2015  [histoire documentée]        ╱║║╲
+  Le premier étage de la Falcon 9 · ≈ 70 m de haut.             ╱ ▀▀ ╲
+                                                              ▔▔▔▔▔▔▔▔▔▔
 
-  ▍ Approchez-vous : du laiton usé, un anneau d'acier, un porte-clés
-    d'ivoire fendillé.
-  ▍ Elle ne mesure qu'environ sept centimètres.
-  ▍ Chaque éraflure raconte un geste répété, soir après soir.
-  ▍ Faites-la tourner sous la lumière : le laiton y garde la trace des
-    mains.
-  ▍ Pourquoi avons-nous rapporté cette clé de 2046 ? C'est la question qui
-    guide cette visite.
+  ▍ En 2015, une fusée fait quelque chose de nouveau : elle revient.
+  ▍ Le premier étage de la Falcon 9 redescend et se pose debout.
+  ▍ Une fusée que l'on réutilise rend chaque voyage beaucoup moins cher.
+  ▍ L'espace devient une destination que l'on peut viser souvent.
 
-  Récit imaginé : cette clé appartient à la fiction de 2046.
+  Histoire documentée : premier atterrissage réussi le 21 décembre 2015.
+  Source : SpaceX · Falcon 9
+    https://www.spacex.com/vehicles/falcon-9/
 
   ──────────────────────────────────────────────────────────────────────────
-  ◂ étape 1 · Rencontrer la gardienne : curl -sL https://votre-site/visite/1
-  ▸ étape 3 · Découvrir la centrale de 2013 :
-    curl -sL https://votre-site/visite/3
-  ▸ Observer la clé en détail : curl -sL https://votre-site/cle
+  ◂ étape 1 · Des robots en éclaireurs : curl -sL https://votre-site/visite/1
+  ▸ étape 3 · De la glace au pôle Sud : curl -sL https://votre-site/visite/3
+  ▸ Voir la fiche des fusées réutilisables :
+    curl -sL https://votre-site/piece/fusees-reutilisables-2015

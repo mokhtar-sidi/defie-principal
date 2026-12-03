@@ -1,40 +1,62 @@
 ┌────────────────────────────────────────────────────────────────────────────┐
-│  MÉMOIRES DE 2046  ·  SOUVENIR DE 2046                         Nouakchott  │
+│  MÉMOIRES DE 2046  ·  SOUVENIR DE 2046                pôle Sud de la Lune  │
 └────────────────────────────────────────────────────────────────────────────┘
 
-  LA LUMIÈRE EST RESTÉE  [scénario imaginé]
+  LA TERRE SE LÈVE  [scénario imaginé]
+  Base lunaire · pôle Sud de la Lune · 2046
 
-                ① panneaux de l'auvent
-              ▗▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▖
-              ▐▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▌
-                ┃                                  ┃      ③ lampes
-  ┌───────────┐ ┃                                  ┃          ╷  ╷
-  │  ② local  │ ┃            ╭────╮                ┃    ┌────────────────┐
-  │ technique │ ┃            │████│                ┃    │ ░◉░  ░◉░  ░◉░  │
-  │▐▓▓▓▓▌ pile│ ┃            │████│                ┃    │ ░░░  ░░░  ░░░  │
-  └───────────┘ ┃            │████│                ┃    └────────────────┘
-  ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-                          la lumière est restée
+    ① panneaux des crêtes  ·     ▄▄▄██████▄▄▄    ·            ·
+       ▄▄▄                     ▄██▓▓░░░░░██▓██▄    ·                 ·
+        │       ▄▄▄           ██▓▓▓▓▓██▓▓▓▓▓▓▓██       ③ modules habités  ·
+      ╱▔▔▔╲      │       ·   ████▓▓▓███▓▓▓███████ ·      ╵    ╻
+     ╱     ╲  ╱▔▔▔▔▔╲        ██████████▓▓▓███████    ╭─────╮ ╭─────╮ ╭───╮
+  ▔▔▔       ▔▔       ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔│ ● ● ├═┤ ● ● ├═┤ ● │▔▔
+                                ·                    ╰─────╯ ╰─────╯ ╰───╯
+         ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁                    ·                        ·
+        ╱ ░▒░░▒▒░░░▒░░▒▒░ ╲   ◂ ② glace du cratère
+        ╲▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁╱             ·
+                  ·                                         ·
+                               la Terre se lève
 
-  « Ce soir-là, j'ai rouvert la salle. Demain, ils avaient un examen. »
-  — La gardienne · Récit imaginé
+  « Ce matin-là, la Terre s'est levée au-dessus du cratère. Nous étions là
+  pour rester. »
+  — Une ingénieure de la base lunaire · Récit imaginé
 
-  LE TRAJET DE L'ÉNERGIE  trois repères
+  CE QUI FAIT VIVRE LA BASE  Trois repères · la lumière, l'eau, la vie
   ──────────────────────────────────────────────────────────────────────────
-  ① Panneaux de l'auvent
-    Pendant la journée, ils transforment le soleil en électricité.
+  ① Panneaux des crêtes
+    Au pôle Sud, le Soleil rase l'horizon : les sommets restent éclairés la
+    plupart du temps.
     │
-  ② Local technique
-    Elle garde l'énergie du jour pour la soirée. Le schéma montre son
-    chemin.
+  ② Glace du cratère
+    Jamais éclairé, le fond du cratère garde de la glace. Le schéma montre
+    ce qu'on en tire.
     │
-  ③ Lampes
-    Quand le courant du quartier s'arrête, la salle de lecture reste
-    allumée.
+  ③ Modules habités
+    Les hublots restent éclairés : la base est habitée en permanence, et de
+    là partent des explorations plus lointaines.
 
-  Vous avez suivi l'énergie jusqu'aux cahiers. Reste la décision.
+  SCHÉMA · DE LA GLACE À L'EAU ET À L'AIR, EN QUATRE ÉTAPES
+  ──────────────────────────────────────────────────────────────────────────
+  Schéma simplifié · scénario imaginé
+  Au pôle Sud, la glace devient de quoi vivre sur place.
+  ┌──────────┐   ┌────────┐   ┌─────────┐   ┌───────┐
+  │ EXTRAIRE │──▸│ FONDRE │──▸│ SÉPARER │──▸│ VIVRE │
+  └──────────┘   └────────┘   └─────────┘   └───────┘
+  1 Des robots récoltent la glace du cratère.
+  2 La chaleur la change en eau propre.
+  3 L'électricité sépare l'oxygène et l'hydrogène.
+  4 On boit, on respire, on refait le plein.
+
+  POURQUOI NOUS SOMMES RESTÉS  La lumière, la glace, la Terre
+  ──────────────────────────────────────────────────────────────────────────
+  « Pourquoi une base sur la Lune en 2046 ? »
+  Parce que des robots ont ouvert la route, que les fusées sont devenues
+  réutilisables et que la glace du pôle Sud donne de quoi vivre sur place.
 
   ──────────────────────────────────────────────────────────────────────────
   ▸ Garder ce souvenir dans mon carnet :
-    curl -d carnet=ada https://votre-site/cle
+    curl -d carnet=ada https://votre-site/piece/base-lunaire-2046
+  ▸ Ajouter aussi l'origine (Chandrayaan-3, 2023) :
+    curl -d carnet=ada https://votre-site/piece/chandrayaan-3-2023
   ▸ Revoir l'animation : curl -sNL https://votre-site/souvenir/animation

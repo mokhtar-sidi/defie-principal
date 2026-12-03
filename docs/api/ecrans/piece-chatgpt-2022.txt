@@ -1,0 +1,37 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE NUMÉRIQUE ET IA               pièce 13 sur 16  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2022 · San Francisco, États-Unis                     [histoire documentée] │
+│ Les assistants conversationnels (ChatGPT)                                  │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2022, ChatGPT ouvre au public : on discute avec une IA        ╭───────╮ │
+│ dans sa propre langue.                                           │ ───── │ │
+│                                                                  │ ▒▒▒▒▒ │ │
+│ Elle répond, écrit et explique.                                  │ ▒▒▒▒▒ │ │
+│                                                                  │ ▒▒▒▒▒ │ │
+│ Elle atteint 100 millions d'utilisateurs en deux mois.           │   ○   │ │
+│                                                                  ╰───────╯ │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      ChatGPT ouvre au public : une IA avec qui l'on discute dans
+                 sa langue.
+  Taille réelle  Une fenêtre de conversation
+  Date           Ouverture au public le 30 novembre 2022.
+  Source         OpenAI
+                 Introducing ChatGPT
+                 https://openai.com/index/chatgpt/
+  Associée à     L'assistant IA (2028, imaginée)
+    curl -sL https://votre-site/piece/assistant-ia-2028
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/chatgpt-2022
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · L'ordinateur quantique (2019) :
+    curl -sL https://votre-site/piece/ordinateur-quantique-2019
+  ▸ suivante · Les images par IA (2022) :
+    curl -sL https://votre-site/piece/images-ia-2022
+  ▸ Retour à la salle Numérique et IA :
+    curl -sL https://votre-site/salle/numerique

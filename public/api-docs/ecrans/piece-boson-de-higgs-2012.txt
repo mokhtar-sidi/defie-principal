@@ -1,0 +1,36 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE ESPACE ET UNIVERS              pièce 2 sur 14  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2012 · CERN, Genève                                  [histoire documentée] │
+│ La découverte du boson de Higgs                                            │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2012, les physiciens du LHC découvrent le boson de                      │
+│ Higgs, une particule prédite dès 1964.                           ▄▄▄▄▄     │
+│                                                              ╭─▄███████▄─╮ │
+│ Elle explique pourquoi les objets ont une masse.             ╰─▀███████▀─╯ │
+│                                                                  ▀▀▀▀▀     │
+│ François Englert et Peter Higgs reçoivent le prix Nobel                    │
+│ de physique 2013.                                                          │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Au LHC, les expériences ATLAS et CMS annoncent la découverte
+                 d'une particule prédite dès 1964.
+  Taille réelle  Détecteur ATLAS : 46 m de long
+  Date           Annonce du 4 juillet 2012.
+  Source         CERN
+                 The Higgs boson
+                 https://home.cern/science/physics/higgs-boson
+  Associée à     La centrale à fusion (2035, imaginée)
+    curl -sL https://votre-site/piece/centrale-fusion-2035
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/boson-de-higgs-2012
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · Le LHC (2008) : curl -sL https://votre-site/piece/lhc-2008
+  ▸ suivante · Curiosity (2012) :
+    curl -sL https://votre-site/piece/curiosity-2012
+  ▸ Retour à la salle Espace et univers :
+    curl -sL https://votre-site/salle/espace

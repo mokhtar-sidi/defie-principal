@@ -4,11 +4,13 @@
  *
  *   node scripts/recette-curl.mjs https://votre-site        (défaut : http://localhost:3000)
  *
- * Vérifie, écran par écran (liste lue dans docs/api/openapi.json) :
+ * Vérifie, écran par écran (liste lue dans docs/api/openapi.json : toutes les salles, étapes et pièces de l'énumération) :
  *   - HTTP 200, Content-Type « text/plain; charset=utf-8 », aucune balise HTML,
- *   - 80 colonnes (caractères affichés, hors codes ANSI), réponse < 10 s ;
+ *   - ≤ 78 colonnes (caractères affichés, hors codes ANSI : jamais des octets), réponse < 10 s,
+ *   - chaque fiche dit son statut en mots (« documentée » / « imaginée ») ;
  * puis l'accueil (éliminatoire), la négociation (un navigateur reçoit du HTML), l'interaction
- * (garder → relire → web → retirer), l'animation (< 10 s, se termine seule), les erreurs (404, 400).
+ * (POST /piece/<souvenir> → relire → web → retirer), l'animation (< 10 s, se termine seule, dernière trame = /souvenir),
+ * les erreurs (404, 400).
  * Code de sortie 1 si une exigence du défi n'est pas tenue. Testez aussi depuis un AUTRE réseau.
  */
 import { spawnSync } from "node:child_process";
@@ -21,6 +23,9 @@ const spec = JSON.parse(readFileSync(new URL("../docs/api/openapi.json", import.
 const PIECES = spec.components.schemas.PieceSlug.enum;
 const SALLES = spec.components.schemas.SalleSlug.enum;
 const ETAPES = spec.components.parameters.Etape.schema.maximum;
+/** Pièce de l'interaction : le souvenir de 2046 (base-lunaire-2046). */
+const PIECE = spec["x-collection"]?.souvenir ?? spec.components.schemas.PieceSlug.example;
+const LARGEUR_MAX = 78;
 const nom = "recette-" + Math.random().toString(36).slice(2, 8);
 const NAVIGATEUR = ["-A", "Mozilla/5.0 (X11; Linux x86_64) Chrome/130", "-H", "Accept: text/html,application/xhtml+xml,*/*;q=0.8", "-H", "Sec-Fetch-Dest: document"];
 
@@ -66,7 +71,7 @@ function verifierEcran(chemin, { attendu = 200, groupe = "Parcours", opts } = {}
   if (!/^text\/plain;\s*charset=utf-8/i.test(r.enTetes["content-type"] ?? "")) pb.push(`Content-Type « ${r.enTetes["content-type"] ?? "absent"} »`);
   if (aBalises(r.corps)) pb.push("balise HTML dans le texte");
   const w = largeur(r.corps);
-  if (w > 80) pb.push(`${w} colonnes`);
+  if (w > LARGEUR_MAX) pb.push(`${w} colonnes (> ${LARGEUR_MAX})`);
   if (r.duree >= 10) pb.push(`${r.duree.toFixed(1)} s`);
   if (!r.corps.trim()) pb.push("réponse vide");
   console.log(`${pb.length ? "✗" : "✓"} ${chemin.padEnd(44)} ${String(r.code).padEnd(4)} ${String(w).padStart(2)} col. ${r.duree.toFixed(2)} s${pb.length ? "   ← " + pb.join(" · ") : ""}`);
@@ -103,32 +108,41 @@ verifier(/^\s*<!doctype html|^\s*<html/i.test(html.corps), "?format=html force l
 
 /* 3. Parcours */
 console.log("\n— Parcours (écrans réels)");
-const routes = ["/aide", "/plan", "/chronologie", "/souvenir", "/cle", "/visite", ...Array.from({ length: ETAPES }, (_, i) => `/visite/${i + 1}`), ...SALLES.map((s) => `/salle/${s}`), ...PIECES.map((p) => `/piece/${p}`)];
+const routes = ["/aide", "/plan", "/chronologie", `/chronologie?salle=${SALLES[0]}`, "/souvenir", "/visite", ...Array.from({ length: ETAPES }, (_, i) => `/visite/${i + 1}`), ...SALLES.map((s) => `/salle/${s}`)];
 for (const c of routes) verifierEcran(c);
+let sansStatut = 0;
+for (const p of PIECES) {
+  const r = verifierEcran(`/piece/${p}`);
+  if (!/documentée|imaginé/i.test(sansAnsi(r.corps))) sansStatut++;
+}
+verifier(sansStatut === 0, `les ${PIECES.length} fiches disent leur statut en mots (documentée / imaginée)`, "Parcours", `${sansStatut} fiche(s) sans statut`);
 const e404 = verifierEcran("/piece/n-existe-pas", { attendu: 404 });
 verifier(/404|introuvable/i.test(e404.corps), "l'erreur 404 est un écran lisible (suggestion)", "Parcours");
 
 /* 4. Interaction */
-console.log("\n— Interaction (garder → relire → web → retirer)");
-const p1 = appel("/cle", { donnees: `carnet=${nom}` });
-verifier([200, 201].includes(p1.code) && /^text\/plain/i.test(p1.enTetes["content-type"] ?? "") && p1.corps.includes(nom), `POST /cle (carnet=${nom}) → ${p1.code}, confirmation lisible`, "Interaction", `HTTP ${p1.code}`);
+console.log(`\n— Interaction (garder ${PIECE} → relire → web → retirer)`);
+const CHEMIN = `/piece/${PIECE}`;
+// la pièce est « listée » quand sa commande de lecture apparaît dans le carnet (convention du contrat)
+const listee = (corps) => new RegExp(`curl -sL \\S*/piece/${PIECE}(\\s|$)`, "m").test(sansAnsi(corps));
+const p1 = appel(CHEMIN, { donnees: `carnet=${nom}` });
+verifier([200, 201].includes(p1.code) && /^text\/plain/i.test(p1.enTetes["content-type"] ?? "") && p1.corps.includes(nom), `POST ${CHEMIN} (carnet=${nom}) → ${p1.code}, confirmation lisible`, "Interaction", `HTTP ${p1.code}`);
 const lu = appel(`/carnet/${nom}`);
-verifier(lu.code === 200 && /salle de lecture/i.test(lu.corps), `GET /carnet/${nom} montre la pièce gardée (effet côté terminal)`, "Interaction", `HTTP ${lu.code}`);
+verifier(lu.code === 200 && listee(lu.corps), `GET /carnet/${nom} montre la pièce gardée (effet côté terminal)`, "Interaction", `HTTP ${lu.code}`);
 const web = appel(`/carnet/${nom}`, { entetes: NAVIGATEUR });
 verifier(web.code === 200 && /<html/i.test(web.corps) && web.corps.includes(nom), `la page web /carnet/${nom} montre le même carnet (effet côté web)`, "Interaction", `HTTP ${web.code}`);
-const fiche = appel("/cle");
+const fiche = appel(CHEMIN);
 verifier(/gardée dans \d+ carnet/i.test(fiche.corps), "la fiche affiche « gardée dans N carnets »", "Interaction");
-const p2 = appel("/cle", { donnees: `carnet=${nom}` });
+const p2 = appel(CHEMIN, { donnees: `carnet=${nom}` });
 verifier(p2.code === 200, "garder deux fois la même pièce est idempotent (200, pas de doublon)", "Interaction", `HTTP ${p2.code}`);
-const p3 = appel("/cle", { donnees: `carnet=${nom}&action=retirer` });
+const p3 = appel(CHEMIN, { donnees: `carnet=${nom}&action=retirer` });
 const relu = appel(`/carnet/${nom}`);
-verifier(p3.code === 200 && !/salle de lecture/i.test(relu.corps.replace(/Retiré.*/g, "")), "retirer la pièce la fait disparaître du carnet", "Interaction", `HTTP ${p3.code}`);
-const mauvais = appel("/cle", { donnees: "carnet=Ada Lovelace!" });
+verifier(p3.code === 200 && (relu.code === 404 || !listee(relu.corps)), "retirer la pièce la fait disparaître du carnet", "Interaction", `HTTP ${p3.code}`);
+const mauvais = appel(CHEMIN, { donnees: "carnet=Ada Lovelace!" });
 verifier(mauvais.code === 400, "un nom de carnet invalide renvoie 400", "Interaction", `HTTP ${mauvais.code}`);
-const injection = appel("/cle", { donnees: `carnet=${nom}&reflexion=${encodeURIComponent("avant\x1b[2Japrès")}` });
+const injection = appel(CHEMIN, { donnees: `carnet=${nom}&reflexion=${encodeURIComponent("avant\x1b[2Japrès")}` });
 const relire2 = appel(`/carnet/${nom}`);
 verifier(!relire2.corps.includes("\x1b[2J") && injection.code < 500, "les séquences d'échappement saisies ne ressortent jamais (injection de terminal)", "Interaction");
-appel("/cle", { donnees: `carnet=${nom}&action=retirer` });
+appel(CHEMIN, { donnees: `carnet=${nom}&action=retirer` });
 
 /* 5. Panache : animation */
 console.log("\n— Panache (animation en direct)");
@@ -137,7 +151,10 @@ verifier(anim.sortie === 0 && anim.duree < 10, `l'animation se termine d'elle-m�
 const trames = (anim.corps.match(/\x1b\[H/g) ?? []).length;
 verifier(trames >= 5, `l'animation compte ${trames} trames (ESC[H)`, "Panache");
 const fixe = appel("/souvenir");
-verifier(sansAnsi(fixe.corps).includes("LUMIÈRE") && /\x1b\[/.test(fixe.corps), "l'écran fixe /souvenir est coloré (la copie du jury ne rend que les couleurs)", "Panache");
+verifier(/\x1b\[[0-9;]*m/.test(fixe.corps) && /imaginé/i.test(sansAnsi(fixe.corps)), "l'écran fixe /souvenir est coloré et dit « imaginé » (la copie du jury ne rend que les couleurs)", "Panache");
+const texte = (s) => s.replace(/\x1b\[[0-9;?]*[A-Za-z]/g, "").split("\n").map((l) => l.trimEnd()).join("\n").trim();
+const derniere = anim.corps.split("\x1b[H").at(-1) ?? "";
+verifier(texte(derniere) === texte(fixe.corps), "la dernière trame de l'animation est l'écran fixe /souvenir", "Panache");
 verifier(!/\x1b\[[0-9;]*[ABCDHJKfsu]/.test(fixe.corps), "aucun déplacement de curseur sur les écrans fixes", "Panache");
 
 /* bilan */

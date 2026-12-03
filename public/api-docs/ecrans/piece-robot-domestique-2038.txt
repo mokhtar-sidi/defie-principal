@@ -1,0 +1,35 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE SANTÉ ET VIVANT               pièce 10 sur 12  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2038 · À la maison                                      [scénario imaginé] │
+│ Le robot domestique                                                        │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2038, un robot cuisine, nettoie et aide au quotidien.           ╲━━━━━╱ │
+│                                                                     ╲━━━╱  │
+│ Il accompagne surtout les personnes âgées ou malades.                ╲━╱   │
+│                                                                       ╳    │
+│ Scénario imaginé à partir de l'apprentissage profond.                ╱━╲   │
+│                                                                     ╱━━━╲  │
+│                                                                    ╱━━━━━╲ │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Un robot cuisine, nettoie et aide les personnes âgées ou
+                 malades au quotidien.
+  Taille réelle  Robot ≈ 1,5 m
+  Date           Date indicative : cette réussite est imaginée, elle n'existe
+                 pas encore.
+  Associée à     L'apprentissage profond (2012, documentée)
+    curl -sL https://votre-site/piece/apprentissage-profond-2012
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/robot-domestique-2038
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · Le vaccin contre le cancer (2036) :
+    curl -sL https://votre-site/piece/vaccin-cancer-2036
+  ▸ suivante · Remarcher (2041) :
+    curl -sL https://votre-site/piece/remarcher-2041
+  ▸ Retour à la salle Santé et vivant :
+    curl -sL https://votre-site/salle/sante

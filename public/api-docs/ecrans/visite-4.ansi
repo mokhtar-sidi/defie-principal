@@ -2,25 +2,30 @@
 [38;5;178m│[0m  [1;38;5;178mMÉMOIRES DE 2046[0m[38;5;245m  ·  [0m[38;5;178mVISITE GUIDÉE[0m                         [38;5;245métape 4 sur 4[0m  [38;5;178m│[0m
 [38;5;178m└────────────────────────────────────────────────────────────────────────────┘[0m
 
-  [38;5;245mSur les traces de la clé[0m
-  [38;5;178m●[0m[38;5;245m──[0m[38;5;178m●[0m[38;5;245m──[0m[38;5;178m●[0m[38;5;245m──[0m[1;38;5;154m●[0m  [38;5;245m4/4[0m
+  [1;38;5;178mLA ROUTE DE LA LUNE[0m[38;5;245m · Quatre étapes, environ trois minutes.[0m
 
-  [1;38;5;178mRETROUVER LA SALLE ÉCLAIRÉE EN 2046[0m
-  Nouakchott, 2046  [38;5;141m[scénario imaginé][0m
-  [38;5;245mLa cour de l'école à la tombée du jour, fenêtres éclairées.[0m
+  [38;5;178m●[0m[38;5;178m━━━━━━━━━━━━━[0m[38;5;178m●[0m[38;5;178m━━━━━━━━━━━━━[0m[38;5;178m●[0m[38;5;178m━━━━━━━━━━━━━[0m[1;38;5;154m●[0m  [38;5;245m4/4[0m             [38;5;62m▄▄▄[0m   [38;5;62m▄▄▄[0m
+  [38;5;245m2012[0m          [38;5;245m2015[0m          [38;5;245m2023[0m          [1;38;5;154m2046[0m                [38;5;250m│[0m     [38;5;250m│[0m
+                                                             [38;5;250m╭──┴─╮[0m [38;5;250m╭─┴──╮[0m
+  [1;38;5;178mUNE BASE POUR RESTER[0m                                       [38;5;250m│[0m[1;38;5;221m●[0m  [1;38;5;221m●[0m[38;5;250m├═┤[0m[1;38;5;221m●[0m  [1;38;5;221m●[0m[38;5;250m│[0m
+  Pôle Sud de la Lune · 2046  [38;5;141m[récit imaginé][0m                [38;5;250m╰────╯[0m [38;5;250m╰────╯[0m
+  [38;5;245mLa base lunaire · modules habités ≈ 6 m.[0m                  [38;5;245m▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔[0m
 
-  [38;5;178m▍ [0mRetour en 2046, un soir de coupure.
-  [38;5;178m▍ [0mDans la cour, les panneaux de l'auvent ont capté la lumière du jour ;
-  [38;5;178m  [0mune batterie l'a gardée.
-  [38;5;178m▍ [0mDerrière les fenêtres, la salle de lecture est allumée : des élèves
-  [38;5;178m  [0mpréparent leur examen.
-  [38;5;178m▍ [0m« Ce soir-là, j'ai rouvert la salle. Demain, ils avaient un examen. »
-  [38;5;178m▍ [0mNous avons rapporté cette clé pour ne pas oublier cette lumière.
+  [38;5;178m▍ [0mRetour en 2046.
+  [38;5;178m▍ [0mAu bord d'un cratère, des modules blancs sont reliés entre eux.
+  [38;5;178m▍ [0mSur les crêtes, des panneaux solaires reçoivent la lumière presque sans
+  [38;5;178m  [0minterruption.
+  [38;5;178m▍ [0m« Ce matin-là, la Terre s'est levée au-dessus du cratère. Nous étions là
+  [38;5;178m  [0mpour rester. »
+  [38;5;178m▍ [0mDes robots éclaireurs, des fusées qui reviennent, de la glace au pôle
+  [38;5;178m  [0mSud : voilà pourquoi une base sur la Lune.
 
-  [38;5;245mScénario imaginé : cette soirée n'a pas eu lieu, c'est un futur[0m
-  [38;5;245mpossible.[0m
+  [38;5;141mScénario imaginé : cette base n'existe pas encore, c'est un futur[0m
+  [38;5;141mpossible.[0m
 
   [38;5;245m──────────────────────────────────────────────────────────────────────────[0m
-  [38;5;178m◂ [0métape 3 · Découvrir la centrale de 2013 :
-    [1;38;5;116mcurl -sL https://votre-site/visite/3[0m
-  [38;5;178m▸ [0mGarder le souvenir : [1;38;5;116mcurl -d carnet=ada https://votre-site/cle[0m
+  [38;5;178m◂ [0métape 3 · De la glace au pôle Sud : [1;38;5;116mcurl -sL https://votre-site/visite/3[0m
+  [38;5;178m▸ [0mRetrouver le souvenir de 2046 : [1;38;5;116mcurl -sL https://votre-site/souvenir[0m
+  [38;5;178m▸ [0mVoir la fiche de la base lunaire :
+    [1;38;5;116mcurl -sL https://votre-site/piece/base-lunaire-2046[0m
+  [38;5;178m▸ [0mRecommencer la visite : [1;38;5;116mcurl -sL https://votre-site/visite/1[0m

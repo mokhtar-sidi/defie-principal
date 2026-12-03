@@ -24,7 +24,7 @@ export const BASE_R = 0.5;
 const R = BASE_R;
 const G0 = 0.07;
 /** Grand cratère d'ombre permanente (centre hors du disque, à l'arrière gauche). */
-const CRATER = { x: -0.52, z: -0.5, r: 0.45, d: 0.06 };
+const CRATER = { x: -0.47, z: -0.45, r: 0.45, d: 0.06 };
 const SMALL: Crater[] = [
   { x: -0.12, z: 0.42, r: 0.045, d: 0.009 },
   { x: 0.4, z: -0.2, r: 0.035, d: 0.007 },
@@ -89,8 +89,8 @@ function padMask(x: number, z: number): number {
 
 function groundHeight(x: number, z: number): number {
   const t = craterT(x, z);
-  const bowl = t < 1 ? -CRATER.d * (1 - smoothstep(0.45, 1, t)) : 0;
-  const rim = 0.026 * Math.exp(-(((t - 1) / 0.12) ** 2));
+  const bowl = t < 1 ? -CRATER.d * (1 - smoothstep(0.35, 1, t)) : 0;
+  const rim = 0.016 * Math.exp(-(((t - 1) / 0.12) ** 2));
   let h = G0 + bowl + rim + (noise.fbm(x * 6 + 1.3, z * 6 + 4.2, 3) - 0.5) * 0.012 * (1 - padMask(x, z)) * smoothstep(0.8, 1.15, t);
   for (const c of SMALL) h += craterHeight(c, x, z);
   return h;
@@ -120,7 +120,7 @@ function bakeBaseGround() {
       c = mixRgb(c, LIGHT, padMask(x, z) * 0.35);
       const t = craterT(x, z);
       c = mixRgb(c, LIGHT, Math.exp(-(((t - 1.03) / 0.07) ** 2)) * 0.45);
-      const dark = smoothstep(0.98, 0.8, t);
+      const dark = smoothstep(1.0, 0.86, t);
       c = mixRgb(c, SHADOW, dark * 0.9);
       if (dark > 0.4 && grain(x * 1.7, z * 1.3) > 0.982) c = mixRgb(c, FROST, 0.6 * dark);
       for (const cr of all) {
@@ -285,7 +285,7 @@ function buildStatic(): Built<Key> {
     [-0.43, 0.1, 0.018],
     [0.06, 0.44, 0.012],
     [-0.21, 0.42, 0.011],
-    [-0.3, -0.38, 0.022],
+    [-0.26, -0.31, 0.016],
     [0.43, 0.05, 0.015],
   ];
   const rnd = noise.n;

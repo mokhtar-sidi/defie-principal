@@ -1,0 +1,33 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE SANTÉ ET VIVANT               pièce 12 sur 12  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2042 · Laboratoires                                     [scénario imaginé] │
+│ L'ordinateur quantique médical                                             │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2042, des ordinateurs quantiques simulent les molécules.        ╲━━━━━╱ │
+│                                                                     ╲━━━╱  │
+│ Ils découvrent de nouveaux médicaments en quelques jours au          ╲━╱   │
+│ lieu de plusieurs années.                                             ╳    │
+│                                                                      ╱━╲   │
+│ Scénario imaginé à partir des premiers ordinateurs quantiques.      ╱━━━╲  │
+│                                                                    ╱━━━━━╲ │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Des ordinateurs quantiques découvrent de nouveaux
+                 médicaments en quelques jours.
+  Taille réelle  Cryostat ≈ 2 m
+  Date           Date indicative : cette réussite est imaginée, elle n'existe
+                 pas encore.
+  Associée à     L'ordinateur quantique (2019, documentée)
+    curl -sL https://votre-site/piece/ordinateur-quantique-2019
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/quantique-medical-2042
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · Remarcher (2041) :
+    curl -sL https://votre-site/piece/remarcher-2041
+  ▸ Retour à la salle Santé et vivant :
+    curl -sL https://votre-site/salle/sante

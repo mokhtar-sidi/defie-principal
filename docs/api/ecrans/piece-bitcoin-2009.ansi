@@ -1,0 +1,37 @@
+[38;5;178m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;178m│[0m  [1;38;5;178mMÉMOIRES DE 2046[0m[38;5;245m  ·  [0m[38;5;178mSALLE NUMÉRIQUE ET IA[0m                [38;5;245mpièce 6 sur 16[0m  [38;5;178m│[0m
+[38;5;178m└────────────────────────────────────────────────────────────────────────────┘[0m
+[38;5;105m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;105m│[0m [38;5;178m2009[0m[38;5;245m · Sur Internet[0m                                  [38;5;72m[histoire documentée][0m [38;5;105m│[0m
+[38;5;105m│[0m [1;38;5;178mLe Bitcoin et la blockchain[0m                                                [38;5;105m│[0m
+[38;5;105m├────────────────────────────────────────────────────────────────────────────┤[0m
+[38;5;105m│[0m En 2009, le réseau Bitcoin démarre : une monnaie numérique       [38;5;105m╭───────╮[0m [38;5;105m│[0m
+[38;5;105m│[0m sans banque centrale.                                            [38;5;105m│[0m [38;5;105m─────[0m [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m                                                                  [38;5;105m│[0m [38;5;245m▒▒▒▒▒[0m [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m La blockchain enregistre chaque opération dans un registre       [38;5;105m│[0m [38;5;245m▒▒▒▒▒[0m [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m partagé, très difficile à falsifier.                             [38;5;105m│[0m [38;5;245m▒▒▒▒▒[0m [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m                                                                  [38;5;105m│[0m   [38;5;105m○[0m   [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m L'idée du registre partagé inspire depuis bien d'autres          [38;5;105m╰───────╯[0m [38;5;105m│[0m
+[38;5;105m│[0m usages.                                                                    [38;5;105m│[0m
+[38;5;105m└────────────────────────────────────────────────────────────────────────────┘[0m
+
+  [38;5;245mÉvénement      [0mLe réseau Bitcoin démarre : la première monnaie numérique
+  [38;5;245m               [0msans banque centrale.
+  [38;5;245mTaille réelle  [0mUn registre numérique, sans objet physique
+  [38;5;245mSource         [0mSatoshi Nakamoto
+                 [38;5;245mBitcoin: A Peer-to-Peer Electronic Cash System[0m
+                 [1;38;5;116mhttps://bitcoin.org/bitcoin.pdf[0m
+  [38;5;245mAssociée à     [0mL'assistant IA[38;5;245m (2028, imaginée)[0m
+    [1;38;5;116mcurl -sL https://votre-site/piece/assistant-ia-2028[0m
+
+  [38;5;178m★ [0m[1;38;5;178mGarder dans mon carnet[0m
+    [1;38;5;116mcurl -d carnet=ada https://votre-site/piece/bitcoin-2009[0m
+    [38;5;245m(exemple : gardée dans 7 carnets)[0m
+
+  [38;5;245m──────────────────────────────────────────────────────────────────────────[0m
+  [38;5;178m◂ [0mprécédente · Android (2008) :
+    [1;38;5;116mcurl -sL https://votre-site/piece/android-2008[0m
+  [38;5;178m▸ [0msuivante · La tablette (2010) :
+    [1;38;5;116mcurl -sL https://votre-site/piece/ipad-2010[0m
+  [38;5;178m▸ [0mRetour à la salle Numérique et IA :
+    [1;38;5;116mcurl -sL https://votre-site/salle/numerique[0m

@@ -3,14 +3,18 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/ui/Reveal";
+import { MENTION_SCENARIO } from "@/data/story";
 import {
-  DESSINS,
   ANNONCE_FINALE,
   ANNONCE_RETROUVE,
+  DESSINS,
   FINALE,
+  IMAGE_H,
+  IMAGE_L,
   LISTE_TITRE,
   REPERES,
   SURTITRE,
+  TITRE,
   type RepereNum,
 } from "@/data/souvenir";
 import { useQuality } from "@/lib/quality";
@@ -20,11 +24,14 @@ import { SchemaDialog } from "./SchemaDialog";
 import type { Phase, ReperId } from "./types";
 import styles from "./Souvenir.module.css";
 
+/** Partie du titre mise en italique laiton. */
+const ACCENT = "se lève";
+
 /**
- * Écran 6 — « La lumière est restée ».
- * croquis (cour dessinée) → clic « Retrouver le souvenir » → cour éclairée + trois repères (étiquettes encre)
- * → schéma de la batterie (dialogue) → finale : recadrage sur la porte et les fenêtres, décision de la gardienne,
- * sauvegarde dans le carnet.
+ * Écran 6 — « La Terre se lève » : la base permanente du pôle Sud de la Lune, en 2046 (scénario imaginé).
+ * croquis (base dessinée au crayon, inachevée) → clic « Retrouver le souvenir » → encre et lavis + trois repères
+ * (étiquettes encre) → schéma de la glace (dialogue) → finale : recadrage sur les modules et la Terre qui se lève,
+ * « Pourquoi nous sommes restés », sauvegarde dans le carnet (la base, puis son origine : Chandrayaan-3).
  */
 export function SouvenirExperience() {
   const { reducedMotion } = useQuality();
@@ -82,7 +89,7 @@ export function SouvenirExperience() {
     setVus((v) => (v.includes(id) ? v : [...v, id]));
     const repere = REPERES[id - 1];
     if (repere.ouvreSchema) {
-      // le repère du local technique ouvre le schéma
+      // le repère de la glace du cratère ouvre le schéma
       setSelected(id);
       setSchemaOpen(true);
       setAnnonce(repere.detail);
@@ -122,7 +129,14 @@ export function SouvenirExperience() {
           <Reveal as="header" className={styles.intro} y={14}>
             <p className="eyebrow">{SURTITRE}</p>
             <h1 className={styles.titre}>
-              La lumière est <em>restée</em>
+              {TITRE.endsWith(ACCENT) ? (
+                <>
+                  {TITRE.slice(0, -ACCENT.length)}
+                  <em>{ACCENT}</em>
+                </>
+              ) : (
+                TITRE
+              )}
             </h1>
           </Reveal>
 
@@ -165,12 +179,13 @@ export function SouvenirExperience() {
         returnFocusRef={declencheurRef}
       />
 
-      {/* Sans JavaScript : la cour éclairée, les trois repères et la phrase de la gardienne restent lisibles. */}
+      {/* Sans JavaScript : le dessin à l'encre, les trois repères et la citation restent lisibles. */}
       <noscript>
         <style>{`[data-souvenir-js]{display:none!important}`}</style>
         <section className={styles.sansJs} aria-labelledby="souvenir-nojs-titre">
           <h2 id="souvenir-nojs-titre">{LISTE_TITRE}</h2>
-          <img src={DESSINS.eclaire.src} width={1280} height={655} alt={DESSINS.eclaire.alt} />
+          <p>{MENTION_SCENARIO}</p>
+          <img src={DESSINS.eclaire.src} width={IMAGE_L} height={IMAGE_H} alt={DESSINS.eclaire.alt} />
           <ol>
             {REPERES.map((r) => (
               <li key={r.id}>

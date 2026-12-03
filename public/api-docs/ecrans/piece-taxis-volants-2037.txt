@@ -1,0 +1,34 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE ÉNERGIE ET PLANÈTE              pièce 6 sur 8  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2037 · Au-dessus des villes                             [scénario imaginé] │
+│ Les taxis volants                                                          │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2037, de petits véhicules électriques volent au-dessus        ▄▄▄▄▄▄    │
+│ des villes.                                                    ▄█▀▀  ▀▀█▄  │
+│                                                               █   ░▒▒░   █ │
+│ Ils raccourcissent les trajets encombrés.                      ▀█▄▄  ▄▄█▀  │
+│                                                                  ▀▀▀▀▀▀    │
+│ Scénario imaginé à partir des drones et des voitures                       │
+│ électriques.                                                               │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      De petits véhicules électriques volent au-dessus des villes.
+  Taille réelle  Appareil ≈ 10 m d'envergure
+  Date           Date indicative : cette réussite est imaginée, elle n'existe
+                 pas encore.
+  Associée à     La voiture électrique (2010, documentée)
+    curl -sL https://votre-site/piece/voiture-electrique-2010
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/taxis-volants-2037
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · La centrale à fusion (2035) :
+    curl -sL https://votre-site/piece/centrale-fusion-2035
+  ▸ suivante · Le captage du carbone (2039) :
+    curl -sL https://votre-site/piece/captage-carbone-2039
+  ▸ Retour à la salle Énergie et planète :
+    curl -sL https://votre-site/salle/energie

@@ -1,0 +1,37 @@
+[38;5;178m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;178m│[0m  [1;38;5;178mMÉMOIRES DE 2046[0m[38;5;245m  ·  [0m[38;5;178mSALLE NUMÉRIQUE ET IA[0m                [38;5;245mpièce 1 sur 16[0m  [38;5;178m│[0m
+[38;5;178m└────────────────────────────────────────────────────────────────────────────┘[0m
+[38;5;105m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;105m│[0m [38;5;178m2006[0m[38;5;245m · Seattle, États-Unis[0m                           [38;5;72m[histoire documentée][0m [38;5;105m│[0m
+[38;5;105m│[0m [1;38;5;178mLe cloud computing[0m                                                         [38;5;105m│[0m
+[38;5;105m├────────────────────────────────────────────────────────────────────────────┤[0m
+[38;5;105m│[0m En 2006, Amazon ouvre AWS : stockage et calcul se louent à la    [38;5;105m╭───────╮[0m [38;5;105m│[0m
+[38;5;105m│[0m demande, sur Internet.                                           [38;5;105m│[0m [38;5;105m─────[0m [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m                                                                  [38;5;105m│[0m [38;5;245m▒▒▒▒▒[0m [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m Les entreprises n'ont plus besoin d'acheter d'énormes            [38;5;105m│[0m [38;5;245m▒▒▒▒▒[0m [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m ordinateurs : elles les louent comme l'électricité.              [38;5;105m│[0m [38;5;245m▒▒▒▒▒[0m [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m                                                                  [38;5;105m│[0m   [38;5;105m○[0m   [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m Une grande partie des applications d'aujourd'hui tourne dans     [38;5;105m╰───────╯[0m [38;5;105m│[0m
+[38;5;105m│[0m ces centres de données.                                                    [38;5;105m│[0m
+[38;5;105m└────────────────────────────────────────────────────────────────────────────┘[0m
+
+  [38;5;245mÉvénement      [0mAmazon lance Amazon Web Services : on loue des serveurs et
+  [38;5;245m               [0mdu stockage sur Internet.
+  [38;5;245mTaille réelle  [0mBaie de serveurs ≈ 2 m de haut
+  [38;5;245mDate           [0mLa date désigne l'ouverture du premier service de stockage,
+  [38;5;245m               [0mAmazon S3, en mars 2006.
+  [38;5;245mSource         [0mAmazon Web Services
+                 [38;5;245mAnnouncing Amazon S3 – Simple Storage Service[0m
+                 [1;38;5;116mhttps://aws.amazon.com/about-aws/whats-new/2006/03/13/[0m
+                 [1;38;5;116mannouncing-amazon-s3---simple-storage-service/[0m
+  [38;5;245mAssociée à     [0mL'assistant IA[38;5;245m (2028, imaginée)[0m
+    [1;38;5;116mcurl -sL https://votre-site/piece/assistant-ia-2028[0m
+
+  [38;5;178m★ [0m[1;38;5;178mGarder dans mon carnet[0m
+    [1;38;5;116mcurl -d carnet=ada https://votre-site/piece/cloud-2006[0m
+    [38;5;245m(exemple : gardée dans 7 carnets)[0m
+
+  [38;5;245m──────────────────────────────────────────────────────────────────────────[0m
+  [38;5;178m▸ [0msuivante · Twitter (2006) : [1;38;5;116mcurl -sL https://votre-site/piece/twitter-2006[0m
+  [38;5;178m▸ [0mRetour à la salle Numérique et IA :
+    [1;38;5;116mcurl -sL https://votre-site/salle/numerique[0m

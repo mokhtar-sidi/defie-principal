@@ -5,7 +5,7 @@ import { useId, type RefObject } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { SaveToNotebook } from "@/components/ui/SaveToNotebook";
-import { PIECE_CLE, PIECE_ORIGINE } from "@/data/collection";
+import { PIECE_ORIGINE, PIECE_SOUVENIR } from "@/data/collection";
 import {
   BOUTON_CROQUIS,
   BOUTON_FINALE,
@@ -49,7 +49,7 @@ export function PanelOuverture({ focusRef, onRetrouver }: { focusRef: FocusRef<H
   );
 }
 
-/* ───────────── 2 · Le trajet de l'énergie : trois repères ───────────── */
+/* ───────────── 2 · Ce qui fait vivre la base : trois repères ───────────── */
 interface PanelReperesProps {
   focusRef: FocusRef<HTMLHeadingElement>;
   selected: ReperId;
@@ -130,7 +130,7 @@ export function PanelReperes({ focusRef, selected, vus, schemaOpen, onPick, onFi
   );
 }
 
-/* ───────────── 3 · Finale : la décision de la gardienne ───────────── */
+/* ───────────── 3 · Finale : pourquoi nous sommes restés ───────────── */
 export function PanelFinale({ focusRef }: { focusRef: FocusRef<HTMLHeadingElement> }) {
   const titleId = useId();
   return (
@@ -169,11 +169,11 @@ export function PanelFinale({ focusRef }: { focusRef: FocusRef<HTMLHeadingElemen
   );
 }
 
-/** Actions de la finale : sauvegarder ce souvenir, ajouter l'origine, retrouver le carnet, revenir au plan. */
+/** Actions de la finale : garder ce souvenir (la base lunaire), ajouter son origine (Chandrayaan-3), ouvrir le carnet, revenir au plan. */
 export function FinaleActions({ onRetourTrajet }: { onRetourTrajet: () => void }) {
   const suggestionId = useId();
   const carnet = useCarnet();
-  const garde = carnet.ready && carnet.has(PIECE_CLE);
+  const garde = carnet.ready && carnet.has(PIECE_SOUVENIR);
   const origineGardee = carnet.ready && carnet.has(PIECE_ORIGINE);
 
   return (
@@ -184,7 +184,7 @@ export function FinaleActions({ onRetourTrajet }: { onRetourTrajet: () => void }
             <p className={styles.gardeNote}>{garde ? FINALE.gardeConfirme : FINALE.guideCarnet}</p>
             <div className={styles.rangeeBoutons}>
               {/* Une seule action principale à la fois : « garder » d'abord, puis « Ouvrir mon carnet ». */}
-              <SaveToNotebook slug={PIECE_CLE} className={garde ? "btn btn--ghost" : "btn btn--primary"} />
+              <SaveToNotebook slug={PIECE_SOUVENIR} className={garde ? "btn btn--ghost" : "btn btn--primary"} />
               <Link href="/carnet" className={`btn ${garde ? "btn--primary" : "btn--ghost"}`} id="souvenir-carnet">
                 {FINALE.lienCarnet}
                 <Icon name="arrow-right" size={18} />

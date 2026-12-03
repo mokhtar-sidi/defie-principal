@@ -1,23 +1,46 @@
 ┌────────────────────────────────────────────────────────────────────────────┐
-│  MÉMOIRES DE 2046  ·  SALLE SANTÉ                         salle 02 sur 03  │
+│  MÉMOIRES DE 2046  ·  SALLE SANTÉ ET VIVANT               salle 03 sur 04  │
 └────────────────────────────────────────────────────────────────────────────┘
 
-  « Soigner, même quand la route est longue. »
-  Objet du plan : Colis médical
+  « Lire, corriger et protéger le vivant. »                   ╲━━━━━╱
+  Objet du plan : double hélice d'ADN                          ╲━━━╱
+                                                                ╲━╱
+  12 pièces : 6 documentées, 6 imaginées                         ╳
+                                                                ╱━╲
+                                                               ╱━━━╲
+                                                              ╱━━━━━╲
 
-  4 PIÈCES  (ordre chronologique)
+  12 PIÈCES  (ordre chronologique)
   ──────────────────────────────────────────────────────────────────────────
-  2019  Drone de livraison médicale        [histoire documentée]
-        curl -sL https://votre-site/piece/drones-medicaux-ghana-2019
-  2021  Flacon de vaccin RTS,S             [histoire documentée]
-        curl -sL https://votre-site/piece/vaccin-rts-s-2021
-  2035  Colis médical                      [scénario imaginé]
-        curl -sL https://votre-site/piece/colis-oued-2035
-  2038  Glacière connectée                 [scénario imaginé]
-        curl -sL https://votre-site/piece/alerte-glaciere-2038
+  2012  CRISPR                             [histoire documentée]
+        curl -sL https://votre-site/piece/crispr-2012
+  2020  Les vaccins à ARN                  [histoire documentée]
+        curl -sL https://votre-site/piece/vaccins-arn-2020
+  2020  AlphaFold                          [histoire documentée]
+        curl -sL https://votre-site/piece/alphafold-2020
+  2023  La thérapie génique                [histoire documentée]
+        curl -sL https://votre-site/piece/drepanocytose-2023
+  2023  Le vaccin R21                      [histoire documentée]
+        curl -sL https://votre-site/piece/vaccin-r21-2023
+  2024  L'implant cérébral                 [histoire documentée]
+        curl -sL https://votre-site/piece/implant-cerebral-2024
+  ━━━ 2026 ━ aujourd'hui ━━━━━━━━━━━━━━━━━━━━
+  2032  La livraison par drone             [scénario imaginé]
+        curl -sL https://votre-site/piece/livraison-drone-2032
+  2033  Les organes imprimés               [scénario imaginé]
+        curl -sL https://votre-site/piece/organes-imprimes-2033
+  2036  Le vaccin contre le cancer         [scénario imaginé]
+        curl -sL https://votre-site/piece/vaccin-cancer-2036
+  2038  Le robot domestique                [scénario imaginé]
+        curl -sL https://votre-site/piece/robot-domestique-2038
+  2041  Remarcher                          [scénario imaginé]
+        curl -sL https://votre-site/piece/remarcher-2041
+  2042  Le quantique médical               [scénario imaginé]
+        curl -sL https://votre-site/piece/quantique-medical-2042
 
   ──────────────────────────────────────────────────────────────────────────
-  ▸ Salle précédente (Énergie) : curl -sL https://votre-site/salle/energie
-  ▸ Salle suivante (Communication) :
-    curl -sL https://votre-site/salle/communication
+  ◂ salle précédente · Espace et univers :
+    curl -sL https://votre-site/salle/espace
+  ▸ salle suivante · Énergie et planète :
+    curl -sL https://votre-site/salle/energie
   ▸ Retour au plan : curl -sL https://votre-site/plan

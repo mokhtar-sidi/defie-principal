@@ -1,0 +1,34 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE SANTÉ ET VIVANT                pièce 1 sur 12  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2012 · Berkeley (États-Unis) et Umeå (Suède)         [histoire documentée] │
+│ Les ciseaux génétiques CRISPR                                              │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2012, Emmanuelle Charpentier et Jennifer Doudna décrivent       ╲━━━━━╱ │
+│ CRISPR-Cas9, des « ciseaux » qui coupent l'ADN avec précision.      ╲━━━╱  │
+│                                                                      ╲━╱   │
+│ L'outil permet de modifier un gène, comme un « copier-coller ».       ╳    │
+│                                                                      ╱━╲   │
+│ Ses inventrices reçoivent le prix Nobel de chimie 2020.             ╱━━━╲  │
+│                                                                    ╱━━━━━╲ │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Emmanuelle Charpentier et Jennifer Doudna décrivent un outil
+                 qui coupe l'ADN avec précision.
+  Taille réelle  Protéine Cas9 ≈ 10 nanomètres
+  Source         Fondation Nobel
+                 The Nobel Prize in Chemistry 2020
+                 https://www.nobelprize.org/prizes/chemistry/2020/summary/
+  Associée à     Les organes imprimés (2033, imaginée)
+    curl -sL https://votre-site/piece/organes-imprimes-2033
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/crispr-2012
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ▸ suivante · Les vaccins à ARN (2020) :
+    curl -sL https://votre-site/piece/vaccins-arn-2020
+  ▸ Retour à la salle Santé et vivant :
+    curl -sL https://votre-site/salle/sante

@@ -2,25 +2,30 @@
 │  MÉMOIRES DE 2046  ·  VISITE GUIDÉE                         étape 4 sur 4  │
 └────────────────────────────────────────────────────────────────────────────┘
 
-  Sur les traces de la clé
-  ●──●──●──●  4/4
+  LA ROUTE DE LA LUNE · Quatre étapes, environ trois minutes.
 
-  RETROUVER LA SALLE ÉCLAIRÉE EN 2046
-  Nouakchott, 2046  [scénario imaginé]
-  La cour de l'école à la tombée du jour, fenêtres éclairées.
+  ●━━━━━━━━━━━━━●━━━━━━━━━━━━━●━━━━━━━━━━━━━●  4/4             ▄▄▄   ▄▄▄
+  2012          2015          2023          2046                │     │
+                                                             ╭──┴─╮ ╭─┴──╮
+  UNE BASE POUR RESTER                                       │●  ●├═┤●  ●│
+  Pôle Sud de la Lune · 2046  [récit imaginé]                ╰────╯ ╰────╯
+  La base lunaire · modules habités ≈ 6 m.                  ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
 
-  ▍ Retour en 2046, un soir de coupure.
-  ▍ Dans la cour, les panneaux de l'auvent ont capté la lumière du jour ;
-    une batterie l'a gardée.
-  ▍ Derrière les fenêtres, la salle de lecture est allumée : des élèves
-    préparent leur examen.
-  ▍ « Ce soir-là, j'ai rouvert la salle. Demain, ils avaient un examen. »
-  ▍ Nous avons rapporté cette clé pour ne pas oublier cette lumière.
+  ▍ Retour en 2046.
+  ▍ Au bord d'un cratère, des modules blancs sont reliés entre eux.
+  ▍ Sur les crêtes, des panneaux solaires reçoivent la lumière presque sans
+    interruption.
+  ▍ « Ce matin-là, la Terre s'est levée au-dessus du cratère. Nous étions là
+    pour rester. »
+  ▍ Des robots éclaireurs, des fusées qui reviennent, de la glace au pôle
+    Sud : voilà pourquoi une base sur la Lune.
 
-  Scénario imaginé : cette soirée n'a pas eu lieu, c'est un futur
+  Scénario imaginé : cette base n'existe pas encore, c'est un futur
   possible.
 
   ──────────────────────────────────────────────────────────────────────────
-  ◂ étape 3 · Découvrir la centrale de 2013 :
-    curl -sL https://votre-site/visite/3
-  ▸ Garder le souvenir : curl -d carnet=ada https://votre-site/cle
+  ◂ étape 3 · De la glace au pôle Sud : curl -sL https://votre-site/visite/3
+  ▸ Retrouver le souvenir de 2046 : curl -sL https://votre-site/souvenir
+  ▸ Voir la fiche de la base lunaire :
+    curl -sL https://votre-site/piece/base-lunaire-2046
+  ▸ Recommencer la visite : curl -sL https://votre-site/visite/1

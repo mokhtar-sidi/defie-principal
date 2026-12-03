@@ -2,17 +2,17 @@
 │  MÉMOIRES DE 2046  ·  CARNET « ada »                     2 pièces gardées  │
 └────────────────────────────────────────────────────────────────────────────┘
 
-  ◆ La salle de lecture, 2046  [scénario imaginé]
-    Salle Énergie · Nouakchott, Mauritanie
-    « Elle ouvre la salle même quand le courant s'arrête. »  — votre réflexion
-    curl -sL https://votre-site/piece/cle-salle-de-lecture-2046
-  ◆ Nouakchott, 2013  [histoire documentée]
-    Salle Énergie · Nouakchott, Mauritanie
-    curl -sL https://votre-site/piece/centrale-nouakchott-2013
+  ◆ La base lunaire, 2046  [scénario imaginé]
+    Salle Espace et univers · Pôle Sud de la Lune
+    « Sans la glace du pôle Sud, pas de base. »  — votre réflexion
+    curl -sL https://votre-site/piece/base-lunaire-2046
+  ◆ Chandrayaan-3, 2023  [histoire documentée]
+    Salle Espace et univers · Près du pôle Sud de la Lune
+    curl -sL https://votre-site/piece/chandrayaan-3-2023
 
   DOUBLE PAGE COMPLÈTE
   ──────────────────────────────────────────────────────────────────────────
-  2013 Nouakchott  ←→  2046 La salle de lecture
+  2023 Chandrayaan-3  ←→  2046 La base lunaire
   une réalisation documentée et le futur qu'elle rend possible
 
   ──────────────────────────────────────────────────────────────────────────

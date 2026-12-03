@@ -251,7 +251,7 @@
   --dur: 2.3s;
   --delay: 3.5s;
 }
-/* Flux : de petits traits de lumière parcourent le tronçon qui mène au repère choisi (4 passages, puis repos) */
+/* Flux : de petits traits de lumière filent le long des liaisons qui mènent au repère choisi (4 passages, puis repos) */
 .flux {
   stroke: #fff7e2;
   stroke-width: calc(var(--w) * 0.7px);

@@ -1,0 +1,37 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE SANTÉ ET VIVANT                pièce 2 sur 12  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2020 · Mayence (Allemagne) et Cambridge (États-Unis)                       │
+│ [histoire documentée]                                                      │
+│ Les vaccins à ARN messager                                                 │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2020, un nouveau type de vaccin est mis au point en moins       ╲━━━━━╱ │
+│ d'un an contre la COVID-19.                                         ╲━━━╱  │
+│                                                                      ╲━╱   │
+│ L'ARN messager donne au corps la recette d'une protéine du            ╳    │
+│ virus, pour qu'il apprenne à le reconnaître.                         ╱━╲   │
+│                                                                     ╱━━━╲  │
+│ Ces vaccins ont sauvé des millions de vies.                        ╱━━━━━╲ │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Les premiers vaccins à ARN messager contre la COVID-19 sont
+                 autorisés, moins d'un an après le début de la pandémie.
+  Taille réelle  Flacon ≈ 4 cm
+  Date           Premières autorisations en décembre 2020.
+  Source         Fondation Nobel
+                 The Nobel Prize in Physiology or Medicine 2023
+                 https://www.nobelprize.org/prizes/medicine/2023/summary/
+  Associée à     Le vaccin contre le cancer (2036, imaginée)
+    curl -sL https://votre-site/piece/vaccin-cancer-2036
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/vaccins-arn-2020
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · CRISPR (2012) : curl -sL https://votre-site/piece/crispr-2012
+  ▸ suivante · AlphaFold (2020) :
+    curl -sL https://votre-site/piece/alphafold-2020
+  ▸ Retour à la salle Santé et vivant :
+    curl -sL https://votre-site/salle/sante

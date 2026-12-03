@@ -1,21 +1,34 @@
 ┌────────────────────────────────────────────────────────────────────────────┐
-│  MÉMOIRES DE 2046  ·  SALLE ÉNERGIE                       salle 01 sur 03  │
+│  MÉMOIRES DE 2046  ·  SALLE ÉNERGIE ET PLANÈTE            salle 04 sur 04  │
 └────────────────────────────────────────────────────────────────────────────┘
 
-  « De la lumière du jour à la lampe du soir. »
-  Objet du plan : Panneau solaire
+  « Produire propre, se déplacer léger, réparer la planète. »       ▄▄▄▄▄▄
+  Objet du plan : anneau de fusion                             ▄█▀▀  ▀▀█▄
+                                                              █   ░▒▒░   █
+  8 pièces : 2 documentées, 6 imaginées                        ▀█▄▄  ▄▄█▀
+                                                                 ▀▀▀▀▀▀
 
-  4 PIÈCES  (ordre chronologique)
+  8 PIÈCES  (ordre chronologique)
   ──────────────────────────────────────────────────────────────────────────
-  2013  Centrale solaire Cheikh Zayed      [histoire documentée]
-        curl -sL https://votre-site/piece/centrale-nouakchott-2013
-  2016  Aile de Solar Impulse 2            [histoire documentée]
-        curl -sL https://votre-site/piece/solar-impulse-2-2016
-  2042  Aile cartographe                   [scénario imaginé]
-        curl -sL https://votre-site/piece/aile-cartographe-2042
-  2046  Clé de la salle de lecture         [scénario imaginé]
-        curl -sL https://votre-site/piece/cle-salle-de-lecture-2046
+  2010  La voiture électrique              [histoire documentée]
+        curl -sL https://votre-site/piece/voiture-electrique-2010
+  2022  La fusion nucléaire                [histoire documentée]
+        curl -sL https://votre-site/piece/fusion-2022
+  ━━━ 2026 ━ aujourd'hui ━━━━━━━━━━━━━━━━━━━━
+  2031  Le dessalement solaire             [scénario imaginé]
+        curl -sL https://votre-site/piece/dessalement-solaire-2031
+  2034  Les fermes verticales              [scénario imaginé]
+        curl -sL https://votre-site/piece/fermes-verticales-2034
+  2035  La centrale à fusion               [scénario imaginé]
+        curl -sL https://votre-site/piece/centrale-fusion-2035
+  2037  Les taxis volants                  [scénario imaginé]
+        curl -sL https://votre-site/piece/taxis-volants-2037
+  2039  Le captage du carbone              [scénario imaginé]
+        curl -sL https://votre-site/piece/captage-carbone-2039
+  2040  Des océans sans plastique          [scénario imaginé]
+        curl -sL https://votre-site/piece/oceans-sans-plastique-2040
 
   ──────────────────────────────────────────────────────────────────────────
-  ▸ Salle suivante (Santé) : curl -sL https://votre-site/salle/sante
+  ◂ salle précédente · Santé et vivant :
+    curl -sL https://votre-site/salle/sante
   ▸ Retour au plan : curl -sL https://votre-site/plan

@@ -1,0 +1,36 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE SANTÉ ET VIVANT                pièce 3 sur 12  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2020 · Londres, Royaume-Uni                          [histoire documentée] │
+│ AlphaFold : l'énigme des protéines                                         │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2020, l'IA AlphaFold prédit la forme en 3D des protéines.       ╲━━━━━╱ │
+│                                                                     ╲━━━╱  │
+│ Connaître cette forme accélère la création de médicaments.           ╲━╱   │
+│                                                                       ╳    │
+│ Ses créateurs reçoivent le prix Nobel de chimie 2024.                ╱━╲   │
+│                                                                     ╱━━━╲  │
+│                                                                    ╱━━━━━╲ │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Le programme AlphaFold prédit la forme en 3D des protéines
+                 avec une précision inédite.
+  Taille réelle  Une protéine de quelques nanomètres
+  Source         Fondation Nobel
+                 The Nobel Prize in Chemistry 2024
+                 https://www.nobelprize.org/prizes/chemistry/2024/summary/
+  Associée à     Le quantique médical (2042, imaginée)
+    curl -sL https://votre-site/piece/quantique-medical-2042
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/alphafold-2020
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · Les vaccins à ARN (2020) :
+    curl -sL https://votre-site/piece/vaccins-arn-2020
+  ▸ suivante · La thérapie génique (2023) :
+    curl -sL https://votre-site/piece/drepanocytose-2023
+  ▸ Retour à la salle Santé et vivant :
+    curl -sL https://votre-site/salle/sante

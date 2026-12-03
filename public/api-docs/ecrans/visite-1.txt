@@ -2,23 +2,27 @@
 │  MÉMOIRES DE 2046  ·  VISITE GUIDÉE                         étape 1 sur 4  │
 └────────────────────────────────────────────────────────────────────────────┘
 
-  Sur les traces de la clé
-  ●──○──○──○  1/4
+  LA ROUTE DE LA LUNE · Quatre étapes, environ trois minutes.
 
-  RENCONTRER LA GARDIENNE
-  Nouakchott, 2046  [scénario imaginé]
-  La gardienne, la main sur la serrure de la salle de lecture.
+  ●─────────────○─────────────○─────────────○  1/4                  ▄█▄
+  2012          2015          2023          2046                     ┃
+                                                              ┌──────┸──┐
+  DES ROBOTS EN ÉCLAIREURS                                    │▒▒▒▒▒▒▒▒▒├──╮
+  Cratère Gale, Mars · 2012  [histoire documentée]            └┬───┬───┬┘  ╹
+  Le rover Curiosity · ≈ 3 m de long, 899 kg.                  ●   ●   ●
 
-  ▍ Nouakchott, 2046. Au fond de la cour d'une école, une porte verte,
-    patinée par les années.
-  ▍ Voici la gardienne, dans sa melhafa indigo.
-  ▍ Dans sa main, une clé : celle de la salle de lecture.
-  ▍ « Quand le courant s'arrête dans le quartier, la salle reste
-    allumée », nous dit-elle.
-  ▍ Cette clé, elle ne la quitte jamais : c'est une promesse faite aux
-    élèves.
+  ▍ Notre route commence sur Mars, en 2012.
+  ▍ Un robot de la taille d'une voiture se pose dans le cratère Gale : il
+    s'appelle Curiosity.
+  ▍ Il étudie les roches et trouve des preuves que de l'eau y a coulé
+    autrefois.
+  ▍ Avant les humains, ce sont des robots qui partent en éclaireurs.
 
-  Récit imaginé : la gardienne et ses paroles appartiennent à la fiction.
+  Histoire documentée : Curiosity s'est posé sur Mars le 6 août 2012.
+  Source : NASA · Mars Science Laboratory: Curiosity Rover
+    https://science.nasa.gov/mission/msl-curiosity/
 
   ──────────────────────────────────────────────────────────────────────────
-  ▸ étape 2 · Examiner la clé : curl -sL https://votre-site/visite/2
+  ▸ étape 2 · La fusée qui revient : curl -sL https://votre-site/visite/2
+  ▸ Voir la fiche de Curiosity :
+    curl -sL https://votre-site/piece/curiosity-2012

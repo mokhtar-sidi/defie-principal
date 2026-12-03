@@ -1,0 +1,36 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE SANTÉ ET VIVANT                pièce 6 sur 12  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2024 · États-Unis                                    [histoire documentée] │
+│ L'implant cérébral                                                         │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2024, une puce implantée dans le cerveau d'un homme paralysé    ╲━━━━━╱ │
+│ capte l'activité de ses neurones.                                   ╲━━━╱  │
+│                                                                      ╲━╱   │
+│ Il déplace un curseur d'ordinateur par la pensée.                     ╳    │
+│                                                                      ╱━╲   │
+│ Il peut de nouveau jouer, écrire et naviguer seul sur Internet.     ╱━━━╲  │
+│                                                                    ╱━━━━━╲ │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Une puce implantée dans le cerveau d'un homme paralysé lui
+                 permet de déplacer un curseur par la pensée.
+  Taille réelle  Implant ≈ 2,3 cm, la taille d'une pièce de monnaie
+  Source         Wikipédia
+                 Neuralink
+                 https://fr.wikipedia.org/wiki/Neuralink
+  Associée à     Remarcher (2041, imaginée)
+    curl -sL https://votre-site/piece/remarcher-2041
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/implant-cerebral-2024
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · Le vaccin R21 (2023) :
+    curl -sL https://votre-site/piece/vaccin-r21-2023
+  ▸ suivante · La livraison par drone (2032) :
+    curl -sL https://votre-site/piece/livraison-drone-2032
+  ▸ Retour à la salle Santé et vivant :
+    curl -sL https://votre-site/salle/sante

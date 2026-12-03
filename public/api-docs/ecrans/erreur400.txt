@@ -2,4 +2,4 @@
   ✗ 400 · nom de carnet invalide : « Ada Lovelace! »
 
   2 à 24 caractères : minuscules, chiffres et tirets (a-z, 0-9, -).
-  Exemple : curl -d carnet=ada-l https://votre-site/cle
+  Exemple : curl -d carnet=ada-l https://votre-site/piece/base-lunaire-2046

@@ -1,0 +1,35 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE ÉNERGIE ET PLANÈTE              pièce 3 sur 8  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2031 · Sur les côtes des déserts                        [scénario imaginé] │
+│ Le dessalement solaire                                                     │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2031, des machines bon marché transforment l'eau de mer       ▄▄▄▄▄▄    │
+│ en eau potable grâce au soleil.                                ▄█▀▀  ▀▀█▄  │
+│                                                               █   ░▒▒░   █ │
+│ Les déserts au bord de la mer ne manquent plus d'eau.          ▀█▄▄  ▄▄█▀  │
+│                                                                  ▀▀▀▀▀▀    │
+│ Scénario imaginé : le dessalement existe déjà, mais il                     │
+│ demande beaucoup d'énergie.                                                │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Des machines bon marché transforment l'eau de mer en eau
+                 potable grâce au soleil.
+  Taille réelle  Module ≈ 2 m
+  Date           Date indicative : cette réussite est imaginée, elle n'existe
+                 pas encore.
+  Associée à     La fusion nucléaire (2022, documentée)
+    curl -sL https://votre-site/piece/fusion-2022
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/dessalement-solaire-2031
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · La fusion nucléaire (2022) :
+    curl -sL https://votre-site/piece/fusion-2022
+  ▸ suivante · Les fermes verticales (2034) :
+    curl -sL https://votre-site/piece/fermes-verticales-2034
+  ▸ Retour à la salle Énergie et planète :
+    curl -sL https://votre-site/salle/energie

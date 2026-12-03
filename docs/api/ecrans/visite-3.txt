@@ -2,24 +2,28 @@
 │  MÉMOIRES DE 2046  ·  VISITE GUIDÉE                         étape 3 sur 4  │
 └────────────────────────────────────────────────────────────────────────────┘
 
-  Sur les traces de la clé
-  ●──●──●──○  3/4
+  LA ROUTE DE LA LUNE · Quatre étapes, environ trois minutes.
 
-  DÉCOUVRIR LA CENTRALE DE 2013
-  Nouakchott, 2013  [histoire documentée]
-  Maquette de la centrale solaire Cheikh Zayed · ≈ 90 cm de large.
+  ●━━━━━━━━━━━━━●━━━━━━━━━━━━━●─────────────○  3/4                 ╻
+  2012          2015          2023          2046                ┌──┸──┐
+                                                                │▓▓▓▓▓│
+  DE LA GLACE AU PÔLE SUD                                       └┬───┬┘
+  Pôle Sud de la Lune · 2023  [histoire documentée]             ╱│   │╲
+  L'atterrisseur Vikram · ≈ 2 m, 1 752 kg.                    ▔▔▔▔▔▔▔▔▔▔▔
 
-  ▍ Remontons à 2013, toujours à Nouakchott.
-  ▍ Cette année-là, la centrale solaire Cheikh Zayed est inaugurée.
-  ▍ Elle aligne 15 MW de panneaux face au soleil.
-  ▍ Sa maquette montre le geste le plus simple : transformer la lumière du
-    jour en électricité.
-  ▍ Ici, rien n'est imaginé : c'est l'origine bien réelle de l'histoire
-    que raconte la clé.
+  ▍ En 2023, l'Inde pose un atterrisseur près du pôle Sud de la Lune : une
+    première.
+  ▍ Là-bas, le fond de certains cratères n'est jamais éclairé.
+  ▍ De la glace d'eau pourrait s'y cacher depuis des milliards d'années.
+  ▍ De l'eau sur place, c'est de quoi boire, fabriquer de l'air et du
+    carburant.
 
-  La date désigne l'inauguration de cette centrale.
+  Histoire documentée : Chandrayaan-3 s'est posé le 23 août 2023.
+  Source : ISRO · Chandrayaan-3
+    https://www.isro.gov.in/Chandrayaan3_Details.html
 
   ──────────────────────────────────────────────────────────────────────────
-  ◂ étape 2 · Examiner la clé : curl -sL https://votre-site/visite/2
-  ▸ étape 4 · Retrouver la salle éclairée en 2046 :
-    curl -sL https://votre-site/visite/4
+  ◂ étape 2 · La fusée qui revient : curl -sL https://votre-site/visite/2
+  ▸ étape 4 · Une base pour rester : curl -sL https://votre-site/visite/4
+  ▸ Voir la fiche de Chandrayaan-3 :
+    curl -sL https://votre-site/piece/chandrayaan-3-2023

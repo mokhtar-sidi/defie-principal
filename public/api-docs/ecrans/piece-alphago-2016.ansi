@@ -1,0 +1,36 @@
+[38;5;178m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;178m│[0m  [1;38;5;178mMÉMOIRES DE 2046[0m[38;5;245m  ·  [0m[38;5;178mSALLE NUMÉRIQUE ET IA[0m                [38;5;245mpièce 9 sur 16[0m  [38;5;178m│[0m
+[38;5;178m└────────────────────────────────────────────────────────────────────────────┘[0m
+[38;5;105m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;105m│[0m [38;5;178m2016[0m[38;5;245m · Séoul, Corée du Sud[0m                           [38;5;72m[histoire documentée][0m [38;5;105m│[0m
+[38;5;105m│[0m [1;38;5;178mAlphaGo bat le champion du monde[0m                                           [38;5;105m│[0m
+[38;5;105m├────────────────────────────────────────────────────────────────────────────┤[0m
+[38;5;105m│[0m En 2016, le programme AlphaGo bat Lee Sedol, champion du         [38;5;105m╭───────╮[0m [38;5;105m│[0m
+[38;5;105m│[0m monde de go, quatre parties à une.                               [38;5;105m│[0m [38;5;105m─────[0m [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m                                                                  [38;5;105m│[0m [38;5;245m▒▒▒▒▒[0m [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m Le go est un jeu bien plus complexe que les échecs.              [38;5;105m│[0m [38;5;245m▒▒▒▒▒[0m [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m                                                                  [38;5;105m│[0m [38;5;245m▒▒▒▒▒[0m [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m AlphaGo a appris en étudiant et en jouant des millions de        [38;5;105m│[0m   [38;5;105m○[0m   [38;5;105m│[0m [38;5;105m│[0m
+[38;5;105m│[0m parties.                                                         [38;5;105m╰───────╯[0m [38;5;105m│[0m
+[38;5;105m└────────────────────────────────────────────────────────────────────────────┘[0m
+
+  [38;5;245mÉvénement      [0mLe programme AlphaGo bat Lee Sedol, l'un des meilleurs
+  [38;5;245m               [0mjoueurs de go du monde.
+  [38;5;245mTaille réelle  [0mGoban de 19 × 19 lignes, ≈ 45 cm
+  [38;5;245mSource         [0mGoogle DeepMind
+                 [38;5;245mAlphaGo[0m
+                 [1;38;5;116mhttps://deepmind.google/research/breakthroughs/alphago/[0m
+  [38;5;245mAssociée à     [0mLe robot domestique[38;5;245m (2038, imaginée)[0m
+    [1;38;5;116mcurl -sL https://votre-site/piece/robot-domestique-2038[0m
+
+  [38;5;178m★ [0m[1;38;5;178mGarder dans mon carnet[0m
+    [1;38;5;116mcurl -d carnet=ada https://votre-site/piece/alphago-2016[0m
+    [38;5;245m(exemple : gardée dans 7 carnets)[0m
+
+  [38;5;245m──────────────────────────────────────────────────────────────────────────[0m
+  [38;5;178m◂ [0mprécédente · L'apprentissage profond (2012) :
+    [1;38;5;116mcurl -sL https://votre-site/piece/apprentissage-profond-2012[0m
+  [38;5;178m▸ [0msuivante · Les Transformers (2017) :
+    [1;38;5;116mcurl -sL https://votre-site/piece/transformers-2017[0m
+  [38;5;178m▸ [0mRetour à la salle Numérique et IA :
+    [1;38;5;116mcurl -sL https://votre-site/salle/numerique[0m

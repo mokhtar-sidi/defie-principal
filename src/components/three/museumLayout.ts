@@ -106,7 +106,7 @@ function poseAile(slug: SalleSlug): CameraPose {
  */
 export const POSES: Record<"hero" | "ensemble" | "entree" | "hall" | SalleSlug, CameraPose> = {
   hero: { position: [15, 12.2, 27], cible: [0, 1.2, 0], fov: 36 },
-  ensemble: { position: [18.5, 35, 33], cible: [0, 0.6, 1.0], fov: 38 },
+  ensemble: { position: [17, 41, 31], cible: [0, 0.6, 1.0], fov: 38 },
   entree: { position: [4.2, 2.8, 21.8], cible: [0, 1.8, 10.8], fov: 40 },
   hall: { position: [6, 8.8, 17.5], cible: [0, 1.0, 0], fov: 40 },
   numerique: poseAile("numerique"),
@@ -116,7 +116,7 @@ export const POSES: Record<"hero" | "ensemble" | "entree" | "hall" | SalleSlug, 
 };
 
 /** Bornes des OrbitControls en vue d'ensemble (angle polaire en radians, distance en mètres). */
-export const LIMITES_ORBITE = { minPolar: 0.62, maxPolar: 1.2, minDistance: 14, maxDistance: 70 } as const;
+export const LIMITES_ORBITE = { minPolar: 0.62, maxPolar: 1.2, minDistance: 11, maxDistance: 70 } as const;
 
 /**
  * Éloigne la caméra quand l'écran est étroit (portrait) pour garder la maquette entière dans le cadre.

@@ -1,0 +1,34 @@
+[38;5;178m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;178m│[0m  [1;38;5;178mMÉMOIRES DE 2046[0m[38;5;245m  ·  [0m[38;5;178mSALLE ÉNERGIE ET PLANÈTE[0m              [38;5;245mpièce 5 sur 8[0m  [38;5;178m│[0m
+[38;5;178m└────────────────────────────────────────────────────────────────────────────┘[0m
+[38;5;179m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;179m│[0m [38;5;178m2035[0m[38;5;245m · Première centrale à fusion[0m                       [38;5;141m[scénario imaginé][0m [38;5;179m│[0m
+[38;5;179m│[0m [1;38;5;178mLa centrale à fusion[0m                                                       [38;5;179m│[0m
+[38;5;179m├────────────────────────────────────────────────────────────────────────────┤[0m
+[38;5;179m│[0m En 2035, la première centrale à fusion produit de                [38;5;179m▄▄▄▄▄▄[0m    [38;5;179m│[0m
+[38;5;179m│[0m l'électricité.                                                 [38;5;179m▄█▀▀[0m  [38;5;179m▀▀█▄[0m  [38;5;179m│[0m
+[38;5;179m│[0m                                                               [38;5;179m█[0m   [1;38;5;221m░▒▒░[0m   [38;5;179m█[0m [38;5;179m│[0m
+[38;5;179m│[0m Elle reproduit la réaction du Soleil, sans gaz polluants.      [38;5;179m▀█▄▄[0m  [38;5;179m▄▄█▀[0m  [38;5;179m│[0m
+[38;5;179m│[0m                                                                  [38;5;179m▀▀▀▀▀▀[0m    [38;5;179m│[0m
+[38;5;179m│[0m Scénario imaginé à partir du premier succès de 2022.                       [38;5;179m│[0m
+[38;5;179m└────────────────────────────────────────────────────────────────────────────┘[0m
+
+  [38;5;245mÉvénement      [0mLa première centrale produit une électricité propre par
+  [38;5;245m               [0mfusion nucléaire.
+  [38;5;245mTaille réelle  [0mRéacteur en anneau ≈ 30 m
+  [38;5;245mDate           [0m[38;5;141mDate indicative : cette réussite est imaginée, elle n'existe[0m
+  [38;5;245m               [0m[38;5;141mpas encore.[0m
+  [38;5;245mAssociée à     [0mLa fusion nucléaire[38;5;245m (2022, documentée)[0m
+    [1;38;5;116mcurl -sL https://votre-site/piece/fusion-2022[0m
+
+  [38;5;178m★ [0m[1;38;5;178mGarder dans mon carnet[0m
+    [1;38;5;116mcurl -d carnet=ada https://votre-site/piece/centrale-fusion-2035[0m
+    [38;5;245m(exemple : gardée dans 7 carnets)[0m
+
+  [38;5;245m──────────────────────────────────────────────────────────────────────────[0m
+  [38;5;178m◂ [0mprécédente · Les fermes verticales (2034) :
+    [1;38;5;116mcurl -sL https://votre-site/piece/fermes-verticales-2034[0m
+  [38;5;178m▸ [0msuivante · Les taxis volants (2037) :
+    [1;38;5;116mcurl -sL https://votre-site/piece/taxis-volants-2037[0m
+  [38;5;178m▸ [0mRetour à la salle Énergie et planète :
+    [1;38;5;116mcurl -sL https://votre-site/salle/energie[0m

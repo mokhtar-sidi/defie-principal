@@ -1,0 +1,37 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE ESPACE ET UNIVERS              pièce 5 sur 14  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2015 · Cap Canaveral, États-Unis                     [histoire documentée] │
+│ Les fusées réutilisables                                                   │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2015, SpaceX fait revenir le premier étage de sa fusée           ╓╖     │
+│ Falcon 9 et le pose debout.                                         ║║     │
+│                                                                     ║║     │
+│ L'étage peut voler de nouveau au lieu d'être perdu.                 ║║     │
+│                                                                    ╱║║╲    │
+│ Aller dans l'espace devient beaucoup moins cher.                  ╱ ▀▀ ╲   │
+│                                                                 ▔▔▔▔▔▔▔▔▔▔ │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      SpaceX fait revenir le premier étage d'une Falcon 9 et le
+                 pose debout.
+  Taille réelle  Falcon 9 : ≈ 70 m de haut
+  Date           Premier atterrissage réussi le 21 décembre 2015.
+  Source         SpaceX
+                 Falcon 9
+                 https://www.spacex.com/vehicles/falcon-9/
+  Associée à     L'ascenseur spatial (2045, imaginée)
+    curl -sL https://votre-site/piece/ascenseur-spatial-2045
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/fusees-reutilisables-2015
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · Rosetta et Philae (2014) :
+    curl -sL https://votre-site/piece/rosetta-2014
+  ▸ suivante · Les ondes gravitationnelles (2015) :
+    curl -sL https://votre-site/piece/ondes-gravitationnelles-2015
+  ▸ Retour à la salle Espace et univers :
+    curl -sL https://votre-site/salle/espace

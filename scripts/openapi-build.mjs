@@ -18,6 +18,7 @@ import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "nod
 import path from "node:path";
 import { chargerDonnees, RACINE } from "./openapi/donnees.mjs";
 import { ansiVersHtml, construireEcrans, HOTE, JETONS, LARGEUR } from "./openapi/ecrans.mjs";
+import { pageReference } from "./openapi/reference.mjs";
 
 const d = await chargerDonnees();
 const E = construireEcrans(d);
@@ -194,7 +195,7 @@ paths["/piece/{slug}"] = {
     palier: "interaction",
     resume: "Garder une pièce dans un carnet (ou l'en retirer)",
     description:
-      `**Palier Interaction : l'action qui modifie l'état.** Ajoute la pièce au carnet §carnet§ (créé à la première pièce ; sans §carnet§, le serveur en crée un et le renvoie dans §X-Carnet§). §action=retirer§ l'enlève ; §reflexion§ (≤ 280 caractères) s'attache à la pièce.\n\n```bash\ncurl -d carnet=ada https://votre-site/piece/${PIECE_SOUVENIR}\ncurl -d carnet=ada https://votre-site/piece/${PIECE_ORIGINE}\ncurl -d \"carnet=ada&action=retirer\" https://votre-site/piece/${PIECE_SOUVENIR}\n```\n\n**Effet visible des deux côtés** : §GET /carnet/{nom}§ en terminal et en page web, compteur « gardée dans N carnets » sur la fiche, §gardee_dans§ dans l'API JSON. **Idempotent** : une pièce déjà gardée renvoie §200§ (pas de doublon). Pas de redirection (un §301/302§ transformerait le §POST§ en §GET§). La réponse §201§ propose aussi la pièce associée (les deux forment une double page du carnet). Voir « Interaction » et « Sécurité » dans la description générale.`,
+      `**Palier Interaction : l'action qui modifie l'état.** Ajoute la pièce au carnet §carnet§ (créé à la première pièce ; sans §carnet§, le serveur en crée un et le renvoie dans §X-Carnet§). §action=retirer§ l'enlève ; §reflexion§ (≤ 280 caractères) s'attache à la pièce.\n\n§§§bash\ncurl -d carnet=ada https://votre-site/piece/${PIECE_SOUVENIR}\ncurl -d carnet=ada https://votre-site/piece/${PIECE_ORIGINE}\ncurl -d "carnet=ada&action=retirer" https://votre-site/piece/${PIECE_SOUVENIR}\n§§§\n\n**Effet visible des deux côtés** : §GET /carnet/{nom}§ en terminal et en page web, compteur « gardée dans N carnets » sur la fiche, §gardee_dans§ dans l'API JSON. **Idempotent** : une pièce déjà gardée renvoie §200§ (pas de doublon). Pas de redirection (un §301/302§ transformerait le §POST§ en §GET§). La réponse §201§ propose aussi la pièce associée (les deux forment une double page du carnet). Voir « Interaction » et « Sécurité » dans la description générale.`,
     parameters: [ref("parameters/PieceChemin")],
     requestBody: {
       required: false,
@@ -696,7 +697,7 @@ pre{margin:0;padding:14px 16px;background:#14141b;border:1px solid #2a2a36;borde
 .regle{font:12px ui-monospace,monospace;color:#6f6f80;margin:0 0 6px}
 </style></head><body><main>
 <h1>Écrans terminal · « curl-moi ça »</h1>
-<p class="intro">${echapper(netTxt(d.TITRE_MUSEE))}, ${echapper(netTxt(d.PERIODE_MUSEE))} : ${Object.keys(E).length} écrans fabriqués à partir des vraies données du musée (<code>src/data</code>) et vérifiés : aucune ligne au-delà de ${LARGEUR} colonnes (la boîte ci-dessous en fait ${LARGEUR + 2}), NFC, ni balise ni émoji ; chaque pièce imaginée le dit, chaque pièce documentée montre sa source. Contrat à implémenter : les routes terminal ne sont pas encore branchées. Même rendu dans un terminal : <code>cat docs/api/ecrans/accueil.ansi</code>. <a href="./index.html">← Documentation Swagger</a></p>
+<p class="intro">${echapper(netTxt(d.TITRE_MUSEE))}, ${echapper(netTxt(d.PERIODE_MUSEE))} : ${Object.keys(E).length} écrans fabriqués à partir des vraies données du musée (<code>src/data</code>) et vérifiés : aucune ligne au-delà de ${LARGEUR} colonnes (la boîte ci-dessous en fait ${LARGEUR + 2}), NFC, ni balise ni émoji ; chaque pièce imaginée le dit, chaque pièce documentée montre sa source. Contrat à implémenter : les routes terminal ne sont pas encore branchées. Même rendu dans un terminal : <code>cat docs/api/ecrans/accueil.ansi</code>. <a href="./index.html">← Documentation Swagger</a> · <a href="./reference.html">Référence (sans JavaScript tiers)</a></p>
 <nav aria-label="Écrans">${nav}</nav>
 ${cartes}
 </main></body></html>
@@ -717,7 +718,7 @@ body{margin:0;background:#fafafa}
 .barre a:hover{text-decoration:underline}
 .barre a:focus-visible{outline:2px solid #bef264;outline-offset:2px}
 </style></head><body>
-<nav class="barre" aria-label="Documentation"><b>Mémoires de 2046 · version terminal</b><a href="./ecrans.html">Galerie des écrans (couleurs)</a><a href="./openapi.yaml" download>openapi.yaml</a><a href="./openapi.json" download>openapi.json</a></nav>
+<nav class="barre" aria-label="Documentation"><b>Mémoires de 2046 · version terminal</b><a href="./reference.html">Référence (sans JavaScript tiers)</a><a href="./ecrans.html">Galerie des écrans (couleurs)</a><a href="./openapi.yaml" download>openapi.yaml</a><a href="./openapi.json" download>openapi.json</a></nav>
 <div id="swagger-ui"></div>
 <script src="./swagger-ui-bundle.js" charset="UTF-8"></script>
 <script>
@@ -725,6 +726,7 @@ window.onload = function () {
   window.ui = SwaggerUIBundle({
     url: "./openapi.json",
     dom_id: "#swagger-ui",
+    validatorUrl: null, // aucun appel au validateur en ligne (aucune ressource réseau)
     deepLinking: true,
     docExpansion: "list",
     defaultModelsExpandDepth: 0,
@@ -737,6 +739,11 @@ window.onload = function () {
 </script></body></html>
 `;
 ecrire("public/api-docs/index.html", index);
+
+/* page de référence autonome (sans Swagger UI ni aucune ressource tierce) */
+const textesEcrans = Object.fromEntries(Object.entries(E).map(([n, e]) => [n, e.plain]));
+ecrire("public/api-docs/reference.html", pageReference(spec, description, { ecrans: textesEcrans }));
+ecrire("docs/api/reference.html", pageReference(spec, description, { ecrans: textesEcrans, galerie: "../../public/api-docs/ecrans.html" }));
 
 const nbOps = Object.values(paths).reduce((n, p) => n + Object.keys(p).length, 0);
 console.log(`✓ ${Object.keys(paths).length} chemins · ${nbOps} opérations · ${Object.keys(E).length} écrans (≤ ${LARGEUR} colonnes) · ${Math.round(yaml.length / 1024)} Ko de YAML`);

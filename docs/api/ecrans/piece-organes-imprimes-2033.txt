@@ -1,0 +1,35 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE SANTÉ ET VIVANT                pièce 8 sur 12  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2033 · À l'hôpital                                      [scénario imaginé] │
+│ Les organes imprimés en 3D                                                 │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2033, on imprime un rein ou un cœur à partir des cellules du    ╲━━━━━╱ │
+│ patient.                                                            ╲━━━╱  │
+│                                                                      ╲━╱   │
+│ Plus personne n'attend de donneur.                                    ╳    │
+│                                                                      ╱━╲   │
+│ Scénario imaginé : aujourd'hui, on imprime déjà de petits           ╱━━━╲  │
+│ tissus vivants.                                                    ╱━━━━━╲ │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      On imprime un rein ou un cœur à partir des cellules du
+                 patient.
+  Taille réelle  Rein ≈ 12 cm
+  Date           Date indicative : cette réussite est imaginée, elle n'existe
+                 pas encore.
+  Associée à     CRISPR (2012, documentée)
+    curl -sL https://votre-site/piece/crispr-2012
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/organes-imprimes-2033
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · La livraison par drone (2032) :
+    curl -sL https://votre-site/piece/livraison-drone-2032
+  ▸ suivante · Le vaccin contre le cancer (2036) :
+    curl -sL https://votre-site/piece/vaccin-cancer-2036
+  ▸ Retour à la salle Santé et vivant :
+    curl -sL https://votre-site/salle/sante

@@ -1,0 +1,33 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE ESPACE ET UNIVERS             pièce 14 sur 14  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2046 · Pôle Sud de la Lune                              [scénario imaginé] │
+│ Une base permanente sur la Lune                                            │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2046, des scientifiques vivent et travaillent sur la       ▄▄▄   ▄▄▄    │
+│ Lune en permanence.                                            │     │     │
+│                                                             ╭──┴─╮ ╭─┴──╮  │
+│ De là partent des explorations plus lointaines.             │●  ●├═┤●  ●│  │
+│                                                             ╰────╯ ╰────╯  │
+│ Scénario imaginé : en 2023, Chandrayaan-3 s'est posé près  ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔ │
+│ du pôle Sud, où il pourrait y avoir de la glace.                           │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Des scientifiques vivent et travaillent sur la Lune en
+                 permanence.
+  Taille réelle  Modules habités ≈ 6 m
+  Date           Date indicative : cette réussite est imaginée, elle n'existe
+                 pas encore.
+  Associée à     Chandrayaan-3 (2023, documentée)
+    curl -sL https://votre-site/piece/chandrayaan-3-2023
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/base-lunaire-2046
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · L'ascenseur spatial (2045) :
+    curl -sL https://votre-site/piece/ascenseur-spatial-2045
+  ▸ Retour à la salle Espace et univers :
+    curl -sL https://votre-site/salle/espace

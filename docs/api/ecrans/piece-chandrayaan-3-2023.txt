@@ -1,0 +1,37 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE ESPACE ET UNIVERS             pièce 11 sur 14  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2023 · Près du pôle Sud de la Lune                   [histoire documentée] │
+│ Alunissage près du pôle Sud (Chandrayaan-3)                                │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2023, l'Inde devient le premier pays à se poser près du          ╻      │
+│ pôle Sud de la Lune.                                             ┌──┸──┐   │
+│                                                                  │▓▓▓▓▓│   │
+│ Au fond des cratères jamais éclairés, il pourrait y avoir        └┬───┬┘   │
+│ de la glace d'eau.                                               ╱│   │╲   │
+│                                                                ▔▔▔▔▔▔▔▔▔▔▔ │
+│ Le petit rover Pragyan explore le sol pendant une journée                  │
+│ lunaire.                                                                   │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      L'atterrisseur indien Vikram se pose près du pôle Sud de la
+                 Lune.
+  Taille réelle  Atterrisseur Vikram ≈ 2 m, 1 752 kg
+  Date           Atterrissage le 23 août 2023.
+  Source         ISRO
+                 Chandrayaan-3
+                 https://www.isro.gov.in/Chandrayaan3_Details.html
+  Associée à     La base lunaire (2046, imaginée)
+    curl -sL https://votre-site/piece/base-lunaire-2046
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/chandrayaan-3-2023
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · DART (2022) : curl -sL https://votre-site/piece/dart-2022
+  ▸ suivante · Humains sur Mars (2043) :
+    curl -sL https://votre-site/piece/humains-sur-mars-2043
+  ▸ Retour à la salle Espace et univers :
+    curl -sL https://votre-site/salle/espace

@@ -4,37 +4,29 @@
 
   [1;38;5;178mLIRE[0m
   [38;5;245m──────────────────────────────────────────────────────────────────────────[0m
-  [38;5;245m# accueil[0m
-  [1;38;5;116mcurl -sL https://votre-site/[0m
-  [38;5;245m# plan du musée[0m
-  [1;38;5;116mcurl -sL https://votre-site/plan[0m
-  [38;5;245m# frise 2006 → 2046[0m
-  [1;38;5;116mcurl -sL https://votre-site/chronologie[0m
-  [38;5;245m# filtrer par salle[0m
-  [1;38;5;116mcurl -sL https://votre-site/chronologie?salle=sante[0m
-  [38;5;245m# energie · sante · communication[0m
-  [1;38;5;116mcurl -sL https://votre-site/salle/{salle}[0m
-  [38;5;245m# fiche d'une pièce (12 pièces)[0m
-  [1;38;5;116mcurl -sL https://votre-site/piece/{slug}[0m
-  [38;5;245m# raccourci : la clé de 2046[0m
-  [1;38;5;116mcurl -sL https://votre-site/cle[0m
-  [38;5;245m# visite guidée, étape par étape[0m
-  [1;38;5;116mcurl -sL https://votre-site/visite/{1..4}[0m
-  [38;5;245m# le souvenir de 2046[0m
-  [1;38;5;116mcurl -sL https://votre-site/souvenir[0m
-  [38;5;245m# animation (8 s)[0m
-  [1;38;5;116mcurl -sNL https://votre-site/souvenir/animation[0m
-  [38;5;245m# relire un carnet[0m
-  [1;38;5;116mcurl -sL https://votre-site/carnet/{nom}[0m
+  [1;38;5;116mcurl -sL https://votre-site/                        [0m  [38;5;245maccueil[0m
+  [1;38;5;116mcurl -sL https://votre-site/plan                    [0m  [38;5;245mplan du musée[0m
+  [1;38;5;116mcurl -sL https://votre-site/chronologie             [0m  [38;5;245mfrise 2006 → 2046[0m
+  [1;38;5;116mcurl -sL https://votre-site/chronologie?salle=espace[0m  [38;5;245mfiltrer par salle[0m
+  [1;38;5;116mcurl -sL https://votre-site/salle/{salle}           [0m  [38;5;245mune des 4 salles[0m
+  [1;38;5;116mcurl -sL https://votre-site/piece/{slug}            [0m  [38;5;245mune des 50 pièces[0m
+  [1;38;5;116mcurl -sL https://votre-site/visite                  [0m  [38;5;245mvisite guidée[0m
+  [1;38;5;116mcurl -sL https://votre-site/visite/{1..4}           [0m  [38;5;245mune étape[0m
+  [1;38;5;116mcurl -sL https://votre-site/souvenir                [0m  [38;5;245mle souvenir de 2046[0m
+  [1;38;5;116mcurl -sNL https://votre-site/souvenir/animation     [0m  [38;5;245manimation (8 s)[0m
+  [1;38;5;116mcurl -sL https://votre-site/carnet/{nom}            [0m  [38;5;245mrelire un carnet[0m
 
-  [1;38;5;178mAGIR[0m
+  [38;5;245m{salle} : [0mnumerique · espace · sante · energie
+  [38;5;245m{slug}  : la liste complète est dans [0m[1;38;5;116mcurl -sL https://votre-site/chronologie[0m
+
+  [1;38;5;178mAGIR[0m  [38;5;245m(garder une pièce dans un carnet nommé)[0m
   [38;5;245m──────────────────────────────────────────────────────────────────────────[0m
   [38;5;245m# garder dans le carnet « ada »[0m
-  [1;38;5;116mcurl -d carnet=ada https://votre-site/cle[0m
+  [1;38;5;116mcurl -d carnet=ada https://votre-site/piece/{slug}[0m
   [38;5;245m# retirer du carnet[0m
-  [1;38;5;116mcurl -d "carnet=ada&action=retirer" https://votre-site/cle[0m
+  [1;38;5;116mcurl -d "carnet=ada&action=retirer" https://votre-site/piece/{slug}[0m
   [38;5;245m# ajouter une réflexion (≤ 280)[0m
-  [1;38;5;116mcurl -d "carnet=ada&reflexion=…" https://votre-site/cle[0m
+  [1;38;5;116mcurl -d "carnet=ada&reflexion=…" https://votre-site/piece/{slug}[0m
 
   [1;38;5;178mOPTIONS[0m  [38;5;245m(à ajouter à n'importe quelle adresse)[0m
   [38;5;245m──────────────────────────────────────────────────────────────────────────[0m

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { SouvenirExperience } from "@/components/souvenir/SouvenirExperience";
 
 export const metadata: Metadata = {
-  title: "Souvenir de 2046 : la lumière est restée",
+  title: "Souvenir de 2046 : la Terre se lève",
   description:
-    "Retrouvez le souvenir de la cour de l’école de Nouakchott, en 2046 : comment l’énergie du soleil, gardée dans une batterie, a éclairé les cahiers des élèves un soir de coupure. Scénario imaginé.",
+    "Retrouvez le souvenir de la base permanente du pôle Sud de la Lune, en 2046 : des panneaux sur les crêtes, la glace du cratère changée en eau et en air, des modules habités sous la Terre qui se lève. Scénario imaginé, né de Chandrayaan-3 (2023).",
 };
 
 export default function Page() {

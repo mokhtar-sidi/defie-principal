@@ -581,7 +581,12 @@
     pointer-events: auto;
   }
   .title {
-    font-size: clamp(2.2rem, 8.4vw, 3rem);
+    font-size: clamp(1.95rem, 8vw, 3rem);
+  }
+  /* le bouton « Sortir » flotte à droite de la tête : le titre (long : « Salle Espace et univers ») lui laisse la place */
+  .title,
+  .head :global(.eyebrow) {
+    padding-right: 6.8rem;
   }
   .filters {
     order: 2;

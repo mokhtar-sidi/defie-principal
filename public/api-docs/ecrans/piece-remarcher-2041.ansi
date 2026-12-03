@@ -1,0 +1,35 @@
+[38;5;178m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;178m│[0m  [1;38;5;178mMÉMOIRES DE 2046[0m[38;5;245m  ·  [0m[38;5;178mSALLE SANTÉ ET VIVANT[0m               [38;5;245mpièce 11 sur 12[0m  [38;5;178m│[0m
+[38;5;178m└────────────────────────────────────────────────────────────────────────────┘[0m
+[38;5;108m┌────────────────────────────────────────────────────────────────────────────┐[0m
+[38;5;108m│[0m [38;5;178m2041[0m[38;5;245m · Centres de rééducation[0m                           [38;5;141m[scénario imaginé][0m [38;5;108m│[0m
+[38;5;108m│[0m [1;38;5;178mRemarcher grâce au cerveau[0m                                                 [38;5;108m│[0m
+[38;5;108m├────────────────────────────────────────────────────────────────────────────┤[0m
+[38;5;108m│[0m En 2041, des puces relient le cerveau à la moelle épinière.        [38;5;108m╲━━━━━╱[0m [38;5;108m│[0m
+[38;5;108m│[0m                                                                     [38;5;108m╲━━━╱[0m  [38;5;108m│[0m
+[38;5;108m│[0m Des personnes paralysées remarchent.                                 [38;5;108m╲━╱[0m   [38;5;108m│[0m
+[38;5;108m│[0m                                                                       [38;5;108m╳[0m    [38;5;108m│[0m
+[38;5;108m│[0m Scénario imaginé à partir des implants cérébraux d'aujourd'hui.      [38;5;108m╱━╲[0m   [38;5;108m│[0m
+[38;5;108m│[0m                                                                     [38;5;108m╱━━━╲[0m  [38;5;108m│[0m
+[38;5;108m│[0m                                                                    [38;5;108m╱━━━━━╲[0m [38;5;108m│[0m
+[38;5;108m└────────────────────────────────────────────────────────────────────────────┘[0m
+
+  [38;5;245mÉvénement      [0mDes puces relient le cerveau à la moelle épinière : des
+  [38;5;245m               [0mpersonnes paralysées remarchent.
+  [38;5;245mTaille réelle  [0mDeux implants ≈ 2 cm
+  [38;5;245mDate           [0m[38;5;141mDate indicative : cette réussite est imaginée, elle n'existe[0m
+  [38;5;245m               [0m[38;5;141mpas encore.[0m
+  [38;5;245mAssociée à     [0mL'implant cérébral[38;5;245m (2024, documentée)[0m
+    [1;38;5;116mcurl -sL https://votre-site/piece/implant-cerebral-2024[0m
+
+  [38;5;178m★ [0m[1;38;5;178mGarder dans mon carnet[0m
+    [1;38;5;116mcurl -d carnet=ada https://votre-site/piece/remarcher-2041[0m
+    [38;5;245m(exemple : gardée dans 7 carnets)[0m
+
+  [38;5;245m──────────────────────────────────────────────────────────────────────────[0m
+  [38;5;178m◂ [0mprécédente · Le robot domestique (2038) :
+    [1;38;5;116mcurl -sL https://votre-site/piece/robot-domestique-2038[0m
+  [38;5;178m▸ [0msuivante · Le quantique médical (2042) :
+    [1;38;5;116mcurl -sL https://votre-site/piece/quantique-medical-2042[0m
+  [38;5;178m▸ [0mRetour à la salle Santé et vivant :
+    [1;38;5;116mcurl -sL https://votre-site/salle/sante[0m

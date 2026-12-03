@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   Schéma de la batterie : dialogue modal sur papier (encre sur papier, jamais de vert vif ici).
+   Schéma de la glace : dialogue modal sur papier (encre sur papier, jamais de vert vif ici).
    ═══════════════════════════════════════════════════════════════ */
 
 .overlay {
@@ -125,40 +125,44 @@
   stroke: var(--ink);
   stroke-width: 2.4;
 }
-.cellule {
-  fill: var(--indigo-700);
-  stroke: var(--ink);
-  stroke-width: 2.6;
-  stroke-linejoin: round;
-}
-.grille {
-  fill: none;
-  stroke: rgba(243, 235, 216, 0.6);
-  stroke-width: 1.6;
-}
 .papier2 {
   fill: var(--paper-2);
   stroke: var(--ink);
   stroke-width: 2.6;
+  stroke-linejoin: round;
 }
 .encre {
   fill: var(--ink);
 }
-.charge {
-  fill: var(--brass-400);
-  stroke: var(--ink);
-  stroke-width: 1.6;
+/* le fond du cratère, jamais éclairé */
+.sombre {
+  fill: var(--night-850);
 }
-.abatjour {
-  fill: #fffaf0;
-  stroke: var(--ink);
-  stroke-width: 2.6;
+/* éclats de glace */
+.glace {
+  fill: #e9eefc;
+  stroke: var(--indigo-700);
+  stroke-width: 1.6;
   stroke-linejoin: round;
 }
-.ampoule {
+/* l'eau */
+.eau {
+  fill: var(--indigo-500);
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+/* hublots chauds */
+.hublot {
   fill: var(--brass-200);
   stroke: var(--ink);
   stroke-width: 2.2;
+}
+.flamme {
+  fill: var(--brass-400);
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
 }
 .lueurCentre {
   stop-color: var(--brass-200);
@@ -170,6 +174,12 @@
 }
 
 /* ── Textes du schéma ── */
+.svgSymbole {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 700;
+  fill: var(--ink);
+}
 .svgTitre {
   font-family: var(--font-serif);
   font-size: 21px;

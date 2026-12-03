@@ -190,9 +190,11 @@ const dAng = (a: number, b: number) => Math.abs(Math.atan2(Math.sin(a - b), Math
 export const TREES: TreeSpec[] = (() => {
   const rand = rng(2046);
   const out: TreeSpec[] = [];
+  // positions arrondies au millimètre : le rendu serveur (SVG du repli) et le rendu client doivent s'accorder au dernier chiffre
+  const r3 = (n: number) => Math.round(n * 1000) / 1000;
   const add = (r: number, a: number, size: number) => {
     const [x, z] = polar(r, a);
-    out.push({ x, z, r: size, h: 0.8 + size * 0.6 });
+    out.push({ x: r3(x), z: r3(z), r: r3(size), h: r3(0.8 + size * 0.6) });
   };
   // creux entre les ailes (le creux de l'entrée reste libre : porche, jardinières, allée)
   for (const g of CREUX) {
@@ -201,7 +203,7 @@ export const TREES: TreeSpec[] = (() => {
     add(13.4, g, 0.76);
   }
   // de part et d'autre de l'allée d'accès
-  for (const sx of [-1, 1]) out.push({ x: sx * 5.7, z: PORCH_Z + 2.1, r: 0.8, h: 1.28 });
+  for (const sx of [-1, 1]) out.push({ x: sx * 6.4, z: r3(PORCH_Z + 3.4), r: 0.64, h: 1.18 });
   // lisière : pas d'arbre dans l'axe d'une aile ni sur l'allée d'accès
   const N = 22;
   for (let i = 0; i < N; i++) {

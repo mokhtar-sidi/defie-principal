@@ -52,11 +52,7 @@ export const PlanScene = forwardRef<PlanSceneHandle, Props>(function PlanScene({
   const compact = size.width < 560; // petit écran : les quatre étiquettes de salle seulement, rapprochées de la maquette
   // pose d'ensemble choisie une fois selon la forme de l'écran (portrait : on recule)
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const initial = useMemo(() => {
-    const q = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("pose") : null; // DEBUG-POSE
-    const dbg = q ? (POSES as Record<string, CameraPose>)[q] : undefined; // DEBUG-POSE
-    return dbg ?? ensemblePour(aspect);
-  }, []);
+  const initial = useMemo(() => ensemblePour(aspect), []);
 
   useImperativeHandle(
     ref,
@@ -76,7 +72,7 @@ export const PlanScene = forwardRef<PlanSceneHandle, Props>(function PlanScene({
           key={slug}
           portal={labels}
           position={LIEUX[slug].ancre}
-          offset={compact ? [LIEUX[slug].decalage[0] * 0.5, LIEUX[slug].decalage[1] * 0.5] : LIEUX[slug].decalage}
+          offset={compact ? [LIEUX[slug].decalage[0] * 0.3, LIEUX[slug].decalage[1] * 0.5] : LIEUX[slug].decalage}
           fade={[64, 130]}
           hovered={hover === slug}
           active={active === slug}

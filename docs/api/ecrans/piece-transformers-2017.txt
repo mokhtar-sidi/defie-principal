@@ -1,0 +1,37 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE NUMÉRIQUE ET IA               pièce 10 sur 16  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2017 · Mountain View, États-Unis                     [histoire documentée] │
+│ Les Transformers                                                           │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2017, une nouvelle architecture d'IA, le Transformer,         ╭───────╮ │
+│ apprend à comprendre des phrases entières.                       │ ───── │ │
+│                                                                  │ ▒▒▒▒▒ │ │
+│ Elle repère quels mots comptent les uns pour les autres :        │ ▒▒▒▒▒ │ │
+│ c'est le mécanisme d'« attention ».                              │ ▒▒▒▒▒ │ │
+│                                                                  │   ○   │ │
+│ Elle est à la base des assistants conversationnels comme         ╰───────╯ │
+│ ChatGPT ou Claude.                                                         │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Des chercheurs de Google publient l'architecture
+                 « Transformer » dans l'article « Attention Is All You
+                 Need ».
+  Taille réelle  Un schéma d'architecture
+  Source         arXiv
+                 Attention Is All You Need
+                 https://arxiv.org/abs/1706.03762
+  Associée à     L'oreillette traductrice (2030, imaginée)
+    curl -sL https://votre-site/piece/oreillette-traductrice-2030
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/transformers-2017
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · AlphaGo (2016) :
+    curl -sL https://votre-site/piece/alphago-2016
+  ▸ suivante · La 5G (2019) : curl -sL https://votre-site/piece/reseau-5g-2019
+  ▸ Retour à la salle Numérique et IA :
+    curl -sL https://votre-site/salle/numerique

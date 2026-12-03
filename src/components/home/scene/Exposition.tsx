@@ -79,11 +79,11 @@ export function Exposition({ shadow, glow, high, reducedMotion }: ExpositionProp
           /* le repli reste affiché */
         });
     // au calme (après le premier affichage de la maquette) : l'ouverture n'attend jamais les modèles
-    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (h: number) => void };
-    const idle = w.requestIdleCallback ? w.requestIdleCallback(charger, { timeout: 3000 }) : window.setTimeout(charger, 1200);
+    const idleDispo = typeof window.requestIdleCallback === "function";
+    const idle = idleDispo ? window.requestIdleCallback(charger, { timeout: 3000 }) : window.setTimeout(charger, 1200);
     return () => {
       vivant = false;
-      if (w.requestIdleCallback) w.cancelIdleCallback?.(idle);
+      if (idleDispo) window.cancelIdleCallback(idle);
       else window.clearTimeout(idle);
     };
   }, []);
@@ -114,7 +114,7 @@ export function Exposition({ shadow, glow, high, reducedMotion }: ExpositionProp
           <meshStandardMaterial color={COLORS.brass300} roughness={0.3} metalness={1} envMapIntensity={1.4} />
         </mesh>
 
-        <Plinth radius={EXPO.plinthR} height={EXPO.plinthH}>
+        <Plinth radius={EXPO.plinthR} height={EXPO.plinthH} plate={false}>
           <group ref={turn} scale={k}>
             <Garde repli={<LuneRepli />}>
               <Suspense fallback={<LuneRepli />}>{Piece ? <Piece /> : <LuneRepli />}</Suspense>

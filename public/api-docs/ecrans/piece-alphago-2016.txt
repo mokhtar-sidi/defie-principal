@@ -1,0 +1,36 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│  MÉMOIRES DE 2046  ·  SALLE NUMÉRIQUE ET IA                pièce 9 sur 16  │
+└────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 2016 · Séoul, Corée du Sud                           [histoire documentée] │
+│ AlphaGo bat le champion du monde                                           │
+├────────────────────────────────────────────────────────────────────────────┤
+│ En 2016, le programme AlphaGo bat Lee Sedol, champion du         ╭───────╮ │
+│ monde de go, quatre parties à une.                               │ ───── │ │
+│                                                                  │ ▒▒▒▒▒ │ │
+│ Le go est un jeu bien plus complexe que les échecs.              │ ▒▒▒▒▒ │ │
+│                                                                  │ ▒▒▒▒▒ │ │
+│ AlphaGo a appris en étudiant et en jouant des millions de        │   ○   │ │
+│ parties.                                                         ╰───────╯ │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Événement      Le programme AlphaGo bat Lee Sedol, l'un des meilleurs
+                 joueurs de go du monde.
+  Taille réelle  Goban de 19 × 19 lignes, ≈ 45 cm
+  Source         Google DeepMind
+                 AlphaGo
+                 https://deepmind.google/research/breakthroughs/alphago/
+  Associée à     Le robot domestique (2038, imaginée)
+    curl -sL https://votre-site/piece/robot-domestique-2038
+
+  ★ Garder dans mon carnet
+    curl -d carnet=ada https://votre-site/piece/alphago-2016
+    (exemple : gardée dans 7 carnets)
+
+  ──────────────────────────────────────────────────────────────────────────
+  ◂ précédente · L'apprentissage profond (2012) :
+    curl -sL https://votre-site/piece/apprentissage-profond-2012
+  ▸ suivante · Les Transformers (2017) :
+    curl -sL https://votre-site/piece/transformers-2017
+  ▸ Retour à la salle Numérique et IA :
+    curl -sL https://votre-site/salle/numerique
