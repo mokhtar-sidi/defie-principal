@@ -422,7 +422,7 @@
 @media (max-width: 700px) {
   .mur {
     min-height: 0;
-    padding-bottom: 3rem;
+    padding-bottom: 5rem;
   }
   .intro {
     margin-bottom: 1.35rem;

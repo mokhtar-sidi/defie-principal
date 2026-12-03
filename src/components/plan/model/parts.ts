@@ -6,12 +6,12 @@
 import * as THREE from "three";
 import { MAQUETTE } from "@/components/three/museumLayout";
 import type { SalleSlug } from "@/data/collection";
+import { LANDMARKS, keyVitrineGlass, keyVitrineSolid, type Seg } from "../objects";
 import {
   BASE_R,
   BASE_TOP,
   CANOPY,
   DOME_RISE,
-  DOOR_HALF,
   ENTRY_HALF,
   END_WINDOW_V,
   FIGURES,
@@ -37,7 +37,6 @@ import {
   wingLink,
   wingLoop,
   wingWallU,
-  type Pt,
 } from "../layout";
 import { Drawing, box, circlePoints, cyl, prism, quad, tris, INK } from "./kit";
 
@@ -55,9 +54,12 @@ export interface PlaceGeo {
   /** Éléments opaques colorés (couleurs cuites) + leurs arêtes. */
   solid: THREE.BufferGeometry | null;
   solidEdges: THREE.BufferGeometry | null;
+  /** Traits laiton posés sur les éléments opaques (cellules, croisillons) : toujours nets. */
+  solidBrass: THREE.BufferGeometry | null;
 }
 
 const V3 = (x: number, y: number, z: number) => [x, y, z] as const;
+const WING_END_IN = WING_U_OUT - T;
 const IVORY_FLOOR = "#f1ecdc";
 
 /* ───────────── huisserie à arc (bloc plein percé d'un arc) ───────────── */
@@ -84,9 +86,8 @@ function finish(d: Drawing) {
 }
 
 /* ───────────── fenêtres à croisillons (lignes) ───────────── */
-function windowSegments(out: (readonly [number, number, number])[], center: [number, number], face: "side" | "end", fixed: number, w: number, y0: number, h: number) {
+function windowSegments(out: Seg[], c: number, face: "side" | "end", fixed: number, w: number, y0: number, h: number) {
   const P = (a: number, y: number) => (face === "side" ? V3(a, y, fixed) : V3(fixed, y, a));
-  const [c] = center;
   const a0 = c - w / 2;
   const a1 = c + w / 2;
   const y1 = y0 + h;
@@ -97,7 +98,7 @@ function windowSegments(out: (readonly [number, number, number])[], center: [num
 /* ───────────── toits propres à chaque aile ───────────── */
 const U0 = HALL_OUT + 0.1;
 
-function sawtooth(d: Drawing, brass: (readonly [number, number, number])[], indigo: (readonly [number, number, number])[]) {
+function sawtooth(d: Drawing, brass: Seg[], indigo: Seg[]) {
   const n = 4;
   const rise = 1.1;
   const V = WING_V_OUT;
@@ -126,7 +127,7 @@ function sawtooth(d: Drawing, brass: (readonly [number, number, number])[], indi
   void brass;
 }
 
-function vault(d: Drawing, brass: (readonly [number, number, number])[], segs: number) {
+function vault(d: Drawing, brass: Seg[], segs: number) {
   const rise = 1.5;
   const V = WING_V_OUT;
   const H = WING_H;
@@ -157,7 +158,7 @@ function vault(d: Drawing, brass: (readonly [number, number, number])[], segs: n
   }
 }
 
-function gable(d: Drawing, brass: (readonly [number, number, number])[]) {
+function gable(d: Drawing, brass: Seg[]) {
   const V = WING_V_OUT;
   const Vo = V + 0.3;
   const H = WING_H;
@@ -185,8 +186,10 @@ function gable(d: Drawing, brass: (readonly [number, number, number])[]) {
 export function buildWing(slug: SalleSlug, low: boolean): PlaceGeo {
   const shell = new Drawing();
   const floorD = new Drawing();
-  const brass: (readonly [number, number, number])[] = [];
-  const indigo: (readonly [number, number, number])[] = [];
+  const solid = new Drawing();
+  const brass: Seg[] = [];
+  const indigo: Seg[] = [];
+  const solidBrass: Seg[] = [];
 
   shell.solid(prism(wingWallU(), SLAB, WING_H), { threshold: 30 });
   if (slug === "energie") sawtooth(shell, brass, indigo);
@@ -196,41 +199,48 @@ export function buildWing(slug: SalleSlug, low: boolean): PlaceGeo {
   // fenêtres à croisillons : faces extérieures et intérieures des murs latéraux, deux fenêtres au fond
   for (const sgn of [-1, 1]) {
     for (const u of WINDOW_U) {
-      windowSegments(brass, [u, 0], "side", sgn * (WING_V_OUT + 0.012), 1.2, 1.05, 1.45);
-      windowSegments(brass, [u, 0], "side", sgn * (WING_HALF - 0.012), 1.2, 1.05, 1.45);
+      windowSegments(brass, u, "side", sgn * (WING_V_OUT + 0.012), 1.2, 1.05, 1.45);
+      windowSegments(brass, u, "side", sgn * (WING_HALF - 0.012), 1.2, 1.05, 1.45);
     }
   }
   for (const v of END_WINDOW_V) {
-    windowSegments(brass, [v, 0], "end", WING_U_OUT + 0.012, 1.5, 1.05, 1.45);
-    windowSegments(brass, [v, 0], "end", WING_END_IN - 0.012, 1.5, 1.05, 1.45);
+    windowSegments(brass, v, "end", WING_U_OUT + 0.012, 1.5, 1.05, 1.45);
+    windowSegments(brass, v, "end", WING_END_IN - 0.012, 1.5, 1.05, 1.45);
   }
 
-  const loop = wingLoop(0, low ? 6 : 14);
+  LANDMARKS[slug]({ solid, brass: solidBrass });
+
+  const loop = wingLoop(T, low ? 6 : 14);
   floorD.solid(prism(loop, BASE_TOP, SLAB), { threshold: false, color: IVORY_FLOOR, strength: 0.06 });
   floorD.polyline([...loop, loop[0]].map(([x, z]) => V3(x, SLAB + 0.004, z)));
 
   const s = finish(shell);
   const f = finish(floorD);
-  const brassD = new Drawing().segments(brass);
-  const indigoD = new Drawing().segments(indigo);
+  const so = finish(solid);
   return {
     faces: s.faces,
     edges: s.lines,
     floor: f.faces,
     floorLines: f.lines,
-    brass: brassD.lineGeometry(),
-    indigo: indigo.length ? indigoD.lineGeometry() : null,
-    solid: null,
-    solidEdges: null,
+    brass: linesOf(brass),
+    indigo: linesOf(indigo),
+    solid: so.faces,
+    solidEdges: so.lines,
+    solidBrass: linesOf(solidBrass),
   };
 }
-const WING_END_IN = WING_U_OUT - T;
+
+function linesOf(pts: Seg[]): THREE.BufferGeometry | null {
+  return pts.length ? new Drawing().segments(pts).lineGeometry() : null;
+}
 
 /* ───────────── hall ───────────── */
 export function buildHall(low: boolean): PlaceGeo {
   const shell = new Drawing();
-  const brass: (readonly [number, number, number])[] = [];
+  const brass: Seg[] = [];
   const floorD = new Drawing();
+  const solid = new Drawing();
+  const solidBrass: Seg[] = [];
 
   for (const poly of hallWallPolygons(low ? 14 : 28)) shell.solid(prism(poly, SLAB, HALL_H), { threshold: 30 });
 
@@ -269,6 +279,10 @@ export function buildHall(low: boolean): PlaceGeo {
     for (let i = 0; i < pts.length; i++) brass.push(pts[i], pts[(i + 1) % pts.length]);
   }
 
+  // vitrine « Pièce n° 1 » : cloche de verre avec la coque, piédestal et clé opaques
+  shell.solid(keyVitrineGlass(), { threshold: 30, strength: 0.1 });
+  keyVitrineSolid(solid, solidBrass);
+
   // dallage + incrustations
   floorD.solid(cyl(HALL_OUT, HALL_OUT, SLAB - BASE_TOP, low ? 40 : 72, [0, (SLAB + BASE_TOP) / 2, 0]), { threshold: false, color: IVORY_FLOOR, strength: 0.06 });
   const ring = (r: number) => {
@@ -282,11 +296,10 @@ export function buildHall(low: boolean): PlaceGeo {
 
   const s = finish(shell);
   const f = finish(floorD);
-  const pl = portalLines.lineGeometry();
-  const brassD = new Drawing().segments(brass);
-  // arêtes laiton = lignes de détail + contour des huisseries
-  const brassGeo = mergeLines([brassD.lineGeometry(), pl]);
-  return { faces: s.faces, edges: s.lines, floor: f.faces, floorLines: f.lines, brass: brassGeo, indigo: null, solid: null, solidEdges: null };
+  const so = finish(solid);
+  // traits laiton = lignes de détail + contour des huisseries
+  const brassGeo = mergeLines([linesOf(brass), portalLines.lineGeometry()]);
+  return { faces: s.faces, edges: s.lines, floor: f.faces, floorLines: f.lines, brass: brassGeo, indigo: null, solid: so.faces, solidEdges: so.lines, solidBrass: linesOf(solidBrass) };
 }
 
 function mergeLines(list: (THREE.BufferGeometry | null)[]): THREE.BufferGeometry | null {
@@ -307,8 +320,8 @@ function mergeLines(list: (THREE.BufferGeometry | null)[]): THREE.BufferGeometry
 export function buildPorch(low: boolean): PlaceGeo {
   const shell = new Drawing();
   const solid = new Drawing();
-  const brass: (readonly [number, number, number])[] = [];
-  const indigo: (readonly [number, number, number])[] = [];
+  const brass: Seg[] = [];
+  const indigo: Seg[] = [];
   const z0 = 4.6;
   const zFace = PORCH_Z + 0.25;
   const wallX = PORCH_HALF + T;
@@ -431,7 +444,7 @@ export function buildPorch(low: boolean): PlaceGeo {
 /* ───────────── site : socle de maquette, allée, arbres, jardinières, silhouettes ───────────── */
 export function buildSite(low: boolean): PlaceGeo & { figures: THREE.BufferGeometry; figureEdges: null } {
   const solid = new Drawing();
-  const lines: (readonly [number, number, number])[] = [];
+  const lines: Seg[] = [];
 
   // socle : plateau rond, bord en encre
   solid.solid(cyl(BASE_R, BASE_R + 0.06, 0.34, low ? 64 : 112, [0, BASE_TOP - 0.17, 0]), { color: "#e7e0cd", strength: 0.1, threshold: 30 });

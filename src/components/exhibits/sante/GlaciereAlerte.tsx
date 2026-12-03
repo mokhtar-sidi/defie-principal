@@ -184,7 +184,7 @@ function buildModule() {
 }
 
 function buildVialLathe(): THREE.BufferGeometry {
-  const pts: Pt[] = [[0, 0], [8.4, 0], [9.4, 1.2], [9.4, 22], [8.2, 24.6], [5.6, 26.6], [5.6, 28.2], [0, 28.2]];
+  const pts: Pt[] = [[0, 0], [9.0, 0], [10.0, 1.2], [10.0, 22], [8.6, 24.6], [5.8, 26.6], [5.8, 28.2], [0, 28.2]];
   return latheGeo(
     pts.map(([r, y]) => [r * 0.001, y * 0.001] as Pt),
     12,
@@ -193,7 +193,7 @@ function buildVialLathe(): THREE.BufferGeometry {
 
 /* ───────────────────────── composant ───────────────────────── */
 
-export default function GlaciereAlerte({ explode = 1 }: ExhibitProps) {
+export default function GlaciereAlerte({ explode = 0 }: ExhibitProps) {
   const { reducedMotion } = useQuality();
   const ledRef = useRef<THREE.MeshStandardMaterial>(null);
   const haloRef = useRef<THREE.MeshBasicMaterial>(null);
@@ -207,6 +207,7 @@ export default function GlaciereAlerte({ explode = 1 }: ExhibitProps) {
     const gasket = ringY({ w: L - 0.022, d: W - 0.022, r: R_C - 0.012 }, { w: L - 0.046, d: W - 0.046, r: R_C - 0.024 }, 0.008, 0.002);
     const liner = roundedBox(L - 2 * WALL - 0.0016, H_B - 0.012, W - 2 * WALL - 0.0016, 0.012, 2);
     const foamPlate = roundedBox(L - 0.062, 0.007, W - 0.062, 0.003, 2);
+    const floor = roundedBox(L - 2 * WALL - 0.002, 0.008, W - 2 * WALL - 0.002, 0.003, 1);
     const panel = roundedBox(0.108, 0.0016, 0.108, 0.012, 2);
     const cross = crossGeometry(0.074, 0.0032);
     const topPanel = extrudeSmooth(roundedRectShape(0.31, 0.19, 0.034, 6), { depth: 0.0018, bevelEnabled: true, bevelThickness: 0.0012, bevelSize: 0.0014, bevelSegments: 2, curveSegments: 4 });
@@ -242,14 +243,14 @@ export default function GlaciereAlerte({ explode = 1 }: ExhibitProps) {
     for (let r = 0; r < 2; r++) {
       for (let c = 0; c < 5; c++) {
         const hole = new THREE.Path();
-        hole.absarc(-0.1 + c * 0.05, -0.034 + r * 0.068, 0.0135, 0, Math.PI * 2, true);
+        hole.absarc(-0.1 + c * 0.05, -0.034 + r * 0.068, 0.0108, 0, Math.PI * 2, true);
         rackShape.holes.push(hole);
       }
     }
     const rack = extrudeSmooth(rackShape, { depth: 0.022, bevelEnabled: false, curveSegments: 12 });
     rack.rotateX(-Math.PI / 2);
     const vialBody = buildVialLathe();
-    const vialCap = new THREE.CylinderGeometry(0.0074, 0.0074, 0.0075, 12, 1);
+    const vialCap = new THREE.CylinderGeometry(0.0077, 0.0077, 0.0075, 12, 1);
 
     const patina = patinaTex(256, 17);
     const ivoryMap = speckleTex("#e4d3b2", "#9d8660", "#fbf3df", 3);
@@ -282,7 +283,7 @@ export default function GlaciereAlerte({ explode = 1 }: ExhibitProps) {
       rubber: new THREE.MeshStandardMaterial({ color: "#222227", roughness: 0.88, metalness: 0, envMapIntensity: 0.4 }),
       grip: new THREE.MeshStandardMaterial({ color: "#2b2c32", roughness: 0.82, metalness: 0, bumpMap: stipple ?? undefined, bumpScale: 1.1, envMapIntensity: 0.5 }),
       foam: new THREE.MeshStandardMaterial({ color: "#efeadf", roughness: 0.96, metalness: 0, envMapIntensity: 0.6 }),
-      foamInside: new THREE.MeshStandardMaterial({ color: "#ff00ff", roughness: 0.97, metalness: 0, side: THREE.BackSide, envMapIntensity: 0.5 }),
+      foamInside: new THREE.MeshStandardMaterial({ color: "#e9e4d8", roughness: 0.97, metalness: 0, side: THREE.BackSide, envMapIntensity: 0.5 }),
       panel: new THREE.MeshStandardMaterial({ color: "#f4ecd9", roughness: 0.6, metalness: 0, envMapIntensity: 0.7 }),
       cross: new THREE.MeshStandardMaterial({ color: "#ffffff", map: patina ?? undefined, roughness: 0.5, metalness: 0.1, envMapIntensity: 0.9 }),
       brass: new THREE.MeshStandardMaterial({ color: COLORS.brass400, roughness: 0.27, metalness: 1, envMapIntensity: 1.6 }),
@@ -306,7 +307,7 @@ export default function GlaciereAlerte({ explode = 1 }: ExhibitProps) {
     // positions des flacons (plateau 2 × 5)
     const slots: [number, number][] = [];
     for (let r = 0; r < 2; r++) for (let c = 0; c < 5; c++) slots.push([-0.1 + c * 0.05, -0.034 + r * 0.068]);
-    return { body, lid, rib, bumper, gasket, liner, foamPlate, panel, cross, topPanel, handleBar, handlePost, grip, hingeBarrel, hingePin, leaf, screw, lever, keeper, keeperPin, leverPin, module, bezel, display, ledDome, halo, antenna, antennaCap, rack, vialBody, vialCap, slots, mats, textures: [patina, ivoryMap, indigoMap, stipple, dispTex] };
+    return { body, lid, rib, bumper, gasket, liner, floor, foamPlate, panel, cross, topPanel, handleBar, handlePost, grip, hingeBarrel, hingePin, leaf, screw, lever, keeper, keeperPin, leverPin, module, bezel, display, ledDome, halo, antenna, antennaCap, rack, vialBody, vialCap, slots, mats, textures: [patina, ivoryMap, indigoMap, stipple, dispTex] };
   });
   const m = k.mats;
   const angle = 0.1 + explode * 1.5;
@@ -327,6 +328,7 @@ export default function GlaciereAlerte({ explode = 1 }: ExhibitProps) {
       {/* ───────── coque ───────── */}
       <mesh geometry={k.body} material={m.body} castShadow />
       <mesh geometry={k.liner} material={m.foamInside} position={[0, 0.012 + (H_B - 0.012) / 2, 0]} />
+      <mesh geometry={k.floor} material={m.foam} position={[0, 0.008, 0]} />
       <mesh geometry={k.rib} material={m.sandDark} position={[0, 0.05, 0]} castShadow />
       <mesh geometry={k.bumper} material={m.indigoDeep} castShadow />
 

@@ -280,7 +280,7 @@ export default function CarnetPage() {
               <Pagination
                 index={indexAffiche}
                 total={doubles.length}
-                titre={`${affichee.historique.libelleCarnet} et ${affichee.imagine.libelleCarnet}`}
+                titre={`${affichee.historique.libelleCarnet}${affichee.gardeHistorique ? "" : " (à associer)"} et ${affichee.imagine.libelleCarnet}${affichee.gardeImagine ? "" : " (à associer)"}`}
                 onPrecedent={precedent}
                 onSuivant={suivant}
               />
