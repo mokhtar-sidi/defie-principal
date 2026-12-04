@@ -181,7 +181,7 @@ function CoeurImprime() {
       <Cyl r={0.5} h={0.04} s={56} m={M.alu()} position={[0, 0.14, 0]} />
       {/* enceinte en verre */}
       <Cyl r={0.42} h={0.92} s={56} ouvert m={M.verre()} position={[0, 0.62, 0]} />
-      <Cyl r={0.405} h={0.84} s={56} ouvert m={M.verre()} position={[0, 0.6, 0]} />
+      <Cyl r={0.405} h={0.84} s={56} ouvert m={M.milieu()} position={[0, 0.6, 0]} />
       {/* support du cœur : tige et pince */}
       <Cyl r={0.018} h={0.3} m={M.acier()} position={[-0.14, 0.31, 0]} />
       <Tore R={0.04} r={0.008} m={M.acier()} position={[-0.14, 0.47, 0]} rotation={[Math.PI / 2, 0, 0]} />
@@ -288,8 +288,8 @@ function EolienneFlottante() {
         </group>
       </G>
       {/* eau : bloc transparent et surface */}
-      <Cyl r={0.65} h={0.35} s={64} m={M.verre()} position={[0, 0.225, 0]} />
-      <Cyl r={0.652} h={0.004} s={64} m={M.verre()} position={[0, 0.401, 0]} />
+      <Cyl r={0.65} h={0.35} s={64} m={M.eau()} position={[0, 0.225, 0]} />
+      <Cyl r={0.652} h={0.004} s={64} m={M.eau()} position={[0, 0.401, 0]} />
       {[0.18, 0.3, 0.45].map((R) => (
         <Tore key={R} R={R} r={0.003} s={96} m={M.verre()} position={[0, 0.403, 0]} rotation={[Math.PI / 2, 0, 0]} />
       ))}
@@ -506,8 +506,8 @@ function BoueeTsunami() {
       {/* amarre : câble détendu entre le fond et la bouée */}
       <Tube r={0.008} s={60} m={M.peint("#e6dfca", 0.8)} points={[[0, 0.36, 0], [0.1, 0.46, 0.04], [-0.08, 0.56, -0.04], [0.06, 0.66, 0.02], [0, 0.76, 0]]} />
       {/* eau */}
-      <Cyl r={0.7} h={0.73} s={64} m={M.verre()} position={[0, 0.485, 0]} />
-      <Cyl r={0.702} h={0.004} s={64} m={M.verre()} position={[0, 0.852, 0]} />
+      <Cyl r={0.7} h={0.73} s={64} m={M.eau()} position={[0, 0.485, 0]} />
+      <Cyl r={0.702} h={0.004} s={64} m={M.eau()} position={[0, 0.852, 0]} />
       {/* flotteur jaune en disque, partiellement immergé */}
       <G position={[0, 0.72, 0]}>
         <FlotteurCorps />

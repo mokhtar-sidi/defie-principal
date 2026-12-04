@@ -40,11 +40,8 @@ export function atlasEmblemes(): Atlas {
   EMBLEMES.forEach((e, i) => {
     const cx = (i % n) * k;
     const cy = Math.floor(i / n) * k;
-    // un léger halo de gravure laser (le verre diffuse un peu autour du trait), puis le trait net
-    x.globalAlpha = 0.25;
-    dessinerEmbleme(x, e, cx + 32, cy + 32, k - 64, 6);
-    x.globalAlpha = 1;
-    dessinerEmbleme(x, e, cx + 32, cy + 32, k - 64, 2.2);
+    // trait net et fin, comme une gravure laser : un halo épais devenait une tache blanche une fois additionné
+    dessinerEmbleme(x, e, cx + 28, cy + 28, k - 56, 1.5);
   });
   return { tex: texture(c, false), colonnes: n, lignes: n };
 }

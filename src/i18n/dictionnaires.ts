@@ -29,6 +29,8 @@ const fr = {
     heros: (n: number) => `${n} pièces majeures`,
     legendeReel: "Réel et sourcé",
     legendeFutur: "Projection fondée sur un projet réel",
+    aide: "Glissez pour regarder autour de vous · choisissez une galerie",
+    passer: "Passer l’entrée",
   },
   musee: {
     defiler: "Défilez pour marcher · glissez pour regarder",
@@ -82,6 +84,8 @@ const en: Dictionnaire = {
     heros: (n: number) => `${n} major exhibits`,
     legendeReel: "Real and sourced",
     legendeFutur: "Projection grounded in a real project",
+    aide: "Drag to look around · choose a gallery",
+    passer: "Skip the entrance",
   },
   musee: {
     defiler: "Scroll to walk · drag to look",

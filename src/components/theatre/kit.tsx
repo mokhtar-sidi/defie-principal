@@ -106,6 +106,18 @@ export const M = {
         }),
     ),
   ecran: () => memo("ecran", () => std("#0c1320", 0.2, 0.14)),
+  /** Eau de mer en coupe : vert-bleu profond, translucide, surface lisse. */
+  eau: () =>
+    memo(
+      "eau",
+      () => new THREE.MeshPhysicalMaterial({ color: "#1f5f73", roughness: 0.08, transparent: true, opacity: 0.62, envMapIntensity: 1.4, depthWrite: false }),
+    ),
+  /** Milieu de culture d'un bioréacteur : liquide ambré très clair. */
+  milieu: () =>
+    memo(
+      "milieu",
+      () => new THREE.MeshPhysicalMaterial({ color: "#f2c9a8", roughness: 0.05, transparent: true, opacity: 0.2, envMapIntensity: 1.2, depthWrite: false }),
+    ),
   /** Couleur unie (plastique peint, tissu…) */
   peint: (color: string, roughness = 0.5) => memo(`peint${color}${roughness}`, () => std(color, 0, roughness)),
   /** Métal teinté (anodisé) */

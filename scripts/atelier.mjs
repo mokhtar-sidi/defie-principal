@@ -24,7 +24,7 @@ p.on("pageerror", (e) => erreurs.push(String(e).slice(0, 200)));
 p.on("console", (m) => m.type() === "error" && erreurs.push(m.text().slice(0, 200)));
 for (const id of ids) {
   const [m, c] = id.split(":");
-  await p.goto(`${base}/fr/atelier?m=${m}&c=${c ?? "passe"}`, { waitUntil: "networkidle0", timeout: 120000 });
+  await p.goto(`${base}/atelier?m=${m}&c=${c ?? "passe"}`, { waitUntil: "networkidle0", timeout: 120000 });
   await p.waitForSelector("canvas");
   await new Promise((r) => setTimeout(r, 2500));
   await p.screenshot({ path: path.join(out, `${m}.png`) });

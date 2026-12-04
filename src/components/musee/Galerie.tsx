@@ -14,15 +14,18 @@
  * une lumière principale à ombres qui suit le visiteur, un projecteur qui glisse vers la pièce regardée.
  * Le nombre de lumières ne change jamais (en ajouter une ferait recompiler tous les matériaux).
  */
-import { useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
-import { memo, useEffect, useLayoutEffect, useMemo, useRef, type ComponentType } from "react";
+import { useFrame, useLoader, useThree, type ThreeEvent } from "@react-three/fiber";
+import { Suspense, memo, useEffect, useLayoutEffect, useMemo, useRef, type ComponentType } from "react";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
+import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { modele } from "@/components/theatre/registre";
-import type { Embleme, Piece } from "@/data/musee";
+import type { Piece } from "@/data/musee";
 import type { Langue } from "@/i18n/config";
-import { GLSL_CASE, atlasAnnees, atlasCartels, atlasEmblemes, caseEmbleme, type Atlas } from "./atlas";
+import { GLSL_CASE, atlasAnnees, atlasCartels, type Atlas } from "./atlas";
 
 /** Distance entre deux pièces (m). */
 export const PAS = 8;
@@ -32,6 +35,12 @@ const HAUTEUR = 5.6;
 const RECUL = 3.3;
 const RECUL_HEROS = 4.8;
 const OEIL = 1.58;
+/** Marche dans une aile, en pièces par seconde (1 pièce = 8 m : 0,45 = 3,6 m/s, un pas pressé) et par seconde². */
+const VMAX = 0.45;
+const ACCEL = 0.9;
+/** Au-delà de cet écart (en pièces), on ne marche plus : fondu de FONDU secondes, puis les derniers mètres à pied. */
+const SAUT = 2.5;
+const FONDU = 0.3;
 /** Écart latéral maximal du visiteur quand il longe une pièce (m). */
 const ECART = 2.1;
 
@@ -72,84 +81,77 @@ float futur() { return smoothstep(uSeuil + 1.2, uSeuil - 1.2, vMonde.z); }`,
   );
 }
 
-/** Sol : parquet de chêne vitrifié, lames de 18 cm décalées (réel) → résine blanche à filets lumineux (futur). */
-function matSol(seuil: number) {
-  const m = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.4 });
+/**
+ * Le musée est un bâtiment de 2046 : céramique blanche, résine polie, joints lumineux. Seule la lumière dit
+ * l'époque de ce qu'on regarde : ambre pour le réel (jusqu'en 2026), cyan pour les projections.
+ */
+const GLSL_LUMIERE = `vec3 lumiereEre(float fu) { return mix(vec3(1.0, 0.68, 0.32), vec3(0.35, 0.85, 1.0), fu); }`;
+
+/** Sol : résine polie en grandes dalles, deux filets lumineux le long de l'allée. */
+export function matSol(seuil: number) {
+  const m = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.2 });
   m.onBeforeCompile = (sh) => {
     avecMonde(sh, seuil);
     sh.fragmentShader = sh.fragmentShader
+      .replace("#include <common>", `#include <common>\n${GLSL_LUMIERE}`)
       .replace(
         "#include <color_fragment>",
         `#include <color_fragment>
 float fu = futur();
-float col = floor(vMonde.x / 0.18);
-float dec = hash21(vec2(col, 3.1)) * 2.4;
-float rang = floor((vMonde.z + dec) / 2.4);
-vec2 id = vec2(col, rang);
-float fx = fract(vMonde.x / 0.18);
-float fz = fract((vMonde.z + dec) / 2.4);
-float joint = max(1.0 - smoothstep(0.0, 0.03, min(fx, 1.0 - fx)), 1.0 - smoothstep(0.0, 0.0025, min(fz, 1.0 - fz)));
-float ton = 0.82 + 0.3 * hash21(id);
-float veine = 0.5 + 0.5 * sin(vMonde.z * 3.0 + sin(vMonde.z * 0.7 + id.x) * 2.0 + fx * 9.0 + hash21(id) * 20.0);
-vec3 chene = vec3(0.47, 0.31, 0.18) * ton * (0.9 + 0.1 * veine) * (1.0 - 0.55 * joint);
-float dalleF = 1.0 - smoothstep(0.003, 0.008, (0.5 - abs(fract(vMonde.z / 4.0) - 0.5)) * 4.0);
-vec3 resine = vec3(0.6, 0.64, 0.67) * (1.0 - 0.35 * dalleF);
-diffuseColor.rgb = mix(chene, resine, fu);`,
+float dalle = max(1.0 - smoothstep(0.004, 0.009, (0.5 - abs(fract(vMonde.z / 4.0) - 0.5)) * 4.0),
+                  1.0 - smoothstep(0.004, 0.009, (0.5 - abs(fract(vMonde.x / 4.0 + 0.5) - 0.5)) * 4.0));
+float ton = 0.96 + 0.05 * hash21(floor(vMonde.xz / 4.0));
+diffuseColor.rgb = mix(vec3(0.6, 0.585, 0.56), vec3(0.62, 0.65, 0.67), fu) * ton * (1.0 - 0.35 * dalle);`,
       )
       .replace(
         "#include <roughnessmap_fragment>",
         `#include <roughnessmap_fragment>
-roughnessFactor = mix(0.32 + 0.4 * joint + 0.12 * veine, 0.1 + 0.3 * dalleF, fu);`,
+roughnessFactor = 0.12 + 0.35 * dalle;`,
       )
       .replace(
         "#include <emissivemap_fragment>",
         `#include <emissivemap_fragment>
 float filet = 1.0 - smoothstep(0.015, 0.04, abs(abs(vMonde.x) - 3.4));
-totalEmissiveRadiance += vec3(0.35, 0.85, 1.0) * filet * fu * 1.4;`,
+totalEmissiveRadiance += lumiereEre(fu) * filet * 1.4;`,
       );
   };
   return m;
 }
 
-/** Murs : enduit vert profond de galerie, plinthe de chêne, cimaise de laiton (réel) → panneaux de céramique blanche, joints lumineux (futur). */
-function matMur(seuil: number) {
-  const m = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.85 });
+/** Murs : panneaux de céramique blanche, joints creux, deux lignes de lumière (plinthe et corniche). */
+export function matMur(seuil: number) {
+  const m = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.4 });
   m.onBeforeCompile = (sh) => {
     avecMonde(sh, seuil);
     sh.fragmentShader = sh.fragmentShader
+      .replace("#include <common>", `#include <common>\n${GLSL_LUMIERE}`)
       .replace(
         "#include <color_fragment>",
         `#include <color_fragment>
 float fu = futur();
 float y = vMonde.y;
-float plinthe = 1.0 - step(0.22, y);
-float cimaise = (1.0 - smoothstep(0.0, 0.02, abs(y - 3.9) - 0.03));
-float grain = 0.97 + 0.03 * hash21(floor(vMonde.zy * vec2(40.0, 40.0)));
-vec3 enduit = vec3(0.16, 0.24, 0.23) * grain;
-enduit = mix(enduit, vec3(0.3, 0.2, 0.12), plinthe);
-enduit = mix(enduit, vec3(0.72, 0.55, 0.3), cimaise);
-float jointV = 1.0 - smoothstep(0.004, 0.01, (0.5 - abs(fract(vMonde.z / 2.4) - 0.5)) * 2.4);
+float jointV = 1.0 - smoothstep(0.004, 0.01, (0.5 - abs(fract((vMonde.z + vMonde.x) / 2.4) - 0.5)) * 2.4);
 float jointH = 1.0 - smoothstep(0.004, 0.01, (0.5 - abs(fract(y / 1.4) - 0.5)) * 1.4);
-vec3 ceramique = vec3(0.8, 0.83, 0.85) * (1.0 - 0.4 * max(jointV, jointH));
-diffuseColor.rgb = mix(enduit, ceramique, fu);`,
+float grain = 0.985 + 0.015 * hash21(floor(vMonde.zy * 30.0));
+diffuseColor.rgb = mix(vec3(0.83, 0.82, 0.8), vec3(0.81, 0.84, 0.86), fu) * grain * (1.0 - 0.4 * max(jointV, jointH));`,
       )
       .replace(
         "#include <roughnessmap_fragment>",
         `#include <roughnessmap_fragment>
-roughnessFactor = mix(mix(mix(0.92, 0.45, plinthe), 0.3, cimaise), 0.3, fu);`,
+roughnessFactor = 0.32;`,
       )
       .replace(
         "#include <emissivemap_fragment>",
         `#include <emissivemap_fragment>
-float seam = (1.0 - smoothstep(0.01, 0.025, abs(y - 0.3))) + (1.0 - smoothstep(0.01, 0.025, abs(y - 4.6)));
-totalEmissiveRadiance += vec3(0.35, 0.85, 1.0) * seam * fu * 1.6;`,
+float ligne = (1.0 - smoothstep(0.01, 0.025, abs(y - 0.3))) + (1.0 - smoothstep(0.01, 0.025, abs(y - 4.6)));
+totalEmissiveRadiance += lumiereEre(fu) * ligne * 1.6;`,
       );
   };
   return m;
 }
 
 /** Plafond : caissons clairs et deux longues verrières lumineuses (chaudes, puis froides). */
-function matPlafond(seuil: number) {
+export function matPlafond(seuil: number) {
   const m = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.9 });
   m.onBeforeCompile = (sh) => {
     avecMonde(sh, seuil);
@@ -159,13 +161,13 @@ function matPlafond(seuil: number) {
         `#include <color_fragment>
 float fu = futur();
 float poutre = 1.0 - smoothstep(0.12, 0.16, (0.5 - abs(fract(vMonde.z / 4.0) - 0.5)) * 4.0);
-diffuseColor.rgb = mix(vec3(0.7, 0.68, 0.63), vec3(0.74, 0.77, 0.79), fu) * (1.0 - 0.45 * poutre);`,
+diffuseColor.rgb = vec3(0.76, 0.77, 0.78) * (1.0 - 0.45 * poutre);`,
       )
       .replace(
         "#include <emissivemap_fragment>",
         `#include <emissivemap_fragment>
 float verriere = (1.0 - smoothstep(0.5, 0.56, abs(abs(vMonde.x) - 3.0))) * (1.0 - poutre);
-totalEmissiveRadiance += mix(vec3(1.0, 0.93, 0.8), vec3(0.88, 0.96, 1.0), fu) * verriere * 1.6;`,
+totalEmissiveRadiance += mix(vec3(1.0, 0.94, 0.84), vec3(0.9, 0.97, 1.0), fu) * verriere * 1.6;`,
       );
   };
   return m;
@@ -204,94 +206,153 @@ function remplir(im: THREE.InstancedMesh | null, matrices: THREE.Matrix4[], coul
 const mat4 = (x: number, y: number, z: number, ry = 0, s: [number, number, number] = [1, 1, 1]) =>
   new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, 0)), new THREE.Vector3(...s));
 
+/**
+ * Verre du cristal : presque invisible de face, lumineux sur la tranche (Fresnel), comme un bloc de verre réel ;
+ * sans cela, le bloc n'était qu'une ombre pâle et l'on ne voyait pas l'objet.
+ */
+function verre() {
+  const m = new THREE.MeshPhysicalMaterial({ color: "#ffffff", roughness: 0.04, clearcoat: 1, transparent: true, opacity: 0.1, envMapIntensity: 2.5, depthWrite: false });
+  m.onBeforeCompile = (sh) => {
+    sh.fragmentShader = sh.fragmentShader.replace(
+      "#include <opaque_fragment>",
+      `float tranche = pow(1.0 - abs(dot(normalize(normal), normalize(vViewPosition))), 2.5);
+outgoingLight += vec3(1.0) * tranche * 0.55;
+diffuseColor.a = mix(diffuseColor.a, 0.75, tranche);
+#include <opaque_fragment>`,
+    );
+  };
+  return m;
+}
+
+/** Décodeur Draco servi localement (public/draco) : les objets Blender sont compressés. */
+const draco = new DRACOLoader().setDecoderPath("/draco/");
+const configurer = (l: GLTFLoader) => {
+  l.setDRACOLoader(draco);
+};
+/** Taille d'un objet dans sa vitrine (m) : largeur et profondeur, hauteur. */
+const VITRINE_L = 0.5;
+const VITRINE_H = 0.5;
+
+/**
+ * Prépare un objet Blender une fois (ses matériaux sont partagés entre toutes ses copies) : le verre réfracté
+ * (transmission) coûterait une passe de rendu de plus, il devient un verre transparent ; puis le recadrage qui le
+ * fait tenir dans la vitrine, posé au centre.
+ */
+function preparer(g: GLTF) {
+  if (g.userData.racine) return g.userData.racine as THREE.Group;
+  // fusion des pièces par matériau : un objet Blender compte des dizaines de pièces, il n'en reste qu'une par
+  // matériau (de 4 à 6 passes de dessin au lieu de 30 à 80 ; mesuré : 365 à 574 passes par image avant fusion)
+  g.scene.updateMatrixWorld(true);
+  const parMat = new Map<THREE.Material, THREE.BufferGeometry[]>();
+  g.scene.traverse((o) => {
+    const me = o as THREE.Mesh;
+    if (!me.isMesh) return;
+    const m = me.material as THREE.MeshPhysicalMaterial;
+    if (m.transmission > 0) {
+      m.transmission = 0;
+      m.transparent = true;
+      m.opacity = 0.32;
+      m.depthWrite = false;
+    }
+    const geo = me.geometry.clone().applyMatrix4(me.matrixWorld);
+    for (const k of Object.keys(geo.attributes)) if (!["position", "normal", "uv"].includes(k)) geo.deleteAttribute(k);
+    if (!geo.attributes.uv) geo.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array(geo.attributes.position.count * 2), 2));
+    const liste = parMat.get(m) ?? [];
+    liste.push(geo.index ? geo.toNonIndexed() : geo);
+    parMat.set(m, liste);
+  });
+  const racine = new THREE.Group();
+  parMat.forEach((geos, m) => {
+    const fusion = mergeGeometries(geos);
+    if (!fusion) return;
+    const me = new THREE.Mesh(fusion, m);
+    me.castShadow = !m.transparent;
+    racine.add(me);
+  });
+  g.userData.racine = racine;
+  {
+    const b = new THREE.Box3().setFromObject(racine);
+    const t = b.getSize(new THREE.Vector3());
+    const k = Math.min(VITRINE_L / Math.max(t.x, t.z, 1e-4), VITRINE_H / Math.max(t.y, 1e-4));
+    const c = b.getCenter(new THREE.Vector3());
+    racine.userData = { k, decalage: new THREE.Vector3(-c.x * k, -b.min.y * k, -c.z * k) };
+  }
+  return racine;
+}
+
+/** Les objets réels des vitrines : un modèle Blender par emblème, partagé par toutes les pièces qui le portent. */
+function Objets({ liste }: { liste: { p: Piece; i: number }[] }) {
+  const noms = useMemo(() => [...new Set(liste.map(({ p }) => p.model.slice(6)))], [liste]);
+  const gltfs = useLoader(GLTFLoader, noms.map((n) => `/musee/objets/${n}.glb`), configurer);
+  const copies = useMemo(
+    () =>
+      liste.map(({ p, i }) => {
+        const src = preparer(gltfs[noms.indexOf(p.model.slice(6))]);
+        const o = src.clone(true);
+        const plateau = new THREE.Group();
+        const cadre = new THREE.Group();
+        cadre.scale.setScalar(src.userData.k);
+        cadre.position.copy(src.userData.decalage);
+        cadre.add(o);
+        plateau.add(cadre);
+        plateau.position.set(0, 1.004, zDe(i));
+        plateau.rotation.y = i * 0.7;
+        return plateau;
+      }),
+    [liste, gltfs, noms],
+  );
+  // plateaux tournants, seulement près du visiteur
+  useFrame(({ camera }, dt) => {
+    for (const c of copies) if (Math.abs(camera.position.z - c.position.z) < 30) c.rotation.y += dt * 0.3;
+  });
+  return (
+    <>
+      {copies.map((c, k) => (
+        <primitive key={k} object={c} />
+      ))}
+    </>
+  );
+}
+
 function Cristaux({ pieces, onOuvrir }: { pieces: Piece[]; onOuvrir: (i: number) => void }) {
   const liste = useMemo(() => pieces.map((p, i) => ({ p, i })).filter(({ p }) => !p.isHero), [pieces]);
-  const atlas = useMemo(() => atlasEmblemes(), []);
   const geo = useMemo(
     () => ({
       socle: new RoundedBoxGeometry(0.8, 1.0, 0.8, 3, 0.02).translate(0, 0.5, 0),
-      cristal: new RoundedBoxGeometry(0.6, 0.84, 0.6, 2, 0.02),
+      vitrine: new RoundedBoxGeometry(0.66, 0.62, 0.66, 2, 0.012).translate(0, 1.31, 0),
       lumiere: new THREE.PlaneGeometry(0.62, 0.62).rotateX(-Math.PI / 2).translate(0, 1.003, 0),
-      gravure: attribut(
-        new THREE.PlaneGeometry(0.52, 0.52),
-        liste.map(({ p }) => caseEmbleme(p.model.slice(6) as Embleme)),
-      ),
     }),
-    [liste],
+    [],
   );
   const mats = useMemo(
     () => ({
-      socle: new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.62 }),
-      cristal: new THREE.MeshPhysicalMaterial({
-        color: "#ffffff",
-        roughness: 0.03,
-        clearcoat: 1,
-        transparent: true,
-        opacity: 0.24,
-        envMapIntensity: 3,
-        depthWrite: false,
-        specularIntensity: 1,
-      }),
+      socle: new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.35 }),
+      vitrine: verre(),
       lumiere: new THREE.MeshBasicMaterial({ color: "#ffffff", toneMapped: false }),
-      gravure: avecCase(
-        new THREE.MeshBasicMaterial({ map: atlas.tex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }),
-        { ...atlas },
-      ),
     }),
-    [atlas],
+    [],
   );
   const socles = useRef<THREE.InstancedMesh>(null);
   const lumieres = useRef<THREE.InstancedMesh>(null);
-  const cristaux = useRef<THREE.InstancedMesh>(null);
-  const gravures = useRef<THREE.InstancedMesh>(null);
+  const vitrines = useRef<THREE.InstancedMesh>(null);
   useLayoutEffect(() => {
-    const pierre = new THREE.Color("#ebe4d7");
-    const ceramique = new THREE.Color("#f3f5f6");
     remplir(
       socles.current,
       liste.map(({ i }) => mat4(0, 0, zDe(i))),
-      liste.map(({ p }) => (p.isFuture ? ceramique : pierre)),
+      liste.map(() => new THREE.Color("#eeeeec")),
     );
-    // la plaque lumineuse du socle : le cristal est éclairé par en dessous, comme dans une vitrine
+    // la plaque lumineuse du socle : l'objet est éclairé par en dessous, comme dans une vitrine
     remplir(
       lumieres.current,
       liste.map(({ i }) => mat4(0, 0, zDe(i))),
-      liste.map(({ p }) => new THREE.Color(p.isFuture ? "#d6f5ff" : "#fff1dc").multiplyScalar(1.2)),
+      liste.map(({ p }) => new THREE.Color(p.isFuture ? "#d6f5ff" : "#fff1dc").multiplyScalar(0.9)),
     );
     remplir(
-      cristaux.current,
-      liste.map(({ i }) => mat4(0, 1.55, zDe(i))),
-      liste.map(({ p }) => new THREE.Color(p.isFuture ? "#cfefff" : "#fff1dc")),
-    );
-    remplir(
-      gravures.current,
-      liste.map(({ i }) => mat4(0, 1.55, zDe(i))),
-      liste.map(({ p }) => new THREE.Color(p.isFuture ? "#63d8ff" : "#ffe6c2").multiplyScalar(p.isFuture ? 1.8 : 1.6)),
+      vitrines.current,
+      liste.map(({ i }) => mat4(0, 0, zDe(i))),
+      liste.map(({ p }) => new THREE.Color(p.isFuture ? "#e4f7ff" : "#fff6ea")),
     );
   }, [liste]);
-  // les cristaux flottent et tournent lentement ; seuls ceux qui sont proches sont mis à jour
-  const tmp = useMemo(() => ({ m: new THREE.Matrix4(), q: new THREE.Quaternion(), p: new THREE.Vector3(), s: new THREE.Vector3(1, 1, 1), e: new THREE.Euler() }), []);
-  useFrame(({ clock, camera }) => {
-    const t = clock.elapsedTime;
-    const c = cristaux.current;
-    const g = gravures.current;
-    if (!c || !g) return;
-    let change = false;
-    liste.forEach(({ i }, k) => {
-      if (Math.abs(camera.position.z - zDe(i)) > 40) return;
-      tmp.e.set(0, t * 0.35 + i, 0);
-      tmp.q.setFromEuler(tmp.e);
-      tmp.p.set(0, 1.55 + 0.04 * Math.sin(t * 0.9 + i), zDe(i));
-      tmp.m.compose(tmp.p, tmp.q, tmp.s);
-      c.setMatrixAt(k, tmp.m);
-      g.setMatrixAt(k, tmp.m);
-      change = true;
-    });
-    if (change) {
-      c.instanceMatrix.needsUpdate = true;
-      g.instanceMatrix.needsUpdate = true;
-    }
-  });
   const clic = (e: ThreeEvent<MouseEvent>) => {
     e.stopPropagation();
     if (e.instanceId !== undefined) onOuvrir(liste[e.instanceId].i);
@@ -305,8 +366,10 @@ function Cristaux({ pieces, onOuvrir }: { pieces: Piece[]; onOuvrir: (i: number)
     <group>
       <instancedMesh ref={socles} args={[geo.socle, mats.socle, liste.length]} castShadow receiveShadow onClick={clic} onPointerOver={survol} onPointerOut={sortie} />
       <instancedMesh ref={lumieres} args={[geo.lumiere, mats.lumiere, liste.length]} />
-      <instancedMesh ref={gravures} args={[geo.gravure, mats.gravure, liste.length]} renderOrder={2} />
-      <instancedMesh ref={cristaux} args={[geo.cristal, mats.cristal, liste.length]} renderOrder={3} onClick={clic} onPointerOver={survol} onPointerOut={sortie} />
+      <Suspense fallback={null}>
+        <Objets liste={liste} />
+      </Suspense>
+      <instancedMesh ref={vitrines} args={[geo.vitrine, mats.vitrine, liste.length]} renderOrder={3} onClick={clic} onPointerOver={survol} onPointerOut={sortie} />
     </group>
   );
 }
@@ -343,7 +406,7 @@ function Signaletique({ pieces, langue }: { pieces: Piece[]; langue: Langue }) {
       cartel: avecCase(new THREE.MeshStandardMaterial({ map: cartels.tex, roughness: 0.7 }), cartels),
       annee: avecCase(new THREE.MeshBasicMaterial({ alphaMap: annees.tex, alphaTest: 0.4, side: THREE.DoubleSide, toneMapped: false }), annees),
       toile: new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.95, side: THREE.DoubleSide }),
-      tringle: new THREE.MeshStandardMaterial({ color: "#b88a3e", metalness: 1, roughness: 0.35 }),
+      tringle: new THREE.MeshStandardMaterial({ color: "#d8dadc", metalness: 1, roughness: 0.2 }),
       flaque: new THREE.MeshBasicMaterial({ map: flaque, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.1 }),
     }),
     [cartels, annees, flaque],
@@ -358,13 +421,13 @@ function Signaletique({ pieces, langue }: { pieces: Piece[]; langue: Langue }) {
     remplir(
       r.annee.current,
       pieces.map((_, i) => banniere(i, 0.02)),
-      pieces.map((p) => new THREE.Color(p.isFuture ? "#7fdcff" : "#f2e6d0").multiplyScalar(p.isFuture ? 1.4 : 1)),
+      pieces.map((p) => new THREE.Color(p.isFuture ? "#7fdcff" : "#ffc27a").multiplyScalar(1.4)),
     );
     // la toile : vert de la salle, plus sombre (réel) ; verre fumé (futur)
     remplir(
       r.toile.current,
       pieces.map((_, i) => banniere(i, 0)),
-      pieces.map((p) => new THREE.Color(p.isFuture ? "#2b3238" : "#1d2a28")),
+      pieces.map((p) => new THREE.Color(p.isFuture ? "#232a30" : "#2a2622")),
     );
     remplir(
       r.tringle.current,
@@ -400,10 +463,8 @@ const Heros = memo(function Heros({ piece, i, onOuvrir, cam }: { piece: Piece; i
   const cadre = useRef<THREE.Group>(null);
   const mats = useMemo(
     () => ({
-      pierre: new THREE.MeshStandardMaterial({ color: piece.isFuture ? "#f3f5f6" : "#ebe4d7", roughness: 0.6 }),
-      liseré: piece.isFuture
-        ? new THREE.MeshStandardMaterial({ color: "#000000", emissive: "#4fd3ff", emissiveIntensity: 1.8 })
-        : new THREE.MeshStandardMaterial({ color: "#b88a3e", metalness: 1, roughness: 0.3 }),
+      pierre: new THREE.MeshStandardMaterial({ color: "#f1f2f2", roughness: 0.35 }),
+      liseré: new THREE.MeshStandardMaterial({ color: "#000000", emissive: piece.isFuture ? "#4fd3ff" : "#ffad52", emissiveIntensity: 1.8 }),
     }),
     [piece.isFuture],
   );
@@ -461,8 +522,36 @@ const Heros = memo(function Heros({ piece, i, onOuvrir, cam }: { piece: Piece; i
 
 /* ─────────── architecture ─────────── */
 
+/** Écrasement vertical de la voûte (rayon 6 m : 5,7 m sous la clé). */
+const VOUTE_Y = 0.95;
+
+/**
+ * Les arcs de lumière : un tous les 4 m, d'un bout à l'autre de la galerie, ambre au-dessus du réel et cyan
+ * au-dessus des projections. Un seul maillage instancié.
+ */
+function Arcs({ longueur, debut, seuil }: { longueur: number; debut: number; seuil: number }) {
+  const n = Math.floor(longueur / 4);
+  const geo = useMemo(() => new THREE.TorusGeometry(DEMI_LARGEUR - 0.06, 0.045, 8, 64, Math.PI), []);
+  const mat = useMemo(() => new THREE.MeshBasicMaterial({ color: "#ffffff", toneMapped: false }), []);
+  const ref = useRef<THREE.InstancedMesh>(null);
+  useLayoutEffect(() => {
+    const ambre = new THREE.Color(1.0, 0.68, 0.32).multiplyScalar(1.6);
+    const cyan = new THREE.Color(0.35, 0.85, 1.0).multiplyScalar(1.6);
+    remplir(
+      ref.current,
+      Array.from({ length: n }, (_, k) => new THREE.Matrix4().compose(new THREE.Vector3(0, 0, debut - 2 - k * 4), new THREE.Quaternion(), new THREE.Vector3(1, VOUTE_Y, 1))),
+      Array.from({ length: n }, (_, k) => (debut - 2 - k * 4 < seuil ? cyan : ambre)),
+    );
+  }, [n, debut, seuil]);
+  return <instancedMesh ref={ref} args={[geo, mat, n]} />;
+}
+
 function Architecture({ longueur, debut, seuil, langue }: { longueur: number; debut: number; seuil: number; langue: Langue }) {
-  const mats = useMemo(() => ({ sol: matSol(seuil), mur: matMur(seuil), plafond: matPlafond(seuil) }), [seuil]);
+  const mats = useMemo(() => {
+    const voute = matMur(seuil);
+    voute.side = THREE.BackSide;
+    return { sol: matSol(seuil), mur: matMur(seuil), voute };
+  }, [seuil]);
   const zc = debut - longueur / 2;
   // le seuil « Aujourd'hui » : un portique de pierre, l'inscription sur le linteau
   const inscription = useMemo(() => {
@@ -470,9 +559,9 @@ function Architecture({ longueur, debut, seuil, langue }: { longueur: number; de
     c.width = 2048;
     c.height = 256;
     const x = c.getContext("2d")!;
-    x.fillStyle = "#e9e2d5";
+    x.fillStyle = "#eceeef";
     x.fillRect(0, 0, c.width, c.height);
-    x.fillStyle = "#3a2f24";
+    x.fillStyle = "#1b2a33";
     x.textAlign = "center";
     x.textBaseline = "middle";
     x.font = '400 120px "Instrument Serif", Georgia, serif';
@@ -482,21 +571,18 @@ function Architecture({ longueur, debut, seuil, langue }: { longueur: number; de
     t.anisotropy = 8;
     return t;
   }, [langue]);
-  const pierre = useMemo(() => new THREE.MeshStandardMaterial({ color: "#e4dccd", roughness: 0.7 }), []);
+  const pierre = useMemo(() => new THREE.MeshStandardMaterial({ color: "#eceeef", roughness: 0.35 }), []);
   const linteau = useMemo(() => new THREE.MeshStandardMaterial({ map: inscription, roughness: 0.75 }), [inscription]);
   return (
     <group>
       <mesh material={mats.sol} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, zc]} receiveShadow>
         <planeGeometry args={[DEMI_LARGEUR * 2, longueur]} />
       </mesh>
-      <mesh material={mats.plafond} rotation={[Math.PI / 2, 0, 0]} position={[0, HAUTEUR, zc]}>
-        <planeGeometry args={[DEMI_LARGEUR * 2, longueur]} />
+      {/* la voûte : un demi-cylindre de céramique, d'un seul tenant */}
+      <mesh material={mats.voute} position={[0, 0, zc]} rotation={[Math.PI / 2, 0, 0]} scale={[1, 1, VOUTE_Y]} receiveShadow>
+        <cylinderGeometry args={[DEMI_LARGEUR, DEMI_LARGEUR, longueur, 96, 1, true, Math.PI / 2, Math.PI]} />
       </mesh>
-      {[-1, 1].map((cote) => (
-        <mesh key={cote} material={mats.mur} rotation={[0, (-cote * Math.PI) / 2, 0]} position={[cote * DEMI_LARGEUR, HAUTEUR / 2, zc]} receiveShadow>
-          <planeGeometry args={[longueur, HAUTEUR]} />
-        </mesh>
-      ))}
+      <Arcs longueur={longueur} debut={debut} seuil={seuil} />
       {[debut, debut - longueur].map((z, k) => (
         <mesh key={k} material={mats.mur} rotation={[0, k === 0 ? Math.PI : 0, 0]} position={[0, HAUTEUR / 2, z]}>
           <planeGeometry args={[DEMI_LARGEUR * 2, HAUTEUR]} />
@@ -531,12 +617,15 @@ export default memo(function Galerie({
   pilotage,
   onIndex,
   onOuvrir,
+  onVoile,
 }: {
   pieces: Piece[];
   langue: Langue;
   pilotage: { current: Pilotage };
   onIndex: (i: number) => void;
   onOuvrir: (i: number) => void;
+  /** Opacité du voile de transition (0 à 1), pour les longs sauts. */
+  onVoile: (o: number) => void;
 }) {
   const { camera, gl, scene, size } = useThree();
   const n = pieces.length;
@@ -551,8 +640,8 @@ export default memo(function Galerie({
     const env = pm.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environment = env;
     scene.environmentIntensity = 0.3;
-    scene.fog = new THREE.Fog("#2b2f2b", 24, 88);
-    scene.background = new THREE.Color("#2b2f2b");
+    scene.fog = new THREE.Fog("#d9d3c9", 24, 88);
+    scene.background = new THREE.Color("#d9d3c9");
     pm.dispose();
     return () => {
       env.dispose();
@@ -570,8 +659,8 @@ export default memo(function Galerie({
   const cle = useRef<THREE.DirectionalLight>(null);
   const projecteur = useRef<THREE.SpotLight>(null);
   const cibles = useMemo(() => ({ cle: new THREE.Object3D(), projecteur: new THREE.Object3D() }), []);
-  const etat = useRef({ s: pilotage.current.cible, indice: -1, regard: { x: 0, y: 0 }, spot: new THREE.Vector3(0, 0, 0), t: 0 });
-  const couleurs = useMemo(() => ({ passe: new THREE.Color("#2b2f2b"), futur: new THREE.Color("#dfe7ea"), tmp: new THREE.Color() }), []);
+  const etat = useRef({ s: pilotage.current.cible, v: 0, saut: 0, tSaut: 0, foulee: 0, indice: -1, regard: { x: 0, y: 0 }, spot: new THREE.Vector3(0, 0, 0), t: 0 });
+  const couleurs = useMemo(() => ({ passe: new THREE.Color("#d9d3c9"), futur: new THREE.Color("#dfe7ea"), tmp: new THREE.Color() }), []);
   const tmp = useMemo(() => ({ vise: new THREE.Vector3(), spot: new THREE.Vector3() }), []);
   const hauteur = (i: number) => (pieces[Math.max(0, Math.min(n - 1, i))]?.isHero ? 1.3 : 1.42);
 
@@ -580,7 +669,46 @@ export default memo(function Galerie({
     const e = etat.current;
     const P = pilotage.current;
     e.t += dt;
-    e.s = P.reduit ? P.cible : e.s + (P.cible - e.s) * (1 - Math.exp(-dt / 0.22));
+    // Le visiteur marche : vitesse plafonnée (pas pressé), accélération et freinage limités. Un long saut
+    // (frise, défilement rapide sur plus de 2,5 pièces) n'est pas une glissade vertigineuse : un fondu,
+    // puis les derniers mètres à pied.
+    if (P.reduit) {
+      e.s = P.cible;
+      e.v = 0;
+    } else {
+      const reste = P.cible - e.s;
+      if (e.saut === 0 && Math.abs(reste) > SAUT) {
+        e.saut = 1;
+        e.tSaut = 0;
+      }
+      if (e.saut === 1) {
+        e.tSaut += dt;
+        onVoile(Math.min(1, e.tSaut / FONDU));
+        if (e.tSaut >= FONDU) {
+          e.s = P.cible - Math.sign(reste) * 0.7;
+          e.v = Math.sign(reste) * 0.3;
+          e.saut = 2;
+          e.tSaut = 0;
+        }
+      } else {
+        if (e.saut === 2) {
+          e.tSaut += dt;
+          onVoile(Math.max(0, 1 - e.tSaut / FONDU));
+          if (e.tSaut >= FONDU) e.saut = 0;
+        }
+        const d = P.cible - e.s;
+        const voulue = Math.sign(d) * Math.min(VMAX, Math.sqrt(2 * ACCEL * Math.abs(d)));
+        const dv = voulue - e.v;
+        e.v += Math.sign(dv) * Math.min(Math.abs(dv), ACCEL * dt);
+        const avant = e.s;
+        e.s += e.v * dt;
+        if (Math.sign(P.cible - e.s) !== Math.sign(P.cible - avant)) {
+          e.s = P.cible;
+          e.v = 0;
+        }
+        e.foulee += Math.abs(e.s - avant) * PAS;
+      }
+    }
     const s = Math.max(0, Math.min(n - 1, e.s));
     const i0 = Math.floor(s);
     const f = s - i0;
@@ -593,7 +721,8 @@ export default memo(function Galerie({
 
     // le visiteur : arrêté face à la pièce, il la contourne par un côté puis par l'autre
     const x = ECART * Math.sin(Math.PI * s);
-    const pas = P.reduit ? 0 : 0.012 * Math.sin(e.t * 1.7) * Math.min(1, Math.abs(P.cible - e.s) * 4);
+    // balancement du pas : une foulée de 0,75 m, amplitude selon la vitesse
+    const pas = P.reduit ? 0 : 0.016 * Math.abs(Math.sin((e.foulee / 0.75) * Math.PI)) * Math.min(1, Math.abs(e.v) / 0.25);
     const recul = (k: number) => (pieces[Math.max(0, Math.min(n - 1, k))]?.isHero ? RECUL_HEROS : RECUL);
     camera.position.set(x, OEIL + pas, zDe(s) + recul(i0) + (recul(i0 + 1) - recul(i0)) * lisse(0, 1, f));
     posCam.current.copy(camera.position);
@@ -638,7 +767,7 @@ export default memo(function Galerie({
 
   return (
     <>
-      <hemisphereLight args={["#fff4e4", "#6b5440", 0.4]} />
+      <hemisphereLight args={["#f6f8fa", "#8a8580", 0.45]} />
       <primitive object={cibles.cle} />
       <primitive object={cibles.projecteur} />
       <directionalLight

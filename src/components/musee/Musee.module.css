@@ -4,11 +4,29 @@
   position: fixed;
   inset: 0;
   z-index: 0;
-  background: var(--fond);
+  background: #dfe7ea;
   touch-action: pan-y;
+}
+/* en arrivant du hall, on sort du passage : la galerie apparaît depuis le même voile sombre */
+.scene canvas {
+  animation: apparition 0.9s var(--sortie) both;
+}
+@keyframes apparition {
+  from {
+    opacity: 0;
+  }
 }
 .scene canvas {
   touch-action: pan-y !important;
+}
+/* voile des longs sauts : le même ton sombre que le hall */
+.voile {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: #dfe7ea;
+  opacity: 0;
+  pointer-events: none;
 }
 .sansWebgl {
   max-width: 36rem;
@@ -398,7 +416,8 @@ li[data-courant] .repere {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fiche[open] {
+  .fiche[open],
+  .scene canvas {
     animation: none;
   }
 }

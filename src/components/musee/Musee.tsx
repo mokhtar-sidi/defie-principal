@@ -38,6 +38,10 @@ export function Musee({ aile, langue, pieces }: { aile: Aile; langue: Langue; pi
   const pilotage = useRef<Pilotage>({ cible: 0, reduit: false, regard: { x: 0, y: 0 } });
   const piste = useRef<HTMLDivElement>(null);
   const fiche = useRef<HTMLDialogElement>(null);
+  const voile = useRef<HTMLDivElement>(null);
+  const surVoile = useCallback((o: number) => {
+    if (voile.current) voile.current.style.opacity = String(o);
+  }, []);
   const [indice, setIndice] = useState(0);
   const [ouverte, setOuverte] = useState<number | null>(null);
   const [webgl, setWebgl] = useState(true);
@@ -132,12 +136,13 @@ export function Musee({ aile, langue, pieces }: { aile: Aile; langue: Langue; pi
               gl.shadowMap.type = THREE.PCFSoftShadowMap;
             }}
           >
-            <Galerie pieces={pieces} langue={langue} pilotage={pilotage} onIndex={surIndice} onOuvrir={ouvrir} />
+            <Galerie pieces={pieces} langue={langue} pilotage={pilotage} onIndex={surIndice} onOuvrir={ouvrir} onVoile={surVoile} />
           </Canvas>
         ) : (
           <p className={styles.sansWebgl}>{d.sansWebgl}</p>
         )}
       </div>
+      <div ref={voile} className={styles.voile} aria-hidden="true" />
 
       <nav className={styles.ailes} aria-label={DICTIONNAIRES[langue].ui.ailes}>
         {AILES.map((a) => (

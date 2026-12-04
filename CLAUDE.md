@@ -1,8 +1,25 @@
 # Mémoires de 2046 — le musée (Équipe 404, Nuit de l'Info 2026)
 
 Site bilingue (français par défaut sur `/` et `/sante`, anglais sur `/en` et `/en/sante`), Next.js 16 (App Router).
-**Un musée en 3D de 2006 à 2046** : six ailes (`sante`, `technologie`, `espace`, `ia`, `energie`, `defense`), au moins une
-pièce par année dans chaque aile, 246 pièces au total.
+**Un musée du futur en 3D, de 2006 à 2046** : le bâtiment est celui de 2046 (céramique, résine, lumière).
+Six ailes (`sante`, `technologie`, `espace`, `ia`, `energie`, `defense`), au moins une pièce par année dans chaque aile,
+246 pièces au total.
+
+- **Entrée** (`components/musee/Rotonde.tsx`, `Hall.tsx`) : une rotonde octogonale avec un oculus et six portails de lumière.
+  Scénario :
+  1. le visiteur entre en marchant ;
+  2. il regarde autour de lui (glisser) ;
+  3. il choisit une aile, se tourne vers elle, s'engage dans le passage, puis la page de l'aile prend le relais.
+  Les six ailes sont aussi de vrais liens (sans JavaScript, au clavier).
+- **Rythme** (décision de l'utilisateur, « la vitesse du mouvement est importante ») : on marche, on ne glisse pas.
+  - Hall : 1,9 m/s, puis 2,6 m/s vers l'aile, accélération limitée à 1,6 m/s², rotation de 90°/s au plus,
+    balancement du pas lié à la distance parcourue.
+  - Aile : 3,6 m/s au plus (`VMAX`, `ACCEL`). Au-delà de 2,5 pièces d'écart : un fondu, puis les derniers mètres à pied.
+- **Objets réels** (`blender/`) : un objet modélisé dans Blender par emblème (58), exporté en GLB compressé (Draco)
+  dans `public/musee/objets/`. Ils sont exposés dans les vitrines des pièces non majeures.
+  - Régénérer : `blender -b -P blender/generer.py -- --ids flacon,seringue --apercu build/objets`.
+  - Contrat et budget (30 000 triangles, 200 Ko) : en tête de `blender/kit.py`.
+  - Le verre réfracté est remplacé à l'exécution par un verre transparent, pour éviter une passe de rendu de plus.
 
 - **Données** : `src/data/exhibits.json` est la seule source. Contrôle obligatoire après toute modification :
   `node scripts/verifier-exhibits.mjs --liens`.
@@ -13,8 +30,9 @@ pièce par année dans chaque aile, 246 pièces au total.
   - Les textes sont bilingues (`{ fr, en }`), en typographie française (espaces insécables).
 - **Galerie** (`src/components/musee/Galerie.tsx`) :
   - un couloir, une travée tous les 8 m ;
-  - le shader change le réel (parquet de chêne, murs vert profond, laiton) en futur (céramique, filets cyan) au seuil « Aujourd'hui » ;
-  - les cristaux, socles, gravures, cartels et bannières des années sont instanciés : une passe de dessin par famille ;
+  - une voûte de céramique et des arcs de lumière tous les 4 m : ambre au-dessus du réel, cyan au-dessus des projections ;
+    la lumière seule dit l'époque, le bâtiment est le même ;
+  - les socles, vitrines, cartels, bannières et arcs sont instanciés : une passe de dessin par famille ;
   - les pièces majeures sont des modèles écrits en code (`components/theatre/modeles/*`, registre `theatre/registre.tsx`),
     recadrés d'après leur boîte englobante.
 - **Performance**, règles prouvées par la mesure (`node scripts/perf.mjs --url … --vsync`, 3 passages) :
