@@ -1,0 +1,404 @@
+/* Une aile du musée : la galerie occupe tout l'écran ; l'interface tient sur trois bords, en filets. */
+
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: var(--fond);
+  touch-action: pan-y;
+}
+.scene canvas {
+  touch-action: pan-y !important;
+}
+.sansWebgl {
+  max-width: 36rem;
+  margin: 30vh auto 0;
+  padding: var(--gutter);
+  color: var(--encre-2);
+}
+
+/* ─── ailes : onglets sous l'en-tête ─── */
+.ailes {
+  position: fixed;
+  inset-block-start: var(--header-h);
+  inset-inline: 0;
+  z-index: 20;
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-inline: var(--gutter);
+  border-bottom: 1px solid var(--ligne);
+  background: color-mix(in oklab, var(--fond) 82%, transparent);
+}
+.aile {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.9rem;
+  font: 500 var(--t-label) / 1 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--encre-3);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+.aile:hover {
+  color: var(--encre);
+}
+.aile[aria-current="page"] {
+  color: var(--encre);
+  border-bottom-color: var(--accent);
+}
+
+/* ─── légende ─── */
+.legende {
+  box-sizing: border-box;
+  position: fixed;
+  z-index: 20;
+  inset-inline-start: var(--gutter);
+  inset-block-end: calc(76px + var(--gutter));
+  width: min(26rem, calc(100vw - 2 * var(--gutter)));
+  padding: 1.1rem 1.25rem 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon-md);
+}
+.surtitre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  font: 500 var(--t-label) / 1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--encre-3);
+}
+.annee {
+  font-variant-numeric: tabular-nums;
+  color: var(--encre);
+}
+.statut {
+  padding: 0.15rem 0.45rem;
+  border: 1px solid currentColor;
+  border-radius: var(--rayon-sm);
+  color: var(--passe);
+}
+.statut[data-statut="planned"],
+.statut[data-statut="speculative"] {
+  color: var(--futur);
+}
+.statut[data-statut="speculative"] {
+  border-style: dashed;
+}
+.titre {
+  margin-block-start: 0.4rem;
+  font: 400 var(--t-h3) / 1.1 var(--font-display);
+  text-wrap: balance;
+}
+.auteur {
+  margin-block-start: 0.35rem;
+  font-size: 0.875rem;
+  color: var(--encre-2);
+}
+.bouton {
+  margin-block-start: 0.9rem;
+  min-height: 44px;
+  padding-inline: 1rem;
+  background: var(--encre);
+  color: var(--fond);
+  border: 0;
+  border-radius: var(--rayon-sm);
+  font: 500 var(--t-label) / 1 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.bouton:hover {
+  background: var(--accent);
+}
+.aide {
+  position: fixed;
+  z-index: 20;
+  inset-inline-end: var(--gutter);
+  inset-block-end: calc(76px + var(--gutter));
+  font: 500 var(--t-label) / 1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--encre-3);
+  pointer-events: none;
+}
+
+/* ─── frise des années ─── */
+.frise {
+  box-sizing: border-box;
+  position: fixed;
+  z-index: 20;
+  inset-inline: 0;
+  inset-block-end: 0;
+  height: 76px;
+  padding-inline: var(--gutter);
+  background: color-mix(in oklab, var(--fond) 88%, transparent);
+  border-top: 1px solid var(--ligne);
+}
+.frise ol {
+  display: flex;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.frise li {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.frise li[data-seuil] {
+  border-inline-start: 1px dashed var(--encre-3);
+}
+.curseur {
+  position: absolute;
+  inset: 0;
+  width: calc(100% - 2 * var(--gutter));
+  height: 100%;
+  margin: 0 var(--gutter);
+  opacity: 0;
+  cursor: pointer;
+}
+.frise:has(.curseur:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: -4px;
+}
+.trait {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 14px;
+  width: 1px;
+  height: 14px;
+  background: var(--encre-3);
+  transition: height 0.2s var(--sortie), background-color 0.2s;
+}
+li[data-heros] .trait {
+  height: 24px;
+  width: 3px;
+  margin-inline-start: -1px;
+}
+li[data-futur] .trait {
+  background: var(--futur);
+}
+li[data-courant] .trait {
+  height: 30px;
+  width: 3px;
+  margin-inline-start: -1px;
+  background: var(--accent);
+}
+.repere {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-end: 12px;
+  transform: translateX(-50%);
+  font: 500 0.66rem / 1 var(--font-mono);
+  letter-spacing: 0.06em;
+  color: var(--encre-3);
+  font-variant-numeric: tabular-nums;
+}
+li[data-courant] .repere {
+  color: var(--encre);
+}
+.aujourdhui {
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-start: 4px;
+  font: 500 0.6rem / 1 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--encre-3);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ─── piste de défilement (invisible) ─── */
+.piste {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+.travee {
+  height: 100svh;
+}
+/* accès clavier à chaque pièce : hors de l'écran, comme un lien d'évitement ; visible dès qu'il reçoit le focus */
+.acces {
+  position: fixed;
+  z-index: 40;
+  inset-inline-start: 50%;
+  inset-block-start: -120px;
+  translate: -50% 0;
+  min-height: 44px;
+  padding-inline: 1rem;
+  background: var(--encre);
+  color: var(--fond);
+  border: 0;
+  border-radius: var(--rayon-sm);
+  font: 500 var(--t-label) / 1 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+.acces:focus-visible {
+  inset-block-start: calc(var(--header-h) + 60px);
+}
+
+/* ─── fiche ─── */
+.fiche {
+  margin: 0 0 0 auto;
+  width: min(32rem, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: 0;
+  border: 0;
+  border-inline-start: 1px solid var(--ligne);
+  background: var(--surface);
+  color: var(--encre);
+}
+.fiche:focus-visible {
+  outline: none;
+}
+.fiche::backdrop {
+  background: color-mix(in oklab, var(--encre) 28%, transparent);
+}
+.fiche[open] {
+  animation: entree 0.35s var(--sortie);
+}
+@keyframes entree {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+.ficheCorps {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 1rem clamp(1.25rem, 4vw, 2rem) 1.5rem;
+}
+.ficheTete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block-end: 0.8rem;
+  border-bottom: 1px solid var(--ligne);
+}
+.fermer {
+  min-width: 44px;
+  min-height: 44px;
+  background: none;
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon-sm);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--encre);
+}
+.ficheEmbleme {
+  width: 72px;
+  height: 72px;
+  margin-block-start: 1.5rem;
+  color: var(--accent);
+}
+.ficheTitre {
+  margin-block-start: 1.25rem;
+  font-size: var(--t-h2);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.chapo {
+  margin-block-start: 1.1rem;
+  font-size: 1.1rem;
+  line-height: 1.55;
+}
+.donnees {
+  margin: 1.5rem 0 0;
+  border-top: 1px solid var(--ligne);
+}
+.donnees > div {
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--ligne-faible);
+}
+.donnees dt {
+  font: 500 var(--t-label) / 1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--encre-3);
+}
+.donnees dd {
+  margin: 0.35rem 0 0;
+  color: var(--encre-2);
+}
+.donnees a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+.chiffre {
+  font: 400 1.5rem / 1.25 var(--font-display);
+  color: var(--encre) !important;
+}
+.ficheNav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-start: auto;
+  padding-block-start: 1.5rem;
+}
+.ficheNav button {
+  min-height: 44px;
+  padding-inline: 0.8rem;
+  background: none;
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon-sm);
+  font: 500 var(--t-label) / 1 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--encre);
+  cursor: pointer;
+}
+.ficheNav button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (max-width: 720px) {
+  .legende {
+    inset-block-end: calc(64px + 0.75rem);
+    padding: 0.85rem 1rem 0.95rem;
+  }
+  .titre {
+    font-size: 1.45rem;
+  }
+  .aide {
+    display: none;
+  }
+  .frise {
+    height: 64px;
+  }
+  .repere {
+    display: none;
+  }
+  .frise li[data-seuil] .repere,
+  .frise li[data-courant] .repere {
+    display: block;
+  }
+  .aujourdhui {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fiche[open] {
+    animation: none;
+  }
+}

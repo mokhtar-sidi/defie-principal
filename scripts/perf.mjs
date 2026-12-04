@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * Sonde de performance de la frise : octets transférés (JS, total), puis défilement de toute la page
+ * Sonde de performance d'une page (une aile du musée) : octets transférés (JS, total), puis défilement de toute la page
  * pendant --seconds secondes en mesurant la durée de chaque image et les tâches longues (> 50 ms).
  *
- *   node scripts/perf-frise.mjs --url http://localhost:3000/ [--runs 3] [--seconds 10] [--mobile] [--attente 1000]
+ *   node scripts/perf.mjs --url http://localhost:3046/sante [--runs 3] [--seconds 10] [--mobile] [--attente 1000]
  * --attente : délai (ms) entre le chargement et le début de la mesure.
  * --vsync   : mesure à la cadence réelle de l'écran (sinon : débit maximal, synchronisation coupée).
  * --detail  : liste chaque tâche longue (instant, durée, position du défilement en hauteurs d'écran).
@@ -18,7 +18,7 @@ const argv = process.argv.slice(2);
 for (let i = 0; i < argv.length; i++) {
   if (!argv[i].startsWith("--")) continue;
   const k = argv[i].slice(2);
-  opt[k] = k === "mobile" || k === "vsync" ? true : argv[++i];
+  opt[k] = k === "mobile" || k === "vsync" || k === "detail" ? true : argv[++i];
 }
 if (!opt.url) {
   console.error("--url est obligatoire");

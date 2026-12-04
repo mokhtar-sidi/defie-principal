@@ -7,13 +7,19 @@ const config: NextConfig = {
     // La racine du site est app/[lang]/layout.tsx : la page 404 des adresses inconnues est app/global-not-found.tsx.
     globalNotFound: true,
   },
-  // Français par défaut, sans préfixe : « / » affiche la version française…
+  // Français par défaut, sans préfixe : « / » et « /sante » affichent la version française…
   async rewrites() {
-    return [{ source: "/", destination: "/fr" }];
+    return [
+      { source: "/", destination: "/fr" },
+      { source: "/:aile(sante|technologie|espace|ia|energie|defense)", destination: "/fr/:aile" },
+    ];
   },
   // …et « /fr » renvoie vers « / », pour qu'une page n'ait qu'une adresse.
   async redirects() {
-    return [{ source: "/fr", destination: "/", permanent: true }];
+    return [
+      { source: "/fr", destination: "/", permanent: true },
+      { source: "/fr/:chemin*", destination: "/:chemin*", permanent: true },
+    ];
   },
 };
 

@@ -3,9 +3,10 @@
  * Petit magasin externe (useSyncExternalStore) : la frise écrit, le théâtre lit, sans re-rendre la page.
  */
 import { useSyncExternalStore } from "react";
-import type { Ciel } from "@/data/frise-base";
+/** Ambiance de présentation (atelier de développement). */
+export type Ciel = "passe" | "futur" | "alerte" | "guerre" | "temps" | "paix";
 
-export type { Ciel };
+
 
 export interface EnScene {
   /** Identifiant du modèle (registre du théâtre). */

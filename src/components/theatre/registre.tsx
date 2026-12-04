@@ -11,9 +11,10 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { getExhibit } from "@/components/exhibits/registry";
 import { MODELES_FUTUR } from "./modeles/futur";
 import { MODELES_PASSE } from "./modeles/passe";
+import { MODELES_MUSEE } from "./modeles/musee";
 import { MODELES_COMMUNS } from "./modeles/communs";
 
-const MODELES: Record<string, ComponentType> = { ...MODELES_COMMUNS, ...MODELES_PASSE, ...MODELES_FUTUR };
+const MODELES: Record<string, ComponentType> = { ...MODELES_COMMUNS, ...MODELES_PASSE, ...MODELES_FUTUR, ...MODELES_MUSEE };
 
 /** Aperçu de développement : « glb.nom » charge public/_apercu/nom.glb tel quel. */
 const apercus = new Map<string, ComponentType>();

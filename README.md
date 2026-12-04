@@ -1,53 +1,71 @@
 # Mémoires de 2046
 
-Prototype de l'**Équipe 404** pour la Nuit de l'Info 2026.
-
-> Nous revenons de 2046. Nos souvenirs s'effacent. Voici ce qu'il en reste : une invention par année, à regarder avant de lire.
+Prototype de l'**Équipe 404** pour la Nuit de l'Info 2026 : un musée en 3D de 2006 à 2046.
 
 ## L'expérience
 
-Une seule page, une frise de 2006 à 2046. Chaque année est un chapitre court : une **animation** de quelques secondes montre le principe de l'invention, puis un titre et deux phrases l'expliquent.
+Six ailes : santé et vivant, technologie, espace, intelligence artificielle, énergie et climat, défense et sécurité.
+Chaque aile est une longue galerie avec au moins une pièce par année, de 2006 à 2046 (41 par aile, 246 au total).
+On marche en faisant défiler la page, on regarde autour de soi en glissant à la souris, on clique sur une pièce
+pour lire sa fiche. Une frise en bas de l'écran mène directement à n'importe quelle année.
 
 | Période | Contenu |
 | --- | --- |
-| 2006 → 2024 | 16 années réelles : cloud, smartphone, Android, Bitcoin, voiture électrique, apprentissage profond, Rosetta, fusées réutilisables, AlphaGo, Transformers, trou noir, vaccins ARN, James Webb, ChatGPT, Chandrayaan-3, implant cérébral. Chaque année cite ses références. |
-| 2026 | Aujourd'hui : la charnière entre le vrai et l'imaginé. |
-| 2028 → 2046 | Un récit imaginé, avec compte à rebours (« Dans 13 ans ») : l'oreillette qui traduit tout, le cancer soigné en pharmacie, les robots domestiques, la fusion, ÉGIDE, Mars, **la montre de téléportation** (interactive), **le Soulèvement des machines**, **la France dernier bastion** (interactive), **Dallas 1963** et la machine à remonter le temps, le paradoxe, la paix des machines, et le message de l'Équipe 404 renvoyée en 2026. Chaque chapitre nomme le film qui l'inspire. |
+| 2006 → 2026 | Des faits réels. Chaque pièce cite sa source et donne un ou deux chiffres vérifiés. |
+| 2027 → 2046 | Des projections ancrées dans le réel. Chaque pièce prolonge un projet qui existe (feuille de route, mission prévue, essai clinique), nommé et sourcé. Elle est marquée « prévue » si le calendrier est officiel, « spéculative » sinon. |
 
-Les animations se lancent quand elles entrent à l'écran, se rejouent d'un clic, et s'affichent directement dans leur état final si la réduction des animations est activée.
+Le passage du temps se voit dans la salle elle-même :
+
+- **Jusqu'en 2026**, une galerie classique : parquet de chêne, murs vert profond, laiton, lumière chaude.
+- **Le seuil « Aujourd'hui »** marque le passage.
+- **Au-delà**, la céramique blanche, des filets lumineux et une lumière froide.
+
+Chaque aile présente 6 à 8 pièces majeures, modélisées en détail sur de grands socles. Les autres années sont des cristaux de mémoire gravés d'un emblème.
 
 ## Démarrer
 
 ```bash
 npm install
-npm run dev          # http://localhost:3000
+npm run dev          # http://localhost:3000 (français), /en (anglais), /sante, /en/espace…
 npm run typecheck
 ```
 
-Pile : Next.js 16 (App Router) · React 19 · TypeScript · CSS Modules. Aucune bibliothèque 3D ni d'animation : SVG et animations CSS. Polices auto-hébergées, aucune ressource réseau à l'exécution.
+Pile :
+
+- Next.js 16 (App Router), React 19, TypeScript, CSS Modules ;
+- React Three Fiber et three.js.
+
+Aucune ressource réseau n'est chargée à l'exécution : polices auto-hébergées, objets 3D écrits en code, éclairage de studio généré localement.
 
 ## Organisation
 
 ```text
-src/data/frise.ts                 le récit : un chapitre par année (références lues dans collection.ts)
-src/components/frise/Frise.tsx    la page : ouverture, chapitres, charnière, rail des années
-src/components/frise/Ecran.tsx    le cadre d'une animation (lecture, barre de progression, « Rejouer »)
-src/components/frise/anim.module.css   le moteur de motion design (effets réutilisables)
-src/components/frise/scenes/      les 29 scènes (passe.tsx, futur.tsx) et leur registre
+src/data/exhibits.json            les 246 pièces (une seule source), contrôlées par scripts/verifier-exhibits.mjs
+src/data/musee.ts                 types, ailes, emblèmes, modèles des pièces majeures
+src/app/[lang]/page.tsx           l'entrée du musée (six portes)
+src/app/[lang]/[aile]/page.tsx    une aile
+src/components/musee/Musee.tsx    l'interface d'une aile : légende, frise des années, fiche
+src/components/musee/Galerie.tsx  la galerie 3D (architecture, lumière, cristaux, pièces majeures, visiteur)
+src/components/musee/atlas.ts     gravures, cartels et millésimes dessinés une fois dans des atlas
+src/components/musee/emblemes.ts  les 58 emblèmes au trait (SVG et gravure)
+src/components/theatre/           le kit de modélisation et les modèles 3D des pièces majeures
 ```
+
+## Ajouter ou corriger une pièce
+
+Modifier `src/data/exhibits.json`, puis `node scripts/verifier-exhibits.mjs --liens`. Le script refuse :
+
+- une année sans pièce ;
+- un statut incohérent avec l'année ;
+- une pièce future sans projet réel (`basedOn`) ;
+- un texte manquant dans une langue ;
+- un emblème ou un modèle inconnu ;
+- une adresse qui ne répond pas.
 
 ## Outils
 
-| Commande | Rôle |
-| --- | --- |
-| `node scripts/planche.mjs --url http://localhost:3000/` | image finale de chaque animation, pour la relecture |
-| `node scripts/perf-frise.mjs --url http://localhost:3000/ [--mobile]` | poids transféré et durée des images pendant le défilement (3 passages) |
-| `node scripts/qa-all.mjs --routes /` | audit : console, cibles tactiles, contraste, mouvements |
-| `node scripts/shot.mjs --url … --out …` | capture d'écran et diagnostic |
-| `node scripts/openapi-build.mjs` | documentation Swagger du défi « curl-moi ça » |
-
-## Honnêteté du contenu
-
-Les années 2006 à 2024 renvoient à leurs sources. Tout ce qui suit 2026 est un récit imaginé et le dit (« Scénario imaginé ») ; les machines, personnages et lieux du futur sont originaux, les films cités sont des inspirations.
-
-`docs/BRIEF.md` et `docs/CONTRACT.md` décrivent la version précédente (musée en 3D) et sont gardés pour l'historique.
+```bash
+node scripts/galerie.mjs --url http://localhost:3000 --aile sante --indices 0,6,20 [--mobile]   # photos de la galerie
+node scripts/perf.mjs --url http://localhost:3000/sante --runs 3 --vsync                          # images par seconde
+node scripts/atelier.mjs --url http://localhost:3000 --ids adn,eolienne-flottante                  # photo d'un modèle 3D
+```
