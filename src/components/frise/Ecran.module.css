@@ -1,0 +1,113 @@
+/* Couleurs de l'écran selon l'époque : archives ambrées, futur holographique, alerte rouge. */
+.ecran {
+  --c1: #b0621d;
+  --c2: #2a2119;
+  --c3: #cdb998;
+  --fond: #fbf7ef;
+  --trame: rgba(176, 98, 29, 0.09);
+  position: relative;
+  border-radius: var(--rayon-lg);
+  overflow: hidden;
+  background: var(--fond);
+  border: 1px solid var(--ligne);
+}
+.ecran[data-ton="futur"],
+.ecran[data-ton="paix"] {
+  --c1: #0b8bb0;
+  --c2: #0f2630;
+  --c3: #a9cfd9;
+  --fond: #f5fbfd;
+  --trame: rgba(11, 139, 176, 0.08);
+}
+.ecran[data-ton="alerte"] {
+  --c1: #c62a1c;
+  --c2: #2b1513;
+  --c3: #e2b4ad;
+  --fond: #fdf6f5;
+  --trame: rgba(198, 42, 28, 0.08);
+}
+.ecran[data-ton="temps"] {
+  --c1: #6447c9;
+  --c2: #1c1730;
+  --c3: #c9bfe8;
+  --fond: #f8f6fd;
+  --trame: rgba(100, 71, 201, 0.08);
+}
+.ecran[data-ton="guerre"] {
+  --c1: #ff4b3a;
+  --c2: #ffe1dc;
+  --c3: #7d2219;
+  --fond: #140c0b;
+  --trame: rgba(255, 75, 58, 0.08);
+}
+
+.toile {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  /* trame de fond : quadrillage discret, comme un écran de contrôle */
+  background-image:
+    linear-gradient(var(--trame) 1px, transparent 1px),
+    linear-gradient(90deg, var(--trame) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
+}
+.toile > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.barre {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  height: 3px;
+  background: var(--c1);
+  transform-origin: 0 50%;
+  animation: barre var(--duree) linear both;
+  opacity: 0.85;
+}
+@keyframes barre {
+  from {
+    transform: scaleX(0);
+  }
+}
+.ecran[data-etat="attente"] .barre {
+  animation-play-state: paused;
+}
+
+.commande {
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-end: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font: 600 0.8rem/1 var(--font-sans);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  opacity: 0.45;
+  transition: opacity 0.25s;
+  backdrop-filter: blur(6px);
+}
+.ecran:hover .commande,
+.commande:focus-visible,
+.commande[aria-pressed="true"] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barre {
+    animation: none;
+  }
+  .commande {
+    display: none;
+  }
+}

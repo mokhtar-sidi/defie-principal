@@ -14,3 +14,9 @@ docs/shots
 .env*
 .DS_Store
 npm-debug.log*
+
+# sorties locales (captures, cuissons, journaux)
+build
+
+# aperçus locaux de ressources externes (non versionnés)
+public/_apercu

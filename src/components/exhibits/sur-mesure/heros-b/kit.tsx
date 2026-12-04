@@ -284,8 +284,9 @@ export function matte(params: THREE.MeshStandardMaterialParameters): THREE.MeshS
   });
 }
 
+/** Trait d'encre de l'ancien style « maquette dessinée ». Rendu réaliste de la frise : trait invisible. */
 export function inkMaterial(opacity = 0.42): THREE.LineBasicMaterial {
-  return new THREE.LineBasicMaterial({ color: INK, transparent: true, opacity, depthWrite: false });
+  return new THREE.LineBasicMaterial({ color: INK, transparent: true, opacity, depthWrite: false, visible: false });
 }
 
 /** Palette commune des deux maquettes (mêmes teintes que le reste du musée). */

@@ -1,0 +1,29 @@
+.page {
+  min-height: 70svh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  padding: var(--gutter);
+  text-align: center;
+}
+.code {
+  font: 500 clamp(4rem, 14vw, 9rem) / 1 var(--font-display);
+  color: var(--futur);
+}
+.title {
+  font: 500 clamp(1.5rem, 3vw, 2.2rem) / 1.2 var(--font-display);
+}
+.lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--encre-2);
+  text-underline-offset: 4px;
+}
+.liens {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+}

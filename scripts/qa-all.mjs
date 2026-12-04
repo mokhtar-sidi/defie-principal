@@ -75,19 +75,8 @@ const SPECIALES = {
 };
 const ROUTES = arg("routes", "")
   ? arg("routes", "").split(",")
-  : [
-      "/",
-      "/plan",
-      "/chronologie",
-      ...D.SALLES.map((s) => `/salle/${s.slug}`),
-      ...pieces.map((s) => `/piece/${s}`),
-      "/souvenir",
-      ...(D.visite?.ETAPES ?? [1, 2, 3, 4].map((numero) => ({ numero }))).map((e) => `/visite?etape=${e.numero}`),
-      "/carnet",
-      "/carnet[rempli]",
-      "/api-docs",
-      "/page-qui-nexiste-pas",
-    ];
+  : // le site est une frise d'une seule page (les écrans 3D du musée ont été retirés)
+    ["/", "/api-docs", "/page-qui-nexiste-pas"];
 if (process.argv.includes("--liste")) {
   console.log(`${ROUTES.length} routes × ${wanted.length} profil(s) (${wanted.join(", ")}) :\n  ${ROUTES.join("\n  ")}`);
   process.exit(0);
@@ -270,7 +259,7 @@ const sonder = async (p) => {
     return { p, cause: `injoignable (${e.message})` };
   }
 };
-const SONDES = ["/", "/plan", "/carnet"];
+const SONDES = ["/", "/api-docs"];
 const sondes = (await Promise.all(SONDES.map(sonder))).filter(Boolean);
 if (sondes.length) {
   const globale = sondes.length === SONDES.length;
