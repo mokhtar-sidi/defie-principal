@@ -9,19 +9,16 @@
  * un amortissement. Glisser à la souris tourne le regard, qui revient seul. Cliquer une pièce ouvre sa fiche.
  * L'adresse garde l'année regardée (#2012) : un lien partagé ouvre la même pièce.
  */
-import dynamic from "next/dynamic";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Canvas } from "@react-three/fiber";
-import * as THREE from "three";
 import { AILES, ANNEE_PRESENTE, NOMS_AILES, type Aile, type Embleme, type Piece } from "@/data/musee";
-import { adresseAile, type Langue } from "@/i18n/config";
+import { accueil, adresseAile, type Langue } from "@/i18n/config";
 import { DICTIONNAIRES } from "@/i18n/dictionnaires";
 import { EmblemeSvg } from "./EmblemeSvg";
-import type { Pilotage } from "./Galerie";
+import { visite } from "./visite";
 import styles from "./Musee.module.css";
 
-const Galerie = dynamic(() => import("./Galerie"), { ssr: false });
 
 const domaine = (url: string) => {
   try {
@@ -35,27 +32,23 @@ const emblemeDe = (p: Piece): Embleme | null => (p.model.startsWith("glyph:") ? 
 
 export function Musee({ aile, langue, pieces }: { aile: Aile; langue: Langue; pieces: Piece[] }) {
   const d = DICTIONNAIRES[langue].musee;
-  const pilotage = useRef<Pilotage>({ cible: 0, reduit: false, regard: { x: 0, y: 0 } });
+  const n = AILES.indexOf(aile);
   const piste = useRef<HTMLDivElement>(null);
   const fiche = useRef<HTMLDialogElement>(null);
-  const voile = useRef<HTMLDivElement>(null);
-  const surVoile = useCallback((o: number) => {
-    if (voile.current) voile.current.style.opacity = String(o);
-  }, []);
   const [indice, setIndice] = useState(0);
   const [ouverte, setOuverte] = useState<number | null>(null);
   const [webgl, setWebgl] = useState(true);
   const p = pieces[indice];
 
-  // progression = position de défilement dans la piste, en pièces
+  // la page dit au monde 3D où l'on est ; la progression = position de défilement dans la piste, en pièces
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    pilotage.current.reduit = mq.matches;
+    visite.lieu = { type: "aile", aile: n };
     const maj = () => {
       const el = piste.current;
       if (!el) return;
       const h = window.innerHeight;
-      pilotage.current.cible = Math.max(0, Math.min(pieces.length - 1, (window.scrollY - el.offsetTop) / h));
+      // deux sections avant les pièces : le couloir (vers le hall, −2) et la vue d'ensemble de la salle (−1)
+      visite.cible = Math.max(-2, Math.min(pieces.length - 1, (window.scrollY - el.offsetTop) / h - 2));
     };
     maj();
     window.addEventListener("scroll", maj, { passive: true });
@@ -66,32 +59,24 @@ export function Musee({ aile, langue, pieces }: { aile: Aile; langue: Langue; pi
       window.removeEventListener("scroll", maj);
       window.removeEventListener("resize", maj);
     };
-  }, [pieces.length]);
+  }, [n, pieces.length]);
 
   const allerA = useCallback(
     (i: number, doux = false) => {
       const el = piste.current;
       if (!el) return;
-      const k = Math.max(0, Math.min(pieces.length - 1, i));
-      window.scrollTo({ top: el.offsetTop + k * window.innerHeight, behavior: doux && !pilotage.current.reduit ? "smooth" : "instant" });
+      const k = Math.max(-2, Math.min(pieces.length - 1, i));
+      window.scrollTo({ top: el.offsetTop + (k + 2) * window.innerHeight, behavior: doux && !visite.reduit ? "smooth" : "instant" });
     },
     [pieces.length],
   );
 
-  // ouverture sur l'année de l'adresse (#2012)
+  // ouverture sur l'année de l'adresse (#2012), sinon sur la vue d'ensemble de la salle
   useEffect(() => {
     const an = Number(window.location.hash.slice(1));
     const k = pieces.findIndex((x) => x.year === an);
-    if (k > 0) allerA(k);
+    allerA(k >= 0 ? k : -1);
   }, [pieces, allerA]);
-
-  const surIndice = useCallback(
-    (i: number) => {
-      setIndice(i);
-      history.replaceState(null, "", `#${pieces[i].year}`);
-    },
-    [pieces],
-  );
 
   const ouvrir = useCallback((i: number) => {
     setOuverte(i);
@@ -99,50 +84,35 @@ export function Musee({ aile, langue, pieces }: { aile: Aile; langue: Langue; pi
     if (dlg && !dlg.open) dlg.showModal();
   }, []);
 
-  // regard libre à la souris (le tactile garde le défilement natif)
-  const glisse = useRef<{ x: number; y: number; id: number } | null>(null);
-  const bas = (e: React.PointerEvent) => {
-    if (e.pointerType !== "mouse" || e.button !== 0) return;
-    glisse.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
-  };
-  const bouge = (e: React.PointerEvent) => {
-    const g = glisse.current;
-    if (!g || g.id !== e.pointerId) return;
-    const w = window.innerWidth;
-    pilotage.current.regard.x = Math.max(-0.9, Math.min(0.9, ((g.x - e.clientX) / w) * 2.2));
-    pilotage.current.regard.y = Math.max(-0.35, Math.min(0.35, ((g.y - e.clientY) / w) * 1.6));
-  };
-  const haut = () => {
-    glisse.current = null;
-    pilotage.current.regard.x = 0;
-    pilotage.current.regard.y = 0;
-  };
+  // le monde signale la pièce regardée et les clics sur les pièces de cette aile
+  useEffect(() => {
+    visite.surIndice = (a, i) => {
+      if (a !== n) return;
+      setIndice(i);
+      history.replaceState(history.state, "", `#${pieces[i].year}`);
+    };
+    visite.surOuvrir = (a, i) => {
+      if (a === n) ouvrir(i);
+    };
+    return () => {
+      visite.surIndice = null;
+      visite.surOuvrir = null;
+    };
+  }, [n, pieces, ouvrir]);
+
+  // retour au hall (clavier) : on recule jusqu'au seuil, le visiteur ressort en marchant
+  const router = useRouter();
+  const sortir = useCallback(() => {
+    if (!webgl || visite.reduit) router.push(accueil(langue));
+    else allerA(-2, true);
+  }, [router, langue, webgl, allerA]);
 
   const f = ouverte !== null ? pieces[ouverte] : null;
   const iFutur = pieces.findIndex((x) => x.year > ANNEE_PRESENTE);
 
   return (
     <div className={styles.musee} data-ere={p.isFuture ? "futur" : "passe"}>
-      <div className={styles.scene} aria-hidden="true" onPointerDown={bas} onPointerMove={bouge} onPointerUp={haut} onPointerLeave={haut} onPointerCancel={haut}>
-        {webgl ? (
-          <Canvas
-            shadows
-            dpr={[1, 1.5]}
-            camera={{ fov: 50, near: 0.1, far: 95, position: [0, 1.62, 5.2] }}
-            gl={{ antialias: true, powerPreference: "high-performance" }}
-            onCreated={({ gl }) => {
-              gl.toneMapping = THREE.ACESFilmicToneMapping;
-              gl.toneMappingExposure = 1.05;
-              gl.shadowMap.type = THREE.PCFSoftShadowMap;
-            }}
-          >
-            <Galerie pieces={pieces} langue={langue} pilotage={pilotage} onIndex={surIndice} onOuvrir={ouvrir} onVoile={surVoile} />
-          </Canvas>
-        ) : (
-          <p className={styles.sansWebgl}>{d.sansWebgl}</p>
-        )}
-      </div>
-      <div ref={voile} className={styles.voile} aria-hidden="true" />
+      {!webgl && <p className={styles.sansWebgl}>{d.sansWebgl}</p>}
 
       <nav className={styles.ailes} aria-label={DICTIONNAIRES[langue].ui.ailes}>
         {AILES.map((a) => (
@@ -198,6 +168,16 @@ export function Musee({ aile, langue, pieces }: { aile: Aile; langue: Langue; pi
 
       {/* la piste : une section par pièce ; c'est elle que l'on fait défiler */}
       <div ref={piste} className={styles.piste}>
+        <section className={styles.travee} aria-label={d.retourHall}>
+          <button type="button" className={styles.acces} onClick={sortir}>
+            {d.retourHall}
+          </button>
+        </section>
+        <section className={styles.travee} aria-label={d.ensemble}>
+          <button type="button" className={styles.acces} onFocus={() => allerA(-1)}>
+            {d.ensemble}
+          </button>
+        </section>
         {pieces.map((x, i) => (
           <section key={x.id} id={`p${x.year}`} className={styles.travee} aria-labelledby={`t-${x.id}`}>
             <h2 id={`t-${x.id}`} className="sr-only">

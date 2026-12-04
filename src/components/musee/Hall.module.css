@@ -1,26 +1,13 @@
-/* L'entrée du musée : la rotonde en plein écran, les six ailes en bas, un voile pour les transitions. */
+/* L'entrée du musée : l'interface posée sur la rotonde (le monde 3D est derrière, dans la mise en page). */
 .hall {
   position: relative;
+  z-index: 1;
   height: calc(100svh - var(--header-h));
   overflow: hidden;
-  background: #dfe7ea;
-}
-.scene {
-  position: absolute;
-  inset: 0;
-  touch-action: none;
-  cursor: grab;
-}
-.scene:active {
-  cursor: grabbing;
-}
-.voile {
-  position: absolute;
-  inset: 0;
-  z-index: 10;
-  background: #dfe7ea;
-  opacity: 1;
   pointer-events: none;
+}
+.hall .passer {
+  pointer-events: auto;
 }
 .bas {
   position: absolute;
@@ -36,6 +23,16 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: oklch(0.92 0.01 85 / 0.85);
+}
+/* les portes de la scène sont les commandes ; la liste des ailes reste pour le clavier et les lecteurs d'écran,
+   hors de l'écran tant qu'elle n'a pas le focus */
+.clavier:not(:focus-within) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .ailes {
   display: grid;

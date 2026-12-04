@@ -15,7 +15,8 @@
   align-items: center;
   min-height: 44px;
   gap: 0.7rem;
-  font: 400 1.4rem/1 var(--font-display);
+  font: 400 0.95rem/1 var(--font-display);
+  letter-spacing: 0.04em;
   text-decoration: none;
 }
 .monogramme {

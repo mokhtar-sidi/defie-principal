@@ -1,4 +1,7 @@
 .footer {
+  position: relative;
+  z-index: 2;
+  background: var(--fond);
   padding: 3rem var(--gutter) 3.5rem calc(var(--rail-w) + var(--gutter));
   border-top: 1px solid var(--ligne);
   color: var(--encre-3);

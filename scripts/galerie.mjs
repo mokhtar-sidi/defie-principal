@@ -30,7 +30,7 @@ for (const i of indices) {
   await p.evaluate((i) => {
     document.documentElement.style.scrollBehavior = "auto";
     const piste = document.querySelector("section[id^=p]")?.parentElement;
-    window.scrollTo(0, (piste?.offsetTop ?? 0) + i * window.innerHeight);
+    window.scrollTo(0, (piste?.offsetTop ?? 0) + (i + 1) * window.innerHeight);
   }, i);
   await new Promise((r) => setTimeout(r, 4000));
   const f = path.join(sortie, `${aile}-${mobile ? "m" : "d"}-${String(i).padStart(2, "0")}.png`);

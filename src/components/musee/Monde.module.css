@@ -1,0 +1,18 @@
+/* Le monde 3D : derrière toute l'interface, monté une fois pour toute la visite. */
+.monde {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: #5d666b;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.monde[data-hall] {
+  touch-action: none;
+}
+.monde:active {
+  cursor: grabbing;
+}
+.monde canvas {
+  touch-action: inherit !important;
+}

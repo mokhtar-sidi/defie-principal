@@ -61,7 +61,8 @@ export function atlasCartels(pieces: Piece[], langue: Langue): Atlas {
   const W = 512;
   const H = 128;
   const { c, x } = toile(colonnes * W, lignes * H);
-  pieces.forEach((p, i) => {
+  const tex = texture(c, true);
+  const dessiner = () => pieces.forEach((p, i) => {
     const ox = (i % colonnes) * W;
     const oy = Math.floor(i / colonnes) * H;
     x.fillStyle = p.isFuture ? "#f4f7f8" : "#f3eee4";
@@ -72,32 +73,59 @@ export function atlasCartels(pieces: Piece[], langue: Langue): Atlas {
     x.font = '500 22px "JetBrains Mono", monospace';
     x.fillStyle = "#5b5a55";
     x.fillText(`${p.year}  ·  ${STATUT[p.status][langue]}`, ox + 28, oy + 40);
-    let t = 44;
-    x.font = `400 ${t}px "Instrument Serif", Georgia, serif`;
+    let t = 30;
+    x.font = `400 ${t}px "Michroma", sans-serif`;
     const titre = p.title[langue];
-    while (x.measureText(titre).width > W - 56 && t > 24) {
-      t -= 2;
-      x.font = `400 ${t}px "Instrument Serif", Georgia, serif`;
+    while (x.measureText(titre).width > W - 56 && t > 14) {
+      t -= 1;
+      x.font = `400 ${t}px "Michroma", sans-serif`;
     }
     x.fillStyle = "#1d1c1a";
     x.fillText(titre, ox + 28, oy + 96);
   });
-  return { tex: texture(c, true), colonnes, lignes };
+  dessiner();
+  // la police du futur se charge à la demande : on redessine dès qu'elle est prête
+  void document.fonts?.load('400 30px "Michroma"').then(() => {
+    x.clearRect(0, 0, c.width, c.height);
+    dessiner();
+    tex.needsUpdate = true;
+  });
+  return { tex, colonnes, lignes };
 }
 
 /** Grands millésimes peints au mur : une case par pièce (8 colonnes de 256 × 128 px), blanc sur transparent. */
+const cacheAnnees = new Map<string, Atlas>();
 export function atlasAnnees(pieces: Piece[]): Atlas {
+  // les six ailes ont les mêmes années : un seul atlas pour toutes
+  const cle = pieces.map((p) => p.year).join(",");
+  const deja = cacheAnnees.get(cle);
+  if (deja) return deja;
+  const a = dessinerAnnees(pieces);
+  cacheAnnees.set(cle, a);
+  return a;
+}
+
+function dessinerAnnees(pieces: Piece[]): Atlas {
   const colonnes = 8;
   const lignes = Math.max(1, Math.ceil(pieces.length / colonnes));
   const W = 256;
   const H = 128;
   const { c, x } = toile(colonnes * W, lignes * H);
-  x.fillStyle = "#fff";
-  x.textAlign = "center";
-  x.textBaseline = "middle";
-  x.font = '400 118px "Instrument Serif", Georgia, serif';
-  pieces.forEach((p, i) => x.fillText(String(p.year), (i % colonnes) * W + W / 2, Math.floor(i / colonnes) * H + H / 2 + 8));
-  return { tex: texture(c, false), colonnes, lignes };
+  const tex = texture(c, false);
+  const dessiner = () => {
+    x.clearRect(0, 0, c.width, c.height);
+    x.fillStyle = "#fff";
+    x.textAlign = "center";
+    x.textBaseline = "middle";
+    x.font = '400 54px "Michroma", sans-serif';
+    pieces.forEach((p, i) => x.fillText(String(p.year), (i % colonnes) * W + W / 2, Math.floor(i / colonnes) * H + H / 2 + 4));
+  };
+  dessiner();
+  void document.fonts?.load('400 54px "Michroma"').then(() => {
+    dessiner();
+    tex.needsUpdate = true;
+  });
+  return { tex, colonnes, lignes };
 }
 
 /**
