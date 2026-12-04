@@ -11,7 +11,7 @@ const config: NextConfig = {
   async rewrites() {
     return [
       { source: "/", destination: "/fr" },
-      { source: "/:page(sante|technologie|espace|ia|energie|defense|atelier)", destination: "/fr/:page" },
+      { source: "/:page(sante|technologie|espace|ia|energie|defense)", destination: "/fr/:page" },
     ];
   },
   // …et « /fr » renvoie vers « / », pour qu'une page n'ait qu'une adresse.

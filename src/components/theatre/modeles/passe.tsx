@@ -77,34 +77,6 @@ function Serveurs() {
   );
 }
 
-/** Bulles de messages qui montent d'un téléphone (le réseau social, sans logo). */
-function Bulles() {
-  const g = useRef<THREE.Group>(null);
-  useFrame(({ clock }) => {
-    g.current?.children.forEach((c, i) => {
-      c.position.y = 0.95 + i * 0.26 + Math.sin(clock.elapsedTime * 1.2 + i) * 0.03;
-    });
-  });
-  return (
-    <G>
-      <G rotation={[-0.18, 0, 0]}>
-        <Boite w={0.4} h={0.8} d={0.06} r={0.05} m={M.noir()} position={[0, 0.42, 0]} />
-        <Boite w={0.35} h={0.7} d={0.005} r={0.02} m={M.lumiere("#e8f1f8", 0.9)} position={[0, 0.43, 0.032]} />
-        {[0, 1, 2, 3].map((i) => (
-          <Boite key={i} w={0.26} h={0.08} d={0.006} r={0.02} m={M.lumiere(i % 2 ? "#1d9bf0" : "#cfd9e1", 1)} position={[i % 2 ? 0.03 : -0.03, 0.66 - i * 0.14, 0.036]} />
-        ))}
-      </G>
-      <group ref={g}>
-        {[-0.28, 0.22, -0.12].map((x, i) => (
-          <G key={i} position={[x, 0.95 + i * 0.26, 0.05]}>
-            <Boite w={0.36} h={0.18} d={0.05} r={0.07} m={M.peint(i === 1 ? "#1d9bf0" : "#ffffff", 0.35)} />
-            <Plaque contour={[[0, 0], [0.06, 0], [0, -0.07]]} ep={0.04} m={M.peint(i === 1 ? "#1d9bf0" : "#ffffff", 0.35)} position={[-0.1, -0.08, 0]} />
-          </G>
-        ))}
-      </group>
-    </G>
-  );
-}
 
 /* ─────────── 2007 ─────────── */
 
@@ -126,63 +98,10 @@ function Telephone2007() {
   );
 }
 
-function Liseuse() {
-  return (
-    <G>
-      <Chevalet h={0.45} />
-      <G position={[0, 0.06, 0.04]} rotation={[-0.2, 0, 0]}>
-        <Boite w={0.72} h={1.05} d={0.05} r={0.03} m={M.blanc()} position={[0, 0.52, 0]} />
-        <Boite w={0.54} h={0.7} d={0.005} r={0.005} m={M.peint("#e4e2da", 0.9)} position={[0, 0.62, 0.027]} />
-        {Array.from({ length: 11 }, (_, i) => (
-          <Boite key={i} w={i % 4 === 3 ? 0.3 : 0.44} h={0.012} d={0.004} m={M.peint("#3a3a3a", 0.9)} position={[i % 4 === 3 ? -0.07 : 0, 0.9 - i * 0.055, 0.031]} />
-        ))}
-        {Array.from({ length: 12 }, (_, i) => (
-          <Boite key={i} w={0.04} h={0.025} d={0.01} r={0.006} m={M.gris()} position={[-0.25 + (i % 6) * 0.1, 0.16 - Math.floor(i / 6) * 0.05, 0.03]} />
-        ))}
-      </G>
-    </G>
-  );
-}
 
 /* ─────────── 2008 ─────────── */
 
-/** Trois téléphones en éventail : le même système, chez tous les fabricants. */
-function Android() {
-  const teintes = ["#2e7d32", "#263238", "#c62828"];
-  return (
-    <G>
-      <Boite w={1.2} h={0.05} d={0.5} r={0.02} m={M.peint("#ded8cc", 0.8)} position={[0, 0.025, 0]} />
-      {[-1, 0, 1].map((k, i) => (
-        <G key={k} position={[k * 0.34, 0.05, k === 0 ? 0.06 : 0]} rotation={[-0.12, -k * 0.35, k * -0.06]}>
-          <Boite w={0.42} h={0.84} d={0.07} r={0.05} m={M.peint(teintes[i], 0.35)} position={[0, 0.44, 0]} />
-          <Boite w={0.37} h={0.7} d={0.005} r={0.02} m={M.ecran()} position={[0, 0.46, 0.036]} />
-          <G position={[0, 0.48, 0]}>
-            <Icones w={0.32} h={0.5} cols={4} rows={5} z={0.04} />
-          </G>
-        </G>
-      ))}
-    </G>
-  );
-}
 
-/** Une section de l'anneau du LHC : aimant dipolaire bleu, deux tubes de faisceau. */
-function Lhc() {
-  return (
-    <G>
-      <G position={[0, 0.42, 0]} rotation={[0, 0, Math.PI / 2]}>
-        <Cyl r={0.36} h={1.6} m={M.metal("#2f6fb3", 0.35)} />
-        <Cyl r={0.37} h={0.06} m={M.alu()} position={[0, 0.8, 0]} />
-        <Cyl r={0.37} h={0.06} m={M.alu()} position={[0, -0.8, 0]} />
-        {[-0.08, 0.08].map((z) => (
-          <Cyl key={z} r={0.03} h={1.9} m={M.cuivre()} position={[0, 0, z]} />
-        ))}
-      </G>
-      {[-0.5, 0.5].map((x) => (
-        <Boite key={x} w={0.12} h={0.12} d={0.5} r={0.01} m={M.peint("#f2c230", 0.5)} position={[x, 0.06, 0]} />
-      ))}
-    </G>
-  );
-}
 
 /* ─────────── 2009 ─────────── */
 
@@ -360,34 +279,6 @@ function Adn() {
   );
 }
 
-/** Le détecteur et la gerbe d'une collision (boson de Higgs). */
-function Higgs() {
-  const traces = useMemo(
-    () =>
-      Array.from({ length: 16 }, (_, i) => {
-        const a = (i / 16) * Math.PI * 2 + (i % 3) * 0.2;
-        const l = 0.45 + (i % 4) * 0.12;
-        return { a, l };
-      }),
-    [],
-  );
-  return (
-    <G position={[0, 0.7, 0]}>
-      <G rotation={[Math.PI / 2, 0, 0]}>
-        <Tore R={0.62} r={0.06} m={M.metal("#c62828", 0.4)} />
-        <Tore R={0.5} r={0.03} m={M.alu()} />
-      </G>
-      {Array.from({ length: 8 }, (_, i) => (
-        <Boite key={i} w={0.08} h={0.25} d={0.4} m={M.aluSombre()} position={[Math.cos((i / 8) * Math.PI * 2) * 0.72, Math.sin((i / 8) * Math.PI * 2) * 0.72, 0]} rotation={[0, 0, (i / 8) * Math.PI * 2]} />
-      ))}
-      {traces.map(({ a, l }, i) => (
-        <Cyl key={i} r={0.008} h={l} s={6} m={M.lumiere(i % 4 === 0 ? "#ffd54f" : "#4fc3f7", 2)} position={[(Math.cos(a) * l) / 2, (Math.sin(a) * l) / 2, 0]} rotation={[0, 0, a - Math.PI / 2]} />
-      ))}
-      <Sphere r={0.05} m={M.lumiere("#ffffff", 3)} />
-      <Boite w={1.8} h={0.08} d={0.5} r={0.02} m={M.peint("#ded8cc", 0.8)} position={[0, -0.82, 0]} />
-    </G>
-  );
-}
 
 /* ─────────── 2014 ─────────── */
 
@@ -708,33 +599,6 @@ function Webb() {
   );
 }
 
-function Ingenuity() {
-  const rotor = useRef<THREE.Group>(null);
-  useFrame((_, dt) => {
-    if (rotor.current) rotor.current.rotation.y += dt * 14;
-  });
-  return (
-    <G>
-      {/* sol martien */}
-      <Cyl r={0.7} h={0.04} m={M.peint("#b5532e", 0.95)} position={[0, 0.02, 0]} s={48} />
-      <G position={[0, 0.45, 0]}>
-        <Boite w={0.18} h={0.16} d={0.18} r={0.02} m={M.peint("#e0e0e0", 0.6)} />
-        {[0, 1, 2, 3].map((k) => (
-          <Cyl key={k} r={0.008} h={0.48} s={6} m={M.metal("#b0b0b0", 0.4)} position={[Math.cos(k * 1.57 + 0.78) * 0.16, -0.22, Math.sin(k * 1.57 + 0.78) * 0.16]} rotation={[Math.sin(k * 1.57 + 0.78) * 0.45, 0, -Math.cos(k * 1.57 + 0.78) * 0.45]} />
-        ))}
-        <Cyl r={0.012} h={0.5} m={M.alu()} position={[0, 0.3, 0]} />
-        <Boite w={0.2} h={0.01} d={0.14} m={M.metal("#1a2a6c", 0.25)} position={[0, 0.58, 0]} />
-        <group ref={rotor} position={[0, 0.3, 0]}>
-          {[0.18, 0.4].map((y) => (
-            <G key={y} position={[0, y - 0.3, 0]}>
-              <Boite w={1.2} h={0.01} d={0.07} r={0.004} m={M.peint("#3a3a3a", 0.5)} />
-            </G>
-          ))}
-        </group>
-      </G>
-    </G>
-  );
-}
 
 /* ─────────── 2022 ─────────── */
 
@@ -857,33 +721,6 @@ function Globules() {
   );
 }
 
-function VaccinR21() {
-  return (
-    <G>
-      {[-0.22, 0, 0.22].map((x, i) => (
-        <G key={x} position={[x, 0, i === 1 ? 0.12 : 0]}>
-          <Tour profil={[[0, 0], [0.08, 0], [0.085, 0.02], [0.085, 0.32], [0.05, 0.36], [0.04, 0.38], [0, 0.38]]} m={M.verre()} />
-          <Cyl r={0.075} h={0.18} m={M.peint("#fff8e1", 0.4)} position={[0, 0.1, 0]} />
-          <Cyl r={0.05} h={0.06} m={M.peint("#ef6c00", 0.4)} position={[0, 0.41, 0]} />
-        </G>
-      ))}
-      {/* le moustique, tenu à distance */}
-      <G position={[0.25, 0.85, -0.1]} rotation={[0, 0.6, 0.2]}>
-        <Cyl r={0.02} h={0.28} m={M.noir()} rotation={[0, 0, Math.PI / 2]} />
-        <Sphere r={0.03} m={M.noir()} position={[0.16, 0.01, 0]} />
-        <Cyl r={0.003} h={0.12} m={M.noir()} position={[0.25, -0.01, 0]} rotation={[0, 0, Math.PI / 2 + 0.2]} />
-        {[-1, 1].map((k) => (
-          <Boite key={k} w={0.18} h={0.003} d={0.06} r={0.002} m={M.verre()} position={[0.02, 0.03, k * 0.07]} rotation={[k * 0.3, 0, 0]} />
-        ))}
-        {[-1, 0, 1].map((k) =>
-          [-1, 1].map((s) => (
-            <Cyl key={`${k}${s}`} r={0.002} h={0.18} s={4} m={M.noir()} position={[k * 0.05, -0.06, s * 0.05]} rotation={[s * 0.6, 0, 0]} />
-          )),
-        )}
-      </G>
-    </G>
-  );
-}
 
 /* ─────────── 2024 ─────────── */
 
@@ -923,17 +760,12 @@ function Implant() {
 
 export const MODELES_PASSE: Record<string, ComponentType> = {
   serveurs: Serveurs,
-  bulles: Bulles,
   telephone: Telephone2007,
-  liseuse: Liseuse,
-  android: Android,
-  lhc: Lhc,
   bitcoin: Bitcoin,
   voiture: Voiture,
   tablette: Tablette,
   reseau: Reseau,
   adn: Adn,
-  higgs: Higgs,
   rosetta: Rosetta,
   ondes: Ondes,
   go: Go,
@@ -944,12 +776,10 @@ export const MODELES_PASSE: Record<string, ComponentType> = {
   "flacon-arn": FlaconArn,
   proteine: Proteine,
   webb: Webb,
-  ingenuity: Ingenuity,
   "chat-ia": ChatIa,
   tokamak: Tokamak,
   dart: Dart,
   "chevalet-ia": ChevaletIa,
   globules: Globules,
-  "vaccin-r21": VaccinR21,
   implant: Implant,
 };

@@ -1,6 +1,6 @@
 /**
- * Emblèmes gravés dans les cristaux de mémoire : dessin au trait, carré de 64, tracés SVG.
- * Une seule source pour la 3D (gravure dessinée sur un atlas par Path2D) et pour l'interface (SVG).
+ * Emblèmes au trait des pièces (carré de 64, tracés SVG).
+ * Utilisés dans les fiches (SVG).
  */
 import type { Embleme } from "@/data/musee";
 
@@ -123,15 +123,3 @@ export const EMBLEMES_SVG: Record<Embleme, string[]> = {
   radar: [c(32, 32, 22), c(32, 32, 14), c(32, 32, 6), "M32 32L48 16", c(42, 40, 2) + c(22, 20, 1.5)],
   globe: [c(32, 32, 22), "M10 32h44M32 10c-8 8-8 36 0 44M32 10c8 8 8 36 0 44M14 20h36M14 44h36"],
 };
-
-/** Dessine un emblème dans un contexte 2D (atlas des cristaux). */
-export function dessinerEmbleme(ctx: CanvasRenderingContext2D, e: Embleme, x: number, y: number, taille: number, epaisseur = 2.4) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(taille / 64, taille / 64);
-  ctx.lineWidth = epaisseur;
-  ctx.lineCap = "round";
-  ctx.lineJoin = "round";
-  for (const d of EMBLEMES_SVG[e]) ctx.stroke(new Path2D(d));
-  ctx.restore();
-}

@@ -22,6 +22,7 @@ import { AILES, piecesDeAile } from "@/data/musee";
 import { accueil, adresseAile, type Langue } from "@/i18n/config";
 import { ACCEL, AileContenu, ENTREE_Z, OEIL, PAS, VLOIN, VMIN, geometrieAile, lisse, poseLocale, tangenteLocale } from "./Galerie";
 import { ANGLES_AILES, R, RG, Rotonde, direction } from "./Rotonde";
+import { chargement, objetsInstalles } from "./chargement";
 import { visite } from "./visite";
 import styles from "./Monde.module.css";
 
@@ -43,7 +44,7 @@ interface Trajet {
 }
 
 function Scene({ langue }: { langue: Langue }) {
-  const { camera, gl, scene, size, setDpr } = useThree();
+  const { camera, gl, scene, size } = useThree();
   const router = useRouter();
   const pathname = usePathname();
   const chemin = useRef(pathname);
@@ -58,7 +59,14 @@ function Scene({ langue }: { langue: Langue }) {
         repere.position.copy(direction(ANGLES_AILES[i]).multiplyScalar(RG + ENTREE_Z));
         repere.rotation.y = ANGLES_AILES[i] + Math.PI;
         repere.updateMatrixWorld(true);
-        return { i, ...geo, repere, cam: { current: new THREE.Vector3() }, ouvrir: (k: number) => visite.surOuvrir?.(i, k) };
+        return {
+          i,
+          ...geo,
+          repere,
+          cam: { current: new THREE.Vector3() },
+          ouvrir: (k: number) => visite.surOuvrir?.(i, k),
+          pret: () => objetsInstalles(i, AILES.length),
+        };
       }),
     [],
   );
@@ -72,7 +80,17 @@ function Scene({ langue }: { langue: Langue }) {
     scene.background = new THREE.Color("#5d666b");
     pm.dispose();
     void gl.compileAsync(scene, camera);
+    // le moteur 3D est là : les objets réels commencent à arriver (fichiers comptés par three.js)
+    chargement.maj({ etape: "objets", progres: 0.25 });
+    const gestionnaire = THREE.DefaultLoadingManager;
+    gestionnaire.onProgress = (_url, charges, total) => {
+      if (!chargement.pret()) chargement.maj({ progres: 0.25 + 0.6 * (charges / Math.max(1, total)) });
+    };
+    // filet de sécurité : un objet introuvable ne doit pas bloquer la visite
+    const secours = window.setTimeout(() => chargement.maj({ etape: "pret" }), 25000);
     return () => {
+      window.clearTimeout(secours);
+      gestionnaire.onProgress = () => {};
       env.dispose();
       scene.environment = null;
       scene.fog = null;
@@ -97,8 +115,6 @@ function Scene({ langue }: { langue: Langue }) {
     regard: { x: 0, y: 0 },
     spot: new THREE.Vector3(),
     air: 0.5,
-    immobile: 0,
-    dpr: 0,
   }).current;
   const tmp = useMemo(
     () => ({
@@ -152,10 +168,26 @@ function Scene({ langue }: { langue: Langue }) {
     return { courbe, longueur: courbe.getLength(), t: 0, fin: vers, adresse, vers: vers.type === "aile" ? "dedans" : "dehors" };
   };
 
+  // tous les objets installés : compilation des shaders en arrière-plan, puis deux images, puis la visite commence
+  const lumiere = useRef<"attente" | "compile" | number>("attente");
+  useFrame(() => {
+    const l = lumiere.current;
+    if (l === "attente" && chargement.lire().etape === "lumiere") {
+      lumiere.current = "compile";
+      void gl.compileAsync(scene, camera).then(() => (lumiere.current = 2));
+    } else if (typeof l === "number") {
+      if (l <= 0) {
+        chargement.maj({ etape: "pret" });
+        lumiere.current = "attente";
+      } else lumiere.current = l - 1;
+    }
+  });
+
   useFrame((_, dtBrut) => {
     const dt = Math.min(0.05, dtBrut);
     const V = visite;
-    if (!V.lieu) return;
+    // la visite (et la marche d'entrée) ne commence qu'une fois le musée prêt
+    if (!V.lieu || !chargement.pret()) return;
     const lieu = V.lieu;
 
     // 1. Où le visiteur veut-il être ?
@@ -355,14 +387,7 @@ function Scene({ langue }: { langue: Langue }) {
       cibles.projecteur.updateMatrixWorld();
     }
 
-    // 10. Tout près d'une pièce, à l'arrêt : rendu en haute définition (densité de pixels doublée), champ resserré
-    const proche = e.zone?.type === "aile" && !e.trajet && e.s > -0.3 && Math.abs(e.vs) < 0.01;
-    e.immobile = proche ? e.immobile + dt : 0;
-    const dprVoulu = e.immobile > 0.5 ? Math.min(2, window.devicePixelRatio * 1.5) : Math.min(1.5, window.devicePixelRatio);
-    if (Math.abs(dprVoulu - e.dpr) > 0.01) {
-      e.dpr = dprVoulu;
-      setDpr(dprVoulu);
-    }
+    // pas de changement de définition en cours de visite : redimensionner le tampon figeait l'image 65 à 240 ms (mesuré)
   });
 
   const choisir = (i: number) => {
@@ -381,7 +406,9 @@ function Scene({ langue }: { langue: Langue }) {
         ref={cle}
         target={cibles.cle}
         intensity={0.9}
-        castShadow
+        // sans ombres portées : leur premier rendu figeait l'image 225 à 263 ms à l'approche des pièces (mesuré, 3 passages) ;
+        // le sol garde une flaque de lumière sous chaque pièce
+        castShadow={false}
         shadow-mapSize={[2048, 2048]}
         shadow-bias={-0.0004}
         shadow-normalBias={0.02}
@@ -396,7 +423,7 @@ function Scene({ langue }: { langue: Langue }) {
       <Rotonde langue={langue} eclat={eclat} onChoix={choisir} onSurvol={survoler} />
       {ailes.map((A) => (
         <group key={A.i} position={A.repere.position} rotation={A.repere.rotation}>
-          <AileContenu pieces={A.pieces} langue={langue} cam={A.cam} onOuvrir={A.ouvrir} />
+          <AileContenu pieces={A.pieces} langue={langue} cam={A.cam} onOuvrir={A.ouvrir} onPret={A.pret} />
         </group>
       ))}
     </>

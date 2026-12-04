@@ -24,7 +24,6 @@ export const RG = 9.9;
 /** Arche d'entrée du musée (angle 0) et position de chaque aile (angles, de gauche à droite face au nom du musée). */
 export const ANGLE_ENTREE = 0;
 export const ANGLES_AILES = [7, 6, 5, 3, 2, 1].map((k) => (k * Math.PI) / 4);
-const ANGLE_TITRE = Math.PI;
 const OUVERTURES = [ANGLE_ENTREE, ...ANGLES_AILES];
 /** Le couloir d'entrée, au-delà de l'arche d'entrée (m). */
 export const COULOIR_ENTREE = 12;
@@ -287,4 +286,3 @@ export function Rotonde({
   );
 }
 
-void ANGLE_TITRE;

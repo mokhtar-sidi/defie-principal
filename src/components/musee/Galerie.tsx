@@ -498,7 +498,7 @@ function Salle({ geo, langue }: { geo: GeometrieAile; langue: Langue }) {
 }
 
 /** Les objets réels des vitrines : un modèle Blender par emblème, partagé par toutes les pièces qui le portent. */
-function Objets({ liste, places, cam }: { liste: { p: Piece; i: number }[]; places: Place[]; cam: { current: THREE.Vector3 } }) {
+function Objets({ liste, places, cam, onPret }: { liste: { p: Piece; i: number }[]; places: Place[]; cam: { current: THREE.Vector3 }; onPret?: () => void }) {
   const noms = useMemo(() => [...new Set(liste.map(({ p }) => p.model.slice(6)))], [liste]);
   const gltfs = useLoader(GLTFLoader, noms.map((n) => `/musee/objets/${n}.glb`), configurer);
   const copies = useMemo(
@@ -518,6 +518,10 @@ function Objets({ liste, places, cam }: { liste: { p: Piece; i: number }[]; plac
       }),
     [liste, gltfs, noms, places],
   );
+  // les objets de cette aile sont arrivés (le Suspense est résolu) : l'écran de chargement avance
+  useEffect(() => {
+    onPret?.();
+  }, [onPret]);
   // plateaux tournants, seulement près du visiteur
   useFrame((_, dt) => {
     for (const c of copies) if (c.position.distanceToSquared(cam.current) < 400) c.rotation.y += dt * 0.3;
@@ -531,7 +535,19 @@ function Objets({ liste, places, cam }: { liste: { p: Piece; i: number }[]; plac
   );
 }
 
-function Cristaux({ pieces, places, onOuvrir, cam }: { pieces: Piece[]; places: Place[]; onOuvrir: (i: number) => void; cam: { current: THREE.Vector3 } }) {
+function Cristaux({
+  pieces,
+  places,
+  onOuvrir,
+  cam,
+  onPret,
+}: {
+  pieces: Piece[];
+  places: Place[];
+  onOuvrir: (i: number) => void;
+  cam: { current: THREE.Vector3 };
+  onPret?: () => void;
+}) {
   const liste = useMemo(() => pieces.map((p, i) => ({ p, i })).filter(({ p }) => !p.isHero), [pieces]);
   const geo = useMemo(
     () => ({
@@ -580,7 +596,7 @@ function Cristaux({ pieces, places, onOuvrir, cam }: { pieces: Piece[]; places: 
       <instancedMesh ref={socles} args={[geo.socle, mats.socle, liste.length]} castShadow receiveShadow onClick={clic} onPointerOver={survol} onPointerOut={sortie} />
       <instancedMesh ref={lumieres} args={[geo.lumiere, mats.lumiere, liste.length]} />
       <Suspense fallback={null}>
-        <Objets liste={liste} places={places} cam={cam} />
+        <Objets liste={liste} places={places} cam={cam} onPret={onPret} />
       </Suspense>
       <instancedMesh ref={vitrines} args={[geo.vitrine, mats.vitrine, liste.length]} renderOrder={3} onClick={clic} onPointerOver={survol} onPointerOut={sortie} />
     </group>
@@ -804,12 +820,15 @@ export const AileContenu = memo(function AileContenu({
   langue,
   cam,
   onOuvrir,
+  onPret,
 }: {
   pieces: Piece[];
   langue: Langue;
   /** Position du visiteur dans le repère de l'aile (mise à jour à chaque image par le monde). */
   cam: { current: THREE.Vector3 };
   onOuvrir: (i: number) => void;
+  /** Appelé quand les objets réels de l'aile sont installés. */
+  onPret?: () => void;
 }) {
   const geo = useMemo(() => geometrieAile(pieces), [pieces]);
   const places = geo.places;
@@ -817,7 +836,7 @@ export const AileContenu = memo(function AileContenu({
   return (
     <>
       <Salle geo={geo} langue={langue} />
-      <Cristaux pieces={pieces} places={places} onOuvrir={onOuvrir} cam={cam} />
+      <Cristaux pieces={pieces} places={places} onOuvrir={onOuvrir} cam={cam} onPret={onPret} />
       <Signaletique pieces={pieces} places={places} langue={langue} />
       {heros.map(({ p, i }) => (
         <Heros key={p.id} piece={p} i={i} place={places[i]} onOuvrir={onOuvrir} cam={cam} />

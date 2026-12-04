@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import "@fontsource/instrument-serif/latin-400.css";
-import "@fontsource/instrument-serif/latin-400-italic.css";
-import "@fontsource-variable/inter/index.css";
+import "@fontsource/michroma/latin-400.css";
+import "@fontsource-variable/space-grotesk/index.css";
 import "@fontsource/jetbrains-mono/latin-400.css";
 import "@fontsource/jetbrains-mono/latin-500.css";
 import "@/styles/globals.css";

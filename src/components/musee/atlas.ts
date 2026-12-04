@@ -3,9 +3,8 @@
  * deux textures. Chaque instance lit sa case par un attribut (`aCase`) : une seule passe de dessin par famille.
  */
 import * as THREE from "three";
-import { EMBLEMES, type Embleme, type Piece } from "@/data/musee";
+import type { Piece } from "@/data/musee";
 import type { Langue } from "@/i18n/config";
-import { dessinerEmbleme } from "./emblemes";
 
 export interface Atlas {
   tex: THREE.CanvasTexture;
@@ -28,25 +27,6 @@ function texture(c: HTMLCanvasElement, couleur: boolean) {
   t.minFilter = THREE.LinearMipmapLinearFilter;
   return t;
 }
-
-/** Gravures : un emblème blanc sur noir par case (8 × 8 cases de 256 px) ; sert de masque d'intensité. */
-export function atlasEmblemes(): Atlas {
-  const n = 8;
-  const k = 256;
-  const { c, x } = toile(n * k, n * k);
-  x.fillStyle = "#000";
-  x.fillRect(0, 0, c.width, c.height);
-  x.strokeStyle = "#fff";
-  EMBLEMES.forEach((e, i) => {
-    const cx = (i % n) * k;
-    const cy = Math.floor(i / n) * k;
-    // trait net et fin, comme une gravure laser : un halo épais devenait une tache blanche une fois additionné
-    dessinerEmbleme(x, e, cx + 28, cy + 28, k - 56, 1.5);
-  });
-  return { tex: texture(c, false), colonnes: n, lignes: n };
-}
-
-export const caseEmbleme = (e: Embleme) => EMBLEMES.indexOf(e);
 
 const STATUT: Record<Piece["status"], Record<Langue, string>> = {
   real: { fr: "RÉEL", en: "REAL" },

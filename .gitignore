@@ -20,3 +20,6 @@ build
 
 # aperçus locaux de ressources externes (non versionnés)
 public/_apercu
+
+# caches Python (scripts Blender)
+__pycache__/

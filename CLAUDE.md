@@ -70,5 +70,4 @@ Six ailes (`sante`, `technologie`, `espace`, `ia`, `energie`, `defense`), au moi
 - **Commandes** :
   - `npm run dev`, `npm run typecheck` ;
   - photos : `node scripts/galerie.mjs --url http://localhost:3000 --aile sante --indices 0,6,20` ;
-  - un modèle seul : `node scripts/atelier.mjs --url http://localhost:3000 --ids adn` (atelier en développement uniquement).
 - `src/data/collection.ts`, `src/data/pictos/` et `public/api-docs/` servent au défi « curl-moi ça » (`scripts/openapi*`) : ne pas les casser.

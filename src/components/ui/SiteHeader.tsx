@@ -13,7 +13,7 @@ export function SiteHeader({ langue }: { langue: Langue }) {
         <span className={styles.monogramme} aria-hidden="true">
           M/46
         </span>
-        {ui.marque}
+        <span className={styles.nom}>{ui.marque}</span>
       </Link>
       <div className={styles.droite}>
         <ChoixLangue langue={langue} libelle={ui.langue} />

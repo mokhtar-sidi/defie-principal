@@ -67,5 +67,4 @@ Modifier `src/data/exhibits.json`, puis `node scripts/verifier-exhibits.mjs --li
 ```bash
 node scripts/galerie.mjs --url http://localhost:3000 --aile sante --indices 0,6,20 [--mobile]   # photos de la galerie
 node scripts/perf.mjs --url http://localhost:3000/sante --runs 3 --vsync                          # images par seconde
-node scripts/atelier.mjs --url http://localhost:3000 --ids adn,eolienne-flottante                  # photo d'un modèle 3D
 ```

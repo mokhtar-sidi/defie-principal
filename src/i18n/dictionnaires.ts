@@ -53,6 +53,10 @@ const fr = {
     chargement: "La galerie s’allume…",
     sansWebgl: "Votre navigateur n’affiche pas la 3D : les pièces restent accessibles par la frise et les fiches.",
   },
+  chargement: {
+    surtitre: "Mémoires de 2046 · le musée ouvre",
+    etapes: { moteur: "Ouverture des portes", objets: "Installation des pièces", lumiere: "Réglage des lumières", pret: "Bienvenue" },
+  },
   introuvable: {
     titre: "Page introuvable",
     texte: "Ce souvenir s’est effacé.",
@@ -109,6 +113,10 @@ const en: Dictionnaire = {
     ensemble: "Overview of the hall",
     chargement: "The gallery lights up…",
     sansWebgl: "Your browser cannot display 3D: every exhibit stays available through the timeline and the labels.",
+  },
+  chargement: {
+    surtitre: "Memories of 2046 · the museum opens",
+    etapes: { moteur: "Opening the doors", objets: "Installing the exhibits", lumiere: "Setting the lights", pret: "Welcome" },
   },
   introuvable: {
     titre: "Page not found",

@@ -75,3 +75,19 @@
     display: none;
   }
 }
+
+/* téléphone : le monogramme suffit, le nom reste lu par les lecteurs d'écran */
+@media (max-width: 520px) {
+  .nom {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .monogramme {
+    padding-inline-end: 0;
+    border-inline-end: 0;
+  }
+}
